@@ -1,0 +1,34 @@
+---
+// Mobile only: bar stuck to the bottom with the two actions. Hidden at 768px and up.
+import Icon from './Icon.astro';
+import { waLink } from '../lib/whatsapp';
+
+interface Props {
+  message: string;
+  type?: string;
+  hideDemo?: boolean;
+}
+const { message, type, hideDemo = false } = Astro.props;
+---
+<div class="sticky-bar" role="region" aria-label="Quick contact">
+  {!hideDemo && (
+    <a href={type ? `/demo?type=${type}` : '/demo'} class="btn btn--primary sticky-bar__demo" data-track="demo-sticky">
+      Free demo
+    </a>
+  )}
+  <a href={waLink({ message, position: 'sticky' })} class="btn btn--dark sticky-bar__wa" target="_blank" rel="noopener" data-track="wa-sticky">
+    <Icon name="whatsapp" /> WhatsApp<span class="sr-only"> (opens WhatsApp)</span>
+  </a>
+</div>
+
+<style>
+  .sticky-bar {
+    position: fixed; inset: auto 0 0 0; z-index: 50;
+    display: flex; gap: var(--nx-space-2);
+    padding: 0.6rem var(--nx-gutter) calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--nx-page);
+    border-top: var(--nx-border);
+  }
+  .sticky-bar .btn { flex: 1; min-height: 50px; padding-inline: 0.75rem; }
+  @media (min-width: 768px) { .sticky-bar { display: none; } }
+</style>

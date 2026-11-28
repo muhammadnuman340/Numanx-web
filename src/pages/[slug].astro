@@ -1,0 +1,154 @@
+---
+// ONE template for all business-type pages. Content comes from src/data/businesses.ts.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import TrustStrip from '../components/sections/TrustStrip.astro';
+import Samples from '../components/sections/Samples.astro';
+import HowItWorks from '../components/sections/HowItWorks.astro';
+import Packages from '../components/sections/Packages.astro';
+import CarePlan from '../components/sections/CarePlan.astro';
+import Guarantee from '../components/sections/Guarantee.astro';
+import Faq from '../components/sections/Faq.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { businesses, type Business } from '../data/businesses';
+import { faqs } from '../data/faq';
+import { professionalService, faqPage, breadcrumbs } from '../lib/schema';
+
+export function getStaticPaths() {
+  return businesses.map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+
+interface Props {
+  b: Business;
+}
+const { b } = Astro.props;
+const msg = b.waMessage;
+const shortFaqs = faqs.filter((f) => f.short);
+const others = businesses.filter((x) => x.slug !== b.slug);
+const trail = [
+  { name: 'Home', path: '/' },
+  { name: `${b.name} websites`, path: `/${b.slug}` },
+];
+---
+<Base
+  title={b.seo.title}
+  description={b.seo.description}
+  ogImage={`/og/${b.slug}.png`}
+  schema={[professionalService(), breadcrumbs(trail), faqPage(shortFaqs)]}
+  waMessage={msg}
+  type={b.slug}
+>
+  <nav aria-label="Breadcrumb" class="container crumbs">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">{b.name} websites</li>
+    </ol>
+  </nav>
+
+  <Hero
+    eyebrow={`For ${b.examples.toLowerCase()}`}
+    h1={b.h1}
+    ur={b.h1Ur}
+    lede={b.intro}
+    message={msg}
+    type={b.slug}
+    sample={b.sample}
+  />
+  <TrustStrip />
+
+  <section class="section" aria-labelledby="pain-title">
+    <div class="container pain">
+      <p class="eyebrow">The problem</p>
+      <h2 id="pain-title">{b.pain.title}</h2>
+      <p class="pain__ur" lang="ur" dir="rtl">{b.pain.ur}</p>
+      <p class="lede">{b.pain.text}</p>
+    </div>
+  </section>
+
+  <section class="section section--panel" aria-labelledby="features-title">
+    <div class="container">
+      <SectionHeading
+        id="features-title"
+        eyebrow={`What your ${b.noun} website does`}
+        title="Built for how your customers actually behave."
+        ur="آپ کے گاہکوں کی ضرورت کے مطابق بنی ویب سائٹ"
+      />
+      <ul class="grid grid--2 feats">
+        {b.features.map((f) => (
+          <li class="card feats__item">
+            <span class="icon-dot icon-dot--yellow"><Icon name={f.icon} /></span>
+            <div>
+              <h3>{f.title}</h3>
+              <p class="feats__ur" lang="ur" dir="rtl">{f.ur}</p>
+              <p class="muted">{f.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="feats__also small muted">
+        Every {b.noun} website also includes: made for phones, fast on slow internet, Urdu + English, and a domain in your name.
+      </p>
+    </div>
+  </section>
+  <CtaBand n={1} message={msg} type={b.slug} title={`See a demo for your ${b.noun}, free.`} ur="اپنے کاروبار کا مفت ڈیمو دیکھیں۔" />
+
+  <Samples only={[b]} title={`What a ${b.noun} website can look like`} />
+  <HowItWorks />
+  <CtaBand
+    n={2}
+    message={msg}
+    type={b.slug}
+    objection="Already on Facebook? Keep it. Your website is what shows up on Google, and it belongs to you."
+    title="Your demo is ready in 48 hours."
+    ur="آپ کا ڈیمو 48 گھنٹے میں تیار۔"
+  />
+
+  <Packages context={b.name} type={b.slug} />
+  <CarePlan context={b.name} />
+  <CtaBand
+    n={3}
+    message={msg}
+    type={b.slug}
+    objection="No payment until you approve the demo. If you don’t like it, you pay nothing."
+  />
+
+  <Guarantee />
+  <Faq items={shortFaqs} />
+  <FinalCta page={b.name} message={msg} type={b.slug} title={`Get a FREE demo for your ${b.noun}`} />
+
+  <section class="section others" aria-labelledby="others-title">
+    <div class="container">
+      <h2 id="others-title" class="others__h">Websites for other Quetta businesses</h2>
+      <ul class="others__list">
+        {others.map((o) => <li><a href={`/${o.slug}`}><Icon name={o.icon} size={18} /> {o.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: var(--nx-space-4); font-size: var(--nx-step--1); color: var(--nx-muted); }
+  .crumbs li + li::before { content: '/'; margin-right: 0.5rem; color: var(--nx-line); }
+  .crumbs a { display: inline-flex; align-items: center; min-height: var(--nx-tap); color: var(--nx-muted); }
+  .crumbs li { display: inline-flex; align-items: center; }
+  .pain { max-width: 52rem; }
+  .pain h2 { font-size: var(--nx-step-4); }
+  .pain__ur { font-size: var(--nx-step-1); }
+  .feats { list-style: none; }
+  .feats__item { display: grid; grid-template-columns: auto 1fr; gap: var(--nx-space-4); align-items: start; }
+  .feats__item h3 { font-size: var(--nx-step-1); margin-bottom: 0; }
+  .feats__ur { margin: 0 0 var(--nx-space-1); }
+  .feats__item p:last-child { margin: 0; }
+  .feats__also { margin-top: var(--nx-space-5); }
+  .others { padding-block: var(--nx-space-7); border-top: var(--nx-border); }
+  .others__h { font-size: var(--nx-step-1); }
+  .others__list { list-style: none; display: flex; flex-wrap: wrap; gap: var(--nx-space-2); }
+  .others__list a {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--nx-tap); padding: 0.4rem 1rem;
+    border: var(--nx-border); border-radius: var(--nx-radius-pill); text-decoration: none; font-weight: 500;
+  }
+  .others__list a:hover { border-color: var(--nx-text); }
+</style>

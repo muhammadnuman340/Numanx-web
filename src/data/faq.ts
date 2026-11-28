@@ -1,0 +1,78 @@
+// FAQ in English + Urdu. "short: true" items also show on business-type pages.
+// Answers must stay true. Placeholders are filled from PLACEHOLDERS.md.
+
+export interface Faq {
+  q: string;
+  qUr: string;
+  a: string;
+  aUr: string;
+  short?: boolean;
+}
+
+export const faqs: Faq[] = [
+  {
+    q: 'How much does a website cost?',
+    qUr: 'ویب سائٹ کتنے کی بنتی ہے؟',
+    a: 'Starter is [STARTER_PRICE] PKR and Business is [BUSINESS_PRICE] PKR, paid once. The care plan is [CARE_PRICE] PKR a month if you want me to host and update it. The demo is free.',
+    aUr: 'اسٹارٹر [STARTER_PRICE] روپے اور بزنس [BUSINESS_PRICE] روپے، ایک بار کی ادائیگی۔ ماہانہ دیکھ بھال [CARE_PRICE] روپے مہینہ۔ ڈیمو بالکل مفت ہے۔',
+    short: true,
+  },
+  {
+    q: 'What if I don’t like the demo?',
+    qUr: 'اگر ڈیمو پسند نہ آئے تو؟',
+    a: 'Then you don’t pay anything. Tell me what to change and I’ll fix it, or simply walk away. No payment is taken before you approve.',
+    aUr: 'تو آپ کچھ بھی ادا نہیں کریں گے۔ بتائیں کیا بدلنا ہے، میں ٹھیک کر دوں گا، یا آپ بغیر کسی پیسے کے چھوڑ سکتے ہیں۔',
+    short: true,
+  },
+  {
+    q: 'How long does it take?',
+    qUr: 'کتنے دن لگتے ہیں؟',
+    a: 'You get a free demo within 48 hours of sending your details. After you approve and pay, your site goes live in [DELIVERY_DAYS] days.',
+    aUr: 'تفصیلات بھیجنے کے 48 گھنٹے میں مفت ڈیمو۔ منظوری اور ادائیگی کے بعد [DELIVERY_DAYS] دن میں ویب سائٹ لائیو۔',
+    short: true,
+  },
+  {
+    q: 'I already have a Facebook page. Why do I need a website?',
+    qUr: 'میرا فیس بک پیج ہے، ویب سائٹ کیوں چاہیے؟',
+    a: 'Keep your Facebook page. A website works alongside it. Google shows websites when people search “near me”, your posts don’t get buried, and the site belongs to you, not to Facebook.',
+    aUr: 'فیس بک پیج رکھیں۔ ویب سائٹ اس کے ساتھ کام کرتی ہے۔ گوگل پر لوگ ویب سائٹ ڈھونڈتے ہیں، پوسٹیں نیچے نہیں جاتیں، اور ویب سائٹ آپ کی اپنی ہوتی ہے۔',
+    short: true,
+  },
+  {
+    q: 'Who will update the site later?',
+    qUr: 'بعد میں ویب سائٹ کون اپڈیٹ کرے گا؟',
+    a: 'I will. With the monthly care plan, you send changes on WhatsApp (new prices, photos, timings) and I update the site for you. You never need to touch anything technical.',
+    aUr: 'میں کروں گا۔ ماہانہ پلان میں آپ واٹس ایپ پر تبدیلی بھیجیں، میں ویب سائٹ اپڈیٹ کر دوں گا۔ آپ کو کچھ تکنیکی کرنے کی ضرورت نہیں۔',
+    short: true,
+  },
+  {
+    q: 'What about the domain and hosting?',
+    qUr: 'ڈومین اور ہوسٹنگ کا کیا ہوگا؟',
+    a: 'The domain (yourbusiness.com or .pk) is registered in your name and renews every year: [DOMAIN_PRICE] PKR per year. Hosting is included in the monthly care plan.',
+    aUr: 'ڈومین آپ کے نام پر رجسٹر ہوگا اور ہر سال رینیو ہوتا ہے: [DOMAIN_PRICE] روپے سالانہ۔ ہوسٹنگ ماہانہ پلان میں شامل ہے۔',
+  },
+  {
+    q: 'Who owns the website?',
+    qUr: 'ویب سائٹ کس کی ملکیت ہوگی؟',
+    a: 'You do. The domain is in your name, and the content, photos and design are yours once you have paid.',
+    aUr: 'آپ کی۔ ڈومین آپ کے نام پر ہوگا، اور ادائیگی کے بعد مواد، تصاویر اور ڈیزائن آپ کے ہیں۔',
+  },
+  {
+    q: 'How do I pay?',
+    qUr: 'ادائیگی کیسے کروں؟',
+    a: 'JazzCash, Easypaisa or bank transfer. You pay only after you approve the demo. [PAYMENT_TERMS]',
+    aUr: 'جاز کیش، ایزی پیسہ یا بینک ٹرانسفر۔ ادائیگی صرف ڈیمو کی منظوری کے بعد۔',
+  },
+  {
+    q: 'What do I need to give you?',
+    qUr: 'مجھے کیا دینا ہوگا؟',
+    a: 'Your business name, phone number, location, a few photos, and your menu, services or price list. No logo? That’s fine, I can make one (add-on) or use a clean text logo.',
+    aUr: 'کاروبار کا نام، فون نمبر، پتہ، چند تصاویر، اور مینو یا سروسز کی فہرست۔ لوگو نہیں ہے؟ کوئی بات نہیں۔',
+  },
+  {
+    q: 'Can I change things after the site is live?',
+    qUr: 'لائیو ہونے کے بعد تبدیلی ہو سکتی ہے؟',
+    a: 'Yes. Small edits are included in the monthly care plan. Without the plan, I quote each change before doing it.',
+    aUr: 'جی ہاں۔ چھوٹی تبدیلیاں ماہانہ پلان میں شامل ہیں۔ پلان کے بغیر، ہر تبدیلی کی قیمت پہلے بتاؤں گا۔',
+  },
+];

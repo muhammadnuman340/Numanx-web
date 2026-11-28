@@ -1,0 +1,41 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import { site } from '../../data/site';
+
+const steps = [
+  { title: 'Message me', ur: 'مجھے میسج کریں', text: 'Fill the short demo form or send a WhatsApp. Tell me your business name and what you do. Two minutes.' },
+  { title: `Free demo in ${site.demoHours} hours`, ur: `${site.demoHours} گھنٹے میں مفت ڈیمو`, text: 'I make a real demo of your website, with your name and details, and send you the link on WhatsApp.' },
+  { title: 'Approve and pay', ur: 'پسند آئے تو ادائیگی', text: 'Like it? Pay with JazzCash, Easypaisa or bank transfer. Want changes? I make them first. Don’t like it? You pay nothing.' },
+  { title: `Live in ${site.deliveryDays} days`, ur: `${site.deliveryDays} دن میں لائیو`, text: 'I connect your domain, set up Google Maps and put your site online. You share the link everywhere.' },
+];
+---
+<section class="section section--panel" id="how" aria-labelledby="how-title">
+  <div class="container">
+    <SectionHeading id="how-title" eyebrow="How it works" title="Four simple steps. No risk." ur="چار آسان قدم۔ کوئی خطرہ نہیں۔" />
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li class="steps__item">
+          <span class="steps__n" aria-hidden="true">{i + 1}</span>
+          <h3><span class="sr-only">Step {i + 1}: </span>{s.title}</h3>
+          <p class="steps__ur" lang="ur" dir="rtl">{s.ur}</p>
+          <p class="muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps { list-style: none; display: grid; gap: var(--nx-space-5); counter-reset: s; }
+  @media (min-width: 768px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .steps__item { position: relative; padding-top: var(--nx-space-5); border-top: 3px solid var(--nx-text); }
+  .steps__n {
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: var(--nx-space-4);
+    background: var(--nx-yellow); color: var(--nx-on-yellow); border-radius: 50%;
+    font-family: var(--nx-font-display); font-weight: 900; font-size: 1.25rem;
+  }
+  .steps__item h3 { font-size: var(--nx-step-1); margin-bottom: 0; }
+  .steps__ur { margin: 0 0 var(--nx-space-2); }
+  .steps__item p:last-child { margin: 0; }
+</style>

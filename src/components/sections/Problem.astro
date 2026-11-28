@@ -1,0 +1,58 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+const pains: { icon: IconName; title: string; text: string; ur: string }[] = [
+  {
+    icon: 'search',
+    title: 'They search. You don’t show up.',
+    text: '“Clinic near me”, “best karahi in Quetta”, “school in Satellite Town”. If Google has nothing about you, the customer never knows you exist.',
+    ur: 'گوگل پر آپ نظر نہیں آتے، تو گاہک کو پتہ ہی نہیں چلتا۔',
+  },
+  {
+    icon: 'phone',
+    title: 'The same questions, all day.',
+    text: 'What are your timings? Where are you? How much is it? Every call and message takes time you could spend on real work.',
+    ur: 'وہی سوال بار بار: اوقات کیا ہیں؟ کہاں ہیں؟ قیمت کیا ہے؟',
+  },
+  {
+    icon: 'eye',
+    title: 'Your competitor looks bigger.',
+    text: 'Even if your work is better, the business with a clean website looks more serious. People trust what they can see.',
+    ur: 'آپ کا کام بہتر ہو، پھر بھی ویب سائٹ والا زیادہ بڑا لگتا ہے۔',
+  },
+];
+---
+<section class="section" aria-labelledby="problem-title">
+  <div class="container">
+    <SectionHeading
+      id="problem-title"
+      eyebrow="The problem"
+      title="Customers search Google and find your <span class='mark'>competitor</span>."
+      ur="گاہک گوگل پر ڈھونڈتے ہیں، اور آپ کے مقابل کو پا لیتے ہیں۔"
+    />
+    <ol class="grid grid--3 pains">
+      {pains.map((p, i) => (
+        <li class="card pain">
+          <div class="pain__top">
+            <span class="icon-dot"><Icon name={p.icon} /></span>
+            <span class="pain__n" aria-hidden="true">0{i + 1}</span>
+          </div>
+          <h3>{p.title}</h3>
+          <p class="muted">{p.text}</p>
+          <p class="pain__ur" lang="ur" dir="rtl">{p.ur}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pains { list-style: none; }
+  .pain { display: flex; flex-direction: column; }
+  .pain__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--nx-space-5); }
+  .pain__n { font-family: var(--nx-font-display); font-weight: 900; font-size: var(--nx-step-3); color: var(--nx-line); line-height: 1; }
+  .pain h3 { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-2); }
+  .pain__ur { margin: auto 0 0; padding-top: var(--nx-space-3); border-top: var(--nx-border); }
+</style>

@@ -1,0 +1,48 @@
+---
+// Sample designs, clearly labelled. They are not client websites.
+import SectionHeading from '../SectionHeading.astro';
+import PhoneMockup from '../PhoneMockup.astro';
+import { businesses, type Business } from '../../data/businesses';
+
+interface Props {
+  only?: Business[]; // business pages pass their own one
+  title?: string;
+}
+const { only, title = 'Sample designs for Quetta businesses' } = Astro.props;
+const list = only ?? businesses.slice(0, 6);
+---
+<section class="section" id="samples" aria-labelledby="samples-title">
+  <div class="container">
+    <SectionHeading
+      id="samples-title"
+      eyebrow="Sample designs"
+      title={title}
+      ur="یہ نمونے کے ڈیزائن ہیں۔ آپ کا ڈیمو آپ کے نام اور کاروبار کے ساتھ بنے گا۔"
+      lede="These are sample designs, not client sites. Your free demo is made with your own name, photos and details."
+    />
+    <ul class:list={['samples', list.length === 1 && 'samples--one']}>
+      {list.map((b) => (
+        <li class="card card--panel samples__item">
+          <PhoneMockup {...b.sample} size="sm" />
+          <div class="samples__meta">
+            <h3>{b.sample.label}</h3>
+            <p class="small muted">Sample design for {b.name.toLowerCase()}: {b.sample.sections.join(', ')}.</p>
+            {!only && <a href={`/${b.slug}`} class="small">See {b.noun} websites</a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .samples { list-style: none; display: grid; gap: var(--nx-space-4); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .samples { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .samples { grid-template-columns: repeat(3, 1fr); } }
+  .samples--one { grid-template-columns: 1fr !important; max-width: 40rem; }
+  .samples__item { display: grid; gap: var(--nx-space-4); justify-items: center; text-align: center; }
+  .samples--one .samples__item { grid-template-columns: auto 1fr; text-align: left; justify-items: start; align-items: center; }
+  @media (max-width: 520px) { .samples--one .samples__item { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+  .samples__meta h3 { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-1); }
+  .samples__meta a { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-weight: 600; }
+</style>

@@ -1,0 +1,39 @@
+---
+// Desktop only: round WhatsApp button, bottom right. Hidden below 768px (sticky bar takes over).
+import Icon from './Icon.astro';
+import { waLink } from '../lib/whatsapp';
+
+interface Props {
+  message: string;
+}
+const { message } = Astro.props;
+---
+<a
+  href={waLink({ message, position: 'float' })}
+  class="float-wa"
+  target="_blank"
+  rel="noopener"
+  data-track="wa-float"
+  aria-label="Chat on WhatsApp (opens WhatsApp)"
+>
+  <Icon name="whatsapp" size={22} />
+  <span class="float-wa__label">Chat on WhatsApp</span>
+</a>
+
+<style>
+  .float-wa {
+    position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 50;
+    display: none; align-items: center; gap: 0.6rem;
+    min-height: 56px; padding: 0 1.3rem 0 1.1rem;
+    background: var(--nx-text); color: var(--nx-page);
+    border-radius: var(--nx-radius-pill);
+    font-weight: 600; text-decoration: none;
+    border: 2px solid var(--nx-text);
+  }
+  .float-wa:hover { background: #2a2a2a; }
+  @media (prefers-reduced-motion: no-preference) {
+    .float-wa { transition: background-color var(--nx-dur) var(--nx-ease), transform var(--nx-dur) var(--nx-ease); }
+    .float-wa:hover { transform: translateY(-2px); }
+  }
+  @media (min-width: 768px) { .float-wa { display: inline-flex; } }
+</style>

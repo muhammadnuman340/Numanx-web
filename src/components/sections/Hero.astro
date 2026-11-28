@@ -1,0 +1,49 @@
+---
+import DemoButton from '../DemoButton.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import PhoneMockup from '../PhoneMockup.astro';
+import { site } from '../../data/site';
+
+interface Props {
+  h1: string; // may contain <span class="mark">
+  ur: string;
+  lede: string;
+  message: string;
+  type?: string;
+  eyebrow?: string;
+  sample: { label: string; tagline: string; sections: string[]; cta: string };
+}
+const { h1, ur, lede, message, type, eyebrow = 'Websites for Quetta businesses', sample } = Astro.props;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 id="hero-title" set:html={h1} />
+      <p class="hero__ur" lang="ur" dir="rtl">{ur}</p>
+      <p class="lede">{lede}</p>
+      <div class="btn-row hero__btns">
+        <DemoButton position="hero" type={type} showUrdu />
+        <WhatsAppButton message={message} position="hero" />
+      </div>
+      <p class="hero__note small muted">Free demo in {site.demoHours} hours. You pay only if you like it.</p>
+    </div>
+    <div class="hero__visual">
+      <PhoneMockup {...sample} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem) clamp(2.5rem, 2rem + 3vw, 5rem); }
+  .hero__inner { display: grid; gap: var(--nx-space-7); align-items: center; }
+  @media (min-width: 960px) { .hero__inner { grid-template-columns: 1.35fr 1fr; } }
+  .hero h1 { margin-bottom: var(--nx-space-3); max-width: 16ch; }
+  .hero__ur { font-size: var(--nx-step-2); margin-bottom: var(--nx-space-4); color: var(--nx-text); }
+  .hero .lede { margin-bottom: var(--nx-space-6); }
+  .hero__btns { margin-bottom: var(--nx-space-3); }
+  .hero__note { margin: 0; }
+  .hero__visual { display: grid; justify-items: center; }
+  @media (max-width: 959px) { .hero__visual { display: none; } }
+  @media (min-width: 600px) and (max-width: 959px) { .hero__visual { display: grid; } }
+</style>

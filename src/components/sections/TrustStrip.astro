@@ -1,0 +1,38 @@
+---
+// Only true claims. Edit here if anything stops being true.
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+const items: { icon: IconName; en: string; ur: string }[] = [
+  { icon: 'map-pin', en: 'Local developer from Quetta', ur: 'کوئٹہ کا اپنا ڈویلپر' },
+  { icon: 'languages', en: 'Urdu + English', ur: 'اردو اور انگریزی' },
+  { icon: 'shield', en: 'Pay only after you approve the demo', ur: 'ڈیمو پسند آئے تو ہی ادائیگی' },
+];
+---
+<section class="trust" aria-label="Why people trust NumanX Studio">
+  <ul class="container trust__list">
+    {items.map((i) => (
+      <li>
+        <Icon name={i.icon} size={20} />
+        <span class="trust__en">{i.en}</span>
+        <span class="trust__ur" lang="ur" dir="rtl">{i.ur}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .trust { border-block: var(--nx-border); background: var(--nx-panel); }
+  .trust__list { list-style: none; display: grid; gap: 0; }
+  .trust__list li { display: grid; grid-template-columns: auto 1fr; column-gap: 0.75rem; align-items: center; padding: var(--nx-space-4) 0; }
+  .trust__list li + li { border-top: var(--nx-border); }
+  .trust__list :global(svg) { grid-row: span 2; color: var(--nx-gold-text); }
+  .trust__en { font-weight: 600; }
+  .trust__ur { font-size: 0.95em; color: var(--nx-muted); line-height: 1.9; }
+  @media (min-width: 860px) {
+    .trust__list { grid-template-columns: repeat(3, 1fr); }
+    .trust__list li { padding: var(--nx-space-5) var(--nx-space-5); }
+    .trust__list li:first-child { padding-left: 0; }
+    .trust__list li + li { border-top: 0; border-left: var(--nx-border); }
+  }
+</style>

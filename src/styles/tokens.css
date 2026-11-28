@@ -1,0 +1,81 @@
+/* =========================================================================
+   NumanX Design Tokens — v1
+   Shared by every NumanX Studio site. Copy this file as-is.
+   Rules: see DESIGN.md. Yellow is a FILL colour only. Never yellow text on white.
+   ========================================================================= */
+
+:root {
+  /* ---- Colour: surfaces ---- */
+  --nx-page: #ffffff;        /* page background */
+  --nx-panel: #fafaf8;       /* panels, alternating sections, table headers */
+  --nx-line: #ececea;        /* 1px borders and dividers */
+
+  /* ---- Colour: text ---- */
+  --nx-text: #111111;        /* body + headings (17.9:1 on white) */
+  --nx-muted: #5c5c5c;       /* secondary text (6.6:1 on white, AA) */
+  --nx-gold-text: #7a5a00;   /* accent text on white (6.9:1, AA) */
+
+  /* ---- Colour: brand fill ---- */
+  --nx-yellow: #ffc414;      /* FILLS ONLY: buttons, badges, highlight bars, footer band */
+  --nx-yellow-hover: #f0b400;
+  --nx-yellow-active: #e0a800;
+  --nx-on-yellow: #111111;   /* the only text colour allowed on yellow (11.6:1) */
+
+  /* ---- Colour: functional ---- */
+  --nx-focus: #111111;       /* focus ring */
+  --nx-focus-halo: #ffc414;  /* outer halo so the ring shows on dark AND light */
+  --nx-success: #1f6b3a;     /* used sparingly, e.g. check icons (6.9:1) */
+  --nx-danger: #a32020;      /* form errors (7.2:1) */
+
+  /* ---- Typography ---- */
+  --nx-font-display: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --nx-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --nx-font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
+
+  /* Fluid type scale (mobile → desktop) */
+  --nx-step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --nx-step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --nx-step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
+  --nx-step-2: clamp(1.35rem, 1.2rem + 0.75vw, 1.75rem);
+  --nx-step-3: clamp(1.7rem, 1.4rem + 1.5vw, 2.5rem);
+  --nx-step-4: clamp(2.1rem, 1.6rem + 2.6vw, 3.6rem);
+  --nx-step-5: clamp(2.5rem, 1.8rem + 3.6vw, 4.6rem);
+
+  --nx-urdu-scale: 1.12;     /* Urdu runs ~12% larger than the Latin next to it */
+  --nx-urdu-leading: 2.1;    /* Nastaliq needs tall lines: never below 2.0 */
+
+  --nx-leading-tight: 1.05;
+  --nx-leading-snug: 1.25;
+  --nx-leading-body: 1.6;
+
+  --nx-weight-display: 800;
+  --nx-weight-display-heavy: 900;
+
+  /* ---- Spacing (4px base) ---- */
+  --nx-space-1: 0.25rem;
+  --nx-space-2: 0.5rem;
+  --nx-space-3: 0.75rem;
+  --nx-space-4: 1rem;
+  --nx-space-5: 1.5rem;
+  --nx-space-6: 2rem;
+  --nx-space-7: 3rem;
+  --nx-space-8: 4rem;
+  --nx-space-9: 6rem;
+  --nx-section-y: clamp(4rem, 3rem + 5vw, 7.5rem);
+
+  /* ---- Shape ---- */
+  --nx-radius: 16px;         /* cards, panels, inputs' container */
+  --nx-radius-sm: 10px;      /* inputs, small badges */
+  --nx-radius-pill: 999px;   /* buttons */
+  --nx-border: 1px solid var(--nx-line);
+
+  /* ---- Layout ---- */
+  --nx-max: 72rem;           /* 1152px content width */
+  --nx-max-text: 40rem;      /* comfortable reading measure */
+  --nx-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --nx-tap: 44px;            /* minimum touch target */
+
+  /* ---- Motion ---- */
+  --nx-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nx-dur: 160ms;
+}

@@ -1,0 +1,18 @@
+---
+// English text with its Urdu line underneath. Urdu gets lang, dir and the Nastaliq font.
+interface Props {
+  ur: string;
+  as?: 'p' | 'div' | 'span';
+  class?: string;
+}
+const { ur, as: Tag = 'p', class: className } = Astro.props;
+---
+<Tag class:list={['bi', className]}>
+  <span class="bi__en"><slot /></span>
+  <span class="bi__ur" lang="ur" dir="rtl">{ur}</span>
+</Tag>
+
+<style>
+  .bi { display: grid; gap: 0.25rem; }
+  .bi__ur { color: var(--nx-muted); display: block; text-align: start; }
+</style>

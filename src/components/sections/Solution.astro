@@ -1,0 +1,47 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+const items: { icon: IconName; title: string; ur: string; text: string }[] = [
+  { icon: 'smartphone', title: 'A website made for phones', ur: 'موبائل کے لیے بنی ویب سائٹ', text: 'Most of your customers are on their phone. Your site looks right and works right there first.' },
+  { icon: 'map-pin', title: 'Found on Google Maps', ur: 'گوگل میپ پر نظر آئیں', text: 'I set up your Google Business Profile, so you show up when people nearby search for what you sell.' },
+  { icon: 'whatsapp', title: 'A WhatsApp order or booking button', ur: 'واٹس ایپ آرڈر یا بکنگ بٹن', text: 'Customers tap once and their message lands on your WhatsApp, the app you already use all day.' },
+  { icon: 'languages', title: 'Urdu + English', ur: 'اردو اور انگریزی', text: 'Speak to your customers in the language they are comfortable with.' },
+  { icon: 'zap', title: 'Fast, even on slow internet', ur: 'کمزور انٹرنیٹ پر بھی تیز', text: 'Built light, so it opens quickly on 3G and mobile data. Nobody waits.' },
+  { icon: 'key', title: 'You own your domain', ur: 'ڈومین آپ کے نام', text: 'yourbusiness.com or .pk, registered in your name. It is yours, not mine.' },
+];
+---
+<section class="section section--panel" aria-labelledby="solution-title">
+  <div class="container">
+    <SectionHeading
+      id="solution-title"
+      eyebrow="What you get"
+      title="More customers find you. Fewer calls asking the same thing."
+      ur="زیادہ گاہک آپ تک پہنچیں، اور بار بار کے سوال کم ہوں۔"
+    />
+    <ul class="solution">
+      {items.map((it) => (
+        <li class="solution__item">
+          <span class="icon-dot icon-dot--yellow"><Icon name={it.icon} /></span>
+          <div>
+            <h3>{it.title}</h3>
+            <p class="solution__ur" lang="ur" dir="rtl">{it.ur}</p>
+            <p class="muted">{it.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .solution { list-style: none; display: grid; gap: 0; border-top: var(--nx-border); }
+  .solution__item { display: grid; grid-template-columns: auto 1fr; gap: var(--nx-space-4); padding-block: var(--nx-space-5); border-bottom: var(--nx-border); }
+  .solution__item h3 { font-size: var(--nx-step-1); margin-bottom: 0; }
+  .solution__item p:last-child { margin: 0; }
+  .solution__ur { margin: 0 0 var(--nx-space-1); font-size: 0.98em; }
+  @media (min-width: 768px) {
+    .solution { grid-template-columns: repeat(2, 1fr); column-gap: var(--nx-space-7); }
+  }
+</style>

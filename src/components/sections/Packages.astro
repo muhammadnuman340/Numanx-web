@@ -1,0 +1,83 @@
+---
+// Package cards. Used on /, every business page and /pricing.
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import { packages, billingLabel, formatPrice } from '../../data/packages';
+import { waLink } from '../../lib/whatsapp';
+
+interface Props {
+  context: string; // "Home", "Restaurants", "Pricing" — goes into the WhatsApp message
+  type?: string;
+  heading?: boolean;
+}
+const { context, type, heading = true } = Astro.props;
+const msg = (name: string) =>
+  `Hi Numan, I saw your ${context} page. I'm interested in the ${name} package${type ? ` for my business` : ''}.`;
+---
+<section class="section" id="packages" aria-labelledby="packages-title">
+  <div class="container">
+    {heading && (
+      <SectionHeading
+        id="packages-title"
+        eyebrow="Packages"
+        title="Simple prices. Pay once."
+        ur="سادہ قیمتیں۔ ایک بار ادائیگی۔"
+        lede="Every package starts with a free demo. You pay only after you see it and approve it."
+      />
+    )}
+    {!heading && <h2 id="packages-title" class="sr-only">Packages</h2>}
+    <ul class="pk">
+      {packages.map((p) => (
+        <li class:list={['card', 'pk__card', p.popular && 'pk__card--pop']}>
+          {p.popular && <span class="badge pk__badge">Most popular</span>}
+          <h3 class="pk__name">{p.name} <span lang="ur" dir="rtl" class="pk__ur">{p.nameUr}</span></h3>
+          <p class="pk__for muted">{p.forWho}</p>
+          <p class="pk__price">
+            <span class="pk__amount">{formatPrice(p.price)}</span>
+            {p.billing !== 'quote' && <span class="pk__unit">PKR · {billingLabel[p.billing]}</span>}
+          </p>
+          <ul class="pk__list">
+            {p.features.map((f) => <li><Icon name="check" size={18} /> <span>{f}</span></li>)}
+          </ul>
+          <div class="pk__ctas">
+            <a
+              href={waLink({ message: msg(p.name), position: `package-${p.id}` })}
+              class:list={['btn', 'btn--block', p.popular ? 'btn--primary' : 'btn--secondary']}
+              target="_blank"
+              rel="noopener"
+              data-track={`package-${p.id}`}
+            >
+              <Icon name="whatsapp" /> {p.cta}<span class="sr-only"> (opens WhatsApp)</span>
+            </a>
+            {p.billing !== 'quote' && (
+              <a href={type ? `/demo?type=${type}` : '/demo'} class="pk__demo" data-track={`demo-package-${p.id}`}>Or get the free demo first</a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="pk__notes small muted">
+      <strong>One-time</strong> means you pay once for the website. Hosting and edits are in the <a href="#care">monthly care plan</a>. Domain renewal is yearly. <a href="/pricing">Full pricing and add-ons</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .pk { list-style: none; display: grid; gap: var(--nx-space-4); align-items: stretch; }
+  @media (min-width: 900px) { .pk { grid-template-columns: repeat(3, 1fr); } }
+  .pk__card { position: relative; display: flex; flex-direction: column; }
+  .pk__card--pop { border: 2px solid var(--nx-text); }
+  .pk__badge { position: absolute; top: -0.85rem; left: clamp(1.25rem, 1rem + 1vw, 2rem); }
+  .pk__name { font-size: var(--nx-step-2); margin-bottom: var(--nx-space-1); display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+  .pk__ur { font-size: 0.6em; color: var(--nx-muted); }
+  .pk__for { font-size: var(--nx-step--1); min-height: 2.6em; }
+  .pk__price { display: flex; flex-direction: column; gap: 0.15rem; padding-block: var(--nx-space-4); border-block: var(--nx-border); margin-bottom: var(--nx-space-4); }
+  .pk__amount { font-family: var(--nx-font-display); font-weight: 900; font-size: var(--nx-step-3); line-height: 1.1; letter-spacing: -0.02em; }
+  .pk__unit { font-size: var(--nx-step--1); color: var(--nx-muted); font-weight: 600; }
+  .pk__list { list-style: none; display: grid; gap: var(--nx-space-2); margin-bottom: var(--nx-space-5); }
+  .pk__list li { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; }
+  .pk__list :global(svg) { margin-top: 0.2em; color: var(--nx-success); }
+  .pk__ctas { margin-top: auto; display: grid; gap: var(--nx-space-1); justify-items: center; }
+  .pk__demo { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-size: var(--nx-step--1); font-weight: 600; }
+  .pk__notes { margin-top: var(--nx-space-5); max-width: 48rem; }
+</style>

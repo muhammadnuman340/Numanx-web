@@ -1,0 +1,37 @@
+---
+// Only promises Numan can always keep.
+import Icon from '../Icon.astro';
+---
+<section class="section section--panel" aria-labelledby="guarantee-title">
+  <div class="container">
+    <div class="guarantee">
+      <span class="guarantee__icon"><Icon name="shield" size={40} /></span>
+      <div>
+        <p class="eyebrow">My promise</p>
+        <h2 id="guarantee-title">Free demo. No payment until you approve.</h2>
+        <p class="guarantee__ur" lang="ur" dir="rtl">مفت ڈیمو۔ جب تک آپ منظور نہ کریں، کوئی ادائیگی نہیں۔</p>
+        <ul class="guarantee__list">
+          <li><Icon name="check" size={18} /> The demo costs nothing and you are under no obligation.</li>
+          <li><Icon name="check" size={18} /> You see your actual website before you pay anything.</li>
+          <li><Icon name="check" size={18} /> If you don’t like it, you walk away. No questions, no charge.</li>
+          <li><Icon name="check" size={18} /> Your domain is registered in your name.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .guarantee {
+    display: grid; gap: var(--nx-space-5);
+    padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    background: var(--nx-page); border: 2px solid var(--nx-text); border-radius: var(--nx-radius);
+  }
+  @media (min-width: 768px) { .guarantee { grid-template-columns: auto 1fr; } }
+  .guarantee__icon { display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; background: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .guarantee h2 { font-size: var(--nx-step-3); margin-bottom: var(--nx-space-2); }
+  .guarantee__ur { font-size: var(--nx-step-1); }
+  .guarantee__list { list-style: none; display: grid; gap: var(--nx-space-2); }
+  .guarantee__list li { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; }
+  .guarantee__list :global(svg) { margin-top: 0.25em; color: var(--nx-success); }
+</style>

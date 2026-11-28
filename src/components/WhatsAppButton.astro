@@ -1,0 +1,28 @@
+---
+// Backup CTA: "Chat on WhatsApp". Pre-filled message names the page and the button.
+import Icon from './Icon.astro';
+import { waLink } from '../lib/whatsapp';
+
+interface Props {
+  message: string;
+  position: string; // hero, sticky, float, cta-2, package-business ...
+  label?: string;
+  variant?: 'secondary' | 'primary' | 'dark';
+  size?: 'sm' | 'md';
+  block?: boolean;
+  class?: string;
+}
+const { message, position, label = 'Chat on WhatsApp', variant = 'secondary', size = 'md', block = false, class: className } = Astro.props;
+const href = waLink({ message, position });
+---
+<a
+  href={href}
+  class:list={['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', block && 'btn--block', className]}
+  target="_blank"
+  rel="noopener"
+  data-track={`wa-${position}`}
+>
+  <Icon name="whatsapp" />
+  <span>{label}</span>
+  <span class="sr-only">(opens WhatsApp)</span>
+</a>

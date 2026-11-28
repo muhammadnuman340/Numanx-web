@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoButton from '../components/DemoButton.astro';
+import { pageMessages } from '../lib/whatsapp';
+---
+<Base title="Page not found | NumanX Studio" description="This page doesn't exist. Get a free demo website for your Quetta business instead." noindex waMessage={pageMessages.notFound}>
+  <section class="section">
+    <div class="container measure">
+      <p class="eyebrow">404</p>
+      <h1>This page doesn’t exist.</h1>
+      <p class="nf__ur" lang="ur" dir="rtl">یہ صفحہ موجود نہیں۔</p>
+      <p class="lede">But your business website could. Start with a free demo, or go back to the home page.</p>
+      <div class="btn-row">
+        <DemoButton position="404" />
+        <a href="/" class="btn btn--secondary">Go to home page</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 { font-size: var(--nx-step-4); margin-bottom: var(--nx-space-2); }
+  .nf__ur { font-size: var(--nx-step-1); }
+</style>

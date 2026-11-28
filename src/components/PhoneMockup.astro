@@ -1,0 +1,74 @@
+---
+// A phone drawn in CSS showing a sample site. No image download: costs ~1KB of HTML.
+interface Props {
+  label: string; // sample business name
+  tagline: string;
+  sections: string[];
+  cta: string;
+  size?: 'lg' | 'sm';
+}
+const { label, tagline, sections, cta, size = 'lg' } = Astro.props;
+---
+<figure class:list={['phone', `phone--${size}`]} aria-label={`Sample design: ${label} website on a phone`}>
+  <div class="phone__frame" aria-hidden="true">
+    <div class="phone__notch"></div>
+    <div class="phone__screen">
+      <div class="ps__bar">
+        <span class="ps__logo">{label.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
+        <span class="ps__name">{label}</span>
+      </div>
+      <div class="ps__hero">
+        <span class="ps__kicker">Quetta</span>
+        <span class="ps__title">{label}</span>
+        <span class="ps__tag">{tagline}</span>
+        <span class="ps__btn">{cta}</span>
+      </div>
+      <div class="ps__img"></div>
+      <ul class="ps__list">
+        {sections.map((s) => <li><span>{s}</span><span class="ps__chev">›</span></li>)}
+      </ul>
+      <div class="ps__wa">WhatsApp</div>
+    </div>
+  </div>
+  <figcaption class="phone__cap"><span class="badge badge--outline">Sample design</span></figcaption>
+</figure>
+
+<style>
+  .phone { margin: 0; display: grid; justify-items: center; gap: var(--nx-space-3); }
+  .phone__frame {
+    position: relative;
+    width: 270px; aspect-ratio: 9 / 18.5;
+    background: #111; border-radius: 40px; padding: 10px;
+  }
+  .phone--sm .phone__frame { width: 200px; border-radius: 30px; padding: 7px; }
+  .phone__notch { position: absolute; top: 18px; left: 50%; translate: -50% 0; width: 70px; height: 18px; background: #111; border-radius: 10px; z-index: 2; }
+  .phone--sm .phone__notch { top: 12px; width: 52px; height: 13px; }
+  .phone__screen {
+    height: 100%; background: #fff; border-radius: 31px; overflow: hidden;
+    display: flex; flex-direction: column; font-size: 11px; line-height: 1.35; color: #111;
+  }
+  .phone--sm .phone__screen { border-radius: 24px; font-size: 8.5px; }
+  .ps__bar { display: flex; align-items: center; gap: 6px; padding: 40px 14px 10px; border-bottom: 1px solid var(--nx-line); }
+  .phone--sm .ps__bar { padding: 28px 10px 7px; }
+  .ps__logo { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--nx-yellow); font-weight: 800; font-size: 0.85em; }
+  .ps__name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps__hero { display: grid; gap: 4px; padding: 14px; background: var(--nx-panel); }
+  .phone--sm .ps__hero { padding: 10px; }
+  .ps__kicker { font-size: 0.8em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--nx-gold-text); }
+  .ps__title { font-family: var(--nx-font-display); font-weight: 900; font-size: 1.9em; line-height: 1; letter-spacing: -0.03em; }
+  .ps__tag { color: var(--nx-muted); }
+  .ps__btn { justify-self: start; margin-top: 6px; padding: 6px 12px; border-radius: 99px; background: var(--nx-yellow); font-weight: 700; }
+  .ps__img {
+    height: 70px; margin: 12px 14px 4px; border-radius: 10px;
+    background: repeating-linear-gradient(135deg, #f1f1ee 0 8px, #fafaf8 8px 16px);
+    border: 1px solid var(--nx-line);
+  }
+  .phone--sm .ps__img { height: 46px; margin: 8px 10px 2px; }
+  .ps__list { list-style: none; padding: 4px 14px; margin: 0; }
+  .phone--sm .ps__list { padding: 2px 10px; }
+  .ps__list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--nx-line); font-weight: 500; }
+  .phone--sm .ps__list li { padding: 5px 0; }
+  .ps__chev { color: var(--nx-muted); }
+  .ps__wa { margin: auto 14px 16px; padding: 8px; text-align: center; border-radius: 99px; background: #111; color: #fff; font-weight: 600; }
+  .phone--sm .ps__wa { margin: auto 10px 10px; padding: 5px; }
+</style>

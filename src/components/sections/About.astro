@@ -1,0 +1,72 @@
+---
+// Answers "Will this guy disappear?" with real facts and real live products.
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import { site, isPlaceholder } from '../../data/site';
+
+// PHOTO SLOT: put your photo at src/assets/numan.jpg, then replace the placeholder
+// <div class="about__photo"> below with:
+//   import { Image } from 'astro:assets'; import photo from '../../assets/numan.jpg';
+//   <Image src={photo} alt="Muhammad Numan, founder of NumanX Studio" width={480} height={560} class="about__img" />
+---
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="about__photo" role="img" aria-label="Photo of Muhammad Numan (coming soon)">
+      <Icon name="user" size={56} />
+      <span class="small">[ABOUT_PHOTO]</span>
+    </div>
+    <div>
+      <SectionHeading
+        id="about-title"
+        eyebrow="Who builds your website"
+        title="Hi, I’m Muhammad Numan."
+        ur="میں محمد نعمان ہوں، کوئٹہ سے۔"
+      />
+      <div class="measure stack">
+        <p>
+          I’m an IT student at the University of Balochistan and the founder of {site.brand}. I live and work in Quetta, so I
+          understand how business here works: WhatsApp first, Urdu and English mixed, and customers who want answers fast.
+        </p>
+        <p>
+          You deal with me directly, not a call centre. You get my WhatsApp number, and I’m the one who builds and updates your site.
+        </p>
+        <p class="about__ur" lang="ur" dir="rtl">
+          آپ کا کام براہ راست مجھ سے ہوگا۔ میرا واٹس ایپ نمبر آپ کے پاس ہوگا، اور ویب سائٹ میں خود بناتا اور اپڈیٹ کرتا ہوں۔
+        </p>
+      </div>
+      <h3 class="about__h">Things I’ve built that you can try right now</h3>
+      <ul class="about__proof">
+        {site.proof.map((p) => (
+          <li>
+            {isPlaceholder(p.url) ? (
+              <span class="card about__link"><strong>{p.name}</strong><span class="small muted">{p.what} <span class="ph">{p.url}</span></span></span>
+            ) : (
+              <a href={p.url} class="card about__link" target="_blank" rel="noopener">
+                <strong>{p.name} <Icon name="external" size={16} /></strong>
+                <span class="small muted">{p.what}</span>
+                <span class="small gold">{p.url.replace('https://', '')}</span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { display: grid; gap: var(--nx-space-7); align-items: start; }
+  @media (min-width: 900px) { .about { grid-template-columns: minmax(16rem, 0.8fr) 1.6fr; } }
+  .about__photo {
+    aspect-ratio: 6 / 7; max-width: 22rem; width: 100%;
+    display: grid; place-items: center; align-content: center; gap: var(--nx-space-2);
+    background: var(--nx-panel); border: var(--nx-border); border-radius: var(--nx-radius);
+    color: var(--nx-muted);
+  }
+  .about__ur { font-size: 1.05em; }
+  .about__h { font-size: var(--nx-step-1); margin-top: var(--nx-space-6); }
+  .about__proof { list-style: none; display: grid; gap: var(--nx-space-3); }
+  @media (min-width: 640px) { .about__proof { grid-template-columns: 1fr 1fr; } }
+  .about__link { display: grid !important; gap: 0.25rem; height: 100%; }
+  .about__link strong { display: inline-flex; align-items: center; gap: 0.4rem; }
+</style>

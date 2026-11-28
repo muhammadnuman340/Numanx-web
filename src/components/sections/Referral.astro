@@ -1,0 +1,31 @@
+---
+import Icon from '../Icon.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { site } from '../../data/site';
+import { pageMessages } from '../../lib/whatsapp';
+---
+<section class="section" id="referral" aria-labelledby="referral-title">
+  <div class="container">
+    <div class="ref">
+      <span class="icon-dot icon-dot--yellow ref__icon"><Icon name="gift" size={26} /></span>
+      <div class="ref__copy">
+        <h2 id="referral-title">Refer a business, get <span class="ph">{site.referralReward}</span>.</h2>
+        <p class="ref__ur" lang="ur" dir="rtl">کسی کاروبار کو ریفر کریں اور انعام پائیں۔</p>
+        <p class="muted">
+          Know a shop, clinic or school that needs a website? Send them my way. When they go live with a paid package, you get
+          {' '}{site.referralReward}. [REFERRAL_TERMS]
+        </p>
+      </div>
+      <WhatsAppButton message={pageMessages.referral} position="referral" label="Refer a business" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ref { display: grid; gap: var(--nx-space-5); align-items: center; padding-block: var(--nx-space-5); border-block: var(--nx-border); }
+  @media (min-width: 900px) { .ref { grid-template-columns: auto 1fr auto; gap: var(--nx-space-6); } }
+  .ref__icon { width: 4rem; height: 4rem; border-radius: 16px; }
+  .ref h2 { font-size: var(--nx-step-3); margin-bottom: var(--nx-space-1); }
+  .ref__ur { margin-bottom: var(--nx-space-2); }
+  .ref__copy p:last-child { margin: 0; max-width: 38rem; }
+</style>

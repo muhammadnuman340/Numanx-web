@@ -1,0 +1,22 @@
+---
+// Renders NOTHING until src/data/clients.ts has real entries.
+import { clients } from '../../data/clients';
+---
+{clients.length > 0 && (
+  <section class="clients" aria-label="Businesses with a NumanX website">
+    <div class="container">
+      <p class="small muted clients__label">Websites I’ve built for</p>
+      <ul class="clients__list">
+        {clients.map((c) => (
+          <li>{c.url ? <a href={c.url} target="_blank" rel="noopener">{c.name}</a> : c.name}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .clients { padding-block: var(--nx-space-6); border-bottom: var(--nx-border); }
+  .clients__label { margin-bottom: var(--nx-space-3); }
+  .clients__list { list-style: none; display: flex; flex-wrap: wrap; gap: var(--nx-space-3) var(--nx-space-6); font-family: var(--nx-font-display); font-weight: 800; font-size: var(--nx-step-1); }
+</style>

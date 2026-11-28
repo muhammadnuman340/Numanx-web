@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { pageMessages, waLink } from '../lib/whatsapp';
+
+const msg = pageMessages.thankYou;
+const steps = [
+  { title: 'I read your message', text: 'I reply on WhatsApp, usually the same day, and ask for anything I need (a few photos, your menu or price list).' },
+  { title: `Your demo in ${site.demoHours} hours`, text: 'You get a link to a real demo of your website, with your business name and details.' },
+  { title: 'You decide', text: 'Like it? We go ahead. Want changes? I make them. Don’t like it? You pay nothing.' },
+];
+---
+<Base
+  title="Thank you: your free demo is on its way | NumanX Studio"
+  description="Thanks for requesting a free demo website. You'll get your demo on WhatsApp within 48 hours."
+  noindex
+  waMessage={msg}
+  hideStickyDemo
+>
+  <section class="section ty">
+    <div class="container ty__inner">
+      <span class="ty__icon"><Icon name="check" size={36} /></span>
+      <h1>Got it. You’ll get your demo in {site.demoHours} hours.</h1>
+      <p class="ty__ur" lang="ur" dir="rtl">شکریہ! آپ کا ڈیمو 48 گھنٹے میں آپ کو واٹس ایپ پر مل جائے گا۔</p>
+
+      <div class="ty__check card card--panel" id="ty-check">
+        <p><strong>Did WhatsApp open and did you press send?</strong> If not, tap the button below. Your answers are already typed.</p>
+        <a
+          href={waLink({ message: msg, position: 'thank-you' })}
+          class="btn btn--primary"
+          id="ty-wa"
+          target="_blank"
+          rel="noopener"
+          data-track="wa-thank-you"
+        >
+          <Icon name="whatsapp" /> Send my details on WhatsApp<span class="sr-only"> (opens WhatsApp)</span>
+        </a>
+      </div>
+
+      <h2 class="ty__h">What happens next</h2>
+      <ol class="ty__steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="ty__n" aria-hidden="true">{i + 1}</span>
+            <div><h3>{s.title}</h3><p class="muted">{s.text}</p></div>
+          </li>
+        ))}
+      </ol>
+      <p class="small muted">Meanwhile, see <a href="/#samples">sample designs</a> or <a href="/pricing">prices</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Resend the exact demo-form message if the new tab was blocked.
+  import { site } from '../data/site';
+  try {
+    const last = sessionStorage.getItem('nx_last_demo_msg');
+    const a = document.getElementById('ty-wa') as HTMLAnchorElement | null;
+    if (last && a) a.href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(last)}`;
+  } catch {
+    /* keep the generic link */
+  }
+  if (new URLSearchParams(location.search).get('blocked')) {
+    document.getElementById('ty-check')?.classList.add('ty__check--alert');
+  }
+</script>
+
+<style>
+  .ty__inner { max-width: 46rem; }
+  .ty__icon { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--nx-yellow); color: var(--nx-on-yellow); margin-bottom: var(--nx-space-5); }
+  .ty h1 { font-size: var(--nx-step-4); margin-bottom: var(--nx-space-2); }
+  .ty__ur { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-6); }
+  .ty__check { display: grid; gap: var(--nx-space-3); justify-items: start; margin-bottom: var(--nx-space-7); }
+  .ty__check p { margin: 0; }
+  .ty__check--alert { border: 2px solid var(--nx-text); }
+  .ty__h { font-size: var(--nx-step-2); }
+  .ty__steps { list-style: none; display: grid; gap: var(--nx-space-4); margin-bottom: var(--nx-space-6); }
+  .ty__steps li { display: grid; grid-template-columns: auto 1fr; gap: var(--nx-space-4); }
+  .ty__n { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 2px solid var(--nx-text); font-weight: 800; font-family: var(--nx-font-display); }
+  .ty__steps h3 { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-1); }
+  .ty__steps p { margin: 0; }
+</style>

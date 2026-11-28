@@ -1,0 +1,32 @@
+---
+// Renders NOTHING until src/data/testimonials.ts has real entries.
+import SectionHeading from '../SectionHeading.astro';
+import { testimonials } from '../../data/testimonials';
+---
+{testimonials.length > 0 && (
+  <section class="section" aria-labelledby="testimonials-title">
+    <div class="container">
+      <SectionHeading id="testimonials-title" eyebrow="Clients" title="What clients say" ur="کلائنٹس کیا کہتے ہیں" />
+      <ul class="grid grid--3 tm">
+        {testimonials.map((t) => (
+          <li class="card">
+            <blockquote>
+              <p>“{t.quote}”</p>
+              {t.quoteUr && <p lang="ur" dir="rtl" class="muted">{t.quoteUr}</p>}
+            </blockquote>
+            <p class="tm__who">
+              <strong>{t.name}</strong>
+              <span class="small muted">{t.url ? <a href={t.url} target="_blank" rel="noopener">{t.business}</a> : t.business}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .tm { list-style: none; }
+  .tm blockquote { margin: 0 0 var(--nx-space-4); font-size: var(--nx-step-1); }
+  .tm__who { display: grid; margin: 0; }
+</style>

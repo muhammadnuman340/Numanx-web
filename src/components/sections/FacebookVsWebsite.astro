@@ -1,0 +1,61 @@
+---
+// Handles the "I already have Facebook" objection. Fair, not a takedown of Facebook.
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+
+const rows = [
+  { q: 'Shows up on Google when people search “near me”', fb: 'Rarely', web: 'Yes, built for it' },
+  { q: 'Your posts stay easy to find', fb: 'Buried in a few days', web: 'Always in the same place' },
+  { q: 'Who owns it', fb: 'Facebook does', web: 'You do (your own domain)' },
+  { q: 'Customers need an account to see everything', fb: 'Often asks them to log in', web: 'No login, opens for anyone' },
+  { q: 'Menu, prices and timings in one clean place', fb: 'Scattered across posts', web: 'Yes' },
+  { q: 'Looks serious to new customers', fb: 'Everyone has a page', web: 'Sets you apart' },
+];
+---
+<section class="section" aria-labelledby="fb-title">
+  <div class="container">
+    <SectionHeading
+      id="fb-title"
+      eyebrow="“I already have Facebook”"
+      title="Keep your Facebook page. Add a website that works for you."
+      ur="فیس بک پیج رکھیں۔ ساتھ میں اپنی ویب سائٹ بنائیں جو آپ کی اپنی ہو۔"
+      lede="Facebook is good for chatting with people who already follow you. A website is how new customers find you on Google."
+    />
+    <div class="fbw" role="region" aria-labelledby="fb-title" tabindex="0">
+      <table>
+        <caption class="sr-only">Facebook page compared with your own website</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Question</span></th>
+            <th scope="col">Facebook page only</th>
+            <th scope="col" class="fbw__win">Your own website</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row">{r.q}</th>
+              <td><span class="fbw__cell"><Icon name="minus" size={18} /> {r.fb}</span></td>
+              <td class="fbw__win"><span class="fbw__cell"><Icon name="check" size={18} /> {r.web}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fbw { overflow-x: auto; border: var(--nx-border); border-radius: var(--nx-radius); }
+  .fbw table { min-width: 560px; }
+  .fbw th, .fbw td { padding: var(--nx-space-4); text-align: left; vertical-align: top; border-bottom: var(--nx-border); }
+  .fbw tr:last-child th, .fbw tr:last-child td { border-bottom: 0; }
+  .fbw thead th { background: var(--nx-panel); font-size: var(--nx-step--1); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  .fbw tbody th { font-weight: 600; width: 40%; }
+  .fbw td { color: var(--nx-muted); }
+  .fbw td.fbw__win { color: var(--nx-text); font-weight: 600; }
+  .fbw thead .fbw__win { background: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .fbw__cell { display: inline-flex; gap: 0.5rem; align-items: flex-start; }
+  .fbw__cell :global(svg) { margin-top: 0.2em; }
+  .fbw td.fbw__win :global(svg) { color: var(--nx-success); }
+</style>
