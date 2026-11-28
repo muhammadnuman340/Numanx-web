@@ -1,7 +1,8 @@
 /* Self-hosted fonts via @fontsource. Latin subsets only for Archivo + Inter.
-   Urdu: Noto Nastaliq Urdu, ONE weight (400), Arabic-script subset only.
-   The file is large, but its unicode-range means browsers download it only
-   when Urdu text is on screen, and font-display: swap keeps text visible meanwhile. */
+   Urdu: Noto Nastaliq Urdu 400, cut down to the Urdu alphabet by
+   scripts/subset-urdu.py (156KB -> ~99KB). Its unicode-range means browsers
+   download it only when Urdu text is on the page, and font-display: swap keeps
+   text visible while it loads. */
 
 @import '@fontsource/archivo/latin-700.css';
 @import '@fontsource/archivo/latin-800.css';
@@ -10,4 +11,11 @@
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-600.css';
 
-@import '@fontsource/noto-nastaliq-urdu/arabic-400.css';
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/noto-nastaliq-urdu-urdu-400.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
