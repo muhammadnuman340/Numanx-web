@@ -1,5 +1,9 @@
 // FAQ in English + Urdu. "short: true" items also show on business-type pages.
-// Answers must stay true. Placeholders are filled from PLACEHOLDERS.md.
+// Answers must stay true. [PRICE]-style tokens are filled automatically from
+// site.ts and packages.ts, so you set each price or number in ONE place.
+
+import { site, isPlaceholder } from './site';
+import { packages, carePlan, addOns } from './packages';
 
 export interface Faq {
   q: string;
@@ -9,7 +13,7 @@ export interface Faq {
   short?: boolean;
 }
 
-export const faqs: Faq[] = [
+const rawFaqs: Faq[] = [
   {
     q: 'How much does a website cost?',
     qUr: 'ویب سائٹ کتنے کی بنتی ہے؟',
@@ -76,3 +80,17 @@ export const faqs: Faq[] = [
     aUr: 'جی ہاں۔ چھوٹی تبدیلیاں ماہانہ پلان میں شامل ہیں۔ پلان کے بغیر، ہر تبدیلی کی قیمت پہلے بتاؤں گا۔',
   },
 ];
+
+const values: Record<string, string> = {
+  STARTER_PRICE: packages.find((p) => p.id === 'starter')!.price,
+  BUSINESS_PRICE: packages.find((p) => p.id === 'business')!.price,
+  CARE_PRICE: carePlan.price,
+  DOMAIN_PRICE: addOns.find((a) => a.id === 'domain')!.price,
+  DELIVERY_DAYS: site.deliveryDays,
+};
+
+/** Swap [TOKEN] for its real value once it has been filled in; otherwise leave the token visible. */
+const fill = (s: string) =>
+  s.replace(/\[([A-Z_]+)\]/g, (token, key: string) => (values[key] && !isPlaceholder(values[key]) ? values[key] : token));
+
+export const faqs: Faq[] = rawFaqs.map((f) => ({ ...f, a: fill(f.a), aUr: fill(f.aUr) }));
