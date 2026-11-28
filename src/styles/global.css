@@ -244,3 +244,12 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Long words (URLs, [PLACEHOLDERS]) must never push the page sideways on phones */
+h1, h2, h3, p, li, td, th, label { overflow-wrap: break-word; }
+.grid > *, [class*='__inner'] > * { min-width: 0; }
+
+/* Urdu blocks inside an English (LTR) layout: shrink to the text's width so the
+   line sits under the English it belongs to, instead of flying to the far right. */
+p[lang='ur'], div[lang='ur'], li > span[lang='ur'], .bi__ur { width: fit-content; max-width: 100%; }
+.center p[lang='ur'] { margin-inline: auto; }
