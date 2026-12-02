@@ -1,39 +1,10 @@
-# Placeholders to fill in
+# Placeholders and launch values
 
-Every `[LIKE_THIS]` token on the site is something only you can decide. Each one is set in **one place**: change it there and every page updates. Unfilled tokens stay visible on the site on purpose, so nothing goes live half-done by accident.
+Only **1 placeholder** remains (`[CF_ANALYTICS_TOKEN]`, which you will supply when ready). All prices, timelines, proof links, live demos, and your portrait photo are now wired in.
 
-After editing, run `npm run build` and check the pages.
+After editing any value below, run `npm run build` and check the pages.
 
-## Prices and promises
-
-| Token | Where to set it | What it is | Shows on |
-|---|---|---|---|
-| `[STARTER_PRICE]` | `src/data/packages.ts`, Starter `price` | One-time price of the Starter package. Digits only, e.g. `25,000` (the site adds "PKR"). | Packages, /pricing, FAQ |
-| `[BUSINESS_PRICE]` | `src/data/packages.ts`, Business `price` | One-time price of the Business package. | Packages, /pricing, FAQ |
-| `[CARE_PRICE]` | `src/data/packages.ts`, `carePlan.price` | Monthly care plan price. | Care plan, /pricing, FAQ |
-| `[CARE_EDITS_LIMIT]` | `src/data/packages.ts`, `carePlan.features` "Edits" text | How many edits a month are included, e.g. "Up to 5 small edits a month." Delete the token if edits are unlimited. | Care plan |
-| `[DOMAIN_PRICE]` | `src/data/packages.ts`, `addOns` domain | Yearly domain price. | /pricing, FAQ |
-| `[LOGO_PRICE]` | `src/data/packages.ts`, `addOns` logo | Logo design add-on. | /pricing |
-| `[BANNERS_PRICE]` | `src/data/packages.ts`, `addOns` banners | Social media banners add-on. | /pricing |
-| `[GBP_PRICE]` | `src/data/packages.ts`, `addOns` gbp | Google Business Profile setup only. | /pricing |
-| `[DELIVERY_DAYS]` | `src/data/site.ts`, `deliveryDays` | Days from payment to live site, e.g. `7`. The brief's hero says "7 days": set `7` only if you can always deliver it. | Home hero H1, How it works, FAQ |
-
-## Payment and referrals
-
-| Token | Where to set it | What it is |
-|---|---|---|
-| `[PAYMENT_TERMS]` | `src/data/faq.ts`, "How do I pay?" answer | Your terms, e.g. "50% after you approve the demo, 50% when the site goes live." Delete the token if payment is 100% after approval. |
-| `[REFERRAL_REWARD]` | `src/data/site.ts`, `referralReward` | What a referrer gets, e.g. "PKR 3,000" or "one month of care plan free". |
-| `[REFERRAL_TERMS]` | `src/components/sections/Referral.astro` | Any conditions. The current copy says the reward is paid "when they go live with a paid package". Change that sentence if it isn't true. |
-
-## About you and proof
-
-| Token | Where to set it | What it is |
-|---|---|---|
-| `[ABOUT_PHOTO]` | `src/components/sections/About.astro` | Your photo. Put it at `src/assets/numan.jpg` (portrait, at least 960×1120). The comment at the top of the file shows the two lines to swap in, so Astro serves it as AVIF/WebP with width and height set. |
-| `[NUMANX_TOOLS_URL]` | `src/data/site.ts`, `proof` | The live URL of NumanX Tools. Until it's set, the card shows without a link. |
-
-## Analytics
+## Remaining placeholder to fill in
 
 | Token | Where to set it | What it is |
 |---|---|---|
@@ -41,11 +12,32 @@ After editing, run `npm run build` and check the pages.
 
 Click events (`data-track` on every demo and WhatsApp button, package choices and form submits) need **Cloudflare Zaraz** turned on for the domain. Cloudflare Web Analytics on its own counts page views only. See the README.
 
-## Check these facts too (not tokens, but they must stay true)
+## Configured launch prices, timelines, and assets (adjust anytime)
+
+| Item | Current value | Where to edit |
+|---|---|---|
+| Starter package (1-page, one-time) | `12,000` PKR · `4–5 days` | `src/data/packages.ts` (`starter`) |
+| Business package (up to 5 pages, one-time) | `25,000` PKR · `7–8 days` | `src/data/packages.ts` (`business`) |
+| Custom package | `Let's talk` · `Based on your website` | `src/data/packages.ts` (`custom`) |
+| Monthly care plan | `2,500` PKR/month (up to 2 small edits/month; new page priced per package) | `src/data/packages.ts` (`carePlan`) |
+| Add-on — Domain name | `4,500` PKR/year | `src/data/packages.ts` (`addOns` domain) |
+| Add-on — Logo design | `3,500` PKR (one-time) | `src/data/packages.ts` (`addOns` logo) |
+| Add-on — Social media banners | `2,500` PKR (one-time) | `src/data/packages.ts` (`addOns` banners) |
+| Add-on — Google Business Profile setup only | `4,000` PKR (one-time) | `src/data/packages.ts` (`addOns` gbp) |
+| Add-on — Adding a new page | `Per package` | `src/data/packages.ts` (`addOns` extra-page) |
+| Demo turnaround | `24` hours | `src/data/site.ts` (`demoHours`) |
+| Hero / overall delivery range | `4–8` days | `src/data/site.ts` (`deliveryDays`) |
+| Payment terms | 50% after demo approval, 50% when live | `src/data/faq.ts`, `src/pages/pricing.astro` |
+| Referral reward | `1 month free care plan` | `src/data/site.ts` (`referralReward`), `src/components/sections/Referral.astro` |
+| Live proof links | Converter, ToolsHub, CableSpec | `src/data/site.ts` (`proof`) |
+| Live interactive samples | ZAFRAAN, ANGARA, SAFA, Sukoon Family Clinic | `src/data/liveDemos.ts` & `public/demos/*.html` |
+| About portrait photo | `src/assets/numan.jpg` (served as AVIF/WebP via `<Picture>`) | `src/components/sections/About.astro` |
+
+## Check these facts too (they must stay true)
 
 - **Facebook and Instagram URLs** in `src/data/site.ts` assume `facebook.com/numanxstudio` and `instagram.com/numanxstudio`. Fix them if they're different.
 - **WhatsApp number** `923368983061` in `src/data/site.ts`.
-- **"Free demo in 48 hours"** (`demoHours` in `src/data/site.ts`) is used across the site. Change it there if 48 hours becomes hard to keep.
+- **"Free demo in 24 hours"** (`demoHours` in `src/data/site.ts`) is used across the site. Change it there if 24 hours becomes hard to keep.
 - **Trust strip** (`src/components/sections/TrustStrip.astro`) and **Guarantee** (`src/components/sections/Guarantee.astro`): keep only promises you always honour.
 - **About text**: "IT student at the University of Balochistan" lives in `src/components/sections/About.astro`.
 

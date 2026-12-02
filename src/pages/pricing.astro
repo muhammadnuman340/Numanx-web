@@ -19,6 +19,7 @@ const priceFaqs = faqs.filter((f) => /cost|domain|pay|change|own/i.test(f.q));
 // Feature-by-package comparison. true = included, string = detail, false = not included.
 const rows: { label: string; v: (boolean | string)[] }[] = [
   { label: 'Pages', v: ['1 page', 'Up to 5 pages', 'As many as you need'] },
+  { label: 'Delivery time', v: ['4–5 days', '7–8 days', 'Based on your website'] },
   { label: 'Made for phones, fast on slow internet', v: [true, true, true] },
   { label: 'WhatsApp button', v: [true, true, true] },
   { label: 'Google Maps location', v: [true, true, true] },
@@ -118,7 +119,7 @@ const rows: { label: string; v: (boolean | string)[] }[] = [
         </table>
       </div>
       <p class="small muted pay-note">
-        <strong>Payment:</strong> {site.paymentMethods.join(', ')}. You pay only after you approve your demo. <strong>Domain renewal is yearly.</strong>
+        <strong>Payment:</strong> {site.paymentMethods.join(', ')}. 50% after you approve the demo, 50% when your site goes live. <strong>Domain renewal is yearly.</strong>
       </p>
     </div>
   </section>

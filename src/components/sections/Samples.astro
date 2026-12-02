@@ -2,14 +2,23 @@
 // Sample designs, clearly labelled. They are not client websites.
 import SectionHeading from '../SectionHeading.astro';
 import PhoneMockup from '../PhoneMockup.astro';
+import Icon from '../Icon.astro';
 import { businesses, type Business } from '../../data/businesses';
+import { liveDemos } from '../../data/liveDemos';
 
 interface Props {
   only?: Business[]; // business pages pass their own one
   title?: string;
 }
 const { only, title = 'Sample designs for Quetta businesses' } = Astro.props;
-const list = only ?? businesses.slice(0, 6);
+
+const targetSlug = only?.[0]?.slug;
+const matchingLive = targetSlug ? liveDemos.filter((d) => d.slug === targetSlug) : liveDemos;
+const showLive = matchingLive.length > 0;
+
+// On the home page, show the 4 clickable live interactive demos; on business pages
+// without live demos yet, show the PhoneMockup card.
+const mockupList = showLive ? [] : (only ?? []);
 ---
 <section class="section" id="samples" aria-labelledby="samples-title">
   <div class="container">
@@ -18,27 +27,74 @@ const list = only ?? businesses.slice(0, 6);
       eyebrow="Sample designs"
       title={title}
       ur="یہ نمونے کے ڈیزائن ہیں۔ آپ کا ڈیمو آپ کے نام اور کاروبار کے ساتھ بنے گا۔"
-      lede="These are sample designs, not client sites. Your free demo is made with your own name, photos and details."
+      lede="These are sample designs, not client sites. Open a live interactive sample below, or request a free demo made with your own name, photos and details."
     />
-    <ul class:list={['samples', list.length === 1 && 'samples--one']}>
-      {list.map((b) => (
-        <li class="card card--panel samples__item">
-          <PhoneMockup {...b.sample} size="sm" />
-          <div class="samples__meta">
-            <h3>{b.sample.label}</h3>
-            <p class="small muted">Sample design for {b.name.toLowerCase()}: {b.sample.sections.join(', ')}.</p>
-            {!only && <a href={`/${b.slug}`} class="small">See {b.noun} websites</a>}
-          </div>
-        </li>
-      ))}
-    </ul>
+
+    {showLive && (
+      <ul class="live-samples">
+        {matchingLive.map((d) => (
+          <li class="card live-sample">
+            <div class="live-sample__top">
+              <span class="badge badge--outline">Sample design</span>
+              <span class="small muted">{d.category} · {d.tier}</span>
+            </div>
+            <h3>{d.name}</h3>
+            <p class="live-sample__ur" lang="ur" dir="rtl">{d.ur}</p>
+            <p class="muted">{d.summary}</p>
+            <div class="live-sample__actions">
+              <a
+                href={d.href}
+                class="btn btn--secondary btn--sm"
+                target="_blank"
+                rel="noopener"
+                data-track={`sample-live-${d.id}`}
+              >
+                Open live sample <Icon name="external" size={16} />
+              </a>
+              <a
+                href={`/demo?type=${d.slug}`}
+                class="live-sample__demo small"
+                data-track={`demo-sample-${d.id}`}
+              >
+                Want one like this?
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {mockupList.length > 0 && (
+      <ul class:list={['samples', mockupList.length === 1 && 'samples--one']}>
+        {mockupList.map((b) => (
+          <li class="card card--panel samples__item">
+            <PhoneMockup {...b.sample} size="sm" />
+            <div class="samples__meta">
+              <h3>{b.sample.label}</h3>
+              <p class="small muted">Sample design for {b.name.toLowerCase()}: {b.sample.sections.join(', ')}.</p>
+              {!only && <a href={`/${b.slug}`} class="small">See {b.noun} websites</a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </section>
 
 <style>
+  .live-samples { list-style: none; display: grid; gap: var(--nx-space-4); grid-template-columns: 1fr; }
+  @media (min-width: 768px) { .live-samples { grid-template-columns: repeat(2, 1fr); } }
+  .live-sample { display: flex; flex-direction: column; gap: var(--nx-space-2); }
+  .live-sample__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--nx-space-2); margin-bottom: var(--nx-space-1); }
+  .live-sample h3 { font-size: var(--nx-step-2); margin: 0; }
+  .live-sample__ur { margin: 0; color: var(--nx-text); }
+  .live-sample > p.muted { margin: 0 0 var(--nx-space-3); }
+  .live-sample__actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-space-3); }
+  .live-sample__demo { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-weight: 600; }
+
   .samples { list-style: none; display: grid; gap: var(--nx-space-4); grid-template-columns: 1fr; }
   @media (min-width: 640px) { .samples { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .samples { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .samples { grid-template-columns: repeat(4, 1fr); } }
   .samples--one { grid-template-columns: 1fr !important; max-width: 40rem; }
   .samples__item { display: grid; gap: var(--nx-space-4); justify-items: center; text-align: center; }
   .samples--one .samples__item { grid-template-columns: auto 1fr; text-align: left; justify-items: start; align-items: center; }

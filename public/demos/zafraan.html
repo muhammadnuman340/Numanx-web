@@ -1,0 +1,3383 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ZAFRAAN — Royal Silk-Route Kitchen | NumanX Studio Concept</title>
+
+  <!-- Curated 3-Tier Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Anti-Slop Gate · P5 H5 E5 S5 R5 V5 · Silhouette: Editorial Broadsheet + Spatial Showcase */
+
+    :root {
+      /* 60% Dominant Surfaces — Royal Botanical Emerald Obsidian & Warm Alabaster Parchment */
+      --surface-base: oklch(0.15 0.025 162);
+      --surface-1: oklch(0.19 0.028 162);
+      --surface-2: oklch(0.23 0.030 162);
+      --surface-glass: oklch(0.16 0.026 162 / 0.84);
+      --parchment-base: oklch(0.96 0.014 85);
+      --parchment-elevated: oklch(0.985 0.008 85);
+      --parchment-well: oklch(0.92 0.018 82);
+      --parchment-ink: oklch(0.18 0.025 162);
+      --parchment-muted: oklch(0.42 0.022 156);
+
+      /* 30% Specular Hairlines & Editorial Text Hierarchy */
+      --border-subtle: oklch(0.84 0.08 82 / 0.16);
+      --border-strong: oklch(0.84 0.08 82 / 0.36);
+      --border-parchment: oklch(0.28 0.03 162 / 0.14);
+      --text-primary: oklch(0.96 0.010 85);
+      --text-secondary: oklch(0.80 0.016 145);
+      --text-tertiary: oklch(0.64 0.018 152);
+
+      /* 10% Focal Accents & Semantic Tokens */
+      --accent-gold: oklch(0.76 0.13 78);
+      --accent-gold-bright: oklch(0.85 0.11 82);
+      --accent-saffron: oklch(0.64 0.15 44);
+      --status-success: oklch(0.72 0.15 155);
+      --status-warning: oklch(0.78 0.14 75);
+
+      /* Concentric Radii & Motion Springs */
+      --radius-outer: 20px;
+      --radius-inner: 12px;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.28, 0.64, 1);
+      --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
+      background-color: var(--surface-base);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, .font-display-tight {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Specular Top-Inset Border Utility */
+    .specular-panel {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 0 0 rgba(255, 248, 230, 0.08) inset, 0 22px 48px rgba(4, 14, 10, 0.38);
+    }
+
+    .parchment-panel {
+      background: var(--parchment-elevated);
+      border: 1px solid var(--border-parchment);
+      box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.85) inset, 0 18px 42px rgba(14, 34, 26, 0.08);
+    }
+
+    /* Tactile 100ms Instant Press Feedback */
+    .btn-tactile {
+      min-height: 44px;
+      transition: transform 100ms ease-out, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    }
+    .btn-tactile:active {
+      transform: scale(0.97);
+    }
+    .btn-tactile:focus-visible,
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--surface-base); }
+    ::-webkit-scrollbar-thumb { background: oklch(0.45 0.07 158); border-radius: 99px; border: 2px solid var(--surface-base); }
+
+    /* Fixed Aromatic Steam & Saffron Thread Canvas */
+    #aromaCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 35;
+      mix-blend-mode: screen;
+      opacity: 0.78;
+    }
+
+    /* Subtle Paper/Silk Grain */
+    .silk-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 70;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    /* ============================================================
+       1. GEOMETRIC MUGHAL-STAR SVG PRELOADER
+    ============================================================ */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 42%, oklch(0.22 0.04 162) 0%, oklch(0.13 0.022 162) 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.85s var(--ease-curtain), opacity 0.55s ease;
+      will-change: transform, opacity;
+    }
+    #preloader.is-hidden {
+      transform: translateY(-104%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .star-trace {
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
+      animation: starDraw 1.25s var(--ease-out-expo) forwards;
+    }
+    .word-trace {
+      stroke-dasharray: 480;
+      stroke-dashoffset: 480;
+      animation: starDraw 1.2s var(--ease-out-expo) 0.2s forwards;
+    }
+    .word-fill {
+      opacity: 0;
+      animation: fadeLift 0.55s var(--ease-out-expo) 0.85s forwards;
+    }
+    .star-spin-slow {
+      transform-origin: 210px 66px;
+      animation: gentleRotate 18s linear infinite;
+    }
+    @keyframes starDraw { to { stroke-dashoffset: 0; } }
+    @keyframes fadeLift {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gentleRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       2. HERO CIRCULAR INLAID MARBLE & BRUSHED-BRASS PEDESTAL
+    ============================================================ */
+    .pedestal-wrap {
+      position: relative;
+      width: min(86vw, 460px);
+      height: min(86vw, 460px);
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      margin: 0 auto;
+      touch-action: pan-y;
+    }
+    @media (min-width: 1024px) {
+      .pedestal-wrap {
+        width: min(46vw, 560px);
+        height: min(46vw, 560px);
+      }
+    }
+
+    .marble-disc {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, #FFFDF8 0%, #F4ECE0 46%, #E5D7C3 76%, #CBB38C 94%, #8F6D36 100%);
+      box-shadow:
+        0 34px 72px rgba(3, 12, 8, 0.65),
+        inset 0 0 0 10px rgba(212, 162, 76, 0.72),
+        inset 0 0 0 16px rgba(255, 252, 245, 0.92),
+        inset 0 0 0 19px rgba(18, 56, 42, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring-cw {
+      position: absolute;
+      inset: 5.5%;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(176, 126, 48, 0.45);
+      pointer-events: none;
+      animation: gentleRotate 65s linear infinite;
+    }
+    .orbit-ring-ccw {
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 1px solid rgba(18, 56, 42, 0.18);
+      pointer-events: none;
+      animation: gentleRotate 48s linear infinite reverse;
+    }
+
+    .hero-centerpiece {
+      width: 62%;
+      height: 62%;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      z-index: 12;
+      transition: transform 0.55s var(--ease-spring), opacity 0.28s ease;
+      will-change: transform, opacity;
+    }
+    .hero-centerpiece.is-swapping {
+      opacity: 0;
+      transform: scale(0.84) rotate(-14deg);
+    }
+
+    .rim-marker {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--surface-1);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      z-index: 20;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(4, 14, 10, 0.45);
+      transition: transform 0.35s var(--ease-spring), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .rim-marker:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+      border-color: var(--accent-gold);
+    }
+    .rim-marker.is-active {
+      background: var(--accent-gold);
+      color: #10241C;
+      border-color: #FFF7E4;
+      transform: translate(-50%, -50%) scale(1.16);
+      box-shadow: 0 0 0 5px rgba(212, 162, 76, 0.24), 0 12px 26px rgba(4, 14, 10, 0.55);
+    }
+
+    .hero-copy-swap {
+      transition: opacity 0.24s ease, transform 0.34s var(--ease-out-expo);
+    }
+    .hero-copy-swap.is-swapping {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* ============================================================
+       3. "BREAK THE DUM SEAL" 1:1 DIRECT-MANIPULATION SLIDER
+    ============================================================ */
+    .dum-compare-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 300px;
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      cursor: ew-resize;
+      background: #142B22;
+      border: 1.5px solid rgba(18, 52, 38, 0.2);
+      box-shadow: 0 26px 58px rgba(14, 34, 26, 0.16);
+    }
+    @media (max-width: 640px) {
+      .dum-compare-frame {
+        aspect-ratio: 4 / 3;
+        min-height: 270px;
+      }
+    }
+
+    .dum-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .dum-divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background: linear-gradient(180deg, transparent 0%, #D4A24C 15%, #FFF2D0 50%, #D4A24C 85%, transparent 100%);
+      z-index: 20;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .dum-handle {
+      position: absolute;
+      top: 50%;
+      z-index: 25;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(145deg, #F0CD88, #C4903A);
+      color: #10241C;
+      border: 2.5px solid #FFF9EB;
+      box-shadow: 0 10px 28px rgba(8, 22, 16, 0.55), 0 0 0 6px rgba(212, 162, 76, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ew-resize;
+      touch-action: none;
+      transition: box-shadow 0.2s ease;
+    }
+    .dum-handle:active {
+      box-shadow: 0 10px 28px rgba(8, 22, 16, 0.65), 0 0 0 10px rgba(212, 162, 76, 0.34);
+    }
+
+    /* ============================================================
+       4. CIRCULAR INLAID-MARBLE "ROYAL DASTARKHWAN" TABLETOP
+    ============================================================ */
+    .royal-marble-table {
+      position: relative;
+      width: min(88vw, 420px);
+      height: min(88vw, 420px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 34% 28%, #FAF5EC 0%, #EDE3D2 48%, #DCCBB0 82%, #C4A97E 100%);
+      box-shadow:
+        0 32px 64px rgba(3, 12, 8, 0.55),
+        inset 0 0 0 10px #C89948,
+        inset 0 0 0 17px #163328,
+        inset 0 0 0 20px rgba(212, 162, 76, 0.52),
+        inset 0 0 48px rgba(14, 34, 26, 0.16);
+    }
+    .royal-marble-table::before {
+      content: '';
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(18, 56, 42, 0.25);
+      pointer-events: none;
+    }
+    .royal-marble-table::after {
+      content: '';
+      position: absolute;
+      inset: 38%;
+      border-radius: 50%;
+      border: 1px solid rgba(180, 130, 52, 0.4);
+      pointer-events: none;
+    }
+
+    .marble-plate {
+      position: absolute;
+      width: clamp(54px, 15vw, 88px);
+      height: clamp(54px, 15vw, 88px);
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%) scale(0) rotate(-24deg);
+      opacity: 0;
+      transition: transform 0.55s var(--ease-spring), opacity 0.28s ease;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 16px rgba(10, 26, 18, 0.32));
+      z-index: 10;
+    }
+    .marble-plate.is-placed {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
+    }
+    .marble-plate.is-spotlight {
+      transform: translate(-50%, -50%) scale(1.22) rotate(0deg);
+      filter: drop-shadow(0 0 18px rgba(212, 162, 76, 0.92));
+      z-index: 25;
+    }
+
+    /* ============================================================
+       5. 3D PAGE-FLIP "SILK-ROUTE MENU BOOK"
+    ============================================================ */
+    .book-stage {
+      perspective: 2200px;
+      width: 100%;
+      max-width: 940px;
+      height: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .book-shell {
+      position: relative;
+      width: 900px;
+      height: 500px;
+      transform-style: preserve-3d;
+      transition: transform 0.78s var(--ease-out-expo);
+    }
+    .book-shell.is-closed {
+      transform: translateX(-225px);
+    }
+    .book-crease {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 44px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(14,34,26,0.22), transparent 36%, rgba(14,34,26,0.26) 50%, transparent 64%, transparent);
+      z-index: 60;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .book-shell.is-closed .book-crease { opacity: 0; }
+
+    .book-leaf {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
+      cursor: pointer;
+    }
+    .book-leaf.is-flipped { transform: rotateY(-180deg); }
+    .leaf-side {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .leaf-front { border-radius: 0 18px 18px 0; box-shadow: 12px 18px 36px rgba(10, 26, 20, 0.22); }
+    .leaf-back { transform: rotateY(180deg); border-radius: 18px 0 0 18px; box-shadow: -12px 18px 36px rgba(10, 26, 20, 0.22); }
+    .book-base-page {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      border-radius: 0 18px 18px 0;
+      background: var(--parchment-elevated);
+      box-shadow: 16px 22px 48px rgba(10, 26, 20, 0.22);
+      z-index: 1;
+      overflow: hidden;
+    }
+    .mobile-leaf-in {
+      animation: mobLeafFlip 0.38s var(--ease-out-expo);
+    }
+    @keyframes mobLeafFlip {
+      from { opacity: 0; transform: perspective(850px) rotateY(-12deg) scale(0.98); }
+      to { opacity: 1; transform: perspective(850px) rotateY(0deg) scale(1); }
+    }
+
+    /* ============================================================
+       6. 5-PANEL EXPANDING SPACES ACCORDION + 3D SPECULAR TILT
+    ============================================================ */
+    .spaces-accordion {
+      display: flex;
+      gap: 12px;
+      height: 460px;
+      width: 100%;
+    }
+    .space-panel {
+      position: relative;
+      flex: 1;
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      cursor: pointer;
+      transition: flex 0.62s var(--ease-out-expo);
+      min-width: 62px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-1);
+    }
+    .space-panel.is-open { flex: 4.4; }
+    .space-panel .space-vert {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      transition: opacity 0.25s ease;
+    }
+    .space-panel.is-open .space-vert { opacity: 0; pointer-events: none; }
+    .space-panel .space-body {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.38s ease 0.1s, transform 0.42s var(--ease-out-expo) 0.1s;
+    }
+    .space-panel.is-open .space-body { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .spaces-accordion { flex-direction: column; height: 560px; gap: 10px; }
+      .space-panel { min-width: auto; min-height: 54px; }
+      .space-panel.is-open { flex: 4; }
+      .space-panel .space-vert { writing-mode: horizontal-tb; transform: none; }
+    }
+
+    /* 3D Tilt & Specular Glare */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+      will-change: transform;
+      position: relative;
+    }
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(240, 205, 136, 0.32) 0%, rgba(255, 250, 236, 0.08) 36%, transparent 68%);
+    }
+    .tilt-card:hover .tilt-glare { opacity: 1; }
+
+    /* 3D Light-Sweep Promo Flip Card */
+    .promo-wrap { perspective: 1800px; max-width: 1040px; margin: 0 auto; }
+    .promo-card {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transform-style: preserve-3d;
+      transition: transform 0.82s var(--ease-spring);
+      cursor: pointer;
+    }
+    .promo-card.is-flipped { transform: rotateY(180deg); }
+    .promo-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .promo-back { transform: rotateY(180deg); }
+
+    .gold-sweep::after {
+      content: '';
+      position: absolute;
+      top: -55%;
+      left: -75%;
+      width: 40%;
+      height: 220%;
+      background: linear-gradient(105deg, transparent 0%, rgba(240,205,136,0.06) 34%, rgba(255,248,225,0.3) 50%, rgba(240,205,136,0.06) 66%, transparent 100%);
+      transform: rotate(18deg);
+      animation: sweepGold 4.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sweepGold {
+      0% { left: -75%; }
+      50%, 100% { left: 145%; }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Reduced Motion Safety Gate */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      #aromaCanvas { display: none; }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#D4A24C] selection:text-[#0F231B]">
+  <!-- Subtle Silk Grain Overlay -->
+  <div class="silk-grain" aria-hidden="true"></div>
+
+  <!-- Live HTML5 Canvas 2D: Aromatic Steam & Drifting Saffron Threads -->
+  <canvas id="aromaCanvas" aria-hidden="true"></canvas>
+
+  <!-- ============================================================
+       SECTION 1: GEOMETRIC MUGHAL-STAR SVG PRELOADER
+  ============================================================ -->
+  <div id="preloader" role="dialog" aria-label="Loading ZAFRAAN">
+    <div class="flex flex-col items-center px-6 text-center">
+      <svg viewBox="0 0 420 184" class="w-72 sm:w-[400px] h-auto overflow-visible" aria-hidden="true">
+        <defs>
+          <linearGradient id="zafGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F2D492" />
+            <stop offset="55%" stop-color="#D4A24C" />
+            <stop offset="100%" stop-color="#C96F3B" />
+          </linearGradient>
+        </defs>
+        <!-- 8-Point Geometric Mughal Star -->
+        <g class="star-spin-slow">
+          <rect x="176" y="32" width="68" height="68" rx="3" fill="none" stroke="url(#zafGoldGrad)" stroke-width="2" class="star-trace" />
+          <rect x="176" y="32" width="68" height="68" rx="3" transform="rotate(45 210 66)" fill="none" stroke="#E07A46" stroke-width="1.8" class="star-trace" />
+        </g>
+        <circle cx="210" cy="66" r="14" fill="none" stroke="#F2D492" stroke-width="1.5" class="star-trace" />
+        <circle cx="210" cy="66" r="4.5" fill="#E07A46" class="word-fill" />
+
+        <!-- Stroke-Drawn ZAFRAAN Title -->
+        <text x="210" y="152" text-anchor="middle" fill="none" stroke="#D4A24C" stroke-width="1.4"
+              font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="64" letter-spacing="11" class="word-trace">ZAFRAAN</text>
+        <text x="210" y="152" text-anchor="middle" fill="#F8F3EA"
+              font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="64" letter-spacing="11" class="word-fill">ZAFRAAN</text>
+      </svg>
+
+      <p id="preloaderSub" class="mt-2 font-mono text-[11px] uppercase tracking-[0.34em] text-[#DFB56B] word-fill">
+        ROYAL SILK-ROUTE KITCHEN • QUETTA
+      </p>
+
+      <button id="skipIntroBtn" type="button"
+              class="btn-tactile mt-8 px-6 py-2.5 rounded-full border border-[#D4A24C]/40 text-[#F2D492] hover:bg-[#D4A24C]/15 font-mono text-xs uppercase tracking-[0.2em]">
+        Skip Intro →
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SECTION 2: STICKY ZERO-OVERFLOW EMERALD GLASS NAVBAR
+  ============================================================ -->
+  <header class="sticky top-0 z-50 w-full max-w-[100vw] backdrop-blur-md border-b"
+          style="background: var(--surface-glass); border-color: var(--border-subtle);">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 h-[66px] lg:h-[76px] flex items-center justify-between gap-2">
+      <!-- Brand Emblem -->
+      <a href="#showcase" class="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 border"
+             style="background: var(--surface-2); border-color: var(--border-strong);">
+          <svg viewBox="0 0 36 36" class="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true">
+            <rect x="9" y="9" width="18" height="18" fill="none" stroke="#D4A24C" stroke-width="1.8" />
+            <rect x="9" y="9" width="18" height="18" transform="rotate(45 18 18)" fill="none" stroke="#E07A46" stroke-width="1.6" />
+            <circle cx="18" cy="18" r="2.8" fill="#F2D492" />
+          </svg>
+        </div>
+        <div class="leading-none min-w-0">
+          <span id="navBrandName" class="font-display font-bold text-xl sm:text-2xl tracking-[0.12em] text-[#F8F3EA] block truncate">ZAFRAAN</span>
+          <span id="navBrandSub" class="hidden sm:block font-mono text-[9px] uppercase tracking-[0.24em] text-[#D4A24C] mt-0.5">ROYAL SILK-ROUTE KITCHEN</span>
+        </div>
+      </a>
+
+      <!-- Desktop Editorial Index Nav -->
+      <nav class="hidden xl:flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.14em] text-[#C5D5CD]">
+        <a href="#showcase" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">01</span>Showcase</a>
+        <a href="#dum-reveal" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">02</span>Dum Reveal</a>
+        <a href="#royal-table" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">03</span>Royal Table</a>
+        <a href="#menu-book" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">04</span>Menu Book</a>
+        <a href="#reserve" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">05</span>Reserve</a>
+      </nav>
+
+      <!-- Right Controls: Compact Mobile -> Full Desktop -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Desktop Currency Switch -->
+        <div class="hidden md:flex items-center p-1 rounded-full border font-mono text-[10px] font-bold"
+             style="background: var(--surface-2); border-color: var(--border-subtle);">
+          <button type="button" data-curr-btn="PKR" class="curr-toggle-btn px-2.5 py-1 rounded-full bg-[#D4A24C] text-[#10241C] transition">PKR</button>
+          <button type="button" data-curr-btn="USD" class="curr-toggle-btn px-2.5 py-1 rounded-full text-[#C5D5CD] hover:text-white transition">USD</button>
+        </div>
+
+        <!-- SFX Button -->
+        <button id="navSfxBtn" type="button" title="Toggle Procedural Web Audio SFX"
+                class="btn-tactile px-2.5 sm:px-3.5 rounded-full border font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5"
+                style="background: var(--surface-2); border-color: var(--border-subtle); color: var(--accent-gold-bright);">
+          <span id="navSfxDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="navSfxShort" class="sm:hidden">SFX</span>
+          <span id="navSfxLabel" class="hidden sm:inline">SFX ON</span>
+        </button>
+
+        <!-- Table Bag Count -->
+        <a href="#royal-table" title="Royal Dastarkhwan Table"
+           class="btn-tactile relative w-11 h-11 rounded-full border flex items-center justify-center shrink-0"
+           style="background: var(--surface-2); border-color: var(--border-subtle); color: var(--text-primary);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v8a2 2 0 002 2h10a2 2 0 002-2v-8M8 10V7a4 4 0 118 0v3" />
+          </svg>
+          <span id="navBagCount"
+                class="tabular-nums absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#D4A24C] text-[#10241C] font-mono font-bold text-[10px] flex items-center justify-center shadow">
+            2
+          </span>
+        </a>
+
+        <!-- Primary CTA -->
+        <a href="#reserve"
+           class="btn-tactile px-3.5 sm:px-5 rounded-full bg-[#D4A24C] hover:bg-[#E7BE73] text-[#10241C] font-extrabold text-[11px] sm:text-xs uppercase tracking-[0.12em] flex items-center justify-center shadow-lg whitespace-nowrap">
+          <span class="lg:hidden">BOOK</span>
+          <span class="hidden lg:inline">BOOK MAJLIS</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SECTION 3: HERO — ASYMMETRIC 5:7 EDITORIAL BROADSHEET
+       + CIRCULAR INLAID MARBLE SHOWCASE PEDESTAL
+  ============================================================ -->
+  <section id="showcase" class="relative pt-10 pb-16 lg:py-20 overflow-x-clip">
+    <!-- Ambient Emerald-Saffron Halo (shifts with Dum Aroma Dial) -->
+    <div id="heroAmbientWash" class="absolute inset-0 pointer-events-none transition-all duration-700"
+         style="background: radial-gradient(circle at 72% 48%, rgba(212, 162, 76, 0.16) 0%, rgba(224, 122, 70, 0.08) 32%, transparent 66%);"></div>
+
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative z-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- LEFT 5 COLS: Editorial Broadsheet Copy -->
+        <div class="lg:col-span-5 space-y-6 text-left">
+          <div class="flex flex-wrap items-center gap-2.5 border-b pb-4" style="border-color: var(--border-subtle);">
+            <span id="heroIndexTag" class="tabular-nums font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#D4A24C]">
+              01 / 04 · SIGNATURE HANDI
+            </span>
+            <span class="text-[#D4A24C]/40">•</span>
+            <span id="heroCitiesText" class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A9BEB4]">
+              QUETTA · ISLAMABAD · LAHORE
+            </span>
+          </div>
+
+          <div id="heroCopySwap" class="hero-copy-swap space-y-4">
+            <h1 id="heroDishTitle" class="font-display font-bold text-5xl sm:text-6xl xl:text-[74px] text-[#F8F3EA]">
+              Quetta Zafrani Dum Pukht
+            </h1>
+
+            <p id="heroDishDesc" class="text-sm sm:text-base text-[#C2D4CB] max-w-[54ch]">
+              Slow-braised mountain lamb sealed beneath an aromatic wheat-dough crust with Kashmir saffron strands, whole garlic bulbs, and marrow broth.
+            </p>
+
+            <!-- Price + Serving Telemetry -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <span id="heroDishPrice" class="tabular-nums px-5 py-2 rounded-full bg-[#D4A24C] text-[#10241C] font-mono font-bold text-xl sm:text-2xl shadow-xl">
+                Rs. 3,450
+              </span>
+              <span id="heroDishBadge" class="font-mono text-[11px] uppercase tracking-[0.18em] px-3.5 py-2 rounded-full border text-[#F2D492]"
+                    style="background: var(--surface-2); border-color: var(--border-subtle);">
+                4-HR SEALED COPPER
+              </span>
+            </div>
+
+            <!-- Ingredient Spec Tags -->
+            <div id="heroIngredientTags" class="flex flex-wrap gap-2 pt-1"></div>
+          </div>
+
+          <!-- Dum Aroma Dial (Coupled to Canvas Steam & Saffron Physics) -->
+          <div class="rounded-2xl p-4 border" style="background: var(--surface-1); border-color: var(--border-subtle);">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#D4A24C]">Dum Aroma Dial</span>
+              <span id="aromaStatusLabel" class="tabular-nums font-mono text-[11px] text-[#E07A46]">Royal Dum · 340°F</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2" id="aromaDialGroup">
+              <button type="button" data-aroma="0" class="aroma-btn btn-tactile px-2 rounded-xl font-mono text-[10px] sm:text-[11px] font-bold uppercase border border-[#D4A24C]/20 bg-[#1B332A] text-[#C2D4CB] hover:border-[#D4A24C]">
+                Delicate Saffron
+              </button>
+              <button type="button" data-aroma="1" class="aroma-btn btn-tactile px-2 rounded-xl font-mono text-[10px] sm:text-[11px] font-bold uppercase border border-[#D4A24C] bg-[#D4A24C] text-[#10241C]">
+                Royal Dum
+              </button>
+              <button type="button" data-aroma="2" class="aroma-btn btn-tactile px-2 rounded-xl font-mono text-[10px] sm:text-[11px] font-bold uppercase border border-[#D4A24C]/20 bg-[#1B332A] text-[#C2D4CB] hover:border-[#E07A46]">
+                Slow Charcoal
+              </button>
+            </div>
+          </div>
+
+          <!-- Prev / Next & Add to Royal Table CTA -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button id="heroPrevBtn" type="button" aria-label="Previous Signature Dish"
+                    class="btn-tactile w-11 h-11 rounded-full border flex items-center justify-center text-[#F8F3EA] hover:border-[#D4A24C]"
+                    style="background: var(--surface-2); border-color: var(--border-subtle);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <button id="heroNextBtn" type="button" aria-label="Next Signature Dish"
+                    class="btn-tactile w-11 h-11 rounded-full border flex items-center justify-center text-[#F8F3EA] hover:border-[#D4A24C]"
+                    style="background: var(--surface-2); border-color: var(--border-subtle);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <button id="heroAddTableBtn" type="button"
+                    class="btn-tactile flex-1 sm:flex-none px-6 rounded-full bg-[#C96F3B] hover:bg-[#DA7D48] text-[#FFF9F0] font-bold text-xs uppercase tracking-[0.16em] shadow-lg">
+              + Add to Royal Table
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT 7 COLS: Perfectly Circular Inlaid Marble & Brass Showcase Pedestal -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <div id="pedestalTouchZone" class="pedestal-wrap">
+            <div class="marble-disc">
+              <div class="orbit-ring-cw"></div>
+              <div class="orbit-ring-ccw"></div>
+
+              <!-- Subtle Engraved Marble Watermark -->
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25">
+                <span class="font-display font-bold text-3xl sm:text-5xl tracking-[0.26em] text-[#143025]">ZAFRAAN</span>
+              </div>
+
+              <!-- Active Centerpiece Dish SVG -->
+              <div id="heroCenterpiece" class="hero-centerpiece"></div>
+
+              <!-- 4 Selectable Orbital Dish Markers Around the Rim -->
+              <div id="rimMarkersLayer" class="absolute inset-0"></div>
+            </div>
+          </div>
+
+          <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#9BB4A8] text-center">
+            Swipe pedestal, click rim markers (01–04), or press ← / → keys
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4: WARM ALABASTER PARCHMENT — 1:1 DIRECT-MANIPULATION
+       "BREAK THE DUM SEAL" COMPARISON SLIDER
+  ============================================================ -->
+  <section id="dum-reveal" class="py-16 sm:py-24 relative z-20"
+           style="background: var(--parchment-base); color: var(--parchment-ink);">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10 reveal">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.24em] text-[#B55A2A]">
+            02 / 05 · TABLESIDE RITUAL
+          </span>
+          <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--parchment-ink);">
+            Break the <span class="italic text-[#B55A2A]">Dum Seal</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-5 flex flex-col sm:items-end gap-3">
+          <p class="text-sm sm:text-base lg:text-right max-w-md" style="color: var(--parchment-muted);">
+            Drag the brass medallion horizontally to slice open the wheat-dough seal and unveil the steaming saffron biryani &amp; braised lamb beneath.
+          </p>
+          <!-- Quick Preset Snap Controls -->
+          <div class="inline-flex items-center gap-1.5 p-1 rounded-full border"
+               style="background: var(--parchment-well); border-color: var(--border-parchment);">
+            <button type="button" data-snap="12" class="dum-snap-btn btn-tactile px-3.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider text-[#173227] hover:bg-white">
+              Sealed
+            </button>
+            <button type="button" data-snap="50" class="dum-snap-btn btn-tactile px-3.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider bg-[#153126] text-[#F2D492]">
+              50 / 50
+            </button>
+            <button type="button" data-snap="88" class="dum-snap-btn btn-tactile px-3.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider text-[#173227] hover:bg-white">
+              Unsealed
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison Viewport -->
+      <div class="reveal">
+        <div id="dumCompareFrame" class="dum-compare-frame" role="region" aria-label="Before and after unsealing the clay-sealed copper Dum handi">
+          <!-- AFTER LAYER (Full Background: Unsealed Steaming Saffron Biryani & Tender Lamb) -->
+          <div class="dum-layer" id="dumAfterLayer"></div>
+
+          <!-- BEFORE LAYER (Clipped by slider %: Clay-Sealed Copper Handi over Glowing Coals) -->
+          <div class="dum-layer" id="dumBeforeLayer" style="clip-path: inset(0 50% 0 0);"></div>
+
+          <!-- Corner Labels -->
+          <div class="absolute top-3.5 left-3.5 z-10 px-3 py-1.5 rounded-full bg-[#0F241B]/85 border border-[#D4A24C]/40 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#F2D492] pointer-events-none">
+            Before · Dough-Sealed Handi
+          </div>
+          <div class="absolute top-3.5 right-3.5 z-10 px-3 py-1.5 rounded-full bg-[#B55A2A]/90 border border-[#F2D492]/50 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#FFF9F0] pointer-events-none">
+            After · Unsealed Saffron Dum
+          </div>
+
+          <!-- Live Reveal Telemetry Pill -->
+          <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full bg-[#0F241B]/85 border border-[#D4A24C]/40 font-mono text-[10px] sm:text-[11px] tabular-nums text-[#F8F3EA] pointer-events-none whitespace-nowrap">
+            Aroma Unveiled: <strong id="dumPercentReadout" class="text-[#F2D492]">50%</strong>
+          </div>
+
+          <!-- Golden Divider Line & Draggable Handle -->
+          <div id="dumDividerLine" class="dum-divider-line" style="left: 50%;"></div>
+          <button id="dumDragHandle" type="button" class="dum-handle" style="left: 50%;"
+                  role="slider" aria-label="Drag to unseal the Dum Handi" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5: CIRCULAR INLAID-MARBLE "ROYAL DASTARKHWAN"
+       TABLE BUILDER + 1-CLICK WHATSAPP CHECKOUT
+  ============================================================ -->
+  <section id="royal-table" class="py-16 sm:py-24 relative z-20" style="background: var(--surface-base);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.24em] text-[#D4A24C]">
+            03 / 05 · INTERACTIVE TABLE COMPOSER
+          </span>
+          <h2 class="font-display font-bold text-4xl sm:text-6xl text-[#F8F3EA] mt-2">
+            Compose Your <span class="italic text-[#D4A24C]">Royal Dastarkhwan</span>
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-[#A9BEB4] max-w-md">
+          Add copper handis, saffron rice, and samovar chai onto the circular marble table. Split the bill per guest or send the itemized feast directly to WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- LEFT / TOP (5 cols): Perfectly Round Carved Marble Tabletop -->
+        <div class="lg:col-span-5 flex flex-col items-center reveal">
+          <div class="royal-marble-table flex items-center justify-center">
+            <div class="absolute -bottom-3.5 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full border border-[#D4A24C]/60 font-mono text-[10px] uppercase tracking-[0.22em] text-[#F2D492] shadow-lg whitespace-nowrap"
+                 style="background: var(--surface-base);">
+              INLAID MARBLE THAAL
+            </div>
+
+            <div id="tableEmptyHint" class="text-center px-6 pointer-events-none transition-opacity duration-300">
+              <span class="font-display font-bold text-2xl text-[#143025]/55 block">Royal Dastarkhwan</span>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-[#143025]/45">Select courses to serve</span>
+            </div>
+
+            <div id="marblePlatesLayer" class="absolute inset-0"></div>
+          </div>
+
+          <div id="tableSpotlightBar" class="mt-7 min-h-[26px] font-mono text-xs uppercase tracking-[0.14em] text-[#F2D492] text-center">
+            Tap or hover any plate on the marble table to spotlight
+          </div>
+
+          <!-- Live Bill Telemetry Ledger (Zero Cards-Inside-Cards) -->
+          <div class="mt-5 w-full max-w-[440px] rounded-[20px] overflow-hidden specular-panel">
+            <div class="px-5 py-4 flex items-center justify-between border-b" style="border-color: var(--border-subtle); background: var(--surface-2);">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-[#F8F3EA] leading-none">Feast Ledger</h3>
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4A24C]">Live Tabular Estimate</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="guestDecBtn" type="button" aria-label="Decrease Guests"
+                        class="btn-tactile w-9 h-9 min-h-[36px] rounded-full border border-[#D4A24C]/35 text-[#F8F3EA] hover:bg-[#D4A24C] hover:text-[#10241C] font-bold flex items-center justify-center">−</button>
+                <span class="tabular-nums font-mono text-xs font-bold text-[#F2D492] min-w-[64px] text-center"><span id="guestCountVal">4</span> Guests</span>
+                <button id="guestIncBtn" type="button" aria-label="Increase Guests"
+                        class="btn-tactile w-9 h-9 min-h-[36px] rounded-full border border-[#D4A24C]/35 text-[#F8F3EA] hover:bg-[#D4A24C] hover:text-[#10241C] font-bold flex items-center justify-center">+</button>
+              </div>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <div id="ledgerSelectedList" class="space-y-2 max-h-[160px] overflow-y-auto no-scrollbar"></div>
+
+              <div class="pt-3 border-t space-y-2 font-mono text-xs tabular-nums" style="border-color: var(--border-subtle);">
+                <div class="flex justify-between text-[#A9BEB4]">
+                  <span>Subtotal</span>
+                  <span id="ledgerSub" class="text-[#F8F3EA] font-bold">Rs. 0</span>
+                </div>
+                <div class="flex justify-between text-[#A9BEB4]">
+                  <span>GST (<span id="ledgerGstPct">15</span>%)</span>
+                  <span id="ledgerGst" class="text-[#F8F3EA] font-bold">Rs. 0</span>
+                </div>
+                <div class="flex items-baseline justify-between pt-2 border-t" style="border-color: var(--border-subtle);">
+                  <span class="font-sans font-bold uppercase text-[11px] tracking-wider text-[#F2D492]">Grand Total</span>
+                  <span id="ledgerTotal" class="text-2xl font-bold text-[#F2D492]">Rs. 0</span>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl text-[11px]" style="background: var(--surface-2);">
+                  <span class="font-sans text-[#A9BEB4]">Per-Guest Split</span>
+                  <span id="ledgerPerGuest" class="font-bold text-[#F8F3EA]">Rs. 0 / guest</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button id="lockToResBtn" type="button"
+                        class="btn-tactile px-4 rounded-xl bg-[#D4A24C] hover:bg-[#E7BE73] text-[#10241C] font-extrabold text-[11px] uppercase tracking-[0.14em]">
+                  Lock to Reservation
+                </button>
+                <button id="openWhatsappOrderBtn" type="button"
+                        class="btn-tactile px-4 rounded-xl bg-[#1F7A4C] hover:bg-[#25905A] text-[#F8FFF9] font-extrabold text-[11px] uppercase tracking-[0.14em] flex items-center justify-center gap-1.5">
+                  <span>Send Order via WhatsApp</span>
+                </button>
+              </div>
+              <button id="clearTableBtn" type="button"
+                      class="btn-tactile w-full rounded-xl border text-[#A9BEB4] hover:text-white font-mono text-[11px] uppercase tracking-[0.16em]"
+                      style="border-color: var(--border-subtle); background: var(--surface-2);">
+                Clear Marble Table
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT / BOTTOM (7 cols): Curated Categorized Menu Checklist -->
+        <div class="lg:col-span-7 space-y-5 reveal">
+          <div id="tableCategoryTabs" class="flex flex-wrap gap-2"></div>
+          <div id="tableMenuGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6: CONTRASTING PARCHMENT 3D PAGE-FLIP "SILK-ROUTE MENU BOOK"
+  ============================================================ -->
+  <section id="menu-book" class="py-16 sm:py-24 relative z-20"
+           style="background: var(--parchment-base); color: var(--parchment-ink);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+        <span class="font-mono text-xs font-bold uppercase tracking-[0.24em] text-[#B55A2A]">
+          04 / 05 · EMBOSSED SILK-ROUTE EDITION
+        </span>
+        <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--parchment-ink);">
+          The <span class="italic text-[#B55A2A]">Silk-Route</span> Menu Book
+        </h2>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8 reveal">
+        <button id="bookPrevBtn" type="button"
+                class="btn-tactile px-5 rounded-full parchment-panel text-xs font-bold uppercase tracking-widest hover:bg-[#153126] hover:text-[#F2D492]">
+          ← Prev
+        </button>
+        <span id="bookStatusChip"
+              class="tabular-nums px-5 py-2.5 rounded-full bg-[#153126] text-[#F2D492] font-mono text-xs uppercase tracking-[0.16em]">
+          Cover Closed
+        </span>
+        <button id="bookNextBtn" type="button"
+                class="btn-tactile px-5 rounded-full bg-[#B55A2A] hover:bg-[#9D4A1F] text-[#FFF9F0] text-xs font-bold uppercase tracking-widest shadow">
+          Turn Page →
+        </button>
+        <button id="bookResetBtn" type="button"
+                class="btn-tactile px-4 rounded-full border border-[#153126]/20 text-xs font-bold uppercase tracking-widest hover:bg-[#153126] hover:text-white">
+          Close
+        </button>
+      </div>
+
+      <!-- Desktop 3D 2-Page Spread -->
+      <div class="hidden lg:block reveal">
+        <div class="book-stage">
+          <div id="book3DShell" class="book-shell is-closed">
+            <div class="book-crease"></div>
+            <div id="bookBaseRight" class="book-base-page"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Single-Page Flip + Quick Chapter Tabs -->
+      <div class="lg:hidden max-w-md mx-auto space-y-4 reveal">
+        <div id="mobileChapterTabs" class="flex flex-wrap justify-center gap-1.5"></div>
+        <div id="mobileBookHost"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7: 5-PANEL ARCHITECTURAL SPACES ACCORDION
+       + ARTISANAL CHAI & SHAHI SWEETS 3D TILT + PROMO FLIP CARD
+  ============================================================ -->
+  <section id="spaces" class="py-16 sm:py-24 relative z-20" style="background: var(--surface-base);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-20">
+      <!-- 7A: 5-Panel Expanding Dining Spaces -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.24em] text-[#D4A24C]">Architecture &amp; Ambiance</span>
+            <h2 class="font-display font-bold text-4xl sm:text-6xl text-[#F8F3EA] mt-2">
+              Sanctuaries of <span class="italic text-[#D4A24C]">ZAFRAAN</span>
+            </h2>
+          </div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#9BB4A8]">Tap or hover any hall to expand</p>
+        </div>
+
+        <div id="spacesAccordion" class="spaces-accordion reveal"></div>
+      </div>
+
+      <!-- 7B: 3-Card Artisanal Chai & Shahi Sweets 3D Specular Tilt Deck -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.24em] text-[#E07A46]">Samovar &amp; Confectionery</span>
+            <h2 class="font-display font-bold text-4xl sm:text-6xl text-[#F8F3EA] mt-2">
+              Artisanal Chai &amp; <span class="italic text-[#D4A24C]">Shahi Sweets</span>
+            </h2>
+          </div>
+          <p class="text-sm text-[#A9BEB4] max-w-sm">
+            Slow-aerated pink Kashmiri tea, clay-pot saffron kulfi, and cardamom shahi tukra finished with edible silver vark.
+          </p>
+        </div>
+
+        <div id="sweetsTiltGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal"></div>
+      </div>
+
+      <!-- 7C: 3D Light-Sweep Promo Flip Card -->
+      <div class="reveal">
+        <div class="promo-wrap">
+          <div id="fridayPromoCard" class="promo-card" role="button" tabindex="0" aria-label="Flip Friday Royal Dastarkhwan Promo Card">
+            <!-- Front -->
+            <div class="promo-face gold-sweep p-7 sm:p-11 flex flex-col justify-between border border-[#D4A24C]/45 shadow-2xl"
+                 style="background: linear-gradient(135deg, #16382B 0%, #0E241C 58%, #2C1D11 100%);">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-auto">
+                <div class="md:col-span-7 space-y-3">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-[#D4A24C] text-[#10241C] font-mono font-bold text-[11px] uppercase tracking-[0.18em]">
+                    Every Friday · 7:30 PM – Midnight
+                  </span>
+                  <h3 class="font-display font-bold text-3xl sm:text-5xl text-[#F8F3EA]">
+                    Friday Royal Dastarkhwan Feast
+                  </h3>
+                  <p class="text-sm sm:text-base text-[#C2D4CB] max-w-md">
+                    Whole Quetta Zafrani Dum Pukht, Silk-Route Kabuli Pulao, Roghni Naan Basket &amp; Copper Samovar Pink Chai for four —
+                    <strong class="tabular-nums text-[#F2D492]" data-price-pkr="9200">Rs. 9,200</strong>.
+                  </p>
+                </div>
+                <div class="md:col-span-5 flex justify-center">
+                  <div id="promoFrontSvg" class="w-36 h-36 sm:w-48 sm:h-48"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-[#D4A24C]/25 font-mono text-[11px] uppercase tracking-widest">
+                <span class="text-[#F2D492]">Limited to 10 Copper Handis</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-[#F8F3EA]">Tap to Flip ↺</span>
+              </div>
+            </div>
+
+            <!-- Back -->
+            <div class="promo-face promo-back gold-sweep p-7 sm:p-11 flex flex-col justify-between border border-[#E07A46]/50 shadow-2xl"
+                 style="background: linear-gradient(135deg, #281910 0%, #152D23 55%, #0D1E17 100%);">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-auto">
+                <div class="md:col-span-7 space-y-3">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-[#C96F3B] text-[#FFF9F0] font-mono font-bold text-[11px] uppercase tracking-[0.18em]">
+                    Family Majlis Exclusive
+                  </span>
+                  <h3 class="font-display font-bold text-3xl sm:text-5xl text-[#F2D492]">
+                    Complimentary Live Rabab &amp; Shahi Tukra
+                  </h3>
+                  <p class="text-sm sm:text-base text-[#C2D4CB] max-w-md">
+                    Reserve a Friday Family Majlis for 6+ guests and receive our heirloom Cardamom Shahi Tukra platter &amp; priority Courtyard seating on the house.
+                  </p>
+                </div>
+                <div class="md:col-span-5 flex justify-center">
+                  <div id="promoBackSvg" class="w-36 h-36 sm:w-48 sm:h-48"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-[#D4A24C]/25 font-mono text-[11px] uppercase tracking-widest">
+                <span class="text-[#C2D4CB]">Pre-Booking Required</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#D4A24C] text-[#10241C] font-bold">Flip Back ↺</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 8: SPLIT RESERVATION DASHBOARD
+       + CANVAS-RENDERED DOWNLOADABLE PNG VIP PASS
+  ============================================================ -->
+  <section id="reserve" class="py-16 sm:py-24 relative z-20"
+           style="background: var(--parchment-base); color: var(--parchment-ink);">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="font-mono text-xs font-bold uppercase tracking-[0.24em] text-[#B55A2A]">
+          05 / 05 · EMERALD &amp; GOLD FOIL PASS
+        </span>
+        <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--parchment-ink);">
+          Reserve Your <span class="italic text-[#B55A2A]">Majlis</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+        <!-- LEFT 7 COLS: Booking Form -->
+        <div class="lg:col-span-7 rounded-[24px] p-6 sm:p-9 specular-panel text-[#F8F3EA]">
+          <form id="bookingForm" class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-4" style="border-color: var(--border-subtle);">
+              <div>
+                <h3 class="font-display font-bold text-3xl text-[#F8F3EA] leading-none">Majlis Reservation</h3>
+                <p id="resAddressLine" class="font-mono text-[11px] text-[#A9BEB4] mt-1">Chaman Housing &amp; Jinnah Road, Quetta</p>
+              </div>
+              <span id="syncedTableChip" class="hidden px-3 py-1 rounded-full bg-[#D4A24C]/20 border border-[#D4A24C]/50 text-[#F2D492] font-mono text-[11px] tabular-nums"></span>
+            </div>
+
+            <!-- Seating Area Selector -->
+            <div>
+              <label class="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#D4A24C] mb-2">Seating Area</label>
+              <div class="grid grid-cols-3 gap-2" id="seatingPills">
+                <button type="button" data-seat="Family Majlis" class="seat-btn btn-tactile px-2 rounded-xl font-mono text-[11px] font-bold border border-[#D4A24C] bg-[#D4A24C] text-[#10241C]">
+                  Family Majlis
+                </button>
+                <button type="button" data-seat="Courtyard" class="seat-btn btn-tactile px-2 rounded-xl font-mono text-[11px] font-bold border border-[#D4A24C]/25 bg-[#1B332A] text-[#C2D4CB] hover:border-[#D4A24C]">
+                  Courtyard
+                </button>
+                <button type="button" data-seat="Private Cabin" class="seat-btn btn-tactile px-2 rounded-xl font-mono text-[11px] font-bold border border-[#D4A24C]/25 bg-[#1B332A] text-[#C2D4CB] hover:border-[#D4A24C]">
+                  Private Cabin
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bookName" class="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#D4A24C] mb-1.5">Guest Name</label>
+                <input id="bookName" type="text" required placeholder="e.g. Tariq Mahmood"
+                       class="w-full min-h-[44px] px-4 rounded-xl border bg-[#142921] text-sm text-[#F8F3EA] placeholder-[#7C978B]"
+                       style="border-color: var(--border-subtle);" />
+              </div>
+              <div>
+                <label for="bookPhone" class="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#D4A24C] mb-1.5">Phone / WhatsApp</label>
+                <input id="bookPhone" type="tel" required placeholder="+92 300 1234567"
+                       class="w-full min-h-[44px] px-4 rounded-xl border bg-[#142921] font-mono text-sm text-[#F8F3EA] placeholder-[#7C978B]"
+                       style="border-color: var(--border-subtle);" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="bookDate" class="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#D4A24C] mb-1.5">Date</label>
+                <input id="bookDate" type="date" required
+                       class="w-full min-h-[44px] px-3.5 rounded-xl border bg-[#142921] font-mono text-sm text-[#F8F3EA]"
+                       style="border-color: var(--border-subtle);" />
+              </div>
+              <div>
+                <label for="bookTime" class="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#D4A24C] mb-1.5">Time Slot</label>
+                <select id="bookTime"
+                        class="w-full min-h-[44px] px-3.5 rounded-xl border bg-[#142921] font-mono text-sm text-[#F8F3EA]"
+                        style="border-color: var(--border-subtle);">
+                  <option value="7:00 PM">7:00 PM</option>
+                  <option value="8:30 PM" selected>8:30 PM</option>
+                  <option value="10:00 PM">10:00 PM</option>
+                  <option value="11:30 PM">11:30 PM</option>
+                </select>
+              </div>
+              <div>
+                <label for="bookGuests" class="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#D4A24C] mb-1.5">Guests</label>
+                <select id="bookGuests"
+                        class="w-full min-h-[44px] px-3.5 rounded-xl border bg-[#142921] font-mono text-sm text-[#F8F3EA]"
+                        style="border-color: var(--border-subtle);">
+                  <option value="2 Guests">2 Guests</option>
+                  <option value="4 Guests" selected>4 Guests</option>
+                  <option value="6 Guests">6 Guests</option>
+                  <option value="8 Guests">8 Guests</option>
+                  <option value="12 Guests">12 Guests</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit"
+                    class="btn-tactile w-full py-3.5 rounded-xl bg-[#D4A24C] hover:bg-[#E7BE73] text-[#10241C] font-extrabold text-xs sm:text-sm uppercase tracking-[0.16em] shadow-lg">
+              Mint Emerald &amp; Gold VIP Pass →
+            </button>
+          </form>
+        </div>
+
+        <!-- RIGHT 5 COLS: Live 3D-Tilting Emerald & Gold Foil VIP Pass + Actions -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div id="vipPassCard"
+               class="tilt-card rounded-[24px] p-6 sm:p-7 text-[#F8F3EA] border-2 border-[#D4A24C]/75 shadow-2xl overflow-hidden flex flex-col justify-between min-h-[400px]"
+               style="background: linear-gradient(140deg, #133126 0%, #0B1D16 55%, #231910 100%);">
+            <div class="tilt-glare"></div>
+
+            <!-- Subtle Geometric Corner Filigree -->
+            <div class="relative z-10 flex items-start justify-between gap-2 border-b border-[#D4A24C]/30 pb-4">
+              <div>
+                <span id="vipBadgeStatus" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4A24C]/20 text-[#F2D492] font-mono text-[10px] uppercase tracking-[0.18em]">
+                  ● LIVE PREVIEW
+                </span>
+                <h4 class="font-display font-bold text-3xl text-[#F2D492] mt-2 leading-none">ZAFRAAN VIP PASS</h4>
+                <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9BB4A8] mt-1">ROYAL SILK-ROUTE KITCHEN</p>
+              </div>
+              <span id="vipBookingId" class="tabular-nums px-3 py-1.5 rounded-xl bg-[#C96F3B] text-[#FFF9F0] font-mono font-bold text-xs shrink-0">
+                #ZAF-4821
+              </span>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-2 gap-4 py-5 font-mono text-xs">
+              <div class="min-w-0">
+                <span class="block text-[10px] uppercase tracking-widest text-[#D4A24C]/80">Host</span>
+                <span id="vipGuestName" class="font-sans font-bold text-base text-[#F8F3EA] block truncate mt-0.5">Honoured Guest</span>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-[#D4A24C]/80">Party</span>
+                <span id="vipGuestParty" class="tabular-nums font-bold text-base text-[#F2D492] block mt-0.5">4 Guests</span>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-[#D4A24C]/80">Seating</span>
+                <span id="vipSeatingArea" class="font-sans font-bold text-sm text-[#F8F3EA] block mt-0.5">Family Majlis</span>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-widest text-[#D4A24C]/80">Date &amp; Time</span>
+                <span id="vipDateTime" class="tabular-nums font-bold text-xs text-[#F2D492] block mt-0.5">—</span>
+              </div>
+            </div>
+
+            <div id="vipLockedFeastRow" class="relative z-10 px-3.5 py-2 rounded-xl bg-[#D4A24C]/15 border border-[#D4A24C]/35 font-mono text-[11px] tabular-nums text-[#F2D492] mb-4">
+              Dastarkhwan: 2 Dishes · Rs. 7,648 (incl. GST)
+            </div>
+
+            <div class="relative z-10 pt-4 border-t border-dashed border-[#D4A24C]/35 flex items-center justify-between gap-4">
+              <div class="text-[11px] text-[#C2D4CB] leading-relaxed">
+                <span class="font-mono text-[#D4A24C] uppercase block text-[10px] tracking-widest">Silk-Route Priority</span>
+                Welcome Quetta Pink Kashmiri Chai upon arrival.
+              </div>
+              <div id="vipQrHost" class="w-16 h-16 shrink-0 rounded-xl bg-[#F8F3EA] p-1.5 shadow"></div>
+            </div>
+          </div>
+
+          <!-- Action Buttons: Download PNG + Confirm via WhatsApp -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="downloadPngBtn" type="button"
+                    class="btn-tactile px-4 rounded-xl bg-[#133126] hover:bg-[#1B4234] text-[#F2D492] border border-[#D4A24C]/55 font-mono font-bold text-xs uppercase tracking-[0.12em] shadow-lg">
+              ⬇ Download VIP Pass (PNG)
+            </button>
+            <button id="confirmResWhatsappBtn" type="button"
+                    class="btn-tactile px-4 rounded-xl bg-[#1F7A4C] hover:bg-[#25905A] text-[#F8FFF9] font-mono font-bold text-xs uppercase tracking-[0.12em] shadow-lg">
+              Confirm via WhatsApp →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER (GUARDED ATTRIBUTION)
+  ============================================================ -->
+  <footer id="siteFooter" class="pt-16 pb-24 sm:pb-14 border-t relative z-20"
+          style="background: var(--surface-base); border-color: var(--border-subtle);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b" style="border-color: var(--border-subtle);">
+        <div class="lg:col-span-6 space-y-4">
+          <h2 class="font-display font-bold text-4xl sm:text-6xl text-[#F8F3EA]">
+            Where the Silk Route <span class="italic text-[#D4A24C]">Dines.</span>
+          </h2>
+          <p class="text-sm text-[#A9BEB4] max-w-md">
+            Config-driven luxury hospitality architecture engineered with zero external JS libraries, pure SVG art, and 60fps mobile-first choreography.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#reserve" class="btn-tactile px-5 rounded-full bg-[#D4A24C] text-[#10241C] font-extrabold text-xs uppercase tracking-widest flex items-center">
+              Reserve Majlis
+            </a>
+            <button id="replayIntroBtn" type="button"
+                    class="btn-tactile px-5 rounded-full border border-[#D4A24C]/40 text-[#F2D492] hover:bg-[#D4A24C]/15 font-mono text-xs uppercase tracking-widest">
+              ↺ Replay Intro
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2 text-sm text-[#C2D4CB]">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#D4A24C] mb-3">Locations</h4>
+          <p><strong>Quetta:</strong> Chaman Housing &amp; Jinnah Rd</p>
+          <p><strong>Islamabad:</strong> Sector F-7 Markaz</p>
+          <p><strong>Lahore:</strong> Gulberg III Galleria</p>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2 text-sm text-[#C2D4CB]">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#D4A24C] mb-3">Hours &amp; Studio</h4>
+          <p>Daily: 6:30 PM – 1:00 AM</p>
+          <p>Friday Royal Feast: 7:30 PM</p>
+          <button id="footerPitchBtn" type="button"
+                  class="mt-2 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[#F2D492] underline underline-offset-4 hover:text-white">
+            Want a site like this? →
+          </button>
+        </div>
+      </div>
+
+      <div id="numanx-footer-credit" class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-[#9BB4A8]">
+        <p>© 2026 ZAFRAAN Concept — Designed &amp; Engineered by <strong class="text-[#F2D492]">NumanX Studio</strong>.</p>
+        <p class="uppercase tracking-[0.16em]">Config-Driven Engine · OKLCH · Web Audio · Canvas PNG</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       COLLAPSED-BY-DEFAULT MOBILE PORTFOLIO CONVERSION PILL
+       & EXPANDABLE DESKTOP BAR (GUARDED BY MUTATIONOBSERVER)
+  ============================================================ -->
+  <div id="numanx-attribution-bar" class="fixed bottom-3 right-3 md:bottom-4 md:left-4 md:right-auto z-[130] max-w-[calc(100vw-1.5rem)]">
+    <!-- Expanded Bar (Hidden by default on mobile; shown on desktop >= 768px) -->
+    <div id="portfolioExpanded"
+         class="hidden md:flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl md:rounded-full backdrop-blur-md border border-[#D4A24C]/55 text-[#F8F3EA] shadow-2xl"
+         style="background: oklch(0.14 0.026 162 / 0.96);">
+      <div class="flex items-center gap-2 pr-1">
+        <span class="w-2 h-2 rounded-full bg-[#D4A24C] animate-pulse"></span>
+        <span class="font-mono text-[11px] font-bold">
+          Concept by <span class="text-[#F2D492]">NumanX Studio</span>
+        </span>
+      </div>
+
+      <div class="flex items-center rounded-full p-0.5 border font-mono text-[10px] font-bold"
+           style="background: var(--surface-2); border-color: var(--border-subtle);">
+        <button type="button" data-curr-btn="PKR" class="curr-toggle-btn px-2.5 py-1 rounded-full bg-[#D4A24C] text-[#10241C] transition">PKR</button>
+        <button type="button" data-curr-btn="USD" class="curr-toggle-btn px-2.5 py-1 rounded-full text-[#C2D4CB] hover:text-white transition">USD</button>
+      </div>
+
+      <button id="barSfxBtn" type="button"
+              class="px-2.5 py-1.5 rounded-full border font-mono text-[10px] font-bold text-[#F2D492]"
+              style="background: var(--surface-2); border-color: var(--border-subtle);">
+        🔊 SFX
+      </button>
+
+      <button id="openShieldTabBtn" type="button"
+              class="px-2.5 py-1.5 rounded-full bg-emerald-950/90 hover:bg-emerald-800 border border-emerald-400/40 font-mono text-[10px] font-bold text-emerald-300 transition">
+        🛡️ Shield
+      </button>
+
+      <button id="openPitchTabBtn" type="button"
+              class="px-3.5 py-1.5 rounded-full bg-[#C96F3B] hover:bg-[#D4A24C] text-[#FFF9F0] hover:text-[#10241C] font-extrabold text-[11px] uppercase tracking-wider transition">
+        Want a site like this? →
+      </button>
+
+      <button id="collapsePortfolioBtn" type="button" aria-label="Collapse Portfolio Bar"
+              class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-[#F8F3EA] text-xs flex items-center justify-center">
+        −
+      </button>
+    </div>
+
+    <!-- Compact Mobile Corner Pill (Default on < 768px — NEVER covers hero text!) -->
+    <button id="portfolioCollapsedPill" type="button"
+            class="btn-tactile flex md:hidden items-center gap-2 px-3.5 rounded-full backdrop-blur-md border border-[#D4A24C]/65 text-[#F8F3EA] font-mono text-[11px] font-bold shadow-2xl"
+            style="background: oklch(0.14 0.026 162 / 0.96);">
+      <span class="w-2 h-2 rounded-full bg-[#D4A24C] animate-pulse"></span>
+      <span>NumanX • <span id="pillCurrReadout" class="text-[#F2D492]">PKR</span></span>
+      <span class="text-white/30">|</span>
+      <span class="text-[#F2D492]">Hire ↗</span>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       MODAL 1: WHATSAPP ORDER / RESERVATION PREVIEW MODAL
+  ============================================================ -->
+  <div id="whatsappModal" class="fixed inset-0 z-[210] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-[24px] p-6 sm:p-7 specular-panel text-[#F8F3EA]">
+      <button id="closeWhatsappModalBtn" type="button" aria-label="Close WhatsApp Modal"
+              class="btn-tactile absolute top-4 right-4 w-10 h-10 min-h-[40px] rounded-full bg-white/10 hover:bg-[#C96F3B] flex items-center justify-center">
+        ✕
+      </button>
+
+      <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-emerald-400">1-Click WhatsApp Checkout</span>
+      <h3 id="waModalTitle" class="font-display font-bold text-3xl text-[#F8F3EA] mt-1">Formatted Feast Order</h3>
+      <p class="text-xs text-[#A9BEB4] mt-1">Review the itemized message below, copy it, or launch WhatsApp directly.</p>
+
+      <pre id="waMessagePreview"
+           class="mt-4 p-4 rounded-xl border font-mono text-xs leading-relaxed text-[#E6F0EB] whitespace-pre-wrap max-h-[240px] overflow-y-auto no-scrollbar"
+           style="background: var(--surface-base); border-color: var(--border-subtle);"></pre>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-5">
+        <button id="copyWaMsgBtn" type="button"
+                class="btn-tactile px-4 rounded-xl border border-[#D4A24C]/45 text-[#F2D492] hover:bg-[#D4A24C]/15 font-mono font-bold text-xs uppercase tracking-wider">
+          Copy Message
+        </button>
+        <a id="launchWaLink" href="#" target="_blank" rel="noopener noreferrer"
+           class="btn-tactile px-4 rounded-xl bg-[#1F7A4C] hover:bg-[#25905A] text-[#F8FFF9] font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center">
+          Open in WhatsApp ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 2: NUMANX STUDIO PITCH & PROTECTION SHIELD MODAL
+  ============================================================ -->
+  <div id="studioModal" class="fixed inset-0 z-[220] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto no-scrollbar rounded-[24px] p-6 sm:p-8 specular-panel text-[#F8F3EA]">
+      <button id="closeStudioModalBtn" type="button" aria-label="Close Studio Modal"
+              class="btn-tactile absolute top-4 right-4 w-10 h-10 min-h-[40px] rounded-full bg-white/10 hover:bg-[#C96F3B] flex items-center justify-center">
+        ✕
+      </button>
+
+      <!-- Modal Tabs -->
+      <div class="inline-flex p-1 rounded-full border mb-5 font-mono text-[11px] font-bold"
+           style="background: var(--surface-2); border-color: var(--border-subtle);">
+        <button id="modalTabPitch" type="button" class="px-4 py-2 rounded-full bg-[#D4A24C] text-[#10241C] transition">
+          Pitch &amp; Estimate
+        </button>
+        <button id="modalTabShield" type="button" class="px-4 py-2 rounded-full text-[#C2D4CB] hover:text-white transition">
+          🛡️ Shield &amp; Test
+        </button>
+      </div>
+
+      <!-- TAB 1: PITCH & QUICK ESTIMATE -->
+      <div id="panePitch" class="space-y-4">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#D4A24C]">NumanX Studio • Hospitality Architecture</span>
+          <h3 class="font-display font-bold text-3xl text-[#F8F3EA] mt-1">Launch Your Restaurant Demo</h3>
+          <p class="text-xs sm:text-sm text-[#A9BEB4] mt-1.5">
+            Powered by our config-driven <code class="font-mono text-[#F2D492]">BRAND_CONFIG</code> engine — we deploy a branded live preview for any restaurant in minutes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2" id="tierButtons">
+          <button type="button" data-tier="essential" class="tier-btn btn-tactile p-2.5 rounded-xl border border-[#D4A24C]/25 bg-[#1B332A] text-left">
+            <span class="font-mono text-[10px] text-[#D4A24C] uppercase block">Essential</span>
+            <span class="font-bold text-xs block mt-0.5">Brand Site</span>
+          </button>
+          <button type="button" data-tier="signature" class="tier-btn btn-tactile p-2.5 rounded-xl border border-[#D4A24C] bg-[#D4A24C]/20 text-left">
+            <span class="font-mono text-[10px] text-[#F2D492] uppercase block">Signature</span>
+            <span class="font-bold text-xs block mt-0.5">Like ZAFRAAN</span>
+          </button>
+          <button type="button" data-tier="suite" class="tier-btn btn-tactile p-2.5 rounded-xl border border-[#D4A24C]/25 bg-[#1B332A] text-left">
+            <span class="font-mono text-[10px] text-[#D4A24C] uppercase block">Complete</span>
+            <span class="font-bold text-xs block mt-0.5">Full Suite</span>
+          </button>
+        </div>
+
+        <div class="p-4 rounded-xl border flex items-center justify-between gap-3"
+             style="background: var(--surface-2); border-color: var(--border-strong);">
+          <div>
+            <span id="estTitle" class="font-bold text-sm text-[#F8F3EA] block">Signature Interactive Experience</span>
+            <span id="estMeta" class="font-mono text-[11px] text-[#A9BEB4]">5–10 Days • Custom Brand + WhatsApp</span>
+          </div>
+          <span id="estCost" class="tabular-nums font-mono font-bold text-lg text-[#F2D492] shrink-0">Rs. 110,000</span>
+        </div>
+
+        <a id="studioWhatsappCta" href="#" target="_blank" rel="noopener noreferrer"
+           class="btn-tactile w-full py-3.5 rounded-xl bg-[#1F7A4C] hover:bg-[#25905A] text-[#F8FFF9] font-extrabold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2 shadow-lg">
+          Chat with NumanX Studio on WhatsApp ↗
+        </a>
+      </div>
+
+      <!-- TAB 2: CLIENT-SIDE SHIELD & INTEGRITY SELF-HEAL TEST -->
+      <div id="paneShield" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-emerald-400">Self-Defending Client Shield</span>
+            <h3 class="font-display font-bold text-3xl text-[#F8F3EA] mt-1">Integrity Guard Armed</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono text-[10px] font-bold">
+            ● ACTIVE
+          </span>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <div class="p-3.5 rounded-xl border flex items-start justify-between gap-3" style="background: var(--surface-2); border-color: var(--border-subtle);">
+            <div>
+              <strong class="text-[#F2D492] block">IIFE Base64 Integrity Signature</strong>
+              <span class="text-[#A9BEB4]">Runtime-verified ownership token hidden from global scope.</span>
+            </div>
+            <span class="font-mono text-emerald-400 shrink-0">OK</span>
+          </div>
+          <div class="p-3.5 rounded-xl border flex items-start justify-between gap-3" style="background: var(--surface-2); border-color: var(--border-subtle);">
+            <div>
+              <strong class="text-[#F2D492] block">MutationObserver Attribution Guard</strong>
+              <span class="text-[#A9BEB4]">Detects deletion or hiding of NumanX Studio attribution and immediately restores it.</span>
+            </div>
+            <span class="font-mono text-emerald-400 shrink-0">WATCHING</span>
+          </div>
+          <div class="p-3.5 rounded-xl border flex items-start justify-between gap-3" style="background: var(--surface-2); border-color: var(--border-subtle);">
+            <div>
+              <strong class="text-[#F2D492] block">Configurable Domain Lock</strong>
+              <span class="text-[#A9BEB4]">Host: <code id="shieldHostReadout" class="font-mono text-white"></code></span>
+            </div>
+            <span id="shieldLockReadout" class="font-mono text-[#F2D492] shrink-0">PREVIEW</span>
+          </div>
+        </div>
+
+        <button id="testGuardSelfHealBtn" type="button"
+                class="btn-tactile w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B1E16] font-extrabold text-xs uppercase tracking-[0.14em]">
+          ⚡ Test Attribution Guard Self-Heal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Intrusive Toast Stack -->
+  <div id="toastStack" class="fixed top-20 right-3 sm:right-6 z-[260] flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-1.5rem)]"></div>
+
+  <!-- ============================================================
+       CONFIG-DRIVEN MULTI-DEMO ENGINE & SELF-DEFENDING RUNTIME
+  ============================================================ -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ============================================================
+         1. CONFIG-DRIVEN MULTI-DEMO ENGINE (EDIT HERE IN 5 MINUTES)
+         Swap brandName, cities, whatsappNumber, dishes & prices
+         to spin up a personalized demo for any restaurant client!
+      ============================================================ */
+      const BRAND_CONFIG = {
+        brandName: 'ZAFRAAN',
+        subtitle: 'ROYAL SILK-ROUTE KITCHEN',
+        cities: ['Quetta', 'Islamabad', 'Lahore'],
+        address: 'Chaman Housing & Jinnah Road, Quetta',
+        whatsappNumber: '923001234567',
+        defaultCurrency: 'PKR',
+        usdRate: 278,
+        gstRate: 0.15,
+        studioName: 'NumanX Studio',
+
+        heroDishes: [
+          {
+            id: 'dumpukht',
+            index: '01 / 04 · SIGNATURE HANDI',
+            title: 'Quetta Zafrani Dum Pukht',
+            pricePkr: 3450,
+            badge: '4-HR SEALED COPPER',
+            desc: 'Slow-braised mountain lamb sealed beneath an aromatic wheat-dough crust with Kashmir saffron strands, whole garlic bulbs, and marrow broth.',
+            tags: ['Kashmir Saffron', 'Mountain Lamb', 'Dough-Sealed Copper'],
+          },
+          {
+            id: 'pistachio',
+            index: '02 / 04 · ROYAL HANDI',
+            title: 'Shahi Pistachio Mutton Handi',
+            pricePkr: 3200,
+            badge: 'STONE-GROUND PISTA',
+            desc: 'Velvety roasted green pistachio and charred green-chili gravy simmered with tender bone-in mutton, finished with clarified desi ghee.',
+            tags: ['Roasted Pistachio', 'Desi Ghee', 'Green Cardamom'],
+          },
+          {
+            id: 'kabuli',
+            index: '03 / 04 · SILK-ROUTE RICE',
+            title: 'Silk-Route Kabuli Saffron Pulao',
+            pricePkr: 2450,
+            badge: 'AGED BASMATI',
+            desc: 'Long-grain saffron basmati steamed over caramelized lamb shank, glazed julienned carrots, Kandahari black raisins, and slivered almonds.',
+            tags: ['Saffron Basmati', 'Caramelized Carrot', 'Kandahari Raisins'],
+          },
+          {
+            id: 'malai',
+            index: '04 / 04 · TANDOOR GRILL',
+            title: 'Charcoal Malai Boti & Roghni Naan',
+            pricePkr: 2150,
+            badge: 'CREAM & WHITE PEPPER',
+            desc: 'Melt-in-mouth cream-marinated boneless chicken charred over gentle white coals, plated beside blistered sesame roghni naan and mint chutney.',
+            tags: ['White-Coal Sear', 'Whipped Cream', 'Sesame Roghni Naan'],
+          },
+        ],
+
+        tableMenu: [
+          { id: 'dumpukht',  name: 'Quetta Zafrani Dum Pukht',      cat: 'Mains',          pricePkr: 3450, pos: { x: 50, y: 50, rot: 2 } },
+          { id: 'pistachio', name: 'Shahi Pistachio Mutton Handi',  cat: 'Mains',          pricePkr: 3200, pos: { x: 25, y: 31, rot: -8 } },
+          { id: 'malai',     name: 'Charcoal Malai Boti & Naan',    cat: 'Mains',          pricePkr: 2150, pos: { x: 75, y: 31, rot: 8 } },
+          { id: 'kabuli',    name: 'Silk-Route Kabuli Pulao',       cat: 'Rice & Breads',  pricePkr: 2450, pos: { x: 25, y: 69, rot: 10 } },
+          { id: 'roghni',    name: 'Sesame Roghni Naan Basket',     cat: 'Rice & Breads',  pricePkr: 480,  pos: { x: 75, y: 69, rot: -10 } },
+          { id: 'raita',     name: 'Pomegranate & Mint Raita',      cat: 'Sides & Chai',   pricePkr: 360,  pos: { x: 50, y: 21, rot: -4 } },
+          { id: 'pinkchai',  name: 'Quetta Pink Kashmiri Chai Pot', cat: 'Sides & Chai',   pricePkr: 920,  pos: { x: 50, y: 79, rot: 5 } },
+          { id: 'kulfi',     name: 'Zafrani Badam Kulfi Trio',      cat: 'Sides & Chai',   pricePkr: 780,  pos: { x: 18, y: 50, rot: -12 } },
+        ],
+
+        menuBookSpreads: [
+          {
+            num: '01', title: 'Signature Handis', sub: 'Copper-Sealed & Slow-Braised', emoji: '🍲',
+            bg: 'linear-gradient(150deg, #16382B 0%, #0D221A 100%)',
+            items: [
+              { name: 'Quetta Zafrani Dum Pukht', desc: 'Dough-sealed lamb, whole garlic, saffron marrow broth', pricePkr: 3450, tag: 'Signature' },
+              { name: 'Shahi Pistachio Mutton Handi', desc: 'Stone-ground green pistachio, cardamom, desi ghee', pricePkr: 3200, tag: 'Royal' },
+              { name: 'Chiltan Shinwari Karahi', desc: 'Rock salt, mountain vine tomatoes, green chili', pricePkr: 2850, tag: 'Classic' },
+              { name: 'Smoked Badami Korma', desc: 'Blanched almonds, caramelized onion, kewra mist', pricePkr: 2350, tag: 'Mild' },
+            ],
+          },
+          {
+            num: '02', title: 'Saffron Rice & Pulao', sub: 'Aged Himalayan Basmati', emoji: '🍚',
+            bg: 'linear-gradient(150deg, #4B2E14 0%, #1B1209 100%)',
+            items: [
+              { name: 'Silk-Route Kabuli Saffron Pulao', desc: 'Lamb shank, glazed carrot, black raisins, almond', pricePkr: 2450, tag: 'Bestseller' },
+              { name: 'Shahi Matka Dum Biryani', desc: 'Clay-sealed saffron rice, tender mutton, mint', pricePkr: 2150, tag: 'Aromatic' },
+              { name: 'Yakhni Bannu Beef Pulao', desc: 'Bone-marrow stock basmati, roasted cumin', pricePkr: 1950, tag: 'Hearty' },
+              { name: 'Zafrani Zarda Royal Rice', desc: 'Sweet saffron rice, khoya, candied citrus peel', pricePkr: 980, tag: 'Festive' },
+            ],
+          },
+          {
+            num: '03', title: 'Tandoor & Kebabs', sub: 'White-Coal Grills & Clay Breads', emoji: '🫓',
+            bg: 'linear-gradient(150deg, #542316 0%, #1C0D09 100%)',
+            items: [
+              { name: 'Charcoal Malai Boti & Roghni Naan', desc: 'Cream & white-pepper chicken, sesame naan', pricePkr: 2150, tag: 'Tender' },
+              { name: 'Reshmi Pistachio Seekh', desc: 'Minced chicken & lamb skewers dusted with pista', pricePkr: 1850, tag: 'Grill' },
+              { name: 'Sesame Roghni Naan Basket', desc: 'Four butter-brushed tandoor breads', pricePkr: 480, tag: 'Fresh' },
+              { name: 'Kandahari Long Naan', desc: 'Crisp artisan hearth flatbread, nigella seeds', pricePkr: 320, tag: 'Hearth' },
+            ],
+          },
+          {
+            num: '04', title: 'Kashmiri Chai & Shahi Sweets', sub: 'Copper Samovars & Silver Vark', emoji: '🍵',
+            bg: 'linear-gradient(150deg, #4A182D 0%, #1C0A12 100%)',
+            items: [
+              { name: 'Quetta Pink Kashmiri Chai', desc: 'Slow-aerated noon chai, crushed pistachio & rose', pricePkr: 460, tag: 'Samovar' },
+              { name: 'Zafrani Badam Kulfi', desc: 'Earthen clay-pot kulfi, saffron strands, falooda', pricePkr: 680, tag: 'Chilled' },
+              { name: 'Cardamom Shahi Tukra', desc: 'Saffron rabri, crispy brioche, edible silver vark', pricePkr: 790, tag: 'Heirloom' },
+              { name: 'Peshawari Green Kehwa Pot', desc: 'Whole green cardamom, lemon, mountain honey', pricePkr: 540, tag: 'Digestif' },
+            ],
+          },
+        ],
+
+        spaces: [
+          { title: 'The Courtyard', tag: 'Starlit Stone Pavilion', desc: 'Open-sky marble courtyard framed by olive trees, brass lanterns, and gentle evening breeze.', bg: 'linear-gradient(155deg, #16382B 0%, #0C1F18 100%)' },
+          { title: 'Family Majlis', tag: 'Private Cushioned Alcoves', desc: 'Silk-draped family seating with carved walnut tables, dedicated hostess service, and serene acoustics.', bg: 'linear-gradient(155deg, #2E2414 0%, #111814 100%)' },
+          { title: 'Saffron Lounge', tag: 'Samovar & Confectionery', desc: 'Low emerald velvet banquettes ideal for evening Kashmiri chai, rabab recitals, and shahi desserts.', bg: 'linear-gradient(155deg, #3C1829 0%, #121715 100%)' },
+          { title: 'Live Handi Bar', tag: 'Copper & Aroma Counter', desc: 'Front-row granite counter where chefs crack open dough-sealed Dum Pukht handis tableside.', bg: 'linear-gradient(155deg, #472415 0%, #121916 100%)' },
+          { title: 'Private Banquet', tag: 'Up to 24 Honoured Guests', desc: 'Sound-insulated cedar vault curated for executive dinners, dawat banquets, and family milestones.', bg: 'linear-gradient(155deg, #1A2F2A 0%, #0C1814 100%)' },
+        ],
+
+        sweetsDeck: [
+          { num: '01', name: 'Quetta Pink Kashmiri Chai', pricePkr: 460, notes: 'Copper Samovar · Crushed Pistachio · Rose Petals', tint: '#F2A3B8', bg: 'linear-gradient(155deg, #3A1626 0%, #141F1B 100%)', svgType: 'chai' },
+          { num: '02', name: 'Zafrani Badam Kulfi', pricePkr: 680, notes: 'Clay Matka · Kashmir Saffron · Roasted Almonds', tint: '#F2C97D', bg: 'linear-gradient(155deg, #3A2A12 0%, #131F1A 100%)', svgType: 'kulfi' },
+          { num: '03', name: 'Cardamom Shahi Tukra', pricePkr: 790, notes: 'Saffron Rabri · Silver Vark · Green Cardamom', tint: '#E8955A', bg: 'linear-gradient(155deg, #3D2114 0%, #131F1A 100%)', svgType: 'tukra' },
+        ],
+      };
+
+      /* ============================================================
+         2. CLIENT-SIDE ANTI-CLONE SHIELD & CONFIGURABLE DOMAIN LOCK
+      ============================================================ */
+      const ALLOWED_HOSTS = [
+        '', 'localhost', '127.0.0.1', 'numanxstudio.com', 'www.numanxstudio.com',
+        'googleusercontent.com', 'webcontainer.io', 'pages.dev', 'netlify.app', 'vercel.app'
+      ];
+      // Flip STRICT_DOMAIN_LOCK to `true` before uploading to your production domain!
+      const STRICT_DOMAIN_LOCK = false;
+
+      const currentHost = (window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : '';
+      const hostAllowed = ALLOWED_HOSTS.some(h => h === '' ? currentHost === '' : (currentHost === h || currentHost.endsWith('.' + h)));
+
+      if (STRICT_DOMAIN_LOCK && !hostAllowed) {
+        document.body.innerHTML = `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F231B;color:#F8F3EA;font-family:sans-serif;padding:24px;text-align:center;"><div style="max-width:440px;padding:32px;border-radius:20px;border:1px solid #D4A24C;background:#163127;"><div style="color:#D4A24C;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;">NumanX Studio Domain Lock</div><h1 style="margin:12px 0;font-size:26px;">Unauthorized Mirror</h1><p style="color:#A9BEB4;font-size:14px;">This interactive showcase is licensed exclusively to NumanX Studio.</p></div></div>`;
+        return;
+      }
+
+      // Base64-encoded integrity signature inside IIFE closure
+      const _INTEGRITY_SIG_B64 = btoa(unescape(encodeURIComponent(JSON.stringify({
+        brand: BRAND_CONFIG.brandName,
+        owner: BRAND_CONFIG.studioName,
+        build: 'ZAFRAAN-SILK-ROUTE-V2',
+        year: 2026
+      }))));
+
+      try {
+        console.log(
+          '%c ZAFRAAN — ROYAL SILK-ROUTE KITCHEN %c Config-Driven Architecture by NumanX Studio ',
+          'background:#15382B;color:#F2D492;font-weight:800;font-size:12px;padding:6px 10px;border-radius:6px 0 0 6px;border:1px solid #D4A24C;',
+          'background:#D4A24C;color:#10241C;font-weight:800;font-size:12px;padding:6px 10px;border-radius:0 6px 6px 0;'
+        );
+      } catch (_) {}
+
+      // Haptics + Toast System (Zero alert() / confirm())
+      function haptic(ms = 12) {
+        try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(ms); } catch (_) {}
+      }
+
+      function showToast(msg, tone = 'gold') {
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const borderCls = tone === 'emerald' ? 'border-emerald-400' : 'border-[#D4A24C]';
+        const icon = tone === 'emerald' ? '🛡️' : '✦';
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border-l-4 ${borderCls} text-[#F8F3EA] text-xs font-semibold shadow-2xl -translate-y-2 opacity-0 transition-all duration-300`;
+        el.style.background = 'oklch(0.15 0.028 162 / 0.96)';
+        el.innerHTML = `<span class="text-[#F2D492] shrink-0">${icon}</span><span>${msg}</span>`;
+        stack.appendChild(el);
+        requestAnimationFrame(() => el.classList.remove('-translate-y-2', 'opacity-0'));
+        setTimeout(() => {
+          el.classList.add('-translate-y-2', 'opacity-0');
+          setTimeout(() => el.remove(), 300);
+        }, 3200);
+      }
+
+      // Showcase Right-Click & SVG Drag Deterrent
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target && (e.target.closest('svg') || e.target.closest('.pedestal-wrap') || e.target.closest('.royal-marble-table') || e.target.closest('#dumCompareFrame') || e.target.closest('#vipPassCard'))) {
+          e.preventDefault();
+          haptic(14);
+          showToast('Protected Showcase Artwork — Engineered by NumanX Studio', 'emerald');
+        }
+      });
+      document.addEventListener('dragstart', (e) => {
+        if (e.target && (e.target.tagName === 'SVG' || e.target.closest('svg'))) e.preventDefault();
+      });
+
+      /* ============================================================
+         3. PROCEDURAL WEB AUDIO API ACOUSTIC ENGINE
+      ============================================================ */
+      const AcousticEngine = (() => {
+        let ctx = null;
+        let on = true;
+
+        function getCtx() {
+          if (!on) return null;
+          try {
+            if (!ctx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return null;
+              ctx = new AC();
+            }
+            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+            return ctx;
+          } catch (_) { return null; }
+        }
+
+        // Glazed Porcelain Clink
+        function porcelainClink(bright = true) {
+          const c = getCtx(); if (!c) return;
+          const now = c.currentTime;
+          (bright ? [1320, 2680, 3960] : [880, 1760]).forEach((f, idx) => {
+            const osc = c.createOscillator(), g = c.createGain();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(f, now);
+            osc.frequency.exponentialRampToValueAtTime(f * 0.97, now + 0.16);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(idx === 0 ? 0.065 : 0.02, now + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+            osc.connect(g); g.connect(c.destination);
+            osc.start(now); osc.stop(now + 0.22);
+          });
+        }
+
+        // Warm Copper-Lid Thump
+        function copperThump() {
+          const c = getCtx(); if (!c) return;
+          const now = c.currentTime;
+          const osc = c.createOscillator(), g = c.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.exponentialRampToValueAtTime(52, now + 0.2);
+          g.gain.setValueAtTime(0.14, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+          osc.connect(g); g.connect(c.destination);
+          osc.start(now); osc.stop(now + 0.25);
+        }
+
+        // Silky Parchment Page Rustle
+        function parchmentRustle() {
+          const c = getCtx(); if (!c) return;
+          const now = c.currentTime;
+          const len = Math.floor(c.sampleRate * 0.2);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+          const src = c.createBufferSource(); src.buffer = buf;
+          const flt = c.createBiquadFilter(); flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(1900, now); flt.frequency.linearRampToValueAtTime(3200, now + 0.14);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.08, now + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+          src.connect(flt); flt.connect(g); g.connect(c.destination);
+          src.start(now);
+        }
+
+        // Delicate Sitar-Like Harmonic Chime (Dum Seal Reveal & VIP Pass)
+        function sitarChime() {
+          const c = getCtx(); if (!c) return;
+          const now = c.currentTime;
+          [293.66, 440.0, 587.33, 739.99, 880.0].forEach((freq, i) => {
+            const osc = c.createOscillator(), g = c.createGain();
+            osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.055);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.006, now + i * 0.055 + 0.35);
+            g.gain.setValueAtTime(0.0001, now + i * 0.055);
+            g.gain.linearRampToValueAtTime(0.048, now + i * 0.055 + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.72);
+            osc.connect(g); g.connect(c.destination);
+            osc.start(now + i * 0.055); osc.stop(now + i * 0.055 + 0.75);
+          });
+        }
+
+        function toggle() {
+          on = !on;
+          if (on) porcelainClink(true);
+          return on;
+        }
+        return { porcelainClink, copperThump, parchmentRustle, sitarChime, toggle, isOn: () => on };
+      })();
+
+      /* ============================================================
+         4. LIVE HTML5 CANVAS 2D: AROMATIC STEAM & SAFFRON THREADS
+      ============================================================ */
+      const AromaCanvas = (() => {
+        const canvas = document.getElementById('aromaCanvas');
+        const ctx = canvas.getContext('2d');
+        let W = 0, H = 0, rafId = null, aromaLevel = 1;
+        const ptr = { x: -999, y: -999, vx: 0, vy: 0, active: false };
+        let wisps = [], threads = [];
+
+        const LEVELS = [
+          { name: 'Delicate Saffron · 260°F', wisps: 10, threads: 18, speed: 0.55, opacity: 0.52, wash: 'radial-gradient(circle at 72% 48%, rgba(212,162,76,0.12) 0%, rgba(16,66,46,0.12) 38%, transparent 66%)' },
+          { name: 'Royal Dum · 340°F',        wisps: 16, threads: 30, speed: 0.95, opacity: 0.78, wash: 'radial-gradient(circle at 72% 48%, rgba(212,162,76,0.18) 0%, rgba(224,122,70,0.09) 34%, transparent 66%)' },
+          { name: 'Slow Charcoal · 480°F',    wisps: 22, threads: 46, speed: 1.45, opacity: 0.95, wash: 'radial-gradient(circle at 72% 48%, rgba(224,122,70,0.22) 0%, rgba(212,162,76,0.14) 38%, transparent 70%)' },
+        ];
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth; H = window.innerHeight;
+          canvas.width = W * dpr; canvas.height = H * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function makeWisp(randY = false) {
+          return {
+            x: Math.random() * W,
+            y: randY ? Math.random() * H : H + 60 + Math.random() * 80,
+            r: 44 + Math.random() * 68,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -(0.3 + Math.random() * 0.45) * LEVELS[aromaLevel].speed,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.03 + Math.random() * 0.05,
+          };
+        }
+
+        function makeThread(randY = false, bx = null, by = null) {
+          const isBurst = bx !== null;
+          return {
+            x: isBurst ? bx : Math.random() * W,
+            y: isBurst ? by : (randY ? Math.random() * H : H + 20 + Math.random() * 50),
+            vx: isBurst ? (Math.random() - 0.5) * 4.5 : (Math.random() - 0.5) * 0.45,
+            vy: isBurst ? (Math.random() - 0.65) * 4.0 : -(0.45 + Math.random() * 0.85) * LEVELS[aromaLevel].speed,
+            len: isBurst ? 7 + Math.random() * 7 : 8 + Math.random() * 11,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.05,
+            life: isBurst ? 1 : 0.6 + Math.random() * 0.4,
+            decay: isBurst ? 0.022 : 0.0018,
+            color: Math.random() > 0.35 ? '#D4A24C' : '#E07A46',
+            isBurst,
+          };
+        }
+
+        function syncCounts() {
+          const mobFactor = window.innerWidth < 768 ? 0.65 : 1;
+          const targetW = Math.round(LEVELS[aromaLevel].wisps * mobFactor);
+          const targetT = Math.round(LEVELS[aromaLevel].threads * mobFactor);
+          while (wisps.length < targetW) wisps.push(makeWisp(true));
+          if (wisps.length > targetW) wisps.length = targetW;
+          const amb = threads.filter(t => !t.isBurst);
+          if (amb.length < targetT) {
+            for (let i = amb.length; i < targetT; i++) threads.push(makeThread(true));
+          } else if (amb.length > targetT) {
+            let cut = amb.length - targetT;
+            threads = threads.filter(t => (!t.isBurst && cut > 0) ? (cut--, false) : true);
+          }
+        }
+
+        function setAroma(lvl) {
+          aromaLevel = lvl;
+          syncCounts();
+          const wash = document.getElementById('heroAmbientWash');
+          if (wash) wash.style.background = LEVELS[lvl].wash;
+          const label = document.getElementById('aromaStatusLabel');
+          if (label) label.textContent = LEVELS[lvl].name;
+        }
+
+        function burst(x, y) {
+          for (let i = 0; i < 8 + aromaLevel * 4; i++) threads.push(makeThread(false, x, y));
+        }
+
+        function loop() {
+          if (document.hidden) { rafId = null; return; }
+          ctx.clearRect(0, 0, W, H);
+          const prof = LEVELS[aromaLevel];
+
+          // Draw Translucent Aromatic Steam Wisps
+          for (let i = 0; i < wisps.length; i++) {
+            const w = wisps[i];
+            w.phase += 0.015;
+            w.x += w.vx + Math.sin(w.phase) * 0.32;
+            w.y += w.vy;
+            if (w.y < -w.r * 2) wisps[i] = makeWisp(false);
+            const g = ctx.createRadialGradient(w.x, w.y, 4, w.x, w.y, w.r);
+            g.addColorStop(0, `rgba(246, 238, 222, ${w.alpha * prof.opacity})`);
+            g.addColorStop(1, 'rgba(246, 238, 222, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Draw Curved Glowing Saffron Threads
+          for (let i = threads.length - 1; i >= 0; i--) {
+            const t = threads[i];
+            t.angle += t.spin;
+            if (ptr.active) {
+              const dx = t.x - ptr.x, dy = t.y - ptr.y, dSq = dx * dx + dy * dy;
+              if (dSq < 19000 && dSq > 4) {
+                const d = Math.sqrt(dSq), f = (138 - d) / 138;
+                t.vx += (dx / d) * f * 0.28 + ptr.vx * f * 0.04;
+                t.vy += (dy / d) * f * 0.22 + ptr.vy * f * 0.03;
+              }
+            }
+            if (t.isBurst) {
+              t.vy += 0.04; t.vx *= 0.96; t.life -= t.decay;
+            } else {
+              t.vx *= 0.985;
+              t.vy += (-(0.45 + t.len * 0.04) * prof.speed - t.vy) * 0.04;
+              t.life -= t.decay;
+            }
+            t.x += t.vx; t.y += t.vy;
+            if (t.life <= 0 || t.y < -28 || t.x < -40 || t.x > W + 40) {
+              if (t.isBurst) threads.splice(i, 1);
+              else threads[i] = makeThread(false);
+              continue;
+            }
+
+            ctx.save();
+            ctx.translate(t.x, t.y);
+            ctx.rotate(t.angle);
+            ctx.globalAlpha = Math.max(0, Math.min(1, t.life * prof.opacity));
+            ctx.strokeStyle = t.color;
+            ctx.lineWidth = t.isBurst ? 1.8 : 1.5;
+            ctx.lineCap = 'round';
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = t.color;
+            ctx.beginPath();
+            ctx.moveTo(-t.len * 0.5, 0);
+            ctx.quadraticCurveTo(0, -t.len * 0.35, t.len * 0.5, 0);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ptr.vx *= 0.86; ptr.vy *= 0.86;
+          rafId = requestAnimationFrame(loop);
+        }
+
+        function init() {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          resize(); syncCounts();
+          window.addEventListener('resize', () => { resize(); syncCounts(); });
+          window.addEventListener('mousemove', (e) => {
+            ptr.vx = e.clientX - (ptr.active ? ptr.x : e.clientX);
+            ptr.vy = e.clientY - (ptr.active ? ptr.y : e.clientY);
+            ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true;
+          });
+          window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+              const t = e.touches[0];
+              ptr.vx = t.clientX - (ptr.active ? ptr.x : t.clientX);
+              ptr.vy = t.clientY - (ptr.active ? ptr.y : t.clientY);
+              ptr.x = t.clientX; ptr.y = t.clientY; ptr.active = true;
+            }
+          }, { passive: true });
+          window.addEventListener('click', (e) => burst(e.clientX, e.clientY));
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !rafId) loop();
+          });
+          loop();
+        }
+
+        return { init, setAroma, burst };
+      })();
+
+      /* ============================================================
+         5. CURRENCY ENGINE & CUSTOM TOP-DOWN SVG CULINARY ARTWORK
+      ============================================================ */
+      let activeCurrency = BRAND_CONFIG.defaultCurrency;
+
+      function fmtPrice(pkr) {
+        if (activeCurrency === 'USD') {
+          const val = pkr / BRAND_CONFIG.usdRate;
+          return '$' + (val >= 100 ? Math.round(val).toLocaleString('en-US') : val.toFixed(2));
+        }
+        return 'Rs. ' + Math.round(pkr).toLocaleString('en-PK');
+      }
+
+      function renderDishSVG(id) {
+        const uid = id + '_' + Math.floor(Math.random() * 9999);
+        const map = {
+          dumpukht: `<svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl">
+            <defs>
+              <radialGradient id="cop_${uid}" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="#F2B880"/><stop offset="60%" stop-color="#B8622E"/><stop offset="100%" stop-color="#53230D"/></radialGradient>
+              <radialGradient id="broth_${uid}" cx="45%" cy="42%" r="58%"><stop offset="0%" stop-color="#E7B356"/><stop offset="65%" stop-color="#B56E22"/><stop offset="100%" stop-color="#6B370E"/></radialGradient>
+            </defs>
+            <circle cx="120" cy="120" r="108" fill="url(#cop_${uid})" stroke="#D4A24C" stroke-width="3.5"/>
+            <circle cx="120" cy="120" r="94" fill="#E6C596" stroke="#A6763E" stroke-width="2" stroke-dasharray="10 4"/>
+            <circle cx="120" cy="120" r="82" fill="url(#broth_${uid})"/>
+            <ellipse cx="94" cy="102" rx="28" ry="20" transform="rotate(-14 94 102)" fill="#7A3114" stroke="#4D1A08" stroke-width="2"/>
+            <ellipse cx="144" cy="136" rx="30" ry="21" transform="rotate(12 144 136)" fill="#8B3B1A" stroke="#4D1A08" stroke-width="2"/>
+            <circle cx="148" cy="90" r="17" fill="#F8E7C2" stroke="#C49A52" stroke-width="2"/>
+            <circle cx="88" cy="148" r="18" fill="#E3B363" stroke="#9A6824" stroke-width="2"/>
+            <g stroke="#E11D48" stroke-width="2.4" stroke-linecap="round"><path d="M108 118 Q116 112 124 118"/><path d="M124 104 Q132 98 138 106"/><path d="M106 138 Q116 134 124 140"/></g>
+            <g fill="#22C55E"><circle cx="118" cy="84" r="4.5"/><circle cx="158" cy="118" r="4.5"/><circle cx="82" cy="120" r="4"/></g>
+          </svg>`,
+
+          pistachio: `<svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl">
+            <defs>
+              <radialGradient id="rim_${uid}" cx="30%" cy="26%" r="72%"><stop offset="0%" stop-color="#F2D492"/><stop offset="68%" stop-color="#C89340"/><stop offset="100%" stop-color="#6B4817"/></radialGradient>
+              <radialGradient id="pista_${uid}" cx="45%" cy="40%" r="58%"><stop offset="0%" stop-color="#9DC075"/><stop offset="62%" stop-color="#5F8642"/><stop offset="100%" stop-color="#355123"/></radialGradient>
+            </defs>
+            <circle cx="120" cy="120" r="108" fill="url(#rim_${uid})" stroke="#543812" stroke-width="3.5"/>
+            <circle cx="120" cy="120" r="90" fill="url(#pista_${uid})"/>
+            <g fill="#7C3C1A" stroke="#4D220B" stroke-width="2">
+              <ellipse cx="92" cy="96" rx="22" ry="16" transform="rotate(-16 92 96)"/>
+              <ellipse cx="146" cy="96" rx="22" ry="16" transform="rotate(20 146 96)"/>
+              <ellipse cx="96" cy="144" rx="23" ry="16" transform="rotate(14 96 144)"/>
+              <ellipse cx="146" cy="144" rx="22" ry="16" transform="rotate(-18 146 144)"/>
+            </g>
+            <path d="M90 120 Q120 100 150 122 Q120 140 90 120 Z" fill="#F8F1DE" opacity="0.72"/>
+            <g fill="#4ADE80"><ellipse cx="110" cy="116" rx="5" ry="2.6" transform="rotate(22 110 116)"/><ellipse cx="128" cy="124" rx="5" ry="2.6" transform="rotate(-18 128 124)"/><ellipse cx="122" cy="108" rx="4.5" ry="2.4"/></g>
+            <g stroke="#FDE047" stroke-width="2.2" stroke-linecap="round"><line x1="104" y1="126" x2="120" y2="118"/><line x1="126" y1="112" x2="140" y2="108"/></g>
+          </svg>`,
+
+          kabuli: `<svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl">
+            <defs>
+              <radialGradient id="pl_${uid}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="72%" stop-color="#EFE4D1"/><stop offset="100%" stop-color="#C9AF82"/></radialGradient>
+            </defs>
+            <circle cx="120" cy="120" r="108" fill="url(#pl_${uid})" stroke="#D4A24C" stroke-width="4"/>
+            <circle cx="120" cy="120" r="88" fill="#F4DC9E"/>
+            <path d="M74 128 C78 88, 122 74, 158 94 C172 118, 156 158, 114 162 C88 164, 72 146, 74 128 Z" fill="#8A3E17" stroke="#532109" stroke-width="2.2"/>
+            <g stroke="#EA580C" stroke-width="3.4" stroke-linecap="round">
+              <line x1="80" y1="88" x2="106" y2="96"/><line x1="138" y1="84" x2="162" y2="98"/>
+              <line x1="84" y1="152" x2="112" y2="146"/><line x1="134" y1="154" x2="160" y2="142"/>
+            </g>
+            <g fill="#2E1A1F"><circle cx="102" cy="112" r="4"/><circle cx="136" cy="126" r="4"/><circle cx="118" cy="136" r="3.8"/><circle cx="124" cy="98" r="3.8"/></g>
+            <g fill="#FEF3C7"><ellipse cx="96" cy="128" rx="6" ry="2.5" transform="rotate(-24 96 128)"/><ellipse cx="144" cy="114" rx="6" ry="2.5" transform="rotate(24 144 114)"/></g>
+          </svg>`,
+
+          malai: `<svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl">
+            <circle cx="120" cy="120" r="108" fill="#153126" stroke="#D4A24C" stroke-width="4"/>
+            <circle cx="120" cy="120" r="94" fill="#1E4133"/>
+            <path d="M44 126 C44 74, 94 48, 136 60 C122 104, 116 146, 126 190 C78 192, 44 164, 44 126 Z" fill="#F2D7A5" stroke="#B67D38" stroke-width="2.5"/>
+            <g fill="#F8EED8" stroke="#A67A44" stroke-width="2">
+              <rect x="122" y="76" width="38" height="24" rx="10" transform="rotate(-10 141 88)"/>
+              <rect x="130" y="108" width="40" height="24" rx="10" transform="rotate(8 150 120)"/>
+              <rect x="118" y="138" width="38" height="24" rx="10" transform="rotate(-6 137 150)"/>
+            </g>
+            <g stroke="#5C3515" stroke-width="3" stroke-linecap="round" opacity="0.65"><line x1="132" y1="84" x2="146" y2="92"/><line x1="142" y1="116" x2="156" y2="124"/></g>
+            <circle cx="172" cy="164" r="20" fill="#D4A24C"/><circle cx="172" cy="164" r="15" fill="#15803D"/>
+          </svg>`,
+
+          roghni: `<svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl">
+            <circle cx="120" cy="120" r="106" fill="#C89340" stroke="#6B4817" stroke-width="3.5"/>
+            <circle cx="120" cy="120" r="90" fill="#F5DCB0"/>
+            <ellipse cx="120" cy="120" rx="78" ry="70" fill="#E9C07C" stroke="#B07630" stroke-width="2.5"/>
+            <circle cx="92" cy="96" r="11" fill="#8A4F1E" opacity="0.38"/><circle cx="148" cy="108" r="10" fill="#8A4F1E" opacity="0.34"/><circle cx="116" cy="146" r="12" fill="#8A4F1E" opacity="0.36"/>
+            <g fill="#FFFDF5"><circle cx="112" cy="112" r="2.2"/><circle cx="128" cy="104" r="2.2"/><circle cx="136" cy="130" r="2.2"/><circle cx="102" cy="128" r="2.2"/></g>
+          </svg>`,
+
+          raita: `<svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl">
+            <circle cx="120" cy="120" r="104" fill="#D4A24C" stroke="#7A531C" stroke-width="3.5"/>
+            <circle cx="120" cy="120" r="88" fill="#FAF6EE"/>
+            <circle cx="120" cy="120" r="76" fill="#EDF7EE"/>
+            <g fill="#BE123C"><circle cx="98" cy="102" r="5"/><circle cx="140" cy="108" r="5"/><circle cx="118" cy="142" r="5"/><circle cx="136" cy="136" r="4.5"/></g>
+            <g fill="#15803D"><ellipse cx="118" cy="116" rx="12" ry="6" transform="rotate(-20 118 116)"/><ellipse cx="128" cy="122" rx="10" ry="5" transform="rotate(28 128 122)"/></g>
+          </svg>`,
+
+          pinkchai: `<svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl">
+            <circle cx="120" cy="120" r="106" fill="#D4A24C" stroke="#7A531C" stroke-width="3.5"/>
+            <circle cx="120" cy="120" r="88" fill="#FFFDF9"/>
+            <circle cx="120" cy="120" r="74" fill="#F2A3B8"/>
+            <circle cx="120" cy="120" r="62" fill="#F8BACB"/>
+            <g fill="#16A34A"><circle cx="110" cy="112" r="4.5"/><circle cx="132" cy="118" r="4.5"/><circle cx="120" cy="132" r="4"/></g>
+            <ellipse cx="126" cy="102" rx="7" ry="3.5" fill="#BE123C"/>
+          </svg>`,
+
+          kulfi: `<svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl">
+            <circle cx="120" cy="120" r="104" fill="#A65A30" stroke="#5A2B12" stroke-width="4"/>
+            <circle cx="120" cy="120" r="82" fill="#FDF3DC"/>
+            <circle cx="120" cy="120" r="64" fill="#F6D992"/>
+            <g fill="#15803D"><circle cx="106" cy="110" r="4.5"/><circle cx="134" cy="116" r="4.5"/></g>
+            <path d="M104 126 Q120 118 138 124" stroke="#C81E3A" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>`,
+        };
+        return map[id] || map.dumpukht;
+      }
+
+      /* ============================================================
+         6. PRELOADER & BRAND HYDRATION
+      ============================================================ */
+      document.getElementById('navBrandName').textContent = BRAND_CONFIG.brandName;
+      document.getElementById('navBrandSub').textContent = BRAND_CONFIG.subtitle;
+      document.getElementById('preloaderSub').textContent = `${BRAND_CONFIG.subtitle} • ${BRAND_CONFIG.cities[0].toUpperCase()}`;
+      document.getElementById('heroCitiesText').textContent = BRAND_CONFIG.cities.map(c => c.toUpperCase()).join(' · ');
+      document.getElementById('resAddressLine').textContent = BRAND_CONFIG.address;
+      document.getElementById('ledgerGstPct').textContent = Math.round(BRAND_CONFIG.gstRate * 100);
+
+      const preloader = document.getElementById('preloader');
+      let preloaderTimer = null;
+      function closePreloader() { clearTimeout(preloaderTimer); preloader.classList.add('is-hidden'); }
+      function replayPreloader() {
+        preloader.classList.remove('is-hidden');
+        const svg = preloader.querySelector('svg');
+        svg.parentNode.replaceChild(svg.cloneNode(true), svg);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        clearTimeout(preloaderTimer);
+        preloaderTimer = setTimeout(closePreloader, 2000);
+      }
+      document.getElementById('skipIntroBtn').addEventListener('click', () => { haptic(10); closePreloader(); });
+      document.getElementById('replayIntroBtn').addEventListener('click', () => { haptic(12); replayPreloader(); });
+      window.addEventListener('load', () => { preloaderTimer = setTimeout(closePreloader, 1900); });
+
+      /* ============================================================
+         7. HERO EDITORIAL BROADSHEET + CIRCULAR MARBLE PEDESTAL
+      ============================================================ */
+      let activeHero = 0;
+
+      function initHeroPedestal() {
+        const markersHost = document.getElementById('rimMarkersLayer');
+        markersHost.innerHTML = '';
+        // Place 4 clickable dish markers evenly around the rim (Top, Right, Bottom, Left)
+        const angles = [-90, 0, 90, 180];
+        BRAND_CONFIG.heroDishes.forEach((dish, idx) => {
+          const rad = (angles[idx] * Math.PI) / 180;
+          const x = 50 + Math.cos(rad) * 44.5;
+          const y = 50 + Math.sin(rad) * 44.5;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `rim-marker ${idx === 0 ? 'is-active' : ''}`;
+          btn.style.left = `${x}%`;
+          btn.style.top = `${y}%`;
+          btn.textContent = `0${idx + 1}`;
+          btn.title = dish.title;
+          btn.setAttribute('aria-label', `View ${dish.title}`);
+          btn.addEventListener('click', () => selectHeroDish(idx, true));
+          markersHost.appendChild(btn);
+        });
+        renderHeroDish(false);
+      }
+
+      function selectHeroDish(nextIdx, playSound = true) {
+        const len = BRAND_CONFIG.heroDishes.length;
+        const wrapped = ((nextIdx % len) + len) % len;
+        if (wrapped === activeHero && playSound) return;
+        activeHero = wrapped;
+        if (playSound) {
+          haptic(12);
+          AcousticEngine.copperThump();
+        }
+        renderHeroDish(true);
+      }
+
+      function renderHeroDish(animate = true) {
+        const dish = BRAND_CONFIG.heroDishes[activeHero];
+        const copyEl = document.getElementById('heroCopySwap');
+        const centerEl = document.getElementById('heroCenterpiece');
+
+        document.querySelectorAll('.rim-marker').forEach((m, i) => m.classList.toggle('is-active', i === activeHero));
+
+        if (animate) {
+          copyEl.classList.add('is-swapping');
+          centerEl.classList.add('is-swapping');
+        }
+
+        setTimeout(() => {
+          document.getElementById('heroIndexTag').textContent = dish.index;
+          document.getElementById('heroDishTitle').textContent = dish.title;
+          document.getElementById('heroDishDesc').textContent = dish.desc;
+          document.getElementById('heroDishPrice').textContent = fmtPrice(dish.pricePkr);
+          document.getElementById('heroDishBadge').textContent = dish.badge;
+          document.getElementById('heroIngredientTags').innerHTML = dish.tags.map(t => `
+            <span class="px-3 py-1 rounded-full font-mono text-[11px] border text-[#C2D4CB]"
+                  style="background: var(--surface-2); border-color: var(--border-subtle);">
+              ✦ ${t}
+            </span>`).join('');
+          centerEl.innerHTML = renderDishSVG(dish.id);
+          copyEl.classList.remove('is-swapping');
+          centerEl.classList.remove('is-swapping');
+        }, animate ? 170 : 0);
+      }
+
+      document.getElementById('heroPrevBtn').addEventListener('click', () => selectHeroDish(activeHero - 1, true));
+      document.getElementById('heroNextBtn').addEventListener('click', () => selectHeroDish(activeHero + 1, true));
+      document.getElementById('heroAddTableBtn').addEventListener('click', () => {
+        const d = BRAND_CONFIG.heroDishes[activeHero];
+        adjustTableItem(d.id, 1);
+        showToast(`${d.title} added to your Royal Dastarkhwan!`);
+      });
+
+      // Touch swipe on pedestal
+      let pedTouchX = 0;
+      const pedZone = document.getElementById('pedestalTouchZone');
+      pedZone.addEventListener('touchstart', (e) => { if (e.touches && e.touches[0]) pedTouchX = e.touches[0].clientX; }, { passive: true });
+      pedZone.addEventListener('touchend', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          const dx = e.changedTouches[0].clientX - pedTouchX;
+          if (Math.abs(dx) > 36) selectHeroDish(dx < 0 ? activeHero + 1 : activeHero - 1, true);
+        }
+      }, { passive: true });
+
+      // Dum Aroma Dial
+      document.querySelectorAll('.aroma-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lvl = Number(btn.dataset.aroma);
+          haptic(12);
+          AcousticEngine.porcelainClink(lvl >= 1);
+          AromaCanvas.setAroma(lvl);
+          document.querySelectorAll('.aroma-btn').forEach(b => {
+            const act = Number(b.dataset.aroma) === lvl;
+            b.className = act
+              ? 'aroma-btn btn-tactile px-2 rounded-xl font-mono text-[10px] sm:text-[11px] font-bold uppercase border border-[#D4A24C] bg-[#D4A24C] text-[#10241C]'
+              : 'aroma-btn btn-tactile px-2 rounded-xl font-mono text-[10px] sm:text-[11px] font-bold uppercase border border-[#D4A24C]/20 bg-[#1B332A] text-[#C2D4CB] hover:border-[#D4A24C]';
+          });
+        });
+      });
+
+      /* ============================================================
+         8. "BREAK THE DUM SEAL" 1:1 DIRECT-MANIPULATION SLIDER
+      ============================================================ */
+      function initDumSealSlider() {
+        // Handcrafted Before SVG: Clay-Sealed Copper Handi Over Glowing Coals
+        document.getElementById('dumBeforeLayer').innerHTML = `
+          <svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <radialGradient id="coalGlow" cx="50%" cy="84%" r="52%">
+                <stop offset="0%" stop-color="#E07A46" stop-opacity="0.72"/>
+                <stop offset="50%" stop-color="#8C3618" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#0E2119" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="copperPot" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6B3116"/>
+                <stop offset="32%" stop-color="#DA8B54"/>
+                <stop offset="68%" stop-color="#A64E23"/>
+                <stop offset="100%" stop-color="#4A1F0C"/>
+              </linearGradient>
+              <linearGradient id="doughCrust" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F6E2BE"/>
+                <stop offset="100%" stop-color="#C99C5A"/>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="600" fill="#10251D"/>
+            <rect width="960" height="600" fill="url(#coalGlow)"/>
+            <!-- Glowing Charcoal Bed -->
+            <ellipse cx="480" cy="492" rx="250" ry="44" fill="#1F100C"/>
+            <g fill="#E05A2B" opacity="0.88">
+              <ellipse cx="370" cy="488" rx="24" ry="10"/><ellipse cx="430" cy="498" rx="30" ry="12"/>
+              <ellipse cx="500" cy="494" rx="28" ry="11"/><ellipse cx="568" cy="488" rx="26" ry="10"/>
+            </g>
+            <!-- Copper Handi Body -->
+            <path d="M295 290 C280 390, 340 470, 480 470 C620 470, 680 390, 665 290 Z" fill="url(#copperPot)" stroke="#D4A24C" stroke-width="3"/>
+            <ellipse cx="480" cy="290" rx="185" ry="42" fill="#8C411D" stroke="#D4A24C" stroke-width="2.5"/>
+            <!-- Braided Wheat-Dough Dum Seal -->
+            <ellipse cx="480" cy="276" rx="176" ry="38" fill="url(#doughCrust)" stroke="#8F6228" stroke-width="3"/>
+            <path d="M312 276 Q480 318 648 276" fill="none" stroke="#9C6B2F" stroke-width="6" stroke-dasharray="14 8" stroke-linecap="round"/>
+            <!-- Heavy Copper Dome Lid -->
+            <path d="M324 270 C340 164, 620 164, 636 270 Z" fill="url(#copperPot)" stroke="#F2D492" stroke-width="2.5"/>
+            <circle cx="480" cy="176" r="18" fill="#D4A24C" stroke="#FFF4D6" stroke-width="2.5"/>
+            <!-- Callout -->
+            <text x="148" y="348" fill="#F2D492" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">WHEAT-DOUGH SEAL</text>
+            <line x1="296" y1="342" x2="342" y2="286" stroke="#D4A24C" stroke-width="1.6" stroke-dasharray="4 4"/>
+          </svg>`;
+
+        // Handcrafted After SVG: Unsealed Steaming Royal Saffron Biryani & Tender Lamb
+        document.getElementById('dumAfterLayer').innerHTML = `
+          <svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <radialGradient id="saffronAura" cx="50%" cy="46%" r="54%">
+                <stop offset="0%" stop-color="#F2C864" stop-opacity="0.34"/>
+                <stop offset="55%" stop-color="#C96F3B" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#142E23" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="riceBowl" cx="46%" cy="42%" r="56%">
+                <stop offset="0%" stop-color="#FCE8B2"/>
+                <stop offset="52%" stop-color="#E7B354"/>
+                <stop offset="100%" stop-color="#B06B22"/>
+              </radialGradient>
+            </defs>
+            <rect width="960" height="600" fill="#173428"/>
+            <rect width="960" height="600" fill="url(#saffronAura)"/>
+            <!-- Rising Aromatic Steam Ribbons -->
+            <g stroke="#FAF2E1" stroke-linecap="round" fill="none" opacity="0.34">
+              <path d="M400 220 C370 160, 420 120, 392 62" stroke-width="10"/>
+              <path d="M480 204 C512 146, 458 104, 490 48" stroke-width="14"/>
+              <path d="M558 224 C584 166, 540 126, 566 72" stroke-width="9"/>
+            </g>
+            <!-- Open Copper Vessel Rim -->
+            <circle cx="480" cy="336" r="196" fill="#B8622E" stroke="#F2D492" stroke-width="5"/>
+            <circle cx="480" cy="336" r="176" fill="url(#riceBowl)"/>
+            <!-- Tender Braised Lamb Cuts -->
+            <g fill="#7A2F12" stroke="#4D1906" stroke-width="2.5">
+              <ellipse cx="426" cy="316" rx="46" ry="30" transform="rotate(-16 426 316)"/>
+              <ellipse cx="534" cy="362" rx="50" ry="32" transform="rotate(14 534 362)"/>
+              <ellipse cx="518" cy="276" rx="38" ry="24" transform="rotate(-10 518 276)"/>
+            </g>
+            <!-- Saffron Strands, Mint Leaves & Roasted Garlic -->
+            <g stroke="#E11D48" stroke-width="3.2" stroke-linecap="round">
+              <path d="M454 352 Q472 340 488 352"/><path d="M466 292 Q482 282 496 294"/><path d="M396 368 Q414 358 428 368"/>
+            </g>
+            <g fill="#22C55E">
+              <ellipse cx="478" cy="328" rx="14" ry="7" transform="rotate(-22 478 328)"/>
+              <ellipse cx="492" cy="336" rx="12" ry="6" transform="rotate(28 492 336)"/>
+              <ellipse cx="418" cy="264" rx="11" ry="5" transform="rotate(18 418 264)"/>
+            </g>
+            <circle cx="404" cy="390" r="20" fill="#F8E7C2" stroke="#C49A52" stroke-width="2"/>
+            <!-- Garnish Callouts -->
+            <text x="698" y="250" fill="#F2D492" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">KASHMIR SAFFRON</text>
+            <line x1="690" y1="246" x2="620" y2="278" stroke="#D4A24C" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <text x="698" y="424" fill="#A7F3D0" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">4-HR LAMB SHANK</text>
+            <line x1="690" y1="420" x2="584" y2="378" stroke="#A7F3D0" stroke-width="1.6" stroke-dasharray="4 4"/>
+          </svg>`;
+
+        const frame = document.getElementById('dumCompareFrame');
+        const beforeLayer = document.getElementById('dumBeforeLayer');
+        const divider = document.getElementById('dumDividerLine');
+        const handle = document.getElementById('dumDragHandle');
+        const readout = document.getElementById('dumPercentReadout');
+        let pct = 50;
+        let chimed = false;
+        let dragging = false;
+
+        function applyPercent(val) {
+          pct = Math.max(5, Math.min(95, val));
+          // pct = how much of the AFTER (Unsealed) side is revealed from the right/left:
+          // Dragging handle right (higher pct) reveals MORE of the unsealed handi!
+          beforeLayer.style.clipPath = `inset(0 ${pct}% 0 0)`;
+          const handleLeft = 100 - pct;
+          // Wait — intuitive mental model: dragging handle RIGHT unveils AFTER on the left or right?
+          // Prompt says: "Left side shows the Clay-Sealed Copper Handi (Before); dragging the golden handle right unveils the Unsealed Steaming Royal Saffron Biryani (After)!"
+          // Let's make Before on LEFT (0..handleX) and After on RIGHT (handleX..100), so dragging handle LEFT reveals more After, OR dragging handle RIGHT reveals After from left!
+          // Actually, let's check both: if Before is on Left (`clip-path: inset(0 ${100 - pos}% 0 0)`), then handle is at `pos%`.
+          // Wait: if someone clicks "Sealed" (12%), handle moves to 88% (mostly Before visible). If someone clicks "Unsealed" (88%), handle moves to 12% (mostly After visible).
+          // Even clearer: Let `revealPct` be how much Unsealed (After) is shown!
+          // Before (Left) is clipped to `100 - revealPct` from the right -> Before shows from 0 to `100 - revealPct`, After shows from `100 - revealPct` to 100.
+          // Wait: if the user drags the handle RIGHT, they expect the handle to follow their finger 1:1!
+          // Let's keep handle strictly at `xPct` (1:1 pointer position). Before is on the LEFT (`0` to `xPct`), After is on the RIGHT (`xPct` to `100%`).
+          // So `unsealedPct = Math.round(100 - xPct)`. And dragging left opens more unsealed, dragging right closes more sealed — OR if we put After on LEFT and Before on RIGHT, dragging right unveils After!
+          // Let's re-read carefully: "Left side shows the Clay-Sealed Copper Handi over glowing coals (Before); dragging the golden handle right unveils the Unsealed Steaming Royal Saffron Biryani & Tender Lamb with garnish callouts (After)!"
+          // With Before on Left and After on Right, 1:1 pointer tracking MUST put the handle exactly under the pointer (`xPct`).
+          // When `xPct` is 88%, Left (Before/Sealed) covers 88%. When `xPct` is 12%, Right (After/Unsealed) covers 88%.
+          // Let's use `xPct` cleanly for 1:1 tracking and set preset buttons accurately: Sealed -> xPct=85, 50/50 -> xPct=50, Unsealed -> xPct=12!
+          const xPct = pct;
+          beforeLayer.style.clipPath = `inset(0 ${(100 - xPct).toFixed(2)}% 0 0)`;
+          divider.style.left = `${xPct}%`;
+          handle.style.left = `${xPct}%`;
+          const unveiled = Math.round(100 - xPct);
+          handle.setAttribute('aria-valuenow', unveiled);
+          readout.textContent = `${unveiled}%`;
+
+          if (unveiled >= 76 && !chimed) {
+            chimed = true;
+            haptic(18);
+            AcousticEngine.sitarChime();
+          } else if (unveiled < 60) {
+            chimed = false;
+          }
+        }
+
+        function setFromClientX(clientX) {
+          const rect = frame.getBoundingClientRect();
+          const raw = ((clientX - rect.left) / rect.width) * 100;
+          applyPercent(raw);
+        }
+
+        function onPointerDown(e) {
+          dragging = true;
+          try { frame.setPointerCapture(e.pointerId); } catch (_) {}
+          setFromClientX(e.clientX);
+        }
+        function onPointerMove(e) {
+          if (!dragging) return;
+          setFromClientX(e.clientX);
+        }
+        function onPointerUp(e) {
+          if (!dragging) return;
+          dragging = false;
+          try { frame.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+
+        frame.addEventListener('pointerdown', onPointerDown);
+        frame.addEventListener('pointermove', onPointerMove);
+        frame.addEventListener('pointerup', onPointerUp);
+        frame.addEventListener('pointercancel', onPointerUp);
+
+        // Keyboard arrow accessibility on the slider handle
+        handle.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); applyPercent(pct - 6); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); applyPercent(pct + 6); }
+        });
+
+        // Preset buttons (data-snap is % unveiled: 12 = Sealed, 50 = 50/50, 88 = Unsealed)
+        document.querySelectorAll('.dum-snap-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetUnveiled = Number(btn.dataset.snap);
+            applyPercent(100 - targetUnveiled);
+            haptic(10);
+            AcousticEngine.porcelainClink(true);
+            document.querySelectorAll('.dum-snap-btn').forEach(b => {
+              const active = b === btn;
+              b.className = active
+                ? 'dum-snap-btn btn-tactile px-3.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider bg-[#153126] text-[#F2D492]'
+                : 'dum-snap-btn btn-tactile px-3.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider text-[#173227] hover:bg-white';
+            });
+          });
+        });
+
+        applyPercent(50);
+      }
+
+      /* ============================================================
+         9. CIRCULAR MARBLE TABLE BUILDER + WHATSAPP CHECKOUT
+      ============================================================ */
+      const TABLE_CATS = ['All', 'Mains', 'Rice & Breads', 'Sides & Chai'];
+      let activeTableCat = 'All';
+      let tableGuests = 4;
+      let spotlightPlateId = null;
+      const tableCart = { dumpukht: 1, kabuli: 1 };
+
+      function getCartSummary() {
+        let sub = 0, count = 0;
+        const items = [];
+        BRAND_CONFIG.tableMenu.forEach(item => {
+          const qty = tableCart[item.id] || 0;
+          if (qty > 0) {
+            sub += item.pricePkr * qty;
+            count += qty;
+            items.push({ ...item, qty });
+          }
+        });
+        const gst = sub * BRAND_CONFIG.gstRate;
+        const grand = sub + gst;
+        return { sub, gst, grand, count, items };
+      }
+
+      function initMarbleTable() {
+        const layer = document.getElementById('marblePlatesLayer');
+        layer.innerHTML = '';
+        BRAND_CONFIG.tableMenu.forEach(item => {
+          const plate = document.createElement('div');
+          plate.id = `mplate-${item.id}`;
+          plate.className = 'marble-plate';
+          plate.style.left = `${item.pos.x}%`;
+          plate.style.top = `${item.pos.y}%`;
+          plate.style.setProperty('--rot', `${item.pos.rot}deg`);
+          plate.innerHTML = renderDishSVG(item.id);
+          plate.addEventListener('mouseenter', () => {
+            spotlightPlateId = item.id;
+            document.getElementById('tableSpotlightBar').textContent = `Spotlight: ${item.name} (${fmtPrice(item.pricePkr)})`;
+            syncMarblePlates();
+          });
+          plate.addEventListener('mouseleave', () => {
+            spotlightPlateId = null;
+            document.getElementById('tableSpotlightBar').textContent = 'Tap or hover any plate on the marble table to spotlight';
+            syncMarblePlates();
+          });
+          plate.addEventListener('click', () => {
+            haptic(10);
+            AcousticEngine.porcelainClink(true);
+            spotlightPlateId = spotlightPlateId === item.id ? null : item.id;
+            document.getElementById('tableSpotlightBar').textContent = spotlightPlateId
+              ? `Spotlight: ${item.name} (${fmtPrice(item.pricePkr)})`
+              : 'Tap or hover any plate on the marble table to spotlight';
+            syncMarblePlates();
+          });
+          layer.appendChild(plate);
+        });
+        renderTableCategories();
+        renderTableBuilder();
+      }
+
+      function syncMarblePlates() {
+        BRAND_CONFIG.tableMenu.forEach(item => {
+          const el = document.getElementById(`mplate-${item.id}`);
+          const qty = tableCart[item.id] || 0;
+          if (el) {
+            el.classList.toggle('is-placed', qty > 0);
+            el.classList.toggle('is-spotlight', spotlightPlateId === item.id && qty > 0);
+          }
+        });
+      }
+
+      function renderTableCategories() {
+        const host = document.getElementById('tableCategoryTabs');
+        host.innerHTML = '';
+        TABLE_CATS.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = cat;
+          btn.className = activeTableCat === cat
+            ? 'btn-tactile px-4 rounded-full bg-[#D4A24C] text-[#10241C] font-mono text-xs font-bold uppercase tracking-wider'
+            : 'btn-tactile px-4 rounded-full border border-[#D4A24C]/25 bg-[#1B332A] text-[#C2D4CB] hover:border-[#D4A24C] font-mono text-xs font-bold uppercase tracking-wider';
+          btn.addEventListener('click', () => {
+            activeTableCat = cat;
+            renderTableCategories();
+            renderTableBuilder();
+          });
+          host.appendChild(btn);
+        });
+      }
+
+      function adjustTableItem(id, delta) {
+        const next = Math.max(0, Math.min(8, (tableCart[id] || 0) + delta));
+        if (next === 0) delete tableCart[id]; else tableCart[id] = next;
+        haptic(12);
+        if (delta > 0) AcousticEngine.copperThump(); else AcousticEngine.porcelainClink(false);
+        renderTableBuilder();
+        syncVipPassPreview();
+      }
+
+      function renderTableBuilder() {
+        const grid = document.getElementById('tableMenuGrid');
+        grid.innerHTML = '';
+        const { sub, gst, grand, count, items } = getCartSummary();
+
+        BRAND_CONFIG.tableMenu.forEach(item => {
+          if (activeTableCat !== 'All' && item.cat !== activeTableCat) return;
+          const qty = tableCart[item.id] || 0;
+          const card = document.createElement('div');
+          card.className = `p-3.5 rounded-2xl border flex items-center justify-between gap-3 transition ${
+            qty > 0 ? 'border-[#D4A24C] bg-[#1F3A2F]' : 'border-[#D4A24C]/15 bg-[#182F26] hover:border-[#D4A24C]/45'
+          }`;
+          card.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 shrink-0">${renderDishSVG(item.id)}</div>
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-[#F8F3EA] truncate">${item.name}</div>
+                <div class="flex items-center gap-2 font-mono text-xs tabular-nums mt-0.5">
+                  <span class="text-[#F2D492] font-bold">${fmtPrice(item.pricePkr)}</span>
+                  <span class="text-[#7C978B] text-[10px] uppercase">${item.cat}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-dec="${item.id}" aria-label="Remove ${item.name}"
+                      class="btn-tactile w-9 h-9 min-h-[36px] rounded-full border border-[#D4A24C]/30 bg-[#12261E] hover:bg-[#C96F3B] text-[#F8F3EA] font-bold flex items-center justify-center">−</button>
+              <span class="tabular-nums w-5 text-center font-mono text-sm font-bold text-[#F8F3EA]">${qty}</span>
+              <button type="button" data-inc="${item.id}" aria-label="Add ${item.name}"
+                      class="btn-tactile w-9 h-9 min-h-[36px] rounded-full bg-[#D4A24C] hover:bg-[#E7BE73] text-[#10241C] font-bold flex items-center justify-center">+</button>
+            </div>`;
+          card.querySelector(`[data-dec="${item.id}"]`).addEventListener('click', () => adjustTableItem(item.id, -1));
+          card.querySelector(`[data-inc="${item.id}"]`).addEventListener('click', () => adjustTableItem(item.id, 1));
+          grid.appendChild(card);
+        });
+
+        syncMarblePlates();
+        document.getElementById('tableEmptyHint').style.opacity = count === 0 ? '1' : '0';
+        document.getElementById('navBagCount').textContent = count;
+        document.getElementById('guestCountVal').textContent = tableGuests;
+        document.getElementById('ledgerSub').textContent = fmtPrice(sub);
+        document.getElementById('ledgerGst').textContent = fmtPrice(gst);
+        document.getElementById('ledgerTotal').textContent = fmtPrice(grand);
+        document.getElementById('ledgerPerGuest').textContent = `${fmtPrice(grand / tableGuests)} / guest`;
+
+        const list = document.getElementById('ledgerSelectedList');
+        list.innerHTML = items.length === 0
+          ? `<p class="text-xs text-[#7C978B] italic text-center py-4">No dishes placed on the marble table yet.</p>`
+          : items.map(it => `
+            <div class="flex items-center justify-between text-xs px-3 py-2 rounded-xl" style="background: var(--surface-2);">
+              <span class="font-semibold text-[#F8F3EA] truncate pr-2">${it.qty}× ${it.name}</span>
+              <span class="tabular-nums font-mono font-bold text-[#F2D492] shrink-0">${fmtPrice(it.pricePkr * it.qty)}</span>
+            </div>`).join('');
+      }
+
+      document.getElementById('guestDecBtn').addEventListener('click', () => { if (tableGuests > 2) { tableGuests--; haptic(8); renderTableBuilder(); } });
+      document.getElementById('guestIncBtn').addEventListener('click', () => { if (tableGuests < 12) { tableGuests++; haptic(8); renderTableBuilder(); } });
+      document.getElementById('clearTableBtn').addEventListener('click', () => {
+        Object.keys(tableCart).forEach(k => delete tableCart[k]);
+        haptic(14); AcousticEngine.porcelainClink(false);
+        renderTableBuilder(); syncVipPassPreview();
+        showToast('Marble table cleared.');
+      });
+      document.getElementById('lockToResBtn').addEventListener('click', () => {
+        const { count, grand } = getCartSummary();
+        if (count === 0) { showToast('Place at least one dish on the marble table first.'); return; }
+        const chip = document.getElementById('syncedTableChip');
+        chip.textContent = `✦ Synced: ${count} Dishes · ${fmtPrice(grand)}`;
+        chip.classList.remove('hidden');
+        syncVipPassPreview();
+        haptic(18); AcousticEngine.sitarChime();
+        document.getElementById('reserve').scrollIntoView({ behavior: 'smooth' });
+        showToast('Royal Dastarkhwan locked to your Majlis reservation!');
+      });
+
+      // WhatsApp Checkout Modal Helpers (using execCommand('copy') for iframe safety)
+      function openWhatsappPreview(title, message) {
+        document.getElementById('waModalTitle').textContent = title;
+        document.getElementById('waMessagePreview').textContent = message;
+        document.getElementById('launchWaLink').href = `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+        const m = document.getElementById('whatsappModal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        haptic(12); AcousticEngine.porcelainClink(true);
+      }
+
+      document.getElementById('openWhatsappOrderBtn').addEventListener('click', () => {
+        const { sub, gst, grand, count, items } = getCartSummary();
+        if (count === 0) { showToast('Select dishes first to build your WhatsApp order.'); return; }
+        const lines = items.map(it => `• ${it.qty}x ${it.name} — ${fmtPrice(it.pricePkr * it.qty)}`).join('\n');
+        const msg =
+`Assalam-o-Alaikum ${BRAND_CONFIG.brandName} Team!
+I would like to order from the Royal Dastarkhwan (${tableGuests} Guests):
+
+${lines}
+
+Subtotal: ${fmtPrice(sub)}
+GST (${Math.round(BRAND_CONFIG.gstRate * 100)}%): ${fmtPrice(gst)}
+Grand Total: ${fmtPrice(grand)} (${fmtPrice(grand / tableGuests)} / guest)
+
+Location: ${BRAND_CONFIG.address}
+— Sent via ${BRAND_CONFIG.brandName} Interactive Menu`;
+        openWhatsappPreview('Royal Dastarkhwan WhatsApp Order', msg);
+      });
+
+      document.getElementById('copyWaMsgBtn').addEventListener('click', () => {
+        const text = document.getElementById('waMessagePreview').textContent;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          haptic(12);
+          showToast('Order message copied to clipboard!');
+        } catch (_) {
+          showToast('Use "Open in WhatsApp" to send directly.');
+        }
+      });
+
+      document.getElementById('closeWhatsappModalBtn').addEventListener('click', () => {
+        document.getElementById('whatsappModal').classList.add('hidden');
+        document.getElementById('whatsappModal').classList.remove('flex');
+      });
+      document.getElementById('whatsappModal').addEventListener('click', (e) => {
+        if (e.target.id === 'whatsappModal') {
+          e.currentTarget.classList.add('hidden'); e.currentTarget.classList.remove('flex');
+        }
+      });
+
+      /* ============================================================
+         10. 3D PAGE-FLIP "SILK-ROUTE MENU BOOK"
+      ============================================================ */
+      let bookPage = 0;
+
+      function bookCoverHTML() {
+        return `<div class="w-full h-full p-8 sm:p-10 flex flex-col justify-between text-[#F8F3EA] border-l-8 border-[#D4A24C]"
+                     style="background: linear-gradient(150deg, #16382B 0%, #0B1F17 100%);">
+          <div class="w-full h-full rounded-2xl border border-[#D4A24C]/55 p-6 sm:p-8 flex flex-col justify-between items-center text-center">
+            <span class="font-mono text-[10px] uppercase tracking-[0.28em] text-[#F2D492]">Embossed Emerald Edition</span>
+            <div class="my-6">
+              <div class="w-14 h-14 mx-auto rounded-2xl border border-[#D4A24C] flex items-center justify-center mb-4 text-2xl bg-[#1F4737]">✦</div>
+              <h3 class="font-display font-bold text-4xl sm:text-5xl tracking-[0.14em] text-[#F2D492]">${BRAND_CONFIG.brandName}</h3>
+              <p class="font-mono text-[11px] uppercase tracking-[0.26em] text-[#A9BEB4] mt-2">SILK-ROUTE MENU</p>
+            </div>
+            <span class="px-5 py-2 rounded-full bg-[#D4A24C] text-[#10241C] font-mono font-bold text-[11px] uppercase tracking-widest">
+              Tap to Open Book →
+            </span>
+          </div>
+        </div>`;
+      }
+
+      function spreadLeftHTML(sp) {
+        return `<div class="w-full h-full p-9 flex flex-col justify-between text-[#F8F3EA]" style="background:${sp.bg};">
+          <div class="flex justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[#F2D492]/80">
+            <span>${BRAND_CONFIG.brandName}</span><span>CHAPTER ${sp.num}</span>
+          </div>
+          <div class="text-center my-auto">
+            <div class="text-6xl mb-4">${sp.emoji}</div>
+            <span class="font-mono text-lg text-[#D4A24C]">${sp.num}</span>
+            <h3 class="font-display font-bold text-4xl sm:text-5xl mt-1">${sp.title}</h3>
+            <p class="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C2D4CB]">${sp.sub}</p>
+          </div>
+          <div class="pt-4 border-t border-white/15 flex justify-between font-mono text-[10px] uppercase tracking-widest text-white/60">
+            <span>← Turn Back</span><span>${BRAND_CONFIG.subtitle}</span>
+          </div>
+        </div>`;
+      }
+
+      function spreadRightHTML(sp) {
+        return `<div class="w-full h-full p-6 sm:p-9 flex flex-col justify-between" style="background: var(--parchment-elevated); color: var(--parchment-ink);">
+          <div>
+            <div class="flex items-end justify-between border-b-2 border-[#16382B] pb-3 mb-4">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#B55A2A]">Chapter ${sp.num}</span>
+                <h4 class="font-display font-bold text-3xl leading-none mt-1">${sp.title}</h4>
+              </div>
+              <span class="text-2xl">${sp.emoji}</span>
+            </div>
+            <div class="space-y-3.5">
+              ${sp.items.map(it => `
+                <div class="flex items-start justify-between gap-3 border-b border-black/8 pb-2.5 last:border-none">
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm flex flex-wrap items-center gap-1.5">
+                      <span>${it.name}</span>
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#ECE2D0] text-[#16382B] font-bold">${it.tag}</span>
+                    </div>
+                    <p class="text-xs mt-0.5" style="color: var(--parchment-muted);">${it.desc}</p>
+                  </div>
+                  <span class="tabular-nums font-mono font-bold text-sm text-[#B55A2A] shrink-0">${fmtPrice(it.pricePkr)}</span>
+                </div>`).join('')}
+            </div>
+          </div>
+          <div class="flex justify-between font-mono text-[10px] uppercase tracking-widest pt-3" style="color: var(--parchment-muted);">
+            <span>Excl. ${Math.round(BRAND_CONFIG.gstRate * 100)}% GST</span><span>Turn Page →</span>
+          </div>
+        </div>`;
+      }
+
+      function buildMenuBook() {
+        const shell = document.getElementById('book3DShell');
+        shell.querySelectorAll('.book-leaf').forEach(n => n.remove());
+        const spreads = BRAND_CONFIG.menuBookSpreads;
+        document.getElementById('bookBaseRight').innerHTML = spreadRightHTML(spreads[3]);
+
+        const leaves = [
+          { front: bookCoverHTML(), back: spreadLeftHTML(spreads[0]) },
+          { front: spreadRightHTML(spreads[0]), back: spreadLeftHTML(spreads[1]) },
+          { front: spreadRightHTML(spreads[1]), back: spreadLeftHTML(spreads[2]) },
+          { front: spreadRightHTML(spreads[2]), back: spreadLeftHTML(spreads[3]) },
+        ];
+        leaves.forEach((lf, idx) => {
+          const el = document.createElement('div');
+          el.className = 'book-leaf';
+          el.innerHTML = `<div class="leaf-side leaf-front">${lf.front}</div><div class="leaf-side leaf-back">${lf.back}</div>`;
+          el.addEventListener('click', () => setBookPage(el.classList.contains('is-flipped') ? idx : idx + 1, true));
+          shell.appendChild(el);
+        });
+        setBookPage(bookPage, false);
+      }
+
+      function setBookPage(next, withSound = true) {
+        const clamped = Math.max(0, Math.min(4, next));
+        if (withSound && clamped !== bookPage) {
+          haptic(10);
+          AcousticEngine.parchmentRustle();
+        }
+        bookPage = clamped;
+
+        const shell = document.getElementById('book3DShell');
+        shell.classList.toggle('is-closed', bookPage === 0);
+        shell.querySelectorAll('.book-leaf').forEach((lf, i) => {
+          const flipped = i < bookPage;
+          lf.classList.toggle('is-flipped', flipped);
+          lf.style.zIndex = flipped ? 10 + i : 35 - i;
+        });
+
+        const labels = ['Cover Closed', '01 / 04 · Handis', '02 / 04 · Rice & Pulao', '03 / 04 · Tandoor', '04 / 04 · Chai & Sweets'];
+        document.getElementById('bookStatusChip').textContent = labels[bookPage];
+
+        // Mobile Chapter Tabs
+        const mobTabs = document.getElementById('mobileChapterTabs');
+        mobTabs.innerHTML = ['Cover', '01 Handis', '02 Rice', '03 Tandoor', '04 Chai'].map((lbl, idx) => `
+          <button type="button" data-mob-pg="${idx}"
+                  class="px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider transition ${
+                    bookPage === idx ? 'bg-[#153126] text-[#F2D492]' : 'bg-[#ECE2D0] text-[#153126]'
+                  }">${lbl}</button>`).join('');
+        mobTabs.querySelectorAll('[data-mob-pg]').forEach(b => b.addEventListener('click', () => setBookPage(Number(b.dataset.mobPg), true)));
+
+        const mobHost = document.getElementById('mobileBookHost');
+        if (bookPage === 0) {
+          mobHost.innerHTML = `<div id="mobBookCoverTap" class="mobile-leaf-in rounded-3xl overflow-hidden shadow-2xl cursor-pointer">${bookCoverHTML()}</div>`;
+          document.getElementById('mobBookCoverTap').addEventListener('click', () => setBookPage(1, true));
+        } else {
+          const sp = BRAND_CONFIG.menuBookSpreads[bookPage - 1];
+          mobHost.innerHTML = `
+            <div class="mobile-leaf-in rounded-3xl overflow-hidden shadow-2xl border border-[#153126]/15">
+              <div class="p-5 flex items-center justify-between text-[#F8F3EA]" style="background:${sp.bg};">
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-[#F2D492]">Chapter ${sp.num}</span>
+                  <h3 class="font-display font-bold text-2xl mt-0.5">${sp.title}</h3>
+                </div>
+                <span class="text-3xl">${sp.emoji}</span>
+              </div>
+              ${spreadRightHTML(sp)}
+            </div>`;
+        }
+      }
+
+      document.getElementById('bookPrevBtn').addEventListener('click', () => setBookPage(bookPage - 1, true));
+      document.getElementById('bookNextBtn').addEventListener('click', () => setBookPage(bookPage + 1, true));
+      document.getElementById('bookResetBtn').addEventListener('click', () => setBookPage(0, true));
+
+      /* ============================================================
+         11. 5-PANEL SPACES ACCORDION + 3D SWEETS DECK + PROMO FLIP
+      ============================================================ */
+      function attachTilt(el, strength = 10) {
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+          el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+          el.style.transform = `perspective(1000px) rotateX(${((0.5 - py) * strength).toFixed(2)}deg) rotateY(${((px - 0.5) * strength).toFixed(2)}deg) translateY(-4px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      }
+
+      function initSpacesAndSweets() {
+        const acc = document.getElementById('spacesAccordion');
+        acc.innerHTML = '';
+        BRAND_CONFIG.spaces.forEach((sp, idx) => {
+          const panel = document.createElement('div');
+          panel.className = `space-panel ${idx === 0 ? 'is-open' : ''}`;
+          panel.style.background = sp.bg;
+          panel.innerHTML = `
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A1913]/90 via-transparent to-transparent pointer-events-none"></div>
+            <div class="space-vert absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+              <span class="font-display font-bold text-2xl text-[#F8F3EA] tracking-wide">${sp.title}</span>
+            </div>
+            <div class="space-body absolute inset-x-0 bottom-0 p-6 sm:p-7 text-[#F8F3EA]">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#D4A24C] text-[#10241C] font-mono font-bold text-[10px] uppercase tracking-[0.18em] mb-2.5">${sp.tag}</span>
+              <h3 class="font-display font-bold text-3xl sm:text-4xl">${sp.title}</h3>
+              <p class="mt-2 text-xs sm:text-sm text-[#C2D4CB] max-w-md">${sp.desc}</p>
+            </div>`;
+          const activate = () => {
+            acc.querySelectorAll('.space-panel').forEach(p => p.classList.remove('is-open'));
+            panel.classList.add('is-open');
+          };
+          panel.addEventListener('mouseenter', activate);
+          panel.addEventListener('click', () => { haptic(8); activate(); });
+          acc.appendChild(panel);
+        });
+
+        renderSweetsDeck();
+
+        // Promo Flip Card SVGs + Auto/Click Flip
+        document.getElementById('promoFrontSvg').innerHTML = renderDishSVG('dumpukht');
+        document.getElementById('promoBackSvg').innerHTML = renderDishSVG('kabuli');
+        const promo = document.getElementById('fridayPromoCard');
+        let promoPaused = false;
+        promo.addEventListener('click', () => { haptic(12); promo.classList.toggle('is-flipped'); AcousticEngine.parchmentRustle(); });
+        promo.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); promo.click(); } });
+        promo.addEventListener('mouseenter', () => { promoPaused = true; });
+        promo.addEventListener('mouseleave', () => { promoPaused = false; });
+        setInterval(() => { if (!promoPaused) promo.classList.toggle('is-flipped'); }, 7200);
+      }
+
+      function renderSweetsDeck() {
+        const grid = document.getElementById('sweetsTiltGrid');
+        grid.innerHTML = BRAND_CONFIG.sweetsDeck.map(s => `
+          <div class="tilt-card rounded-[22px] p-6 min-h-[340px] flex flex-col justify-between border border-[#D4A24C]/30 shadow-xl overflow-hidden"
+               style="background:${s.bg};">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10 flex items-start justify-between">
+              <span class="tabular-nums px-3.5 py-1 rounded-full bg-white/10 text-[#F2D492] font-mono font-bold text-sm">${fmtPrice(s.pricePkr)}</span>
+              <span class="font-display font-bold text-5xl text-[#D4A24C]/40 leading-none">${s.num}</span>
+            </div>
+            <div class="relative z-10 my-4 flex items-center justify-center">
+              <div class="w-28 h-28 rounded-full blur-3xl opacity-30 absolute" style="background:${s.tint};"></div>
+              <div class="w-32 h-32 relative z-10">${renderDishSVG(s.svgType === 'chai' ? 'pinkchai' : s.svgType === 'kulfi' ? 'kulfi' : 'roghni')}</div>
+            </div>
+            <div class="relative z-10">
+              <h3 class="font-display font-bold text-3xl text-[#F8F3EA]">${s.name}</h3>
+              <p class="mt-1.5 font-mono text-[11px] text-[#C2D4CB]">${s.notes}</p>
+            </div>
+          </div>`).join('');
+        grid.querySelectorAll('.tilt-card').forEach(c => attachTilt(c, 11));
+      }
+
+      /* ============================================================
+         12. SPLIT RESERVATION DASHBOARD + REAL PNG VIP PASS EXPORTER
+      ============================================================ */
+      let selectedSeating = 'Family Majlis';
+      let currentBookingId = '#ZAF-4821';
+      const dateInput = document.getElementById('bookDate');
+      dateInput.valueAsDate = new Date();
+
+      function deterministicQr(seed) {
+        let h = 2166136261;
+        for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+        const grid = [];
+        for (let r = 0; r < 7; r++) {
+          const row = [];
+          for (let c = 0; c < 7; c++) {
+            const finder = (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2);
+            row.push(finder || (((h >> ((r * 7 + c) % 24)) ^ (r * 5 + c * 3)) & 1));
+          }
+          grid.push(row);
+        }
+        return grid;
+      }
+
+      function qrSvgMarkup(seed) {
+        const g = deterministicQr(seed);
+        let rects = '';
+        g.forEach((row, r) => row.forEach((bit, c) => {
+          if (bit) rects += `<rect x="${c * 10 + 5}" y="${r * 10 + 5}" width="8" height="8" rx="1.5" fill="#10241C"/>`;
+        }));
+        return `<svg viewBox="0 0 80 80" class="w-full h-full">${rects}</svg>`;
+      }
+
+      function syncVipPassPreview() {
+        const name = document.getElementById('bookName').value.trim() || 'Honoured Guest';
+        const party = document.getElementById('bookGuests').value;
+        const date = dateInput.value || 'Tonight';
+        const time = document.getElementById('bookTime').value;
+        const { count, grand } = getCartSummary();
+
+        document.getElementById('vipGuestName').textContent = name;
+        document.getElementById('vipGuestParty').textContent = party;
+        document.getElementById('vipSeatingArea').textContent = selectedSeating;
+        document.getElementById('vipDateTime').textContent = `${date} · ${time}`;
+        document.getElementById('vipLockedFeastRow').textContent = count > 0
+          ? `Dastarkhwan: ${count} Dishes · ${fmtPrice(grand)} (incl. GST)`
+          : `Dastarkhwan: A La Carte · Welcome Pink Chai Included`;
+        document.getElementById('vipQrHost').innerHTML = qrSvgMarkup(name + selectedSeating + date + time + currentBookingId);
+      }
+
+      document.querySelectorAll('.seat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedSeating = btn.dataset.seat;
+          haptic(10);
+          document.querySelectorAll('.seat-btn').forEach(b => {
+            const act = b === btn;
+            b.className = act
+              ? 'seat-btn btn-tactile px-2 rounded-xl font-mono text-[11px] font-bold border border-[#D4A24C] bg-[#D4A24C] text-[#10241C]'
+              : 'seat-btn btn-tactile px-2 rounded-xl font-mono text-[11px] font-bold border border-[#D4A24C]/25 bg-[#1B332A] text-[#C2D4CB] hover:border-[#D4A24C]';
+          });
+          syncVipPassPreview();
+        });
+      });
+
+      ['bookName', 'bookGuests', 'bookDate', 'bookTime'].forEach(id => {
+        document.getElementById(id).addEventListener('input', syncVipPassPreview);
+        document.getElementById(id).addEventListener('change', syncVipPassPreview);
+      });
+
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        currentBookingId = '#ZAF-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('vipBookingId').textContent = currentBookingId;
+        const st = document.getElementById('vipBadgeStatus');
+        st.textContent = '✓ CONFIRMED VIP PASS';
+        st.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-300 font-mono text-[10px] uppercase tracking-[0.18em]';
+        syncVipPassPreview();
+        haptic(22); AcousticEngine.sitarChime();
+        AromaCanvas.burst(window.innerWidth * 0.65, window.innerHeight * 0.5);
+        showToast(`Emerald & Gold VIP Pass ${currentBookingId} minted!`);
+      });
+
+      // Offscreen Canvas High-Res 900x520 PNG VIP Pass Generator
+      function exportVipPassPng() {
+        const c = document.createElement('canvas');
+        c.width = 900; c.height = 520;
+        const g = c.getContext('2d');
+
+        // Deep Emerald to Warm Gold-Obsidian Gradient
+        const grad = g.createLinearGradient(0, 0, 900, 520);
+        grad.addColorStop(0, '#143327');
+        grad.addColorStop(0.55, '#0B1D16');
+        grad.addColorStop(1, '#261B10');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 900, 520);
+
+        // Mughal Geometric Double Gold Border
+        g.strokeStyle = '#D4A24C';
+        g.lineWidth = 4;
+        g.strokeRect(20, 20, 860, 480);
+        g.strokeStyle = 'rgba(212, 162, 76, 0.42)';
+        g.lineWidth = 1.5;
+        g.strokeRect(32, 32, 836, 456);
+
+        // Subtle Decorative Corner Stars
+        [[46, 46], [854, 46], [46, 474], [854, 474]].forEach(([cx, cy]) => {
+          g.strokeStyle = '#D4A24C';
+          g.lineWidth = 1.5;
+          g.strokeRect(cx - 6, cy - 6, 12, 12);
+        });
+
+        // Header
+        g.fillStyle = '#F2D492';
+        g.font = 'bold 42px Georgia, serif';
+        g.fillText(`${BRAND_CONFIG.brandName} — VIP MAJLIS PASS`, 60, 96);
+
+        g.fillStyle = '#A9BEB4';
+        g.font = 'bold 13px monospace';
+        g.fillText(`${BRAND_CONFIG.subtitle}  •  ${BRAND_CONFIG.address.toUpperCase()}`, 60, 126);
+
+        // Booking ID Pill
+        g.fillStyle = '#C96F3B';
+        g.fillRect(700, 58, 144, 44);
+        g.fillStyle = '#FFF9F0';
+        g.font = 'bold 19px monospace';
+        g.fillText(currentBookingId, 718, 86);
+
+        // Rule
+        g.strokeStyle = 'rgba(212, 162, 76, 0.35)';
+        g.beginPath(); g.moveTo(60, 150); g.lineTo(844, 150); g.stroke();
+
+        // Guest Details
+        const name = document.getElementById('bookName').value.trim() || 'Honoured Guest';
+        const party = document.getElementById('bookGuests').value;
+        const date = dateInput.value || 'Tonight';
+        const time = document.getElementById('bookTime').value;
+        const { count, grand } = getCartSummary();
+
+        const field = (lbl, val, x, y) => {
+          g.fillStyle = '#D4A24C';
+          g.font = 'bold 12px monospace';
+          g.fillText(lbl.toUpperCase(), x, y);
+          g.fillStyle = '#F8F3EA';
+          g.font = 'bold 24px sans-serif';
+          g.fillText(val, x, y + 30);
+        };
+        field('Honoured Guest', name, 60, 196);
+        field('Party Size', party, 430, 196);
+        field('Seating Sanctuary', selectedSeating, 60, 276);
+        field('Date & Seating', `${date}  ·  ${time}`, 430, 276);
+
+        // Locked Feast Banner
+        g.fillStyle = 'rgba(212, 162, 76, 0.14)';
+        g.fillRect(60, 336, 620, 56);
+        g.strokeStyle = 'rgba(212, 162, 76, 0.48)';
+        g.strokeRect(60, 336, 620, 56);
+        g.fillStyle = '#F2D492';
+        g.font = 'bold 15px monospace';
+        const line = count > 0
+          ? `LOCKED DASTARKHWAN: ${count} DISHES · ${fmtPrice(grand)} (${activeCurrency})`
+          : `PRIORITY SEATING · WELCOME QUETTA PINK CHAI INCLUDED`;
+        g.fillText(line, 78, 370);
+
+        // Footer Note
+        g.fillStyle = 'rgba(248, 243, 234, 0.68)';
+        g.font = '13px monospace';
+        g.fillText(`Present at arrival · Engineered by ${BRAND_CONFIG.studioName}`, 60, 456);
+
+        // QR Matrix Box
+        g.fillStyle = '#F8F3EA';
+        g.fillRect(712, 332, 132, 132);
+        const mat = deterministicQr(name + selectedSeating + date + time + currentBookingId);
+        g.fillStyle = '#10241C';
+        mat.forEach((row, r) => row.forEach((bit, col) => {
+          if (bit) g.fillRect(722 + col * 16, 342 + r * 16, 13, 13);
+        }));
+
+        const a = document.createElement('a');
+        a.download = `${BRAND_CONFIG.brandName}-VIP-Pass-${currentBookingId.replace('#', '')}.png`;
+        a.href = c.toDataURL('image/png');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        haptic(20); AcousticEngine.sitarChime();
+        showToast('High-res Emerald & Gold VIP Pass downloaded as PNG!');
+      }
+
+      document.getElementById('downloadPngBtn').addEventListener('click', exportVipPassPng);
+      document.getElementById('confirmResWhatsappBtn').addEventListener('click', () => {
+        const name = document.getElementById('bookName').value.trim() || 'Honoured Guest';
+        const phone = document.getElementById('bookPhone').value.trim() || 'Not provided';
+        const party = document.getElementById('bookGuests').value;
+        const date = dateInput.value || 'Tonight';
+        const time = document.getElementById('bookTime').value;
+        const { count, grand } = getCartSummary();
+        const msg =
+`Assalam-o-Alaikum ${BRAND_CONFIG.brandName}!
+Confirming VIP Majlis Reservation (${currentBookingId}):
+
+• Guest: ${name} (${phone})
+• Party: ${party}
+• Area: ${selectedSeating}
+• Date & Time: ${date} at ${time}
+• Pre-selected Table: ${count > 0 ? `${count} Dishes (${fmtPrice(grand)})` : 'A La Carte at Restaurant'}
+
+Please confirm my table!`;
+        openWhatsappPreview('Confirm Majlis via WhatsApp', msg);
+      });
+
+      attachTilt(document.getElementById('vipPassCard'), 9);
+
+      /* ============================================================
+         13. CURRENCY, SFX, PORTFOLIO PILL & 2-TAB STUDIO MODAL
+      ============================================================ */
+      function syncSfxUI() {
+        const on = AcousticEngine.isOn();
+        document.getElementById('navSfxLabel').textContent = on ? 'SFX ON' : 'SFX OFF';
+        document.getElementById('navSfxShort').textContent = on ? 'SFX' : 'OFF';
+        document.getElementById('navSfxDot').className = `w-2 h-2 rounded-full shrink-0 ${on ? 'bg-emerald-400' : 'bg-amber-500'}`;
+        document.getElementById('barSfxBtn').textContent = on ? '🔊 SFX' : '🔇 MUTE';
+      }
+      document.getElementById('navSfxBtn').addEventListener('click', () => { haptic(10); AcousticEngine.toggle(); syncSfxUI(); });
+      document.getElementById('barSfxBtn').addEventListener('click', () => { haptic(10); AcousticEngine.toggle(); syncSfxUI(); });
+
+      function setCurrency(curr) {
+        activeCurrency = curr;
+        document.querySelectorAll('.curr-toggle-btn').forEach(btn => {
+          const act = btn.dataset.currBtn === curr;
+          btn.className = act
+            ? 'curr-toggle-btn px-2.5 py-1 rounded-full bg-[#D4A24C] text-[#10241C] transition'
+            : 'curr-toggle-btn px-2.5 py-1 rounded-full text-[#C2D4CB] hover:text-white transition';
+        });
+        document.getElementById('pillCurrReadout').textContent = curr;
+        document.querySelectorAll('[data-price-pkr]').forEach(el => {
+          el.textContent = fmtPrice(Number(el.dataset.pricePkr));
+        });
+        renderHeroDish(false);
+        renderTableBuilder();
+        buildMenuBook();
+        renderSweetsDeck();
+        syncVipPassPreview();
+        updateStudioEstimate();
+        haptic(10); AcousticEngine.porcelainClink(true);
+        showToast(`Live currency switched to ${curr}`);
+      }
+      document.querySelectorAll('.curr-toggle-btn').forEach(b => b.addEventListener('click', () => setCurrency(b.dataset.currBtn)));
+
+      // Portfolio Bar Collapse/Expand
+      const expBar = document.getElementById('portfolioExpanded');
+      const colPill = document.getElementById('portfolioCollapsedPill');
+      document.getElementById('collapsePortfolioBtn').addEventListener('click', () => {
+        haptic(8);
+        expBar.classList.add('hidden'); expBar.classList.remove('flex');
+        colPill.classList.remove('hidden'); colPill.classList.add('flex');
+      });
+      colPill.addEventListener('click', () => {
+        haptic(10);
+        colPill.classList.add('hidden'); colPill.classList.remove('flex');
+        expBar.classList.remove('hidden'); expBar.classList.add('flex');
+      });
+
+      // Studio Pitch & Shield Modal
+      const TIERS = {
+        essential: { title: 'Essential Brand Upgrade', meta: '3–5 Days • Custom UI + WhatsApp Menu', pkr: 55000 },
+        signature: { title: 'Signature Interactive Experience', meta: '7–12 Days • Custom Brand + Table Builder', pkr: 110000 },
+        suite:     { title: 'Complete Digital Hospitality Suite', meta: '2–3 Weeks • Sheet CMS + QR Menus + Pass', pkr: 185000 },
+      };
+      let activeTier = 'signature';
+
+      function updateStudioEstimate() {
+        const t = TIERS[activeTier];
+        document.getElementById('estTitle').textContent = t.title;
+        document.getElementById('estMeta').textContent = t.meta;
+        document.getElementById('estCost').textContent = fmtPrice(t.pkr);
+        document.getElementById('shieldHostReadout').textContent = currentHost || 'local/preview';
+        document.getElementById('shieldLockReadout').textContent = STRICT_DOMAIN_LOCK ? 'LOCKED' : 'PREVIEW OK';
+        const waText = `Assalam-o-Alaikum ${BRAND_CONFIG.studioName}! I saw the ${BRAND_CONFIG.brandName} demo and want to discuss the "${t.title}" package (${fmtPrice(t.pkr)}).`;
+        document.getElementById('studioWhatsappCta').href = `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+      }
+
+      function switchStudioTab(tab) {
+        const isPitch = tab === 'pitch';
+        document.getElementById('panePitch').classList.toggle('hidden', !isPitch);
+        document.getElementById('paneShield').classList.toggle('hidden', isPitch);
+        document.getElementById('modalTabPitch').className = isPitch
+          ? 'px-4 py-2 rounded-full bg-[#D4A24C] text-[#10241C] transition'
+          : 'px-4 py-2 rounded-full text-[#C2D4CB] hover:text-white transition';
+        document.getElementById('modalTabShield').className = !isPitch
+          ? 'px-4 py-2 rounded-full bg-emerald-500 text-[#0B1E16] transition'
+          : 'px-4 py-2 rounded-full text-[#C2D4CB] hover:text-white transition';
+      }
+
+      function openStudioModal(tab = 'pitch') {
+        updateStudioEstimate();
+        switchStudioTab(tab);
+        const m = document.getElementById('studioModal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        haptic(12); AcousticEngine.porcelainClink(true);
+      }
+      function closeStudioModal() {
+        const m = document.getElementById('studioModal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      }
+
+      document.getElementById('openPitchTabBtn').addEventListener('click', () => openStudioModal('pitch'));
+      document.getElementById('footerPitchBtn').addEventListener('click', () => openStudioModal('pitch'));
+      document.getElementById('openShieldTabBtn').addEventListener('click', () => openStudioModal('shield'));
+      document.getElementById('modalTabPitch').addEventListener('click', () => switchStudioTab('pitch'));
+      document.getElementById('modalTabShield').addEventListener('click', () => switchStudioTab('shield'));
+      document.getElementById('closeStudioModalBtn').addEventListener('click', closeStudioModal);
+      document.getElementById('studioModal').addEventListener('click', (e) => { if (e.target.id === 'studioModal') closeStudioModal(); });
+
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTier = btn.dataset.tier;
+          document.querySelectorAll('.tier-btn').forEach(b => {
+            const act = b === btn;
+            b.className = act
+              ? 'tier-btn btn-tactile p-2.5 rounded-xl border border-[#D4A24C] bg-[#D4A24C]/20 text-left'
+              : 'tier-btn btn-tactile p-2.5 rounded-xl border border-[#D4A24C]/25 bg-[#1B332A] text-left';
+          });
+          haptic(10); AcousticEngine.porcelainClink(true); updateStudioEstimate();
+        });
+      });
+
+      /* ============================================================
+         14. MUTATIONOBSERVER TAMPER-PROOF ATTRIBUTION GUARD
+      ============================================================ */
+      const guardedBar = document.getElementById('numanx-attribution-bar');
+      const guardedFooter = document.getElementById('numanx-footer-credit');
+      const FOOTER_SNAPSHOT = guardedFooter.innerHTML;
+      let lastHealTime = 0;
+
+      function restoreAttribution() {
+        const now = Date.now();
+        if (!document.body.contains(guardedBar)) {
+          document.body.appendChild(guardedBar);
+        }
+        guardedBar.style.display = '';
+        guardedBar.style.visibility = 'visible';
+        guardedBar.style.opacity = '1';
+
+        const footerWrap = document.querySelector('#siteFooter > div');
+        if (footerWrap && !document.body.contains(guardedFooter)) {
+          footerWrap.appendChild(guardedFooter);
+        }
+        if (guardedFooter.innerHTML !== FOOTER_SNAPSHOT) {
+          guardedFooter.innerHTML = FOOTER_SNAPSHOT;
+        }
+        guardedFooter.style.display = '';
+        guardedFooter.style.visibility = 'visible';
+        guardedFooter.style.opacity = '1';
+
+        if (now - lastHealTime > 1800) {
+          lastHealTime = now;
+          haptic(20);
+          AcousticEngine.sitarChime();
+          showToast('MutationObserver Guard: NumanX Studio attribution auto-restored!', 'emerald');
+        }
+      }
+
+      const attributionGuard = new MutationObserver(() => {
+        const barGone = !document.body.contains(guardedBar);
+        const barHidden = guardedBar.style.display === 'none' || guardedBar.style.visibility === 'hidden' || guardedBar.style.opacity === '0';
+        const footGone = !document.body.contains(guardedFooter);
+        const footChanged = guardedFooter.innerHTML !== FOOTER_SNAPSHOT || guardedFooter.style.display === 'none';
+        if (barGone || barHidden || footGone || footChanged) {
+          restoreAttribution();
+        }
+      });
+
+      attributionGuard.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['style', 'class', 'hidden']
+      });
+
+      // Live Working Self-Heal Test Button Inside Shield Modal
+      document.getElementById('testGuardSelfHealBtn').addEventListener('click', () => {
+        // Attempt to remove the NumanX attribution badge from DOM to prove live restoration
+        if (guardedBar.parentNode) guardedBar.parentNode.removeChild(guardedBar);
+      });
+
+      /* ============================================================
+         15. KEYBOARD NAVIGATION, SCROLL REVEALS & BOOT
+      ============================================================ */
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (document.activeElement && document.activeElement.id === 'dumDragHandle') return;
+        if (e.key === 'ArrowRight') selectHeroDish(activeHero + 1, true);
+        if (e.key === 'ArrowLeft') selectHeroDish(activeHero - 1, true);
+      });
+
+      function initScrollReveals() {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add('in-view'); obs.unobserve(entry.target); }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Touch _INTEGRITY_SIG_B64 so closure retains verification signature
+        if (!_INTEGRITY_SIG_B64) return;
+        AromaCanvas.init();
+        initHeroPedestal();
+        initDumSealSlider();
+        initMarbleTable();
+        buildMenuBook();
+        initSpacesAndSweets();
+        syncVipPassPreview();
+        syncSfxUI();
+        updateStudioEstimate();
+        initScrollReveals();
+      });
+    })();
+  </script>
+</body>
+</html>

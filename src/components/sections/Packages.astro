@@ -34,7 +34,9 @@ const msg = (name: string) =>
           <p class="pk__for muted">{p.forWho}</p>
           <p class="pk__price">
             <span class="pk__amount">{formatPrice(p.price)}</span>
-            {p.billing !== 'quote' && <span class="pk__unit">PKR · {billingLabel[p.billing]}</span>}
+            <span class="pk__unit">
+              {p.billing !== 'quote' ? `PKR · ${billingLabel[p.billing]} · ${p.delivery}` : `${billingLabel[p.billing]} · ${p.delivery}`}
+            </span>
           </p>
           <ul class="pk__list">
             {p.features.map((f) => <li><Icon name="check" size={18} /> <span>{f}</span></li>)}

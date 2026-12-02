@@ -23,19 +23,24 @@ export const site = {
     {
       name: 'NumanX Converter',
       url: 'https://converter.numanxstudio.com',
-      what: 'A free file converter that runs in your browser.',
+      what: 'Free file converter that runs in your browser.',
     },
     {
-      name: 'NumanX Tools',
-      url: '[NUMANX_TOOLS_URL]',
-      what: 'A collection of free online tools.',
+      name: 'NumanX ToolsHub',
+      url: 'https://toolshub.numanxstudio.com',
+      what: '70+ free online tools running 100% in your browser.',
+    },
+    {
+      name: 'NumanX CableSpec',
+      url: 'https://cablespec.numanxstudio.com',
+      what: 'Display dock, cable and bandwidth compatibility checker.',
     },
   ],
 
   // Promises. Keep these honest — only what you can always deliver.
-  deliveryDays: '[DELIVERY_DAYS]', // e.g. "7"
-  demoHours: '48',
-  referralReward: '[REFERRAL_REWARD]',
+  deliveryDays: '4–8',
+  demoHours: '24',
+  referralReward: '1 month free care plan',
   paymentMethods: ['JazzCash', 'Easypaisa', 'Bank transfer'],
 
   // Cloudflare Web Analytics token (Cloudflare dashboard → Web Analytics → add site)

@@ -31,8 +31,8 @@ const rawFaqs: Faq[] = [
   {
     q: 'How long does it take?',
     qUr: 'کتنے دن لگتے ہیں؟',
-    a: 'You get a free demo within 48 hours of sending your details. After you approve and pay, your site goes live in [DELIVERY_DAYS] days.',
-    aUr: 'تفصیلات بھیجنے کے 48 گھنٹے میں مفت ڈیمو۔ منظوری اور ادائیگی کے بعد [DELIVERY_DAYS] دن میں ویب سائٹ لائیو۔',
+    a: 'You get a free demo within 24 hours of sending your details. After you approve and pay, Starter goes live in 4–5 days, Business in 7–8 days, and Custom depends on your website.',
+    aUr: 'تفصیلات بھیجنے کے 24 گھنٹے میں مفت ڈیمو۔ منظوری اور ادائیگی کے بعد اسٹارٹر 4 سے 5 دن میں، بزنس 7 سے 8 دن میں، اور کسٹم ویب سائٹ کام کے حساب سے لائیو ہوتی ہے۔',
     short: true,
   },
   {
@@ -64,8 +64,8 @@ const rawFaqs: Faq[] = [
   {
     q: 'How do I pay?',
     qUr: 'ادائیگی کیسے کروں؟',
-    a: 'JazzCash, Easypaisa or bank transfer. You pay only after you approve the demo. [PAYMENT_TERMS]',
-    aUr: 'جاز کیش، ایزی پیسہ یا بینک ٹرانسفر۔ ادائیگی صرف ڈیمو کی منظوری کے بعد۔',
+    a: 'JazzCash, Easypaisa or bank transfer. You pay only after you approve the demo: 50% after you approve the demo, and 50% when your site goes live.',
+    aUr: 'جاز کیش، ایزی پیسہ یا بینک ٹرانسفر۔ ڈیمو منظور ہونے پر 50% اور ویب سائٹ لائیو ہونے پر باقی 50%۔',
   },
   {
     q: 'What do I need to give you?',
@@ -76,8 +76,8 @@ const rawFaqs: Faq[] = [
   {
     q: 'Can I change things after the site is live?',
     qUr: 'لائیو ہونے کے بعد تبدیلی ہو سکتی ہے؟',
-    a: 'Yes. Small edits are included in the monthly care plan. Without the plan, I quote each change before doing it.',
-    aUr: 'جی ہاں۔ چھوٹی تبدیلیاں ماہانہ پلان میں شامل ہیں۔ پلان کے بغیر، ہر تبدیلی کی قیمت پہلے بتاؤں گا۔',
+    a: 'Yes. Up to 2 small edits a month are included in the monthly care plan. Adding a new page is priced according to your package. Without the plan, I quote each change before doing it.',
+    aUr: 'جی ہاں۔ ماہانہ پلان میں ہر مہینے 2 چھوٹی تبدیلیاں شامل ہیں۔ نیا صفحہ شامل کرنے کی قیمت آپ کے پیکج کے مطابق ہوتی ہے۔ پلان کے بغیر ہر تبدیلی کی قیمت پہلے بتاؤں گا۔',
   },
 ];
 
