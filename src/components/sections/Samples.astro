@@ -3,7 +3,7 @@
 import SectionHeading from '../SectionHeading.astro';
 import PhoneMockup from '../PhoneMockup.astro';
 import Icon from '../Icon.astro';
-import { businesses, type Business } from '../../data/businesses';
+import { type Business } from '../../data/businesses';
 import { liveDemos } from '../../data/liveDemos';
 
 interface Props {
@@ -33,31 +33,37 @@ const mockupList = showLive ? [] : (only ?? []);
     {showLive && (
       <ul class="live-samples">
         {matchingLive.map((d) => (
-          <li class="card live-sample">
-            <div class="live-sample__top">
-              <span class="badge badge--outline">Sample design</span>
-              <span class="small muted">{d.category} · {d.tier}</span>
+          <li class="card live-sample reveal">
+            <div class="live-sample__bar" aria-hidden="true">
+              <span class="live-sample__dots"><i></i><i></i><i></i></span>
+              <span class="live-sample__addr">{d.id}.numanxstudio.com</span>
             </div>
-            <h3>{d.name}</h3>
-            <p class="live-sample__ur" lang="ur" dir="rtl">{d.ur}</p>
-            <p class="muted">{d.summary}</p>
-            <div class="live-sample__actions">
-              <a
-                href={d.href}
-                class="btn btn--secondary btn--sm"
-                target="_blank"
-                rel="noopener"
-                data-track={`sample-live-${d.id}`}
-              >
-                Open live sample <Icon name="external" size={16} />
-              </a>
-              <a
-                href={`/demo?type=${d.slug}`}
-                class="live-sample__demo small"
-                data-track={`demo-sample-${d.id}`}
-              >
-                Want one like this?
-              </a>
+            <div class="live-sample__body">
+              <div class="live-sample__top">
+                <span class="badge badge--outline">Sample design</span>
+                <span class="small muted">{d.category} · {d.tier}</span>
+              </div>
+              <h3>{d.name}</h3>
+              <p class="live-sample__ur" lang="ur" dir="rtl">{d.ur}</p>
+              <p class="muted">{d.summary}</p>
+              <div class="live-sample__actions">
+                <a
+                  href={d.href}
+                  class="btn btn--secondary btn--sm"
+                  target="_blank"
+                  rel="noopener"
+                  data-track={`sample-live-${d.id}`}
+                >
+                  Open live sample <Icon name="external" size={16} />
+                </a>
+                <a
+                  href={`/demo?type=${d.slug}`}
+                  class="live-sample__demo small"
+                  data-track={`demo-sample-${d.id}`}
+                >
+                  Want one like this?
+                </a>
+              </div>
             </div>
           </li>
         ))}
@@ -67,7 +73,7 @@ const mockupList = showLive ? [] : (only ?? []);
     {mockupList.length > 0 && (
       <ul class:list={['samples', mockupList.length === 1 && 'samples--one']}>
         {mockupList.map((b) => (
-          <li class="card card--panel samples__item">
+          <li class="card card--panel samples__item reveal">
             <PhoneMockup {...b.sample} size="sm" />
             <div class="samples__meta">
               <h3>{b.sample.label}</h3>
@@ -84,11 +90,26 @@ const mockupList = showLive ? [] : (only ?? []);
 <style>
   .live-samples { list-style: none; display: grid; gap: var(--nx-space-4); grid-template-columns: 1fr; }
   @media (min-width: 768px) { .live-samples { grid-template-columns: repeat(2, 1fr); } }
-  .live-sample { display: flex; flex-direction: column; gap: var(--nx-space-2); }
+  .live-sample { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .live-sample:hover { border-color: var(--nx-text); }
+  @media (prefers-reduced-motion: no-preference) {
+    .live-sample { transition: border-color var(--nx-dur) var(--nx-ease), translate var(--nx-dur) var(--nx-ease); }
+    .live-sample:hover { translate: 0 -2px; }
+  }
+  .live-sample__bar {
+    display: flex; align-items: center; gap: var(--nx-space-3);
+    padding: 0.65rem clamp(1.25rem, 1rem + 1vw, 2rem);
+    background: var(--nx-panel);
+    border-bottom: var(--nx-border);
+  }
+  .live-sample__dots { display: inline-flex; gap: 5px; }
+  .live-sample__dots i { display: block; width: 8px; height: 8px; border-radius: 50%; border: 1px solid #8a8a86; }
+  .live-sample__addr { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: var(--nx-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .live-sample__body { display: flex; flex-direction: column; gap: var(--nx-space-2); flex: 1; padding: clamp(1.25rem, 1rem + 1vw, 2rem); }
   .live-sample__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--nx-space-2); margin-bottom: var(--nx-space-1); }
   .live-sample h3 { font-size: var(--nx-step-2); margin: 0; }
   .live-sample__ur { margin: 0; color: var(--nx-text); }
-  .live-sample > p.muted { margin: 0 0 var(--nx-space-3); }
+  .live-sample__body > p.muted { margin: 0 0 var(--nx-space-3); }
   .live-sample__actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-space-3); }
   .live-sample__demo { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-weight: 600; }
 

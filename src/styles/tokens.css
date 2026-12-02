@@ -78,4 +78,6 @@
   /* ---- Motion ---- */
   --nx-ease: cubic-bezier(0.2, 0, 0, 1);
   --nx-dur: 160ms;
+  --nx-dur-md: 280ms;
+  --nx-dur-lg: 460ms;
 }

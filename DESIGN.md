@@ -147,10 +147,11 @@ The scale is fluid, using `clamp()`, from 375px to 1280px:
 
 ## 6. Motion
 
-- CSS transitions only. No animation libraries.
-- 160ms with an `cubic-bezier(0.2, 0, 0, 1)` ease.
-- Only colour, border and small `transform` changes.
-- Everything sits inside `@media (prefers-reduced-motion: no-preference)`. A global reduce rule cuts all motion for people who ask.
+- Native CSS transitions and CSS Scroll-Driven Animations only. No animation libraries.
+- Durations: `--nx-dur` (`160ms`) for hover/icon nudges, `--nx-dur-md` (`280ms`) for `<details>` FAQ expansion and tab swaps, `--nx-dur-lg` (`460ms`) for the hero `.mark` yellow highlight sweep. Easing: `cubic-bezier(0.2, 0, 0, 1)`.
+- Compositor-friendly properties (`opacity`, `transform` / `translate`, `rotate`) plus native `::details-content` `block-size` with `interpolate-size: allow-keywords`.
+- Scroll progress bar (`animation-timeline: scroll(root block)`) and below-the-fold `.reveal` entries (`animation-timeline: view()`, `animation-range: entry 0% entry 26%`) are strictly gated by `@supports` and `@media (prefers-reduced-motion: no-preference)` as progressive enhancements — never hiding hero content or trapping elements at `opacity: 0`.
+- Everything sits inside `@media (prefers-reduced-motion: no-preference)` so users who prefer reduced motion get immediate static states.
 
 ---
 

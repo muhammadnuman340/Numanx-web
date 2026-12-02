@@ -28,7 +28,7 @@ const msg = (name: string) =>
     {!heading && <h2 id="packages-title" class="sr-only">Packages</h2>}
     <ul class="pk">
       {packages.map((p) => (
-        <li class:list={['card', 'pk__card', p.popular && 'pk__card--pop']}>
+        <li class:list={['card', 'pk__card', 'reveal', p.popular && 'pk__card--pop']}>
           {p.popular && <span class="badge pk__badge">Most popular</span>}
           <h3 class="pk__name">{p.name} <span lang="ur" dir="rtl" class="pk__ur">{p.nameUr}</span></h3>
           <p class="pk__for muted">{p.forWho}</p>

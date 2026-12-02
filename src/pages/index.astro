@@ -20,10 +20,20 @@ import FinalCta from '../components/sections/FinalCta.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { faqs } from '../data/faq';
 import { site } from '../data/site';
+import { businesses } from '../data/businesses';
 import { pageMessages } from '../lib/whatsapp';
 import { professionalService, faqPage } from '../lib/schema';
 
 const msg = pageMessages.home;
+const heroSlugs = ['restaurants', 'clinics', 'schools', 'shops'];
+const heroPresets = heroSlugs
+  .map((slug) => businesses.find((b) => b.slug === slug)!)
+  .map((b) => ({
+    slug: b.slug,
+    tab: b.slug === 'clinics' ? 'Clinic' : b.noun.charAt(0).toUpperCase() + b.noun.slice(1),
+    noun: b.noun,
+    ...b.sample,
+  }));
 ---
 <Base
   title="Website Design in Quetta | Web Developer Quetta | NumanX Studio"
@@ -37,6 +47,7 @@ const msg = pageMessages.home;
     lede="A simple website that brings you customers from Google and sends their orders and bookings straight to your WhatsApp. See a free demo first. Pay only if you like it."
     message={msg}
     sample={{ label: 'Your Business', tagline: 'Jinnah Road, Quetta', sections: ['Menu & prices', 'Timings', 'Order on WhatsApp', 'Find us on Maps'], cta: 'Order on WhatsApp' }}
+    presets={heroPresets}
   />
   <TrustStrip />
   <ClientLogos />

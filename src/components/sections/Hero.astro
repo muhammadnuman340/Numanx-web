@@ -4,6 +4,16 @@ import WhatsAppButton from '../WhatsAppButton.astro';
 import PhoneMockup from '../PhoneMockup.astro';
 import { site } from '../../data/site';
 
+export interface HeroPreset {
+  slug: string;
+  tab: string;
+  noun: string;
+  label: string;
+  tagline: string;
+  sections: string[];
+  cta: string;
+}
+
 interface Props {
   h1: string; // may contain <span class="mark">
   ur: string;
@@ -12,8 +22,10 @@ interface Props {
   type?: string;
   eyebrow?: string;
   sample: { label: string; tagline: string; sections: string[]; cta: string };
+  presets?: HeroPreset[];
 }
-const { h1, ur, lede, message, type, eyebrow = 'Websites for Quetta businesses', sample } = Astro.props;
+const { h1, ur, lede, message, type, eyebrow = 'Websites for Quetta businesses', sample, presets } = Astro.props;
+const initial = presets?.[0];
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__inner">
@@ -28,11 +40,44 @@ const { h1, ur, lede, message, type, eyebrow = 'Websites for Quetta businesses',
       </div>
       <p class="hero__note small muted">Free demo in {site.demoHours} hours. You pay only if you like it.</p>
     </div>
-    <div class="hero__visual">
-      <PhoneMockup {...sample} />
+    <div class="hero__visual" data-hero-phone={presets ? '' : undefined}>
+      <PhoneMockup {...(initial ?? sample)} />
+      {presets && initial && (
+        <div class="hero__switcher">
+          <div class="hero__tabs" role="tablist" aria-label="Preview a website type">
+            {presets.map((p, i) => (
+              <button
+                type="button"
+                role="tab"
+                class="hero__tab"
+                aria-selected={i === 0 ? 'true' : 'false'}
+                data-phone-tab
+                data-slug={p.slug}
+                data-noun={p.noun}
+                data-label={p.label}
+                data-tagline={p.tagline}
+                data-cta={p.cta}
+                data-sections={p.sections.join('|')}
+                data-track={`hero-preview-${p.slug}`}
+              >
+                {p.tab}
+              </button>
+            ))}
+          </div>
+          <a href={`/${initial.slug}`} class="hero__switch-link small" data-phone-link>
+            See {initial.noun} websites →
+          </a>
+        </div>
+      )}
     </div>
   </div>
 </section>
+
+{presets && (
+  <script>
+    import '../../scripts/hero-phone';
+  </script>
+)}
 
 <style>
   .hero { padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem) clamp(2.5rem, 2rem + 3vw, 5rem); }
@@ -44,7 +89,26 @@ const { h1, ur, lede, message, type, eyebrow = 'Websites for Quetta businesses',
   .hero .lede { margin-bottom: var(--nx-space-6); }
   .hero__btns { margin-bottom: var(--nx-space-3); }
   .hero__note { margin: 0; }
-  .hero__visual { display: grid; justify-items: center; }
+  .hero__visual { display: grid; justify-items: center; gap: var(--nx-space-3); }
+  .hero__switcher { display: grid; justify-items: center; gap: var(--nx-space-1); }
+  .hero__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--nx-space-2); }
+  .hero__tab {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--nx-tap); padding: 0 0.9rem;
+    border-radius: var(--nx-radius-pill);
+    border: 1px solid #8a8a86;
+    background: var(--nx-page);
+    color: var(--nx-text);
+    font-size: var(--nx-step--1); font-weight: 600;
+    cursor: pointer;
+  }
+  .hero__tab:hover { border-color: var(--nx-text); }
+  .hero__tab[aria-selected='true'] { background: var(--nx-yellow); border-color: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .hero__switch-link { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-weight: 600; color: var(--nx-muted); }
+  .hero__switch-link:hover { color: var(--nx-text); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__tab { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease); }
+  }
   @media (max-width: 959px) { .hero__visual { display: none; } }
   @media (min-width: 600px) and (max-width: 959px) { .hero__visual { display: grid; } }
 </style>

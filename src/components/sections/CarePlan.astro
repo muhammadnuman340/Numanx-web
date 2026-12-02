@@ -35,7 +35,7 @@ const icons: IconName[] = ['server', 'edit', 'backup', 'refresh'];
     </div>
     <ul class="care__list">
       {carePlan.features.map((f, i) => (
-        <li class="card">
+        <li class="card reveal">
           <span class="icon-dot"><Icon name={icons[i] ?? 'check'} /></span>
           <div>
             <h3>{f.title}</h3>

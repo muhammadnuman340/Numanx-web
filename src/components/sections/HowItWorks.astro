@@ -14,7 +14,7 @@ const steps = [
     <SectionHeading id="how-title" eyebrow="How it works" title="Four simple steps. No risk." ur="چار آسان قدم۔ کوئی خطرہ نہیں۔" />
     <ol class="steps">
       {steps.map((s, i) => (
-        <li class="steps__item">
+        <li class="steps__item reveal">
           <span class="steps__n" aria-hidden="true">{i + 1}</span>
           <h3><span class="sr-only">Step {i + 1}: </span>{s.title}</h3>
           <p class="steps__ur" lang="ur" dir="rtl">{s.ur}</p>

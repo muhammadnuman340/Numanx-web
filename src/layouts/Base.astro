@@ -71,6 +71,10 @@ const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
 
+    <script is:inline>
+      try { if (localStorage.getItem('nx_lang') === 'en') document.documentElement.dataset.lang = 'en'; } catch {}
+    </script>
+
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
@@ -86,6 +90,7 @@ const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
     <script>
       import '../scripts/wa';
       import '../scripts/track';
+      import '../scripts/lang';
     </script>
     {showAnalytics && (
       <script

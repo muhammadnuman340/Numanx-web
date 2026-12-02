@@ -44,9 +44,22 @@ const { items } = Astro.props;
   }
   summary::-webkit-details-marker { display: none; }
   .faq__q { display: grid; gap: 0.15rem; font-weight: 600; font-size: var(--nx-step-1); }
-  .faq__qur { font-weight: 400; font-size: 0.95em; color: var(--nx-muted); line-height: 1.9; }
+  .faq__qur { font-weight: 400; font-size: 0.95em; color: var(--nx-muted); line-height: var(--nx-urdu-leading); }
   .faq__icon { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: var(--nx-border); background: var(--nx-page); }
-  @media (prefers-reduced-motion: no-preference) { .faq__icon :global(svg) { transition: rotate var(--nx-dur) var(--nx-ease); } }
+  .faq__item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  .faq__item:not([open])::details-content { block-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq__icon :global(svg) { transition: rotate var(--nx-dur) var(--nx-ease); }
+    .faq__icon { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease); }
+    .faq__item::details-content {
+      transition: block-size var(--nx-dur-md) var(--nx-ease), content-visibility var(--nx-dur-md) var(--nx-ease), display var(--nx-dur-md) var(--nx-ease);
+      transition-behavior: allow-discrete;
+    }
+  }
   details[open] .faq__icon { background: var(--nx-yellow); border-color: var(--nx-yellow); }
   details[open] .faq__icon :global(svg) { rotate: 90deg; }
   .faq__a { padding-bottom: var(--nx-space-5); max-width: 44rem; }

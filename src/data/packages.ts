@@ -60,9 +60,9 @@ export const packages: Package[] = [
     price: "Let's talk",
     billing: 'quote',
     delivery: 'Based on your website',
-    forWho: 'For bigger plans: selling online, bookings, staff logins.',
+    forWho: 'For bigger plans: custom bookings, interactive menus, staff logins.',
     features: [
-      'Online store',
+      'Interactive menus, calculators or booking passes',
       'Booking system',
       'Admin panel to manage your own content',
       'Built around how your business works',

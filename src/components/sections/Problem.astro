@@ -34,7 +34,7 @@ const pains: { icon: IconName; title: string; text: string; ur: string }[] = [
     />
     <ol class="grid grid--3 pains">
       {pains.map((p, i) => (
-        <li class="card pain">
+        <li class="card pain reveal">
           <div class="pain__top">
             <span class="icon-dot"><Icon name={p.icon} /></span>
             <span class="pain__n" aria-hidden="true">0{i + 1}</span>
