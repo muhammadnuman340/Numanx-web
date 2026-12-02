@@ -146,7 +146,7 @@ h1 [lang='ur'], h2 [lang='ur'], h3 [lang='ur'],
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--nx-space-3); align-items: center; }
 
 /* Urdu sub-label inside buttons */
-.btn [lang='ur'] { font-size: 0.95em; line-height: 1.6; font-weight: 400; }
+.btn [lang='ur'] { font-size: 0.95em; line-height: 2; font-weight: 400; }
 
 /* ---- Cards ---- */
 .card {
@@ -192,7 +192,7 @@ a.card:hover { border-color: var(--nx-text); }
   min-height: 52px;
   padding: 0.75rem 1rem;
   background: var(--nx-page);
-  border: 1.5px solid #c9c9c5; /* 3:1 non-text contrast for form controls */
+  border: 1.5px solid #8a8a86; /* 3.5:1 non-text contrast for form controls (WCAG 1.4.11) */
   border-radius: var(--nx-radius-sm);
   font-size: 1rem; /* 16px stops iOS zoom on focus */
 }
@@ -206,7 +206,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   display: inline-flex; align-items: center; gap: 0.6rem;
   min-height: var(--nx-tap);
   padding: 0.5rem 1.1rem;
-  border: 1.5px solid #c9c9c5;
+  border: 1.5px solid #8a8a86;
   border-radius: var(--nx-radius-pill);
   cursor: pointer;
   font-weight: 500;

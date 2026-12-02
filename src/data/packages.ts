@@ -103,5 +103,5 @@ export const billingLabel: Record<Billing, string> = {
   quote: 'custom quote',
 };
 
-/** "25,000" → "PKR 25,000"; placeholders and words pass through untouched. */
-export const formatPrice = (p: string) => (/^[\d,]+$/.test(p) ? `PKR ${p}` : p);
+/** Trim price strings; callers render "PKR" alongside numeric prices. */
+export const formatPrice = (p: string) => p.trim();

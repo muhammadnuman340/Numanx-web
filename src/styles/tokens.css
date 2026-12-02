@@ -11,21 +11,21 @@
   --nx-line: #ececea;        /* 1px borders and dividers */
 
   /* ---- Colour: text ---- */
-  --nx-text: #111111;        /* body + headings (17.9:1 on white) */
-  --nx-muted: #5c5c5c;       /* secondary text (6.6:1 on white, AA) */
-  --nx-gold-text: #7a5a00;   /* accent text on white (6.9:1, AA) */
+  --nx-text: #111111;        /* body + headings (18.9:1 on white) */
+  --nx-muted: #5c5c5c;       /* secondary text (6.7:1 on white, AA) */
+  --nx-gold-text: #7a5a00;   /* accent text on white (6.4:1, AA) */
 
   /* ---- Colour: brand fill ---- */
   --nx-yellow: #ffc414;      /* FILLS ONLY: buttons, badges, highlight bars, footer band */
   --nx-yellow-hover: #f0b400;
   --nx-yellow-active: #e0a800;
-  --nx-on-yellow: #111111;   /* the only text colour allowed on yellow (11.6:1) */
+  --nx-on-yellow: #111111;   /* the only text colour allowed on yellow (11.8:1) */
 
   /* ---- Colour: functional ---- */
   --nx-focus: #111111;       /* focus ring */
   --nx-focus-halo: #ffc414;  /* outer halo so the ring shows on dark AND light */
-  --nx-success: #1f6b3a;     /* used sparingly, e.g. check icons (6.9:1) */
-  --nx-danger: #a32020;      /* form errors (7.2:1) */
+  --nx-success: #1f6b3a;     /* used sparingly, e.g. check icons (6.5:1) */
+  --nx-danger: #a32020;      /* form errors (7.5:1) */
 
   /* ---- Typography ---- */
   --nx-font-display: 'Archivo', 'Arial Narrow', Arial, sans-serif;

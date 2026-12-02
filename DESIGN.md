@@ -31,15 +31,15 @@ If a rule here and the code disagree, fix the code.
 | `--nx-muted` | `#5c5c5c` | Secondary text | 6.7 : 1 (AA) |
 | `--nx-gold-text` | `#7a5a00` | Accent text: eyebrows, small highlights | 6.4 : 1 (AA) |
 | `--nx-yellow` | `#ffc414` | **Fills only**: primary buttons, badges, highlight bars, footer band | n/a |
-| `--nx-on-yellow` | `#111111` | The only text colour allowed on yellow | 11.5 : 1 on yellow |
-| `--nx-danger` | `#a32020` | Form errors | 7.2 : 1 |
+| `--nx-on-yellow` | `#111111` | The only text colour allowed on yellow | 11.8 : 1 on yellow |
+| `--nx-danger` | `#a32020` | Form errors | 7.5 : 1 |
 
 ### Hard rules
 
 - **Never put yellow text on white.** It fails contrast (about 1.6 : 1). For accent text, use `--nx-gold-text`.
 - Text on yellow is always `#111`. Never white.
 - No purple, no blue-to-purple, no extra brand colours. The palette is black, white, warm greys and one yellow.
-- Form control borders use `#c9c9c5`, which passes the 3 : 1 non-text contrast rule. `--nx-line` is for decorative dividers only.
+- Form control borders use `#8a8a86`, which passes the 3 : 1 non-text contrast rule. `--nx-line` is for decorative dividers only.
 
 ---
 

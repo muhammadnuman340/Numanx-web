@@ -1,6 +1,6 @@
 # PLAN — NumanX Studio Quetta Sales Funnel (web.numanxstudio.com)
 
-Status: **waiting for approval.** Nothing will be built, installed or committed until you say OK.
+Status: **implemented and verified on `quetta-funnel` (phases 1–7 complete).**
 
 ---
 
