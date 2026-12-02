@@ -71,6 +71,23 @@ export const liveDemos: LiveDemo[] = [
     highlights: ['CBCT Blueprint', 'Build Your Care Plan', 'Shade Comparison', 'Appointment Pass'],
   },
   {
+    id: 'zarghoon-estates',
+    tab: 'Zarghoon',
+    slug: 'real-estate',
+    name: 'Zarghoon Estates — Quetta Property Portal',
+    headline: 'Verified Plots & Houses',
+    kicker: 'Quetta · Real Estate',
+    tagline: 'Area & type filters, Marla/installment calculator & WhatsApp visit booking',
+    category: 'Real estate',
+    tier: 'Signature showcase',
+    ur: 'کوئٹہ کے پراپرٹی ڈیلرز کے لیے پلاٹس اور مکانات کا لائیو ڈیمو',
+    summary:
+      'Quetta property portal concept with live area/type filters (DHA Quetta, Jinnah Town, Satellite Town), Marla & installment calculator and 1-tap WhatsApp inquiry.',
+    href: '/demos/zarghoon-estates.html',
+    theme: { bg: '#FAF8F4', fg: '#121417', accent: '#0E5A43', muted: '#585C63', panel: '#F2EFE8' },
+    highlights: ['DHA & Jinnah Town', 'Plot / House Filter', 'Marla Calculator', 'Book Site Visit'],
+  },
+  {
     id: 'sukoon-clinic',
     tab: 'Sukoon',
     slug: 'clinics',

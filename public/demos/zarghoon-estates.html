@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <title>Zarghoon Estates — Quetta Property Portal | NumanX Studio Sample</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --panel: #f2efe8;
+      --ink: #121417;
+      --muted: #585c63;
+      --line: #e4dfd4;
+      --emerald: #0e5a43;
+      --emerald-dark: #094030;
+      --brass: #b68a2e;
+      --brass-soft: #f7f0df;
+      --radius: 14px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-ur: 'Noto Nastaliq Urdu', serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    [lang="ur"] { font-family: var(--font-ur); line-height: 2.1; font-weight: 400; }
+    a { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Sample banner */
+    .sample-bar {
+      background: #121417; color: #f5f2eb; font-size: 12.5px;
+      padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .sample-bar strong { color: #ffc414; }
+    .sample-bar a {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #ffc414; color: #111; font-weight: 700; text-decoration: none;
+      padding: 5px 12px; border-radius: 99px; font-size: 12px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 248, 244, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+    .header__in { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand__mark {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--emerald); color: #fff;
+      display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 18px;
+    }
+    .brand__name { font-family: var(--font-display); font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
+    .brand__sub { display: block; font-family: var(--font-body); font-size: 11px; color: var(--muted); font-weight: 500; }
+    .nav { display: none; gap: 18px; }
+    .nav a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+    @media (min-width: 820px) { .nav { display: flex; } }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1.5px solid transparent;
+      font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .btn--primary:hover { background: var(--emerald-dark); border-color: var(--emerald-dark); }
+    .btn--outline { background: transparent; color: var(--ink); border-color: #8a8d93; }
+    .btn--outline:hover { border-color: var(--ink); background: var(--surface); }
+    .btn--sm { min-height: 38px; padding: 0 14px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 32px;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero__grid { display: grid; gap: 28px; align-items: center; }
+    @media (min-width: 860px) { .hero__grid { grid-template-columns: 1.25fr 0.95fr; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--emerald); margin: 0 0 10px;
+    }
+    .eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--brass); }
+    h1 {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(28px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .hero__ur { font-size: clamp(17px, 2.6vw, 22px); color: var(--ink); margin: 0 0 12px; }
+    .hero__lede { color: var(--muted); margin: 0 0 20px; max-width: 52ch; }
+    .hero__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .hero__stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      padding-top: 16px; border-top: 1px solid var(--line); max-width: 440px;
+    }
+    .stat strong { display: block; font-family: var(--font-display); font-size: 20px; color: var(--emerald); }
+    .stat span { font-size: 12px; color: var(--muted); }
+
+    /* Featured Quetta map card in hero */
+    .hero__card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 18px; display: grid; gap: 14px;
+    }
+    .hero__card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; background: var(--brass-soft); color: #70520f; }
+    .area-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .area-chip {
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      padding: 6px 11px; border-radius: 99px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .area-chip:hover, .area-chip.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    /* Sections */
+    .section { padding: 44px 0; }
+    .section--alt { background: var(--surface); border-block: 1px solid var(--line); }
+    h2 {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0 0 6px;
+    }
+    .sec-ur { font-size: 18px; color: var(--muted); margin: 0 0 18px; }
+
+    /* Filter bar */
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 12px; margin-bottom: 20px;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      min-height: 38px; padding: 0 13px; border-radius: 99px; border: 1px solid var(--line);
+      background: var(--bg); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .pill[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .select-area {
+      min-height: 38px; padding: 0 12px; border-radius: 99px; border: 1px solid #8a8d93;
+      background: var(--surface); font-size: 13px; font-weight: 600;
+    }
+
+    /* Listings grid */
+    .listings { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 680px) { .listings { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .listings { grid-template-columns: repeat(3, 1fr); } }
+    .prop {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .prop:hover { border-color: var(--emerald); transform: translateY(-2px); }
+    .prop__art {
+      position: relative; height: 148px; background: var(--panel);
+      border-bottom: 1px solid var(--line); overflow: hidden;
+      display: grid; place-items: center;
+    }
+    .prop__badges {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; gap: 6px;
+    }
+    .badge-purpose { background: var(--emerald); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+    .badge-purpose--rent { background: #121417; }
+    .badge-area { background: rgba(255,255,255,0.92); color: var(--ink); font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); }
+    .prop__body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .prop__price { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--emerald); margin: 0; }
+    .prop__title { font-size: 16px; font-weight: 700; margin: 0; }
+    .prop__meta { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 2px 0 6px; }
+    .prop__meta li { font-size: 12px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); padding: 2px 8px; border-radius: 6px; }
+    .prop__actions { margin-top: auto; display: flex; gap: 8px; padding-top: 8px; }
+    .prop__actions .btn { flex: 1; }
+    .empty { padding: 28px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); }
+
+    /* Calculator */
+    .calc-grid { display: grid; gap: 18px; }
+    @media (min-width: 820px) { .calc-grid { grid-template-columns: 1fr 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; display: grid; gap: 14px; align-content: start;
+    }
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 600; }
+    .input {
+      min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #8a8d93;
+      background: var(--surface); font-size: 15px; width: 100%;
+    }
+    .calc-out {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 14px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    .calc-out div strong { display: block; font-family: var(--font-display); font-size: 20px; color: var(--emerald); }
+    .calc-out div span { font-size: 12px; color: var(--muted); }
+
+    /* Visit form */
+    .visit { display: grid; gap: 20px; }
+    @media (min-width: 820px) { .visit { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+    /* Modal dialog */
+    dialog.prop-modal {
+      width: min(520px, calc(100vw - 24px));
+      border: 1px solid var(--line); border-radius: 16px; padding: 0;
+      background: var(--surface); color: var(--ink);
+    }
+    dialog.prop-modal::backdrop { background: rgba(18, 20, 23, 0.55); }
+    .modal__head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--bg); }
+    .modal__close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 700; }
+    .modal__body { padding: 18px; display: grid; gap: 12px; }
+    .modal__specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .modal__spec { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    .modal__spec span { display: block; font-size: 11.5px; color: var(--muted); }
+    .modal__spec strong { font-size: 14px; }
+
+    /* Footer */
+    .footer { background: var(--ink); color: #e8e5dd; padding: 28px 0; font-size: 13px; }
+    .footer__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+    .footer a { color: #ffc414; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="sample-bar">
+    <span><strong>Sample design</strong> by NumanX Studio — example Quetta real estate website (not a real agency)</span>
+    <a href="https://web.numanxstudio.com/demo?type=real-estate" target="_blank" rel="noopener">Get one for your agency →</a>
+  </div>
+
+  <header class="header">
+    <div class="container header__in">
+      <a href="#top" class="brand">
+        <span class="brand__mark" aria-hidden="true">Z</span>
+        <span>
+          <span class="brand__name">Zarghoon Estates</span>
+          <span class="brand__sub">Quetta · Plots, Houses &amp; Commercial</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#listings">Listings</a>
+        <a href="#calculator">Marla Calculator</a>
+        <a href="#visit">Book Site Visit</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="https://wa.me/923368983061?text=Hi%20Numan%2C%20I%20saw%20the%20Zarghoon%20Estates%20real%20estate%20sample%20demo.%20I%20want%20a%20free%20demo%20for%20my%20property%20business." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <p class="eyebrow">Quetta Property Portal · Sample</p>
+          <h1>Verified plots &amp; houses across Quetta.</h1>
+          <p class="hero__ur" lang="ur" dir="rtl">کوئٹہ میں پلاٹ، مکان اور دکانیں — صاف ریٹ اور براہ راست واٹس ایپ رابطہ۔</p>
+          <p class="hero__lede">Filter residential plots, family houses and commercial shops by area, check Marla sizes and monthly installments, and message the dealer in one tap.</p>
+          <div class="hero__ctas">
+            <a href="#listings" class="btn btn--primary">Browse listings</a>
+            <a href="#calculator" class="btn btn--outline">Marla &amp; installment calculator</a>
+          </div>
+          <div class="hero__stats">
+            <div class="stat"><strong>6 Areas</strong><span>Across Quetta</span></div>
+            <div class="stat"><strong>1-Tap</strong><span>WhatsApp inquiry</span></div>
+            <div class="stat"><strong>Urdu + EN</strong><span>Built for mobile</span></div>
+          </div>
+        </div>
+
+        <aside class="hero__card" aria-label="Quick area filter">
+          <div class="hero__card-top">
+            <strong>Explore Quetta Areas</strong>
+            <span class="tag">Sample listings</span>
+          </div>
+          <p style="margin:0;color:var(--muted);font-size:13.5px;">Tap an area below to jump straight to sample plots and houses in that locality:</p>
+          <div class="area-chips">
+            <button type="button" class="area-chip" data-jump-area="DHA Quetta">DHA Quetta</button>
+            <button type="button" class="area-chip" data-jump-area="Jinnah Town">Jinnah Town</button>
+            <button type="button" class="area-chip" data-jump-area="Satellite Town">Satellite Town</button>
+            <button type="button" class="area-chip" data-jump-area="Samungli Road">Samungli Road</button>
+            <button type="button" class="area-chip" data-jump-area="Shahbaz Town">Shahbaz Town</button>
+            <button type="button" class="area-chip" data-jump-area="All">All Quetta</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="listings">
+      <div class="container">
+        <p class="eyebrow">Live Property Filter</p>
+        <h2>Sample Quetta listings</h2>
+        <p class="sec-ur" lang="ur" dir="rtl">علاقے اور قسم کے حساب سے پراپرٹی چنیں</p>
+
+        <div class="filters">
+          <div class="pill-group" role="group" aria-label="Filter by type">
+            <button type="button" class="pill" data-type="All" aria-pressed="true">All</button>
+            <button type="button" class="pill" data-type="Plot" aria-pressed="false">Plots</button>
+            <button type="button" class="pill" data-type="House" aria-pressed="false">Houses</button>
+            <button type="button" class="pill" data-type="Commercial" aria-pressed="false">Commercial</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="area-select" class="select-area" aria-label="Filter by Quetta area">
+              <option value="All">All Quetta areas</option>
+              <option value="DHA Quetta">DHA Quetta</option>
+              <option value="Jinnah Town">Jinnah Town</option>
+              <option value="Satellite Town">Satellite Town</option>
+              <option value="Samungli Road">Samungli Road</option>
+              <option value="Shahbaz Town">Shahbaz Town</option>
+            </select>
+            <span id="count-label" style="font-size:13px;color:var(--muted);font-weight:600;">6 listings</span>
+          </div>
+        </div>
+
+        <ul class="listings" id="listings-grid"></ul>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="calculator">
+      <div class="container">
+        <p class="eyebrow">Buyer Tools</p>
+        <h2>Marla converter &amp; installment estimator</h2>
+        <p class="sec-ur" lang="ur" dir="rtl">مرلہ سے مربع فٹ اور ماہانہ قسط کا فوری حساب</p>
+
+        <div class="calc-grid">
+          <div class="card">
+            <h3 style="margin:0;font-size:18px;">Plot Size Converter (272.25 sq.ft / Marla)</h3>
+            <div class="field">
+              <label for="marla-in">Size in Marla</label>
+              <input id="marla-in" class="input" type="number" min="1" step="0.5" value="10" />
+            </div>
+            <div class="calc-out">
+              <div><strong id="out-sqft">2,723</strong><span>Square Feet</span></div>
+              <div><strong id="out-kanal">0.50</strong><span>Kanal</span></div>
+              <div><strong id="out-sqyd">302.5</strong><span>Square Yards</span></div>
+              <div><strong id="out-sqm">253</strong><span>Square Meters</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0;font-size:18px;">Installment Plan Estimator (PKR)</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="field">
+                <label for="price-lakh">Total Price (Lakhs)</label>
+                <input id="price-lakh" class="input" type="number" min="5" step="5" value="85" />
+              </div>
+              <div class="field">
+                <label for="down-pct">Down Payment (%)</label>
+                <input id="down-pct" class="input" type="number" min="10" max="80" step="5" value="25" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="months-in">Installment Duration (Months)</label>
+              <select id="months-in" class="input">
+                <option value="12">12 months (1 year)</option>
+                <option value="24" selected>24 months (2 years)</option>
+                <option value="36">36 months (3 years)</option>
+                <option value="48">48 months (4 years)</option>
+              </select>
+            </div>
+            <div class="calc-out">
+              <div><strong id="out-down">21.25 Lakh</strong><span>Down Payment</span></div>
+              <div><strong id="out-monthly">2.66 Lakh</strong><span>Per Month</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visit">
+      <div class="container visit">
+        <div>
+          <p class="eyebrow">Direct Dealer Contact</p>
+          <h2>Book a site visit on WhatsApp</h2>
+          <p class="sec-ur" lang="ur" dir="rtl">سائٹ وزٹ یا قیمت معلوم کرنے کے لیے میسج کریں</p>
+          <p style="color:var(--muted);">Tell us which area and budget you are looking for. Your details open directly in WhatsApp — no sign-up, no waiting.</p>
+          <p style="font-size:13.5px;color:var(--muted);"><strong>Sample Office:</strong> Jinnah Road, Quetta · Mon–Sat 10:00 AM – 8:00 PM</p>
+        </div>
+
+        <form class="card" id="visit-form">
+          <div class="field">
+            <label for="v-name">Your name</label>
+            <input id="v-name" name="name" class="input" required placeholder="e.g. Tariq Khan" />
+          </div>
+          <div class="field">
+            <label for="v-area">Preferred Quetta area</label>
+            <select id="v-area" name="area" class="input">
+              <option>DHA Quetta</option>
+              <option>Jinnah Town</option>
+              <option>Satellite Town</option>
+              <option>Samungli Road</option>
+              <option>Shahbaz Town</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v-budget">Looking for</label>
+            <input id="v-budget" name="need" class="input" required placeholder="e.g. 10 Marla plot or 1 Kanal house" />
+          </div>
+          <button type="submit" class="btn btn--primary">Send visit request on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="prop-modal" id="prop-modal" aria-labelledby="modal-title">
+    <div class="modal__head">
+      <strong id="modal-title">Property details</strong>
+      <button type="button" class="modal__close" id="modal-close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body" id="modal-body"></div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer__in">
+      <span><strong>Zarghoon Estates</strong> · Interactive sample design built by <a href="https://web.numanxstudio.com/real-estate" target="_blank" rel="noopener">NumanX Studio, Quetta</a>.</span>
+      <span>Sample prices and listings are illustrative only.</span>
+    </div>
+  </footer>
+
+  <script>
+    const WA_NUM = '923368983061';
+    const LISTINGS = [
+      {
+        id: 'dha-1k', title: '1 Kanal Residential Plot — Early Bird Sector', area: 'DHA Quetta', type: 'Plot', purpose: 'For Sale',
+        price: 'PKR 1.35 Crore', size: '1 Kanal (20 Marla)', facing: 'Park Facing · 60ft Road', status: 'Balloted · Possession Soon',
+        note: 'Prime residential plot in DHA Quetta Early Bird sector with wide carpeted road access.'
+      },
+      {
+        id: 'jt-house', title: '10 Marla Brand New Double-Story House', area: 'Jinnah Town', type: 'House', purpose: 'For Sale',
+        price: 'PKR 3.60 Crore', size: '10 Marla', facing: '5 Bed · 2 Kitchen · Car Porch', status: 'Ready to Move',
+        note: 'Solid construction family house near main Jinnah Town commercial market with gas and water.'
+      },
+      {
+        id: 'st-plot', title: '8 Marla Corner Residential Plot', area: 'Satellite Town', type: 'Plot', purpose: 'For Sale',
+        price: 'PKR 1.15 Crore', size: '8 Marla', facing: 'Corner · Sun Facing', status: 'Registry / Intiqal Ready',
+        note: 'Peaceful residential street in Satellite Town Block 3, walking distance to schools and mosque.'
+      },
+      {
+        id: 'sr-shop', title: 'Main Boulevard Commercial Showroom', area: 'Samungli Road', type: 'Commercial', purpose: 'For Rent',
+        price: 'PKR 1.40 Lakh / mo', size: '1,200 Sq.Ft', facing: 'Main Road Front · Parking', status: 'Available Now',
+        note: 'High-visibility ground floor showroom on main Samungli Road, ideal for pharmacy, clinic or brand outlet.'
+      },
+      {
+        id: 'sh-house', title: '12 Marla Family Portion — Ground Floor', area: 'Shahbaz Town', type: 'House', purpose: 'For Rent',
+        price: 'PKR 75,000 / mo', size: '12 Marla', facing: '3 Bed · Drawing & Lounge', status: 'Immediate Possession',
+        note: 'Clean independent ground portion with separate meter and shaded parking in Shahbaz Town.'
+      },
+      {
+        id: 'dha-com', title: '4 Marla Commercial Plot — Main Avenue', area: 'DHA Quetta', type: 'Commercial', purpose: 'For Sale',
+        price: 'PKR 2.20 Crore', size: '4 Marla', facing: 'Main Boulevard · Corner', status: 'Verified File',
+        note: 'High-growth commercial investment plot on main boulevard with flexible transfer.'
+      }
+    ];
+
+    function blueprintSvg(type) {
+      if (type === 'House') {
+        return `<svg width="160" height="92" viewBox="0 0 160 92" fill="none" aria-hidden="true">
+          <rect x="20" y="34" width="120" height="48" rx="4" stroke="#0e5a43" stroke-width="2" fill="#ffffff"/>
+          <path d="M12 36L80 10L148 36" stroke="#b68a2e" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="34" y="48" width="24" height="20" rx="2" fill="#f2efe8" stroke="#0e5a43" stroke-width="1.5"/>
+          <rect x="68" y="48" width="24" height="34" rx="2" fill="#0e5a43" fill-opacity="0.14" stroke="#0e5a43" stroke-width="1.5"/>
+          <rect x="102" y="48" width="24" height="20" rx="2" fill="#f2efe8" stroke="#0e5a43" stroke-width="1.5"/>
+        </svg>`;
+      }
+      if (type === 'Commercial') {
+        return `<svg width="160" height="92" viewBox="0 0 160 92" fill="none" aria-hidden="true">
+          <rect x="26" y="16" width="108" height="66" rx="4" stroke="#0e5a43" stroke-width="2" fill="#ffffff"/>
+          <line x1="26" y1="36" x2="134" y2="36" stroke="#e4dfd4" stroke-width="1.5"/>
+          <line x1="26" y1="56" x2="134" y2="56" stroke="#e4dfd4" stroke-width="1.5"/>
+          <rect x="38" y="60" width="36" height="22" fill="#b68a2e" fill-opacity="0.22" stroke="#b68a2e" stroke-width="1.5"/>
+          <rect x="86" y="60" width="36" height="22" fill="#0e5a43" fill-opacity="0.16" stroke="#0e5a43" stroke-width="1.5"/>
+        </svg>`;
+      }
+      return `<svg width="160" height="92" viewBox="0 0 160 92" fill="none" aria-hidden="true">
+        <rect x="24" y="18" width="112" height="58" rx="4" stroke="#0e5a43" stroke-width="2" stroke-dasharray="5 4" fill="#ffffff"/>
+        <line x1="24" y1="47" x2="136" y2="47" stroke="#e4dfd4" stroke-width="1.5"/>
+        <line x1="80" y1="18" x2="80" y2="76" stroke="#e4dfd4" stroke-width="1.5"/>
+        <circle cx="80" cy="47" r="6" fill="#b68a2e"/>
+      </svg>`;
+    }
+
+    let currentType = 'All';
+    let currentArea = 'All';
+    const grid = document.getElementById('listings-grid');
+    const countLabel = document.getElementById('count-label');
+    const areaSelect = document.getElementById('area-select');
+    const modal = document.getElementById('prop-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    function waUrl(msg) {
+      return `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function render() {
+      const items = LISTINGS.filter(p =>
+        (currentType === 'All' || p.type === currentType) &&
+        (currentArea === 'All' || p.area === currentArea)
+      );
+      countLabel.textContent = `${items.length} ${items.length === 1 ? 'listing' : 'listings'}`;
+      if (!items.length) {
+        grid.innerHTML = `<li class="empty" style="grid-column:1/-1">No sample listings match this filter. Try switching to "All Quetta areas".</li>`;
+        return;
+      }
+      grid.innerHTML = items.map(p => `
+        <li class="prop">
+          <div class="prop__art">
+            <div class="prop__badges">
+              <span class="badge-purpose ${p.purpose === 'For Rent' ? 'badge-purpose--rent' : ''}">${p.purpose}</span>
+              <span class="badge-area">${p.area}</span>
+            </div>
+            ${blueprintSvg(p.type)}
+          </div>
+          <div class="prop__body">
+            <p class="prop__price">${p.price}</p>
+            <h3 class="prop__title">${p.title}</h3>
+            <ul class="prop__meta">
+              <li>${p.size}</li>
+              <li>${p.facing}</li>
+              <li>${p.status}</li>
+            </ul>
+            <div class="prop__actions">
+              <button type="button" class="btn btn--outline btn--sm" data-open="${p.id}">Details</button>
+              <a class="btn btn--primary btn--sm" target="_blank" rel="noopener" href="${waUrl(`Hi, I saw "${p.title}" (${p.area}, ${p.price}) on the Zarghoon Estates sample demo. I want a similar real estate website for my agency.`)}">WhatsApp</a>
+            </div>
+          </div>
+        </li>
+      `).join('');
+
+      grid.querySelectorAll('[data-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = LISTINGS.find(x => x.id === btn.dataset.open);
+          if (!p) return;
+          modalTitle.textContent = p.title;
+          modalBody.innerHTML = `
+            <p class="prop__price">${p.price}</p>
+            <p style="margin:0;color:var(--muted);">${p.note}</p>
+            <div class="modal__specs">
+              <div class="modal__spec"><span>Area</span><strong>${p.area}</strong></div>
+              <div class="modal__spec"><span>Size</span><strong>${p.size}</strong></div>
+              <div class="modal__spec"><span>Features</span><strong>${p.facing}</strong></div>
+              <div class="modal__spec"><span>Status</span><strong>${p.status}</strong></div>
+            </div>
+            <a class="btn btn--primary" target="_blank" rel="noopener" href="${waUrl(`Hi, I saw "${p.title}" (${p.area}, ${p.price}) on the Zarghoon Estates sample demo. I want a real estate website like this for my Quetta agency.`)}">Inquire on WhatsApp</a>
+          `;
+          modal.showModal();
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-type]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentType = btn.dataset.type;
+        document.querySelectorAll('[data-type]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        render();
+      });
+    });
+
+    areaSelect.addEventListener('change', () => {
+      currentArea = areaSelect.value;
+      render();
+    });
+
+    document.querySelectorAll('[data-jump-area]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentArea = btn.dataset.jumpArea;
+        areaSelect.value = currentArea;
+        document.querySelectorAll('[data-jump-area]').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+        document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('modal-close').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+
+    // Calculators
+    const marlaIn = document.getElementById('marla-in');
+    const syncMarla = () => {
+      const m = Math.max(0, parseFloat(marlaIn.value) || 0);
+      document.getElementById('out-sqft').textContent = Math.round(m * 272.25).toLocaleString();
+      document.getElementById('out-kanal').textContent = (m / 20).toFixed(2);
+      document.getElementById('out-sqyd').textContent = (m * 30.25).toFixed(1);
+      document.getElementById('out-sqm').textContent = Math.round(m * 25.29).toLocaleString();
+    };
+    marlaIn.addEventListener('input', syncMarla);
+    syncMarla();
+
+    const priceIn = document.getElementById('price-lakh');
+    const downIn = document.getElementById('down-pct');
+    const monthsIn = document.getElementById('months-in');
+    const syncPlan = () => {
+      const total = Math.max(0, parseFloat(priceIn.value) || 0);
+      const pct = Math.min(90, Math.max(0, parseFloat(downIn.value) || 0));
+      const months = Math.max(1, parseInt(monthsIn.value, 10) || 24);
+      const down = total * (pct / 100);
+      const monthly = (total - down) / months;
+      document.getElementById('out-down').textContent = `${down.toFixed(2)} Lakh`;
+      document.getElementById('out-monthly').textContent = `${monthly.toFixed(2)} Lakh`;
+    };
+    [priceIn, downIn, monthsIn].forEach(el => el.addEventListener('input', syncPlan));
+    syncPlan();
+
+    // Visit form -> WhatsApp
+    document.getElementById('visit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const msg = `Hi Numan, I tested the Zarghoon Estates sample demo.\nName: ${fd.get('name')}\nArea: ${fd.get('area')}\nLooking for: ${fd.get('need')}`;
+      window.open(waUrl(msg), '_blank', 'noopener');
+    });
+
+    render();
+  </script>
+</body>
+</html>

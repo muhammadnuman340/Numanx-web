@@ -30,7 +30,7 @@ Click events (`data-track` on every demo and WhatsApp button, package choices an
 | Payment terms | 50% after demo approval, 50% when live | `src/data/faq.ts`, `src/pages/pricing.astro` |
 | Referral reward | `1 month free care plan` | `src/data/site.ts` (`referralReward`), `src/components/sections/Referral.astro` |
 | Live proof links | Converter, ToolsHub, CableSpec | `src/data/site.ts` (`proof`) |
-| Live interactive samples | ZAFRAAN, ANGARA, SAFA, Sukoon Family Clinic | `src/data/liveDemos.ts` & `public/demos/*.html` |
+| Live interactive samples | ANGARA, ZAFRAAN, SAFA, Zarghoon Estates, Sukoon Family Clinic | `src/data/liveDemos.ts` & `public/demos/*.html` |
 | About portrait photo | `src/assets/numan.jpg` (served as AVIF/WebP via `<Picture>`) | `src/components/sections/About.astro` |
 
 ## Check these facts too (they must stay true)

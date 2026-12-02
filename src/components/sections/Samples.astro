@@ -13,7 +13,7 @@ interface Props {
 const { only, title = 'Sample designs for Quetta businesses' } = Astro.props;
 
 const targetSlug = only?.[0]?.slug;
-const matchingLive = targetSlug ? liveDemos.filter((d) => d.slug === targetSlug) : liveDemos;
+const matchingLive = targetSlug ? liveDemos.filter((d) => d.slug === targetSlug) : liveDemos.slice(0, 4);
 const showLive = matchingLive.length > 0;
 
 // On the home page, show the 4 clickable live interactive demos; on business pages
