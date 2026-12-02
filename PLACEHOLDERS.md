@@ -18,7 +18,7 @@ Click events (`data-track` on every demo and WhatsApp button, package choices an
 |---|---|---|
 | Starter package (1-page, one-time) | `12,000` PKR · `4–5 days` | `src/data/packages.ts` (`starter`) |
 | Business package (up to 5 pages, one-time) | `25,000` PKR · `7–8 days` | `src/data/packages.ts` (`business`) |
-| Custom package | `Let's talk` · `Based on your website` | `src/data/packages.ts` (`custom`) |
+| Signature package (ANGARA / ZAFRAAN / SAFA interactive tier) | `45,000+` PKR · `10–14 days` | `src/data/packages.ts` (`signature`) |
 | Monthly care plan | `2,500` PKR/month (up to 2 small edits/month; new page priced per package) | `src/data/packages.ts` (`carePlan`) |
 | Add-on — Domain name | `4,500` PKR/year | `src/data/packages.ts` (`addOns` domain) |
 | Add-on — Logo design | `3,500` PKR (one-time) | `src/data/packages.ts` (`addOns` logo) |

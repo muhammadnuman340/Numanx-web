@@ -14,12 +14,11 @@ import { pageMessages } from '../lib/whatsapp';
 import { professionalService, breadcrumbs, faqPage } from '../lib/schema';
 
 const msg = pageMessages.pricing;
-const priceFaqs = faqs.filter((f) => /cost|domain|pay|change|own/i.test(f.q));
 
 // Feature-by-package comparison. true = included, string = detail, false = not included.
 const rows: { label: string; v: (boolean | string)[] }[] = [
-  { label: 'Pages', v: ['1 page', 'Up to 5 pages', 'As many as you need'] },
-  { label: 'Delivery time', v: ['4–5 days', '7–8 days', 'Based on your website'] },
+  { label: 'Pages', v: ['1 page', 'Up to 5 pages', 'Bespoke multi-section / custom'] },
+  { label: 'Delivery time', v: ['4–5 days', '7–8 days', '10–14 days'] },
   { label: 'Made for phones, fast on slow internet', v: [true, true, true] },
   { label: 'WhatsApp button', v: [true, true, true] },
   { label: 'Google Maps location', v: [true, true, true] },
@@ -27,15 +26,15 @@ const rows: { label: string; v: (boolean | string)[] }[] = [
   { label: 'Google Business Profile setup', v: [false, true, true] },
   { label: 'Contact or booking form (to WhatsApp)', v: [false, true, true] },
   { label: 'Menu, services, gallery or product list', v: [false, true, true] },
-  { label: 'Booking system', v: [false, false, true] },
-  { label: 'Admin panel to edit your own content', v: [false, false, true] },
+  { label: 'Interactive builders & digital passes (ANGARA / SAFA style)', v: [false, false, true] },
+  { label: 'Booking system or admin panel', v: [false, false, true] },
   { label: 'Free demo before you pay', v: [true, true, true] },
 ];
 ---
 <Base
   title="Website Prices in Quetta (PKR) | Packages & Care Plan | NumanX Studio"
-  description="Website design prices in Quetta, in PKR. Starter, Business and Custom packages, a monthly care plan, and add-ons. Free demo first, pay only if you approve."
-  schema={[professionalService(), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing' }]), faqPage(priceFaqs)]}
+  description="Website design prices in Quetta, in PKR. Starter (12,000), Business (25,000) and Signature (45,000+) packages, monthly care plan, and add-ons. Free demo in 24 hours."
+  schema={[professionalService(), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing' }]), faqPage(faqs)]}
   waMessage={msg}
 >
   <section class="section price-hero">
@@ -123,7 +122,7 @@ const rows: { label: string; v: (boolean | string)[] }[] = [
     </div>
   </section>
 
-  <Faq items={priceFaqs} />
+  <Faq items={faqs} />
   <FinalCta page="Pricing" message={msg} />
 </Base>
 

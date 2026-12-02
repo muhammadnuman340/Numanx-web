@@ -20,78 +20,58 @@ import FinalCta from '../components/sections/FinalCta.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { faqs } from '../data/faq';
 import { site } from '../data/site';
-import { businesses } from '../data/businesses';
+import { liveDemos } from '../data/liveDemos';
 import { pageMessages } from '../lib/whatsapp';
 import { professionalService, faqPage } from '../lib/schema';
 
 const msg = pageMessages.home;
-const heroSlugs = ['restaurants', 'clinics', 'schools', 'shops'];
-const heroPresets = heroSlugs
-  .map((slug) => businesses.find((b) => b.slug === slug)!)
-  .map((b) => ({
-    slug: b.slug,
-    tab: b.slug === 'clinics' ? 'Clinic' : b.noun.charAt(0).toUpperCase() + b.noun.slice(1),
-    noun: b.noun,
-    ...b.sample,
-  }));
+const homeFaqs = faqs.slice(0, 8);
 ---
 <Base
   title="Website Design in Quetta | Web Developer Quetta | NumanX Studio"
   description="Websites for Quetta businesses: restaurants, clinics, schools, shops and more. Urdu + English, Google Maps, WhatsApp orders. Free demo in 24 hours, pay only if you approve."
-  schema={[professionalService(), faqPage(faqs)]}
+  schema={[professionalService(), faqPage(homeFaqs)]}
   waMessage={msg}
 >
   <Hero
     h1={`Your Quetta business, <span class="mark">online</span> in ${site.deliveryDays} days`}
     ur="کوئٹہ کا آپ کا کاروبار، چند دنوں میں آن لائن۔ پہلے مفت ڈیمو دیکھیں۔"
-    lede="A simple website that brings you customers from Google and sends their orders and bookings straight to your WhatsApp. See a free demo first. Pay only if you like it."
+    lede="A simple website that brings you customers from Google and sends their orders and bookings straight to your WhatsApp. Try a real live demo inside the phone, or get your own free demo in 24 hours."
     message={msg}
-    sample={{ label: 'Your Business', tagline: 'Jinnah Road, Quetta', sections: ['Menu & prices', 'Timings', 'Order on WhatsApp', 'Find us on Maps'], cta: 'Order on WhatsApp' }}
-    presets={heroPresets}
+    liveDemos={liveDemos}
   />
   <TrustStrip />
   <ClientLogos />
 
   <Problem />
   <Solution />
-  <CtaBand n={1} message={msg} />
-
   <FacebookVsWebsite />
-  <BusinessGrid />
   <CtaBand
-    n={2}
+    n={1}
     message={msg}
     objection="Keep your Facebook page. Your website sends people to it, and brings in the ones Facebook misses."
     title="Want to see your business on its own website?"
     ur="اپنا کاروبار اپنی ویب سائٹ پر دیکھنا چاہتے ہیں؟"
   />
 
+  <BusinessGrid />
   <Samples />
   <HowItWorks />
-  <CtaBand n={3} message={msg} title="Step one takes two minutes." ur="پہلا قدم صرف دو منٹ کا ہے۔" />
 
   <Packages context="Home" />
+  <Guarantee compact />
   <CarePlan context="Home" />
   <CtaBand
-    n={4}
+    n={2}
     message={msg}
-    objection="Worried about price? The demo is free, and you only pay once you’ve seen your site and like it."
+    objection="Worried about price? The demo is free in 24 hours, and you only pay once you approve it."
     title="See it first. Decide later."
     ur="پہلے دیکھیں، پھر فیصلہ کریں۔"
   />
 
   <About />
-  <Guarantee />
-  <CtaBand
-    n={5}
-    message={msg}
-    objection="A local developer you can message any time. Not a faceless agency."
-    title="Talk to me directly. Urdu or English."
-    ur="مجھ سے براہ راست بات کریں، اردو یا انگریزی میں۔"
-  />
-
   <Testimonials />
   <Referral />
-  <Faq items={faqs} />
+  <Faq items={homeFaqs} moreHref="/pricing#faq" moreLabel="See all 10 questions & full pricing →" />
   <FinalCta page="Home" message={msg} />
 </Base>

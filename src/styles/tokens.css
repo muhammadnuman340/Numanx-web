@@ -61,7 +61,7 @@
   --nx-space-7: 3rem;
   --nx-space-8: 4rem;
   --nx-space-9: 6rem;
-  --nx-section-y: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --nx-section-y: clamp(2.75rem, 2rem + 3vw, 5rem);
 
   /* ---- Shape ---- */
   --nx-radius: 16px;         /* cards, panels, inputs' container */

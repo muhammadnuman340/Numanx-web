@@ -49,6 +49,7 @@ import {
   AtSign,
   Send,
   Eye,
+  Play,
 } from '@lucide/astro';
 
 export const icons = {
@@ -99,6 +100,7 @@ export const icons = {
   at: AtSign,
   send: Send,
   eye: Eye,
+  play: Play,
 } as const;
 
 export type IconName = keyof typeof icons;

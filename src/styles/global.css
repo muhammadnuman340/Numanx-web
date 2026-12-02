@@ -280,8 +280,8 @@ p[lang='ur'], div[lang='ur'], li > span[lang='ur'], .bi__ur { width: fit-content
 /* Bilingual toggle: when the visitor chooses English-only, hide Urdu lines cleanly */
 html[data-lang='en'] [lang='ur']:not([data-keep-ur]) { display: none !important; }
 
-/* Editorial scroll-driven entry reveal (below-the-fold only; progressive enhancement) */
-@media (prefers-reduced-motion: no-preference) {
+/* Editorial scroll-driven entry reveal (desktop/tablet below-the-fold; avoids 26 view-timelines on slow mobile CPUs) */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes nx-reveal {
       from { opacity: 0.01; translate: 0 18px; }
@@ -293,4 +293,10 @@ html[data-lang='en'] [lang='ur']:not([data-keep-ur]) { display: none !important;
       animation-range: entry 0% entry 26%;
     }
   }
+}
+
+/* Defer off-screen Nastaliq Urdu shaping on mid-page sections (excludes #demo and footer so no overlap occurs) */
+#businesses, #samples, #how, #packages, #care, #about, #referral, #faq {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
 }

@@ -2,17 +2,9 @@
 import DemoButton from '../DemoButton.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 import PhoneMockup from '../PhoneMockup.astro';
+import Icon from '../Icon.astro';
 import { site } from '../../data/site';
-
-export interface HeroPreset {
-  slug: string;
-  tab: string;
-  noun: string;
-  label: string;
-  tagline: string;
-  sections: string[];
-  cta: string;
-}
+import type { LiveDemo } from '../../data/liveDemos';
 
 interface Props {
   h1: string; // may contain <span class="mark">
@@ -21,11 +13,11 @@ interface Props {
   message: string;
   type?: string;
   eyebrow?: string;
-  sample: { label: string; tagline: string; sections: string[]; cta: string };
-  presets?: HeroPreset[];
+  sample?: { label: string; tagline: string; sections: string[]; cta: string };
+  liveDemos?: LiveDemo[];
 }
-const { h1, ur, lede, message, type, eyebrow = 'Websites for Quetta businesses', sample, presets } = Astro.props;
-const initial = presets?.[0];
+const { h1, ur, lede, message, type, eyebrow = 'Websites for Quetta businesses', sample, liveDemos } = Astro.props;
+const initialLive = liveDemos?.[0];
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__inner">
@@ -40,53 +32,73 @@ const initial = presets?.[0];
       </div>
       <p class="hero__note small muted">Free demo in {site.demoHours} hours. You pay only if you like it.</p>
     </div>
-    <div class="hero__visual" data-hero-phone={presets ? '' : undefined}>
-      <PhoneMockup {...(initial ?? sample)} />
-      {presets && initial && (
-        <div class="hero__switcher">
-          <div class="hero__tabs" role="tablist" aria-label="Preview a website type">
-            {presets.map((p, i) => (
-              <button
-                type="button"
-                role="tab"
-                class="hero__tab"
-                aria-selected={i === 0 ? 'true' : 'false'}
-                data-phone-tab
-                data-slug={p.slug}
-                data-noun={p.noun}
-                data-label={p.label}
-                data-tagline={p.tagline}
-                data-cta={p.cta}
-                data-sections={p.sections.join('|')}
-                data-track={`hero-preview-${p.slug}`}
-              >
-                {p.tab}
-              </button>
-            ))}
+
+    <div
+      class:list={['hero__visual', initialLive && 'hero__visual--live']}
+      data-hero-phone={initialLive ? '' : undefined}
+    >
+      {initialLive ? (
+        <>
+          <PhoneMockup liveDemo={initialLive} />
+          <div class="hero__switcher">
+            <div class="hero__tabs" role="tablist" aria-label="Try a live sample inside the phone">
+              {liveDemos!.map((d, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class="hero__tab"
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  data-demo-tab
+                  data-id={d.id}
+                  data-tab={d.tab}
+                  data-name={d.name}
+                  data-slug={d.slug}
+                  data-href={d.href}
+                  data-kicker={d.kicker}
+                  data-headline={d.headline}
+                  data-tagline={d.tagline}
+                  data-highlights={d.highlights.join('|')}
+                  data-bg={d.theme.bg}
+                  data-fg={d.theme.fg}
+                  data-accent={d.theme.accent}
+                  data-muted={d.theme.muted}
+                  data-panel={d.theme.panel}
+                  data-track={`hero-demo-tab-${d.id}`}
+                >
+                  {d.tab}
+                </button>
+              ))}
+            </div>
+            <div class="hero__demo-links small">
+              <a href={initialLive.href} target="_blank" rel="noopener" data-phone-full>
+                Open full screen <Icon name="external" size={14} />
+              </a>
+              <span class="muted" aria-hidden="true">·</span>
+              <a href={`/demo?type=${initialLive.slug}`} data-phone-want>Want one like this?</a>
+            </div>
           </div>
-          <a href={`/${initial.slug}`} class="hero__switch-link small" data-phone-link>
-            See {initial.noun} websites →
-          </a>
-        </div>
+        </>
+      ) : (
+        sample && <PhoneMockup {...sample} />
       )}
     </div>
   </div>
 </section>
 
-{presets && (
+{initialLive && (
   <script>
     import '../../scripts/hero-phone';
   </script>
 )}
 
 <style>
-  .hero { padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem) clamp(2.5rem, 2rem + 3vw, 5rem); }
-  .hero__inner { display: grid; gap: var(--nx-space-7); align-items: center; }
+  .hero { padding-block: clamp(2rem, 1.25rem + 4vw, 4.75rem) clamp(2rem, 1.5rem + 3vw, 4rem); }
+  .hero__inner { display: grid; gap: var(--nx-space-6); align-items: center; }
   .hero__copy { min-width: 0; }
-  @media (min-width: 960px) { .hero__inner { grid-template-columns: 1.35fr 1fr; } }
+  @media (min-width: 960px) { .hero__inner { grid-template-columns: 1.3fr 1fr; gap: var(--nx-space-7); } }
   .hero h1 { margin-bottom: var(--nx-space-3); max-width: 16ch; }
   .hero__ur { font-size: var(--nx-step-2); margin-bottom: var(--nx-space-4); color: var(--nx-text); }
-  .hero .lede { margin-bottom: var(--nx-space-6); }
+  .hero .lede { margin-bottom: var(--nx-space-5); }
   .hero__btns { margin-bottom: var(--nx-space-3); }
   .hero__note { margin: 0; }
   .hero__visual { display: grid; justify-items: center; gap: var(--nx-space-3); }
@@ -94,7 +106,7 @@ const initial = presets?.[0];
   .hero__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--nx-space-2); }
   .hero__tab {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: var(--nx-tap); padding: 0 0.9rem;
+    min-height: var(--nx-tap); padding: 0 0.85rem;
     border-radius: var(--nx-radius-pill);
     border: 1px solid #8a8a86;
     background: var(--nx-page);
@@ -104,11 +116,12 @@ const initial = presets?.[0];
   }
   .hero__tab:hover { border-color: var(--nx-text); }
   .hero__tab[aria-selected='true'] { background: var(--nx-yellow); border-color: var(--nx-yellow); color: var(--nx-on-yellow); }
-  .hero__switch-link { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-weight: 600; color: var(--nx-muted); }
-  .hero__switch-link:hover { color: var(--nx-text); }
+  .hero__demo-links { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; }
+  .hero__demo-links a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: var(--nx-tap); font-weight: 600; color: var(--nx-muted); }
+  .hero__demo-links a:hover { color: var(--nx-text); }
   @media (prefers-reduced-motion: no-preference) {
     .hero__tab { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease); }
   }
-  @media (max-width: 959px) { .hero__visual { display: none; } }
-  @media (min-width: 600px) and (max-width: 959px) { .hero__visual { display: grid; } }
+  /* Static wireframes on business pages stay hidden on narrow phones; live runnable phone shows everywhere */
+  @media (max-width: 599px) { .hero__visual:not(.hero__visual--live) { display: none; } }
 </style>

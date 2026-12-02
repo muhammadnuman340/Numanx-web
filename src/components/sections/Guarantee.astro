@@ -1,11 +1,16 @@
 ---
 // Only promises Numan can always keep.
 import Icon from '../Icon.astro';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
 ---
-<section class="section section--panel" aria-labelledby="guarantee-title">
+<section class:list={['section', compact ? 'guarantee-wrap--compact' : 'section--panel']} aria-labelledby="guarantee-title">
   <div class="container">
     <div class="guarantee reveal">
-      <span class="guarantee__icon"><Icon name="shield" size={40} /></span>
+      <span class="guarantee__icon"><Icon name="shield" size={36} /></span>
       <div>
         <p class="eyebrow">My promise</p>
         <h2 id="guarantee-title">Free demo. No payment until you approve.</h2>
@@ -22,16 +27,18 @@ import Icon from '../Icon.astro';
 </section>
 
 <style>
+  .guarantee-wrap--compact { padding-top: 0; padding-bottom: var(--nx-section-y); }
   .guarantee {
     display: grid; gap: var(--nx-space-5);
-    padding: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+    padding: clamp(1.25rem, 1rem + 2.5vw, 2.75rem);
     background: var(--nx-page); border: 2px solid var(--nx-text); border-radius: var(--nx-radius);
   }
   @media (min-width: 768px) { .guarantee { grid-template-columns: auto 1fr; } }
-  .guarantee__icon { display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; background: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .guarantee__icon { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 50%; background: var(--nx-yellow); color: var(--nx-on-yellow); }
   .guarantee h2 { font-size: var(--nx-step-3); margin-bottom: var(--nx-space-2); }
   .guarantee__ur { font-size: var(--nx-step-1); }
   .guarantee__list { list-style: none; display: grid; gap: var(--nx-space-2); }
+  @media (min-width: 768px) { .guarantee__list { grid-template-columns: 1fr 1fr; gap: var(--nx-space-2) var(--nx-space-5); } }
   .guarantee__list li { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; }
   .guarantee__list :global(svg) { margin-top: 0.25em; color: var(--nx-success); }
 </style>

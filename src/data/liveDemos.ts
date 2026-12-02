@@ -3,58 +3,88 @@
 
 export interface LiveDemo {
   id: string;
+  tab: string;
   slug: string; // matches businesses.ts slug
   name: string;
+  headline: string;
+  kicker: string;
+  tagline: string;
   category: string;
   tier: string;
   ur: string;
   summary: string;
   href: string;
+  theme: { bg: string; fg: string; accent: string; muted: string; panel: string };
+  highlights: string[];
 }
 
 export const liveDemos: LiveDemo[] = [
   {
-    id: 'zafraan',
-    slug: 'restaurants',
-    name: 'ZAFRAAN — Royal Silk-Route Kitchen',
-    category: 'Restaurant',
-    tier: 'Custom showcase',
-    ur: 'کوئٹہ کے فائن ڈائننگ ریسٹورنٹ کا انٹرایکٹو ڈیمو',
-    summary:
-      'Quetta Dum Pukht fine-dining concept with interactive menu book, Dastarkhwan order builder, table booking and VIP pass.',
-    href: '/demos/zafraan.html',
-  },
-  {
     id: 'angara',
+    tab: 'ANGARA',
     slug: 'restaurants',
     name: 'ANGARA — Pakistani Fire Kitchen',
+    headline: 'Balochi Lamb Sajji',
+    kicker: 'Quetta · Fire Kitchen',
+    tagline: 'Ancient fire, honest salt, interactive Dastarkhwan builder',
     category: 'Restaurant',
-    tier: 'Custom showcase',
+    tier: 'Signature showcase',
     ur: 'سجی اور باربی کیو ریسٹورنٹ کا لائیو ڈیمو',
     summary:
       'Balochi Lamb Sajji and BBQ fire-kitchen concept with interactive Dastarkhwan builder, chai & sharbat menu and table reservations.',
     href: '/demos/angara.html',
+    theme: { bg: '#0B0908', fg: '#F5EFE6', accent: '#D4A359', muted: '#A99C8E', panel: '#1A1513' },
+    highlights: ['Live Fire Hero', 'Set Your Dastarkhwan', 'Chai & Sharbat', 'Reserve Table'],
+  },
+  {
+    id: 'zafraan',
+    tab: 'ZAFRAAN',
+    slug: 'restaurants',
+    name: 'ZAFRAAN — Royal Silk-Route Kitchen',
+    headline: 'Quetta Zafrani Dum Pukht',
+    kicker: 'Quetta · Royal Dining',
+    tagline: 'Silk-Route menu book, Royal Dastarkhwan & VIP table pass',
+    category: 'Restaurant',
+    tier: 'Signature showcase',
+    ur: 'کوئٹہ کے فائن ڈائننگ ریسٹورنٹ کا انٹرایکٹو ڈیمو',
+    summary:
+      'Quetta Dum Pukht fine-dining concept with interactive menu book, Dastarkhwan order builder, table booking and VIP pass.',
+    href: '/demos/zafraan.html',
+    theme: { bg: '#100C0A', fg: '#F6EFE6', accent: '#D8A852', muted: '#B2A391', panel: '#1C1511' },
+    highlights: ['Break the Dum Seal', 'Silk-Route Menu Book', 'Majlis Booking', 'VIP Pass PNG'],
   },
   {
     id: 'safa',
+    tab: 'SAFA',
     slug: 'clinics',
     name: 'SAFA — Dental & Aesthetics Studio',
+    headline: 'Precision Restorative Dentistry',
+    kicker: 'Quetta · Dental Studio',
+    tagline: 'CBCT blueprint, care-plan builder & appointment pass',
     category: 'Dental clinic',
-    tier: 'Custom showcase',
+    tier: 'Signature showcase',
     ur: 'ڈینٹل کلینک کا جدید انٹرایکٹو ڈیمو',
     summary:
       'Dental and aesthetics clinic concept with care-plan builder, procedure guide, consultation booking and downloadable appointment pass.',
     href: '/demos/safa.html',
+    theme: { bg: '#F7F5F0', fg: '#151514', accent: '#7A5A00', muted: '#5C5C58', panel: '#ECE9E1' },
+    highlights: ['CBCT Blueprint', 'Build Your Care Plan', 'Shade Comparison', 'Appointment Pass'],
   },
   {
     id: 'sukoon-clinic',
+    tab: 'Sukoon',
     slug: 'clinics',
     name: 'Sukoon Family Clinic',
+    headline: 'Sukoon Family Clinic',
+    kicker: 'Jinnah Road · Quetta',
+    tagline: 'Fast bilingual Urdu + English clinic with WhatsApp booking',
     category: 'Family clinic',
     tier: 'Business showcase',
     ur: 'اردو اور انگریزی میں فیملی کلینک کا سادہ اور تیز ڈیمو',
     summary:
       'Fast bilingual Urdu + English general physician clinic sample with doctor timings, fees, Google Maps and WhatsApp booking.',
     href: '/demos/sukoon-clinic.html',
+    theme: { bg: '#FFFFFF', fg: '#111111', accent: '#1F6B3A', muted: '#5C5C5C', panel: '#F4F7F5' },
+    highlights: ['Doctor Timings & Fee', 'Urdu + English', 'Google Maps Pin', 'WhatsApp Booking'],
   },
 ];

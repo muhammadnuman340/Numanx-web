@@ -6,12 +6,17 @@ import type { Faq } from '../../data/faq';
 
 interface Props {
   items: Faq[];
+  moreHref?: string;
+  moreLabel?: string;
 }
-const { items } = Astro.props;
+const { items, moreHref, moreLabel = 'See all questions →' } = Astro.props;
 ---
 <section class="section section--panel" id="faq" aria-labelledby="faq-title">
   <div class="container faq">
-    <SectionHeading id="faq-title" eyebrow="Questions" title="Common questions" ur="اکثر پوچھے جانے والے سوال" />
+    <div>
+      <SectionHeading id="faq-title" eyebrow="Questions" title="Common questions" ur="اکثر پوچھے جانے والے سوال" />
+      {moreHref && <a href={moreHref} class="faq__more small">{moreLabel}</a>}
+    </div>
     <div class="faq__list">
       {items.map((f) => (
         <details class="faq__item">
@@ -65,4 +70,5 @@ const { items } = Astro.props;
   .faq__a { padding-bottom: var(--nx-space-5); max-width: 44rem; }
   .faq__a p:first-child { color: var(--nx-text); }
   .faq__a p[lang='ur'] { color: var(--nx-muted); margin: 0; }
+  .faq__more { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-weight: 600; }
 </style>

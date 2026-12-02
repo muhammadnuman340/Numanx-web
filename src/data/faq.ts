@@ -17,8 +17,8 @@ const rawFaqs: Faq[] = [
   {
     q: 'How much does a website cost?',
     qUr: 'ویب سائٹ کتنے کی بنتی ہے؟',
-    a: 'Starter is [STARTER_PRICE] PKR and Business is [BUSINESS_PRICE] PKR, paid once. The care plan is [CARE_PRICE] PKR a month if you want me to host and update it. The demo is free.',
-    aUr: 'اسٹارٹر [STARTER_PRICE] روپے اور بزنس [BUSINESS_PRICE] روپے، ایک بار کی ادائیگی۔ ماہانہ دیکھ بھال [CARE_PRICE] روپے مہینہ۔ ڈیمو بالکل مفت ہے۔',
+    a: 'Starter is [STARTER_PRICE] PKR, Business is [BUSINESS_PRICE] PKR, and Signature (interactive brand sites like ANGARA or SAFA) starts from [SIGNATURE_PRICE] PKR, paid once. The care plan is [CARE_PRICE] PKR a month if you want me to host and update it. The demo is free.',
+    aUr: 'اسٹارٹر [STARTER_PRICE] روپے، بزنس [BUSINESS_PRICE] روپے، اور سگنیچر (ANGARA اور SAFA جیسے پریمیم ڈیزائن) [SIGNATURE_PRICE] روپے سے شروع، ایک بار کی ادائیگی۔ ماہانہ دیکھ بھال [CARE_PRICE] روپے مہینہ۔ ڈیمو بالکل مفت ہے۔',
     short: true,
   },
   {
@@ -31,8 +31,8 @@ const rawFaqs: Faq[] = [
   {
     q: 'How long does it take?',
     qUr: 'کتنے دن لگتے ہیں؟',
-    a: 'You get a free demo within 24 hours of sending your details. After you approve and pay, Starter goes live in 4–5 days, Business in 7–8 days, and Custom depends on your website.',
-    aUr: 'تفصیلات بھیجنے کے 24 گھنٹے میں مفت ڈیمو۔ منظوری اور ادائیگی کے بعد اسٹارٹر 4 سے 5 دن میں، بزنس 7 سے 8 دن میں، اور کسٹم ویب سائٹ کام کے حساب سے لائیو ہوتی ہے۔',
+    a: 'You get a free demo within 24 hours of sending your details. After you approve and pay, Starter goes live in 4–5 days, Business in 7–8 days, and Signature (ANGARA/SAFA style) in 10–14 days.',
+    aUr: 'تفصیلات بھیجنے کے 24 گھنٹے میں مفت ڈیمو۔ منظوری اور ادائیگی کے بعد اسٹارٹر 4 سے 5 دن میں، بزنس 7 سے 8 دن میں، اور سگنیچر ویب سائٹ 10 سے 14 دن میں لائیو ہوتی ہے۔',
     short: true,
   },
   {
@@ -84,6 +84,7 @@ const rawFaqs: Faq[] = [
 const values: Record<string, string> = {
   STARTER_PRICE: packages.find((p) => p.id === 'starter')!.price,
   BUSINESS_PRICE: packages.find((p) => p.id === 'business')!.price,
+  SIGNATURE_PRICE: packages.find((p) => p.id === 'signature')!.price,
   CARE_PRICE: carePlan.price,
   DOMAIN_PRICE: addOns.find((a) => a.id === 'domain')!.price,
   DELIVERY_DAYS: site.deliveryDays,
