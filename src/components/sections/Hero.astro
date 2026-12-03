@@ -36,39 +36,41 @@ const initialLive = liveDemos?.[0];
     <div
       class:list={['hero__visual', initialLive && 'hero__visual--live']}
       data-hero-phone={initialLive ? '' : undefined}
+      data-default-id={initialLive?.id}
+      data-default-tab={initialLive?.tab}
+      data-default-name={initialLive?.name}
+      data-default-href={initialLive?.href}
+      data-default-slug={initialLive?.slug}
     >
       {initialLive ? (
         <>
           <PhoneMockup liveDemo={initialLive} />
           <div class="hero__switcher">
-            <div class="hero__tabs" role="tablist" aria-label="Try a live sample inside the phone">
-              {liveDemos!.map((d, i) => (
-                <button
-                  type="button"
-                  role="tab"
-                  class="hero__tab"
-                  aria-selected={i === 0 ? 'true' : 'false'}
-                  data-demo-tab
-                  data-id={d.id}
-                  data-tab={d.tab}
-                  data-name={d.name}
-                  data-slug={d.slug}
-                  data-href={d.href}
-                  data-kicker={d.kicker}
-                  data-headline={d.headline}
-                  data-tagline={d.tagline}
-                  data-highlights={d.highlights.join('|')}
-                  data-bg={d.theme.bg}
-                  data-fg={d.theme.fg}
-                  data-accent={d.theme.accent}
-                  data-muted={d.theme.muted}
-                  data-panel={d.theme.panel}
-                  data-track={`hero-demo-tab-${d.id}`}
-                >
-                  {d.tab}
-                </button>
-              ))}
-            </div>
+            {liveDemos!.length > 1 && (
+              <div class="hero__tabs" role="tablist" aria-label="Try a live sample inside the phone">
+                {liveDemos!.map((d, i) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class="hero__tab"
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    data-demo-tab
+                    data-id={d.id}
+                    data-tab={d.tab}
+                    data-name={d.name}
+                    data-slug={d.slug}
+                    data-href={d.href}
+                    data-thumb={d.thumb}
+                    data-headline={d.headline}
+                    data-tagline={d.tagline}
+                    data-bg={d.theme.bg}
+                    data-track={`hero-demo-tab-${d.id}`}
+                  >
+                    {d.tab}
+                  </button>
+                ))}
+              </div>
+            )}
             <div class="hero__demo-links small">
               <a href={initialLive.href} target="_blank" rel="noopener" data-phone-full>
                 Open full screen <Icon name="external" size={14} />

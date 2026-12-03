@@ -54,6 +54,10 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
   <button type="submit" class="btn btn--primary btn--block" data-track={`demo-submit-${page}`}>
     <Icon name="send" /> Send on WhatsApp
   </button>
+  <p class="small demo-form__trust">
+    <Icon name="shield" size={16} />
+    <span>PKR 0 upfront · No spam · Opens directly in WhatsApp with Muhammad Numan</span>
+  </p>
   <p class="small muted demo-form__note" id={id('note')}>
     This opens WhatsApp with your answers already typed. Just press send. Nothing is stored on this website.
   </p>
@@ -61,8 +65,19 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
 
 <style>
   .demo-form { display: grid; gap: var(--nx-space-5); }
-  .lbl-ur { font-weight: 400; color: var(--nx-muted); margin-inline-start: 0.4rem; font-size: 0.92em; }
-  .demo-form__note { margin: 0; text-align: center; }
+  .lbl-ur { font-weight: 400; color: var(--nx-muted); margin-inline-start: 0.4rem; font-size: 1.05em; line-height: var(--nx-urdu-leading); }
+  .demo-form__trust {
+    margin: -0.5rem 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    color: var(--nx-text);
+    text-align: center;
+  }
+  .demo-form__trust :global(svg) { color: var(--nx-gold-text); flex-shrink: 0; }
+  .demo-form__note { margin: -0.75rem 0 0; text-align: center; }
 </style>
 
 <script>

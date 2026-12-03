@@ -14,6 +14,7 @@ export interface LiveDemo {
   ur: string;
   summary: string;
   href: string;
+  thumb: string; // lightweight WebP preview screenshot
   theme: { bg: string; fg: string; accent: string; muted: string; panel: string };
   highlights: string[];
 }
@@ -33,6 +34,7 @@ export const liveDemos: LiveDemo[] = [
     summary:
       'Balochi Lamb Sajji and BBQ fire-kitchen concept with interactive Dastarkhwan builder, chai & sharbat menu and table reservations.',
     href: '/demos/angara.html',
+    thumb: '/demos/thumbs/angara.webp',
     theme: { bg: '#0B0908', fg: '#F5EFE6', accent: '#D4A359', muted: '#A99C8E', panel: '#1A1513' },
     highlights: ['Live Fire Hero', 'Set Your Dastarkhwan', 'Chai & Sharbat', 'Reserve Table'],
   },
@@ -50,6 +52,7 @@ export const liveDemos: LiveDemo[] = [
     summary:
       'Quetta Dum Pukht fine-dining concept with interactive menu book, Dastarkhwan order builder, table booking and VIP pass.',
     href: '/demos/zafraan.html',
+    thumb: '/demos/thumbs/zafraan.webp',
     theme: { bg: '#100C0A', fg: '#F6EFE6', accent: '#D8A852', muted: '#B2A391', panel: '#1C1511' },
     highlights: ['Break the Dum Seal', 'Silk-Route Menu Book', 'Majlis Booking', 'VIP Pass PNG'],
   },
@@ -67,6 +70,7 @@ export const liveDemos: LiveDemo[] = [
     summary:
       'Dental and aesthetics clinic concept with care-plan builder, procedure guide, consultation booking and downloadable appointment pass.',
     href: '/demos/safa.html',
+    thumb: '/demos/thumbs/safa.webp',
     theme: { bg: '#F7F5F0', fg: '#151514', accent: '#7A5A00', muted: '#5C5C58', panel: '#ECE9E1' },
     highlights: ['CBCT Blueprint', 'Build Your Care Plan', 'Shade Comparison', 'Appointment Pass'],
   },
@@ -77,15 +81,16 @@ export const liveDemos: LiveDemo[] = [
     name: 'Zarghoon Estates — Quetta Property Portal',
     headline: 'Verified Plots & Houses',
     kicker: 'Quetta · Real Estate',
-    tagline: 'Area & type filters, Marla/installment calculator & WhatsApp visit booking',
+    tagline: 'Area & type filters, Marla/installment calculator & property pass',
     category: 'Real estate',
     tier: 'Signature showcase',
     ur: 'کوئٹہ کے پراپرٹی ڈیلرز کے لیے پلاٹس اور مکانات کا لائیو ڈیمو',
     summary:
-      'Quetta property portal concept with live area/type filters (DHA Quetta, Jinnah Town, Satellite Town), Marla & installment calculator and 1-tap WhatsApp inquiry.',
+      'Quetta property portal concept with Buy/Rent & area filters (DHA Quetta, Jinnah Town, Satellite Town), Marla & installment calculator and downloadable property pass.',
     href: '/demos/zarghoon-estates.html',
+    thumb: '/demos/thumbs/zarghoon-estates.webp',
     theme: { bg: '#FAF8F4', fg: '#121417', accent: '#0E5A43', muted: '#585C63', panel: '#F2EFE8' },
-    highlights: ['DHA & Jinnah Town', 'Plot / House Filter', 'Marla Calculator', 'Book Site Visit'],
+    highlights: ['DHA & Jinnah Town', 'Buy / Rent Filter', 'Marla Calculator', 'Property Pass PNG'],
   },
   {
     id: 'sukoon-clinic',
@@ -101,6 +106,7 @@ export const liveDemos: LiveDemo[] = [
     summary:
       'Fast bilingual Urdu + English general physician clinic sample with doctor timings, fees, Google Maps and WhatsApp booking.',
     href: '/demos/sukoon-clinic.html',
+    thumb: '/demos/thumbs/sukoon-clinic.webp',
     theme: { bg: '#FFFFFF', fg: '#111111', accent: '#1F6B3A', muted: '#5C5C5C', panel: '#F4F7F5' },
     highlights: ['Doctor Timings & Fee', 'Urdu + English', 'Google Maps Pin', 'WhatsApp Booking'],
   },

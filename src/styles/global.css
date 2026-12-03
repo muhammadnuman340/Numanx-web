@@ -57,6 +57,7 @@ h4 { font-size: var(--nx-step-1); font-weight: 700; }
   letter-spacing: 0;
   font-weight: 400;
   word-spacing: 0.05em;
+  unicode-bidi: isolate;
 }
 h1 [lang='ur'], h2 [lang='ur'], h3 [lang='ur'],
 [lang='ur'] h1, [lang='ur'] h2, [lang='ur'] h3 { line-height: 2; letter-spacing: 0; }

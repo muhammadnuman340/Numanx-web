@@ -38,6 +38,9 @@ const mockupList = showLive ? [] : (only ?? []);
               <span class="live-sample__dots"><i></i><i></i><i></i></span>
               <span class="live-sample__addr">{d.id}.numanxstudio.com</span>
             </div>
+            <a href={d.href} target="_blank" rel="noopener" class="live-sample__preview" tabindex="-1" aria-hidden="true">
+              <img src={d.thumb} alt="" width="360" height="220" loading="lazy" decoding="async" />
+            </a>
             <div class="live-sample__body">
               <div class="live-sample__top">
                 <span class="badge badge--outline">Sample design</span>
@@ -105,6 +108,8 @@ const mockupList = showLive ? [] : (only ?? []);
   .live-sample__dots { display: inline-flex; gap: 5px; }
   .live-sample__dots i { display: block; width: 8px; height: 8px; border-radius: 50%; border: 1px solid #8a8a86; }
   .live-sample__addr { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: var(--nx-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .live-sample__preview { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: var(--nx-border); background: var(--nx-panel); }
+  .live-sample__preview img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   .live-sample__body { display: flex; flex-direction: column; gap: var(--nx-space-2); flex: 1; padding: clamp(1.25rem, 1rem + 1vw, 2rem); }
   .live-sample__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--nx-space-2); margin-bottom: var(--nx-space-1); }
   .live-sample h3 { font-size: var(--nx-step-2); margin: 0; }

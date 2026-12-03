@@ -1,45 +1,44 @@
-// Bilingual display toggle: switches between default English + Urdu and English-only.
-// Stored in localStorage so the preference sticks across pages and reloads.
+// Bilingual display toggle: defaults to clean English-only (data-lang="en").
+// One tap enables bilingual English + Urdu and remembers the choice in localStorage.
 
 import { track } from './track';
 
 const KEY = 'nx_lang';
 
-function getMode(): 'bi' | 'en' {
-  return document.documentElement.dataset.lang === 'en' ? 'en' : 'bi';
+function isBilingual(): boolean {
+  return document.documentElement.dataset.lang !== 'en';
 }
 
-function syncButtons(mode: 'bi' | 'en') {
+function syncButtons(bi: boolean) {
   document.querySelectorAll<HTMLButtonElement>('[data-lang-toggle]').forEach((btn) => {
-    const enOnly = mode === 'en';
-    btn.setAttribute('aria-pressed', String(enOnly));
+    btn.setAttribute('aria-pressed', String(bi));
     btn.setAttribute(
       'aria-label',
-      enOnly ? 'English only active. Switch to English and Urdu' : 'English and Urdu active. Switch to English only',
+      bi ? 'Urdu translations on. Switch to English only' : 'English only. Turn on Urdu translations',
     );
-    btn.setAttribute('title', enOnly ? 'Show Urdu + English' : 'Switch to English only');
+    btn.setAttribute('title', bi ? 'Switch to English only' : 'Add Urdu translations');
   });
 }
 
-function setMode(mode: 'bi' | 'en') {
-  if (mode === 'en') {
-    document.documentElement.dataset.lang = 'en';
-  } else {
+function setMode(bi: boolean) {
+  if (bi) {
     delete document.documentElement.dataset.lang;
+  } else {
+    document.documentElement.dataset.lang = 'en';
   }
   try {
-    localStorage.setItem(KEY, mode);
+    localStorage.setItem(KEY, bi ? 'bi' : 'en');
   } catch {
     /* private mode: preference stays for this page load */
   }
-  syncButtons(mode);
-  track('lang-toggle', { mode });
+  syncButtons(bi);
+  track('lang-toggle', { mode: bi ? 'bi' : 'en' });
 }
 
-syncButtons(getMode());
+syncButtons(isBilingual());
 
 document.querySelectorAll<HTMLButtonElement>('[data-lang-toggle]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    setMode(getMode() === 'en' ? 'bi' : 'en');
+    setMode(!isBilingual());
   });
 });

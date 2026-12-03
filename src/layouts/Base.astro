@@ -38,7 +38,7 @@ const ogUrl = `${site.url}${ogImage}`;
 const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
 ---
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -72,7 +72,7 @@ const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
     <meta name="twitter:image" content={ogUrl} />
 
     <script is:inline>
-      try { if (localStorage.getItem('nx_lang') === 'en') document.documentElement.dataset.lang = 'en'; } catch {}
+      try { if (localStorage.getItem('nx_lang') === 'bi') delete document.documentElement.dataset.lang; } catch {}
     </script>
 
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}

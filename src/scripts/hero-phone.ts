@@ -1,6 +1,6 @@
-// Click-to-run live demo phone in the home hero.
-// Initial load is a 0-KB static facade (zero Lighthouse impact).
-// On click, mounts a scaled 375px <iframe> of ANGARA / ZAFRAAN / SAFA / Sukoon right inside the phone.
+// Click-to-run live demo phone on / and business-type pages.
+// Initial load shows a lightweight WebP preview facade (0-KB iframe overhead).
+// On click, mounts a scaled 375px <iframe> of the selected demo right inside the phone.
 
 import { track } from './track';
 
@@ -17,18 +17,29 @@ function init(root: HTMLElement) {
   const wantLink = root.querySelector<HTMLAnchorElement>('[data-phone-want]');
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-demo-tab]'));
 
-  if (!screen || !facade || !stage || !viewport || !tabs.length) return;
+  if (!screen || !facade || !stage || !viewport) return;
 
+  const thumbEl = facade.querySelector<HTMLImageElement>('[data-pl-thumb]');
   const tabEl = facade.querySelector<HTMLElement>('[data-pl-tab]');
-  const kickerEl = facade.querySelector<HTMLElement>('[data-pl-kicker]');
   const headlineEl = facade.querySelector<HTMLElement>('[data-pl-headline]');
   const taglineEl = facade.querySelector<HTMLElement>('[data-pl-tagline]');
-  const listEl = facade.querySelector<HTMLUListElement>('[data-pl-list]');
   const liveNameEl = stage.querySelector<HTMLElement>('[data-pl-live-name]');
 
-  let active = tabs[0];
+  let active = tabs[0] ?? null;
   let iframe: HTMLIFrameElement | null = null;
   let running = false;
+
+  const currentMeta = () => ({
+    id: active?.dataset.id || root.dataset.defaultId || 'angara',
+    tab: active?.dataset.tab || root.dataset.defaultTab || 'ANGARA',
+    name: active?.dataset.name || root.dataset.defaultName || 'Demo',
+    href: active?.dataset.href || root.dataset.defaultHref || '',
+    slug: active?.dataset.slug || root.dataset.defaultSlug || '',
+    thumb: active?.dataset.thumb || '',
+    headline: active?.dataset.headline || '',
+    tagline: active?.dataset.tagline || '',
+    bg: active?.dataset.bg || '#0B0908',
+  });
 
   const syncScale = () => {
     const w = viewport.clientWidth || 266;
@@ -38,57 +49,38 @@ function init(root: HTMLElement) {
     viewport.style.setProperty('--iframe-h', `${Math.ceil(h / scale)}px`);
   };
 
-  const applyTheme = (t: HTMLButtonElement) => {
-    screen.style.setProperty('--p-bg', t.dataset.bg || '#0B0908');
-    screen.style.setProperty('--p-fg', t.dataset.fg || '#F5EFE6');
-    screen.style.setProperty('--p-accent', t.dataset.accent || '#D4A359');
-    screen.style.setProperty('--p-muted', t.dataset.muted || '#A99C8E');
-    screen.style.setProperty('--p-panel', t.dataset.panel || '#1A1513');
-  };
-
-  const applyFacade = (t: HTMLButtonElement) => {
-    applyTheme(t);
-    if (tabEl) tabEl.textContent = t.dataset.tab || '';
-    if (kickerEl) kickerEl.textContent = t.dataset.kicker || '';
-    if (headlineEl) headlineEl.textContent = t.dataset.headline || '';
-    if (taglineEl) taglineEl.textContent = t.dataset.tagline || '';
-    if (liveNameEl) liveNameEl.textContent = t.dataset.tab || '';
-    if (runBtn) runBtn.dataset.track = `hero-run-${t.dataset.id}`;
-    if (fullLink && t.dataset.href) fullLink.href = t.dataset.href;
-    if (wantLink && t.dataset.slug) wantLink.href = `/demo?type=${t.dataset.slug}`;
-    if (listEl) {
-      const items = (t.dataset.highlights || '').split('|').filter(Boolean);
-      listEl.replaceChildren(
-        ...items.map((text) => {
-          const li = document.createElement('li');
-          const s = document.createElement('span');
-          s.textContent = text;
-          const c = document.createElement('span');
-          c.className = 'pl__chev';
-          c.textContent = '›';
-          li.append(s, c);
-          return li;
-        }),
-      );
+  const applyFacade = () => {
+    const m = currentMeta();
+    screen.style.setProperty('--p-bg', m.bg);
+    if (thumbEl && m.thumb) {
+      thumbEl.src = m.thumb;
+      thumbEl.alt = `Preview of ${m.name}`;
     }
+    if (tabEl) tabEl.textContent = m.tab;
+    if (headlineEl && m.headline) headlineEl.textContent = m.headline;
+    if (taglineEl && m.tagline) taglineEl.textContent = m.tagline;
+    if (liveNameEl) liveNameEl.textContent = m.tab;
+    if (runBtn) runBtn.dataset.track = `hero-run-${m.id}`;
+    if (fullLink && m.href) fullLink.href = m.href;
+    if (wantLink && m.slug) wantLink.href = `/demo?type=${m.slug}`;
   };
 
-  const mountLive = (t: HTMLButtonElement) => {
-    const href = t.dataset.href;
-    if (!href) return;
+  const mountLive = () => {
+    const m = currentMeta();
+    if (!m.href) return;
     running = true;
     facade.hidden = true;
     stage.hidden = false;
-    if (liveNameEl) liveNameEl.textContent = t.dataset.tab || '';
+    if (liveNameEl) liveNameEl.textContent = m.tab;
     syncScale();
     if (!iframe) {
       iframe = document.createElement('iframe');
       iframe.setAttribute('loading', 'eager');
       viewport.replaceChildren(iframe);
     }
-    iframe.title = `Live interactive sample: ${t.dataset.name || t.dataset.tab}`;
-    if (iframe.getAttribute('src') !== href) iframe.src = href;
-    track('hero-demo-live', { demo: t.dataset.id });
+    iframe.title = `Live interactive sample: ${m.name}`;
+    if (iframe.getAttribute('src') !== m.href) iframe.src = m.href;
+    track('hero-demo-live', { demo: m.id });
   };
 
   const stopLive = () => {
@@ -101,7 +93,7 @@ function init(root: HTMLElement) {
     }
   };
 
-  runBtn?.addEventListener('click', () => mountLive(active));
+  runBtn?.addEventListener('click', mountLive);
   stopBtn?.addEventListener('click', stopLive);
   window.addEventListener('resize', () => { if (running) syncScale(); }, { passive: true });
 
@@ -109,24 +101,24 @@ function init(root: HTMLElement) {
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       if (tab === active) {
-        if (!running) mountLive(tab);
+        if (!running) mountLive();
         return;
       }
       active = tab;
       tabs.forEach((b) => b.setAttribute('aria-selected', String(b === tab)));
       if (running) {
-        applyFacade(tab);
-        mountLive(tab);
+        applyFacade();
+        mountLive();
         return;
       }
       if (reduced()) {
-        applyFacade(tab);
+        applyFacade();
         return;
       }
       window.clearTimeout(timer);
       facade.classList.add('is-swapping');
       timer = window.setTimeout(() => {
-        applyFacade(tab);
+        applyFacade();
         facade.classList.remove('is-swapping');
       }, 130);
     });

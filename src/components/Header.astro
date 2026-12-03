@@ -32,11 +32,11 @@ const links = [
         class="lang-toggle"
         data-lang-toggle
         aria-pressed="false"
-        aria-label="English and Urdu active. Switch to English only"
-        title="Switch to English only"
+        aria-label="English only. Turn on Urdu translations"
+        title="Add Urdu translations"
       >
-        <span class="lang-toggle__bi">EN<span class="lang-toggle__plus" aria-hidden="true">+</span><span lang="ur" dir="rtl" data-keep-ur>اردو</span></span>
-        <span class="lang-toggle__en">EN only</span>
+        <span class="lang-toggle__add">+ <span lang="ur" dir="rtl" data-keep-ur>اردو</span></span>
+        <span class="lang-toggle__on">EN<span class="lang-toggle__plus" aria-hidden="true">+</span><span lang="ur" dir="rtl" data-keep-ur>اردو</span></span>
       </button>
       <DemoButton position="header" type={type} size="sm" label="Free demo" class="site-header__cta" />
     </div>
@@ -79,13 +79,13 @@ const links = [
     cursor: pointer; white-space: nowrap;
   }
   .lang-toggle:hover { border-color: var(--nx-text); background: var(--nx-page); }
-  .lang-toggle__bi { display: inline-flex; align-items: center; gap: 0.2rem; }
-  .lang-toggle__plus { color: var(--nx-muted); font-weight: 400; }
-  .lang-toggle__bi [lang='ur'] { font-size: 1em; line-height: 2; }
-  .lang-toggle__en { display: none; }
-  :global(html[data-lang='en']) .lang-toggle { background: var(--nx-text); color: var(--nx-page); border-color: var(--nx-text); }
-  :global(html[data-lang='en']) .lang-toggle__bi { display: none; }
-  :global(html[data-lang='en']) .lang-toggle__en { display: inline; }
+  .lang-toggle__add { display: inline-flex; align-items: center; gap: 0.25rem; }
+  .lang-toggle__on { display: none; align-items: center; gap: 0.2rem; }
+  .lang-toggle__plus { opacity: 0.7; font-weight: 400; }
+  .lang-toggle [lang='ur'] { font-size: 1.05em; line-height: 2; }
+  :global(html:not([data-lang='en'])) .lang-toggle { background: var(--nx-text); color: var(--nx-page); border-color: var(--nx-text); }
+  :global(html:not([data-lang='en'])) .lang-toggle__add { display: none; }
+  :global(html:not([data-lang='en'])) .lang-toggle__on { display: inline-flex; }
 
   /* Decorative reading progress bar: pure CSS Scroll-Driven Animation, zero JS */
   .scroll-progress { display: none; }

@@ -14,6 +14,7 @@ import CtaBand from '../components/CtaBand.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Icon from '../components/Icon.astro';
 import { businesses, type Business } from '../data/businesses';
+import { liveDemos } from '../data/liveDemos';
 import { faqs } from '../data/faq';
 import { professionalService, faqPage, breadcrumbs } from '../lib/schema';
 
@@ -26,6 +27,7 @@ interface Props {
 }
 const { b } = Astro.props;
 const msg = b.waMessage;
+const pageDemos = liveDemos.filter((d) => d.slug === b.slug);
 const shortFaqs = faqs.filter((f) => f.short);
 const others = businesses.filter((x) => x.slug !== b.slug);
 const trail = [
@@ -56,6 +58,7 @@ const trail = [
     message={msg}
     type={b.slug}
     sample={b.sample}
+    liveDemos={pageDemos.length ? pageDemos : undefined}
   />
   <TrustStrip />
 

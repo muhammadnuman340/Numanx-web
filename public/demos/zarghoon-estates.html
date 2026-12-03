@@ -8,7 +8,8 @@
   <title>Zarghoon Estates — Quetta Property Portal | NumanX Studio Sample</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
       --bg: #faf8f4;
@@ -42,7 +43,8 @@
     button, input, select { font: inherit; color: inherit; }
     .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 18px; }
 
-    /* Sample banner */
+    /* Sample banner (hidden automatically when embedded inside hero phone iframe) */
+    html[data-embedded="1"] .sample-bar { display: none; }
     .sample-bar {
       background: #121417; color: #f5f2eb; font-size: 12.5px;
       padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
@@ -209,11 +211,22 @@
     .visit { display: grid; gap: 20px; }
     @media (min-width: 820px) { .visit { grid-template-columns: 1fr 1fr; align-items: start; } }
 
+    /* Area rate guide strip */
+    .rates { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); margin-top: 22px; }
+    .rate-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .rate-box span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .rate-box strong { display: block; font-family: var(--font-display); font-size: 16px; color: var(--emerald); margin-top: 2px; }
+    .rate-box small { font-size: 11.5px; color: var(--muted); }
+
     /* Modal dialog */
     dialog.prop-modal {
       width: min(520px, calc(100vw - 24px));
       border: 1px solid var(--line); border-radius: 16px; padding: 0;
       background: var(--surface); color: var(--ink);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.prop-modal[open] { animation: modalIn 180ms ease-out; }
+      @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
     }
     dialog.prop-modal::backdrop { background: rgba(18, 20, 23, 0.55); }
     .modal__head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--bg); }
@@ -298,8 +311,13 @@
         <p class="sec-ur" lang="ur" dir="rtl">علاقے اور قسم کے حساب سے پراپرٹی چنیں</p>
 
         <div class="filters">
+          <div class="pill-group" role="group" aria-label="Filter by purpose">
+            <button type="button" class="pill" data-purpose="All" aria-pressed="true">Buy &amp; Rent</button>
+            <button type="button" class="pill" data-purpose="For Sale" aria-pressed="false">Buy</button>
+            <button type="button" class="pill" data-purpose="For Rent" aria-pressed="false">Rent</button>
+          </div>
           <div class="pill-group" role="group" aria-label="Filter by type">
-            <button type="button" class="pill" data-type="All" aria-pressed="true">All</button>
+            <button type="button" class="pill" data-type="All" aria-pressed="true">All types</button>
             <button type="button" class="pill" data-type="Plot" aria-pressed="false">Plots</button>
             <button type="button" class="pill" data-type="House" aria-pressed="false">Houses</button>
             <button type="button" class="pill" data-type="Commercial" aria-pressed="false">Commercial</button>
@@ -318,6 +336,14 @@
         </div>
 
         <ul class="listings" id="listings-grid"></ul>
+
+        <div class="rates" aria-label="Illustrative Quetta area sample guide">
+          <div class="rate-box"><span>DHA Quetta</span><strong>1 Kanal · Sample</strong><small>Plots &amp; commercial files</small></div>
+          <div class="rate-box"><span>Jinnah Town</span><strong>8–15 Marla</strong><small>Family houses &amp; plots</small></div>
+          <div class="rate-box"><span>Satellite Town</span><strong>6–12 Marla</strong><small>Registry residential plots</small></div>
+          <div class="rate-box"><span>Samungli Road</span><strong>Showrooms</strong><small>Main boulevard commercial</small></div>
+          <div class="rate-box"><span>Shahbaz Town</span><strong>Portions</strong><small>Houses &amp; rental floors</small></div>
+        </div>
       </div>
     </section>
 
@@ -423,6 +449,7 @@
   </footer>
 
   <script>
+    if (window.self !== window.top) document.documentElement.dataset.embedded = '1';
     const WA_NUM = '923368983061';
     const LISTINGS = [
       {
@@ -484,6 +511,7 @@
       </svg>`;
     }
 
+    let currentPurpose = 'All';
     let currentType = 'All';
     let currentArea = 'All';
     const grid = document.getElementById('listings-grid');
@@ -497,14 +525,46 @@
       return `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
     }
 
+    function downloadPropertyPass(p) {
+      const c = document.createElement('canvas');
+      c.width = 960; c.height = 540;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0e5a43'; ctx.fillRect(0, 0, 960, 540);
+      ctx.fillStyle = '#faf8f4'; ctx.fillRect(26, 26, 908, 488);
+      ctx.fillStyle = '#0e5a43'; ctx.fillRect(26, 26, 908, 92);
+      ctx.fillStyle = '#ffc414'; ctx.fillRect(26, 118, 908, 6);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Georgia, serif';
+      ctx.fillText('ZARGHOON ESTATES · QUETTA', 56, 82);
+      ctx.fillStyle = '#ffc414'; ctx.font = 'bold 18px Inter, sans-serif';
+      const ref = 'REF: ZRG-' + p.id.toUpperCase();
+      ctx.fillText(ref, 700, 80);
+      ctx.fillStyle = '#0e5a43'; ctx.font = 'bold 40px Georgia, serif';
+      ctx.fillText(p.price, 56, 195);
+      ctx.fillStyle = '#121417'; ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.fillText(p.title.slice(0, 48), 56, 245);
+      ctx.fillStyle = '#585c63'; ctx.font = '20px Inter, sans-serif';
+      ctx.fillText(`Area: ${p.area}   |   Size: ${p.size}`, 56, 298);
+      ctx.fillText(`Highlights: ${p.facing}`, 56, 336);
+      ctx.fillText(`Status: ${p.status} (${p.purpose})`, 56, 374);
+      ctx.strokeStyle = '#e4dfd4'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(56, 418); ctx.lineTo(904, 418); ctx.stroke();
+      ctx.fillStyle = '#121417'; ctx.font = '600 18px Inter, sans-serif';
+      ctx.fillText('WhatsApp Inquiry: +92 336 8983061  ·  Sample Concept by NumanX Studio', 56, 468);
+      const a = document.createElement('a');
+      a.download = `Zarghoon-Pass-${p.id}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+
     function render() {
       const items = LISTINGS.filter(p =>
+        (currentPurpose === 'All' || p.purpose === currentPurpose) &&
         (currentType === 'All' || p.type === currentType) &&
         (currentArea === 'All' || p.area === currentArea)
       );
       countLabel.textContent = `${items.length} ${items.length === 1 ? 'listing' : 'listings'}`;
       if (!items.length) {
-        grid.innerHTML = `<li class="empty" style="grid-column:1/-1">No sample listings match this filter. Try switching to "All Quetta areas".</li>`;
+        grid.innerHTML = `<li class="empty" style="grid-column:1/-1">No sample listings match this filter. Try switching to "All Quetta areas" or "Buy &amp; Rent".</li>`;
         return;
       }
       grid.innerHTML = items.map(p => `
@@ -546,12 +606,24 @@
               <div class="modal__spec"><span>Features</span><strong>${p.facing}</strong></div>
               <div class="modal__spec"><span>Status</span><strong>${p.status}</strong></div>
             </div>
-            <a class="btn btn--primary" target="_blank" rel="noopener" href="${waUrl(`Hi, I saw "${p.title}" (${p.area}, ${p.price}) on the Zarghoon Estates sample demo. I want a real estate website like this for my Quetta agency.`)}">Inquire on WhatsApp</a>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a class="btn btn--primary" style="flex:1;" target="_blank" rel="noopener" href="${waUrl(`Hi, I saw "${p.title}" (${p.area}, ${p.price}) on the Zarghoon Estates sample demo. I want a real estate website like this for my Quetta agency.`)}">Inquire on WhatsApp</a>
+              <button type="button" class="btn btn--outline" id="dl-pass">Download Property Pass (PNG)</button>
+            </div>
           `;
+          modalBody.querySelector('#dl-pass')?.addEventListener('click', () => downloadPropertyPass(p));
           modal.showModal();
         });
       });
     }
+
+    document.querySelectorAll('[data-purpose]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPurpose = btn.dataset.purpose;
+        document.querySelectorAll('[data-purpose]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        render();
+      });
+    });
 
     document.querySelectorAll('[data-type]').forEach(btn => {
       btn.addEventListener('click', () => {

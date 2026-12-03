@@ -1,6 +1,6 @@
 ---
-// A phone drawn in CSS showing either a lightweight static sample (business pages)
-// or a click-to-run interactive live demo facade -> scaled 375px <iframe> (home hero).
+// A phone drawn in CSS showing either a lightweight static sample (business pages without live demo)
+// or a crisp WebP facade -> click-to-run scaled 375px <iframe> (home + Restaurants/Clinics/Real Estate).
 import Icon from './Icon.astro';
 import type { LiveDemo } from '../data/liveDemos';
 
@@ -27,19 +27,20 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
         style={`--p-bg:${liveDemo.theme.bg};--p-fg:${liveDemo.theme.fg};--p-accent:${liveDemo.theme.accent};--p-muted:${liveDemo.theme.muted};--p-panel:${liveDemo.theme.panel};`}
       >
         <div class="pl__facade" data-phone-facade>
-          <div class="pl__bar">
-            <span class="pl__brand" data-pl-tab>{liveDemo.tab}</span>
-            <span class="pl__pill">Sample</span>
-          </div>
-          <div class="pl__hero">
-            <span class="pl__kicker" data-pl-kicker>{liveDemo.kicker}</span>
+          <img
+            src={liveDemo.thumb}
+            alt={`Preview of ${liveDemo.name}`}
+            width="360"
+            height="560"
+            decoding="async"
+            fetchpriority="low"
+            class="pl__thumb"
+            data-pl-thumb
+          />
+          <div class="pl__scrim">
+            <span class="pl__badge">Sample · <span data-pl-tab>{liveDemo.tab}</span></span>
             <span class="pl__title" data-pl-headline>{liveDemo.headline}</span>
             <span class="pl__tag" data-pl-tagline>{liveDemo.tagline}</span>
-          </div>
-          <ul class="pl__list" data-pl-list>
-            {liveDemo.highlights.map((h) => <li><span>{h}</span><span class="pl__chev">›</span></li>)}
-          </ul>
-          <div class="pl__launch">
             <button
               type="button"
               class="btn btn--primary btn--sm pl__run"
@@ -48,7 +49,7 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
             >
               <Icon name="play" size={16} /> Run live demo
             </button>
-            <span class="pl__hint">Scroll &amp; tap real site inside phone</span>
+            <span class="pl__hint">Tap to scroll &amp; test real site</span>
           </div>
         </div>
         <div class="pl__stage" data-phone-stage hidden>
@@ -100,34 +101,33 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
   }
   .phone--sm .phone__screen { border-radius: 24px; font-size: 8.5px; }
 
-  /* ---- Live interactive facade + iframe stage ---- */
-  .phone__screen--live {
-    background: var(--p-bg);
-    color: var(--p-fg);
-  }
+  /* ---- Live WebP facade + iframe stage ---- */
+  .phone__screen--live { background: var(--p-bg); color: #fff; }
   @media (prefers-reduced-motion: no-preference) {
-    .pl__facade { transition: opacity 140ms var(--nx-ease), translate 140ms var(--nx-ease); }
-    .pl__facade.is-swapping { opacity: 0.2; translate: 0 4px; }
+    .pl__facade { transition: opacity 140ms var(--nx-ease); }
+    .pl__facade.is-swapping { opacity: 0.25; }
   }
-  .pl__facade {
-    display: flex; flex-direction: column; height: 100%;
-    padding: 40px 16px 16px; gap: 12px;
+  .pl__facade { position: relative; height: 100%; width: 100%; overflow: hidden; background: var(--p-bg); }
+  .pl__thumb {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
   }
-  .pl__bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-  .phone__screen--live[style*='#FFFFFF'] .pl__bar,
-  .phone__screen--live[style*='#F7F5F0'] .pl__bar { border-bottom-color: rgba(17, 17, 17, 0.12); }
-  .pl__brand { font-family: var(--nx-font-display); font-weight: 900; font-size: 13px; letter-spacing: 0.08em; color: var(--p-accent); }
-  .pl__pill { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: var(--p-panel); color: var(--p-muted); }
-  .pl__hero { display: grid; gap: 6px; padding: 14px; border-radius: 14px; background: var(--p-panel); }
-  .pl__kicker { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--p-accent); }
-  .pl__title { font-family: var(--nx-font-display); font-weight: 900; font-size: 21px; line-height: 1.05; letter-spacing: -0.02em; color: var(--p-fg); }
-  .pl__tag { font-size: 11.5px; color: var(--p-muted); line-height: 1.4; }
-  .pl__list { list-style: none; display: grid; gap: 0; margin: 0; padding: 0 2px; }
-  .pl__list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(128, 128, 128, 0.22); font-size: 11.5px; font-weight: 500; }
-  .pl__chev { color: var(--p-accent); font-weight: 700; }
-  .pl__launch { margin-top: auto; display: grid; gap: 6px; justify-items: center; text-align: center; padding-top: 6px; }
-  .pl__run { width: 100%; font-size: 13px; min-height: 44px; }
-  .pl__hint { font-size: 10.5px; color: var(--p-muted); }
+  .pl__scrim {
+    position: absolute; inset: auto 0 0 0;
+    display: grid; gap: 6px; padding: 36px 14px 16px;
+    background: linear-gradient(180deg, rgba(17, 17, 17, 0) 0%, rgba(17, 17, 17, 0.88) 38%, rgba(17, 17, 17, 0.97) 100%);
+    color: #fff; text-align: center; justify-items: center;
+  }
+  .pl__badge {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 3px 9px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.14); color: #fff;
+  }
+  .pl__title { font-family: var(--nx-font-display); font-weight: 900; font-size: 18px; line-height: 1.1; color: #fff; }
+  .pl__tag { font-size: 11px; color: #e2e2df; line-height: 1.35; }
+  .pl__run { width: 100%; font-size: 13px; min-height: 44px; margin-top: 4px; }
+  .pl__hint { font-size: 10.5px; color: #d6d6d2; }
 
   .pl__stage { display: flex; flex-direction: column; height: 100%; background: var(--p-bg); }
   .pl__stage[hidden], .pl__facade[hidden] { display: none; }

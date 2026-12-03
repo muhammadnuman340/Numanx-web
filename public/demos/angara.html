@@ -8,7 +8,7 @@
   <!-- Editorial Google Fonts with crisp serif/sans fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -619,6 +619,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
 <body class="bg-ivory text-ink selection:bg-crimson selection:text-ivory">
   <!-- Subtle Editorial Film Grain -->
@@ -1115,7 +1116,7 @@
               </div>
               <div>
                 <label class="block font-mono text-[11px] uppercase tracking-[0.2em] text-brass/80 mb-2">Phone / WhatsApp</label>
-                <input type="tel" id="resPhone" required placeholder="+92 300 8820412"
+                <input type="tel" id="resPhone" required placeholder="+92 336 8983061"
                        class="w-full px-4 py-3 rounded-2xl bg-ash border border-white/15 focus:border-brass focus:outline-none text-sm font-mono text-ivory placeholder-ivory/35" />
               </div>
             </div>
@@ -3054,5 +3055,16 @@
       });
     })();
   </script>
+
+<style id="nx-sample-ribbon-style">
+  .nx-sample-ribbon{position:fixed;left:12px;bottom:12px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;border-radius:999px;background:#111;color:#fff;font:600 12.5px/1.2 Inter,system-ui,sans-serif;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .nx-sample-ribbon a{background:#ffc414;color:#111;text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:700;white-space:nowrap}
+  .nx-sample-ribbon a:hover{background:#f0b400}
+</style>
+<div class="nx-sample-ribbon" id="nx-sample-ribbon" role="region" aria-label="NumanX Studio sample">
+  <span>Sample by NumanX Studio</span>
+  <a href="https://web.numanxstudio.com/demo?type=restaurants" target="_blank" rel="noopener">Get one like this →</a>
+</div>
+<script>if(window.self!==window.top){var r=document.getElementById('nx-sample-ribbon');if(r)r.remove();}</script>
 </body>
 </html>
