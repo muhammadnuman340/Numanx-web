@@ -739,7 +739,7 @@
   ============================================================ -->
   <section id="hero" class="hero-stage bg-obsidian text-ivory flex flex-col lg:flex-row lg:items-center pt-8 pb-14 lg:py-0">
     <picture class="hero-photo" aria-hidden="true">
-      <source media="(min-width: 768px)" srcset="img/angara/sajji-wide.webp" width="1600" height="893">
+      <source media="(min-width: 768px)" srcset="img/angara/sajji-wide.webp" width="1600" height="900">
       <img src="img/angara/sajji-tall.webp" width="900" height="1205" alt="" fetchpriority="high" decoding="async">
     </picture>
     <!-- Warm Tandoor Ambient Glow -->
@@ -1782,7 +1782,7 @@
         ],
         bookSpreads: [
           {
-            num: '01', title: 'Charcoal & Sajji', sub: 'Acacia Wood Pit Signatures', accent: 'from-crimson via-[#681010] to-obsidian', emoji: '🔥',
+            num: '01', title: 'Charcoal & Sajji', sub: 'Acacia Wood Pit Signatures', accent: 'from-crimson via-[#681010] to-obsidian', emoji: '🔥', img: 'img/angara/sajji-plate.webp',
             items: [
               { name: 'Balochi Lamb Sajji (Full)', desc: '5-hour acacia wood roast, zafrani rice, mint chutney', pricePkr: 3450, tag: 'Pit Fire' },
               { name: 'Shahi Beef Seekh & Naan', desc: 'Hand-minced spiced seekh, blistered naan, raita', pricePkr: 1950, tag: 'Charcoal' },
@@ -1791,7 +1791,7 @@
             ]
           },
           {
-            num: '02', title: 'Karahi & Handi', sub: 'Iron Woks & Copper Dum Pukht', accent: 'from-[#7C2D12] via-[#451A03] to-obsidian', emoji: '🍲',
+            num: '02', title: 'Karahi & Handi', sub: 'Iron Woks & Copper Dum Pukht', accent: 'from-[#7C2D12] via-[#451A03] to-obsidian', emoji: '🍲', img: 'img/angara/karahi.webp',
             items: [
               { name: 'Quetta Dum Pukht Rosh', desc: 'Copper handi mutton, whole potato, black pepper', pricePkr: 2650, tag: 'Mild' },
               { name: 'Charcoal Chicken Karahi', desc: 'Vine tomatoes, ginger juliennes, green chilies', pricePkr: 2250, tag: '🌶️🌶️' },
@@ -1800,7 +1800,7 @@
             ]
           },
           {
-            num: '03', title: 'Tandoor Breads & Rice', sub: 'Clay Oven & Saffron Grains', accent: 'from-[#8A5A24] via-[#42280B] to-obsidian', emoji: '🫓',
+            num: '03', title: 'Tandoor Breads & Rice', sub: 'Clay Oven & Saffron Grains', accent: 'from-[#8A5A24] via-[#42280B] to-obsidian', emoji: '🫓', img: 'img/angara/naan.webp',
             items: [
               { name: 'Kabuli Zafrani Pulao', desc: 'Aged basmati, caramelized carrots, raisins', pricePkr: 1450, tag: 'Saffron' },
               { name: 'Kandahari Long Naan', desc: 'Crispy hearth-baked flatbread, sesame glaze', pricePkr: 280, tag: 'Tandoor' },
@@ -1809,7 +1809,7 @@
             ]
           },
           {
-            num: '04', title: 'Shahi Desserts & Chai', sub: 'Samovar Pours & Earthen Sweets', accent: 'from-[#5B1A33] via-[#2B0C18] to-obsidian', emoji: '🍵',
+            num: '04', title: 'Shahi Desserts & Chai', sub: 'Samovar Pours & Earthen Sweets', accent: 'from-[#5B1A33] via-[#2B0C18] to-obsidian', emoji: '🍵', img: 'img/angara/kulfi.webp',
             items: [
               { name: 'Kashmiri Pink Chai', desc: 'Slow-aerated noon chai, pistachio & rose', pricePkr: 450, tag: 'Hot' },
               { name: 'Peshawar Matka Kulfi', desc: 'Earthen clay-chilled malai kulfi & falooda', pricePkr: 650, tag: 'Cold' },
@@ -2431,11 +2431,11 @@
       ];
 
       const SPACES_DATA = [
-        { title: 'The Tandoor Pit', tag: 'Front Row Heat', desc: 'Watch ustads slap hand-stretched garlic naans onto glowing clay walls and turn whole sajji skewers.', bg: 'from-[#3B0A0A] via-[#7A1414] to-[#0B0908]' },
-        { title: 'Balochi Majlis', tag: 'Low Floor Seating', desc: 'Hand-woven Balochi rugs, brass floor cushions, and carved walnut tables lit by copper lanterns.', bg: 'from-[#2E1A0F] via-[#5E3219] to-[#0B0908]' },
+        { title: 'The Tandoor Pit', tag: 'Front Row Heat', desc: 'Watch ustads slap hand-stretched garlic naans onto glowing clay walls and turn whole sajji skewers.', bg: 'from-[#3B0A0A] via-[#7A1414] to-[#0B0908]', img: 'img/angara/naan.webp' },
+        { title: 'Balochi Majlis', tag: 'Low Floor Seating', desc: 'Hand-woven Balochi rugs, brass floor cushions, and carved walnut tables lit by copper lanterns.', bg: 'from-[#2E1A0F] via-[#5E3219] to-[#0B0908]', img: 'img/angara/majlis.webp' },
         { title: 'Brass & Saffron', tag: 'Main Dining Hall', desc: 'Soaring terracotta arches, hammered brass pendants, and marble tables for celebratory dinners.', bg: 'from-[#3B180B] via-[#8A5A24] to-[#0B0908]' },
         { title: 'Charcoal Courtyard', tag: 'Open Sky Nights', desc: 'Crisp mountain air around sunken stone firepits with live rabab melodies on weekends.', bg: 'from-[#161B29] via-[#262B3D] to-[#0B0908]' },
-        { title: 'Midnight Chai Bar', tag: 'Copper Samovars', desc: 'Steaming copper samovars aerating pink Kashmiri chai, cardamom kehwa, and cold matka kulfi.', bg: 'from-[#3D1224] via-[#7A1D3D] to-[#0B0908]' },
+        { title: 'Midnight Chai Bar', tag: 'Copper Samovars', desc: 'Steaming copper samovars aerating pink Kashmiri chai, cardamom kehwa, and cold matka kulfi.', bg: 'from-[#3D1224] via-[#7A1D3D] to-[#0B0908]', img: 'img/angara/chai-bar.webp' },
         { title: 'Private Dastarkhwan', tag: '16-Guest Vault', desc: 'Enclosed cedar-wood salon for family banquets with dedicated tableside carving.', bg: 'from-[#1A261E] via-[#2D4032] to-[#0B0908]' },
       ];
 
@@ -2454,7 +2454,7 @@
           const panel = document.createElement('div');
           panel.className = `acc-panel ${idx === 0 ? 'is-open' : ''}`;
           panel.innerHTML = `
-            <div class="acc-bg bg-gradient-to-br ${sp.bg}"></div>
+            <div class="acc-bg bg-gradient-to-br ${sp.bg}">${sp.img ? `<img src="${sp.img}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover">` : ""}</div>
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent pointer-events-none"></div>
             <div class="acc-vert-title absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
               <span class="font-serif font-bold text-ivory text-xl sm:text-2xl tracking-wide drop-shadow">${sp.title}</span>
@@ -2499,7 +2499,7 @@
             <span>ANGARA</span><span>CHAPTER ${sp.num}</span>
           </div>
           <div class="text-center my-auto">
-            <div class="text-7xl mb-4">${sp.emoji}</div>
+            ${sp.img ? `<img src="${sp.img}" alt="${sp.title}" loading="lazy" decoding="async" class="w-40 h-48 sm:w-48 sm:h-56 mx-auto mb-4 object-cover rounded-2xl border-2 border-brass/50 shadow-2xl">` : `<div class="text-7xl mb-4">${sp.emoji}</div>`}
             <span class="font-mono text-brassLight text-xl tracking-widest">${sp.num}</span>
             <h3 class="font-serif font-extrabold text-4xl sm:text-5xl leading-tight mt-1">${sp.title}</h3>
             <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.22em] text-ivory/75">${sp.sub}</p>
@@ -2584,6 +2584,7 @@
           const sp = BOOK_SPREADS[bookStep - 1];
           mobile.innerHTML = `
             <div class="mobile-book-flip rounded-3xl overflow-hidden shadow-2xl border border-brass/35">
+              ${sp.img ? `<img src="${sp.img}" alt="${sp.title}" loading="lazy" decoding="async" class="w-full h-44 object-cover">` : ""}
               <div class="bg-gradient-to-r ${sp.accent} text-ivory p-5 flex items-center justify-between">
                 <div>
                   <span class="font-mono text-[10px] uppercase tracking-widest text-brassLight">Chapter ${sp.num}</span>

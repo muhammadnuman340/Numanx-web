@@ -768,7 +768,7 @@
   ============================================================ -->
   <section id="showcase" class="relative pt-10 pb-16 lg:py-20 overflow-x-clip">
     <picture class="hero-photo" aria-hidden="true">
-      <source media="(min-width: 768px)" srcset="img/zafraan/dum-wide.webp" width="1600" height="893">
+      <source media="(min-width: 768px)" srcset="img/zafraan/dum-wide.webp" width="1600" height="900">
       <img src="img/zafraan/dum-tall.webp" width="900" height="1205" alt="" fetchpriority="high" decoding="async">
     </picture>
     <!-- Ambient Emerald-Saffron Halo (shifts with Dum Aroma Dial) -->
@@ -1694,7 +1694,7 @@
 
         menuBookSpreads: [
           {
-            num: '01', title: 'Signature Handis', sub: 'Copper-Sealed & Slow-Braised', emoji: '🍲',
+            num: '01', title: 'Signature Handis', sub: 'Copper-Sealed & Slow-Braised', emoji: '🍲', img: 'img/zafraan/handi.webp',
             bg: 'linear-gradient(150deg, #16382B 0%, #0D221A 100%)',
             items: [
               { name: 'Quetta Zafrani Dum Pukht', desc: 'Dough-sealed lamb, whole garlic, saffron marrow broth', pricePkr: 3450, tag: 'Signature' },
@@ -1704,7 +1704,7 @@
             ],
           },
           {
-            num: '02', title: 'Saffron Rice & Pulao', sub: 'Aged Himalayan Basmati', emoji: '🍚',
+            num: '02', title: 'Saffron Rice & Pulao', sub: 'Aged Himalayan Basmati', emoji: '🍚', img: 'img/zafraan/pulao.webp',
             bg: 'linear-gradient(150deg, #4B2E14 0%, #1B1209 100%)',
             items: [
               { name: 'Silk-Route Kabuli Saffron Pulao', desc: 'Lamb shank, glazed carrot, black raisins, almond', pricePkr: 2450, tag: 'Bestseller' },
@@ -1714,7 +1714,7 @@
             ],
           },
           {
-            num: '03', title: 'Tandoor & Kebabs', sub: 'White-Coal Grills & Clay Breads', emoji: '🫓',
+            num: '03', title: 'Tandoor & Kebabs', sub: 'White-Coal Grills & Clay Breads', emoji: '🫓', img: 'img/zafraan/malai-boti.webp',
             bg: 'linear-gradient(150deg, #542316 0%, #1C0D09 100%)',
             items: [
               { name: 'Charcoal Malai Boti & Roghni Naan', desc: 'Cream & white-pepper chicken, sesame naan', pricePkr: 2150, tag: 'Tender' },
@@ -1724,7 +1724,7 @@
             ],
           },
           {
-            num: '04', title: 'Kashmiri Chai & Shahi Sweets', sub: 'Copper Samovars & Silver Vark', emoji: '🍵',
+            num: '04', title: 'Kashmiri Chai & Shahi Sweets', sub: 'Copper Samovars & Silver Vark', emoji: '🍵', img: 'img/zafraan/shahi-tukra.webp',
             bg: 'linear-gradient(150deg, #4A182D 0%, #1C0A12 100%)',
             items: [
               { name: 'Quetta Pink Kashmiri Chai', desc: 'Slow-aerated noon chai, crushed pistachio & rose', pricePkr: 460, tag: 'Samovar' },
@@ -1737,8 +1737,8 @@
 
         spaces: [
           { title: 'The Courtyard', tag: 'Starlit Stone Pavilion', desc: 'Open-sky marble courtyard framed by olive trees, brass lanterns, and gentle evening breeze.', bg: 'linear-gradient(155deg, #16382B 0%, #0C1F18 100%)' },
-          { title: 'Family Majlis', tag: 'Private Cushioned Alcoves', desc: 'Silk-draped family seating with carved walnut tables, dedicated hostess service, and serene acoustics.', bg: 'linear-gradient(155deg, #2E2414 0%, #111814 100%)' },
-          { title: 'Saffron Lounge', tag: 'Samovar & Confectionery', desc: 'Low emerald velvet banquettes ideal for evening Kashmiri chai, rabab recitals, and shahi desserts.', bg: 'linear-gradient(155deg, #3C1829 0%, #121715 100%)' },
+          { title: 'Family Majlis', tag: 'Private Cushioned Alcoves', desc: 'Silk-draped family seating with carved walnut tables, dedicated hostess service, and serene acoustics.', bg: 'linear-gradient(155deg, #2E2414 0%, #111814 100%)', img: 'img/zafraan/majlis.webp' },
+          { title: 'Saffron Lounge', tag: 'Samovar & Confectionery', desc: 'Low emerald velvet banquettes ideal for evening Kashmiri chai, rabab recitals, and shahi desserts.', bg: 'linear-gradient(155deg, #3C1829 0%, #121715 100%)', img: 'img/zafraan/lounge.webp' },
           { title: 'Live Handi Bar', tag: 'Copper & Aroma Counter', desc: 'Front-row granite counter where chefs crack open dough-sealed Dum Pukht handis tableside.', bg: 'linear-gradient(155deg, #472415 0%, #121916 100%)' },
           { title: 'Private Banquet', tag: 'Up to 24 Honoured Guests', desc: 'Sound-insulated cedar vault curated for executive dinners, dawat banquets, and family milestones.', bg: 'linear-gradient(155deg, #1A2F2A 0%, #0C1814 100%)', img: 'img/zafraan/banquet-wide.webp' },
         ],
@@ -2779,7 +2779,7 @@ Location: ${BRAND_CONFIG.address}
             <span>${BRAND_CONFIG.brandName}</span><span>CHAPTER ${sp.num}</span>
           </div>
           <div class="text-center my-auto">
-            <div class="text-6xl mb-4">${sp.emoji}</div>
+            ${sp.img ? `<img src="${sp.img}" alt="${sp.title}" loading="lazy" decoding="async" class="w-40 h-48 sm:w-48 sm:h-56 mx-auto mb-4 object-cover rounded-2xl border-2 border-[#D4A24C]/50 shadow-2xl">` : `<div class="text-6xl mb-4">${sp.emoji}</div>`}
             <span class="font-mono text-lg text-[#D4A24C]">${sp.num}</span>
             <h3 class="font-display font-bold text-4xl sm:text-5xl mt-1">${sp.title}</h3>
             <p class="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C2D4CB]">${sp.sub}</p>
@@ -2878,6 +2878,7 @@ Location: ${BRAND_CONFIG.address}
           const sp = BRAND_CONFIG.menuBookSpreads[bookPage - 1];
           mobHost.innerHTML = `
             <div class="mobile-leaf-in rounded-3xl overflow-hidden shadow-2xl border border-[#153126]/15">
+              ${sp.img ? `<img src="${sp.img}" alt="${sp.title}" loading="lazy" decoding="async" class="w-full h-44 object-cover">` : ""}
               <div class="p-5 flex items-center justify-between text-[#F8F3EA]" style="background:${sp.bg};">
                 <div>
                   <span class="font-mono text-[10px] uppercase tracking-widest text-[#F2D492]">Chapter ${sp.num}</span>
