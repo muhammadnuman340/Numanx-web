@@ -39,7 +39,7 @@ window.CLINIC = {
   FEE_NOTE:        "Pay at the clinic. No online payment needed.",   // Leave "" to hide
   GOOGLE_MAPS_LINK:"https://maps.google.com/?q=Jinnah+Road+Quetta",  // Share link for "Get directions"
   MAP_QUERY:       "Jinnah Road, Quetta",            // Address or "lat,lng" for the embedded map
-  DOCTOR_PHOTO:    "",                               // e.g. "doctor.jpg" (square, ~600px). "" shows initials
+  DOCTOR_PHOTO:    "img/sukoon/doctor.webp",               // e.g. "doctor.jpg" (square, ~600px). "" shows initials
   URDU_TAGLINE:    "آپ کی صحت، ہماری اولین ترجیح",
   ABOUT:           "A general physician in Quetta who sees adults and children for everyday illnesses, long-term conditions such as blood pressure and diabetes, and routine check-ups. Every patient gets time to ask questions and understand their treatment.",
 
@@ -66,7 +66,7 @@ window.CLINIC = {
      ===================================================================== -->
 <title>Sukoon Family Clinic – General Physician in Quetta</title>
 <meta name="description" content="Sukoon Family Clinic, Jinnah Road, Quetta. Dr. Ayesha Noor (MBBS, FCPS), General Physician. Mon–Sat 5–9 PM. Book an appointment on WhatsApp or call +92 300 0000000.">
-<link rel="canonical" href="https://example.com/">
+<link rel="canonical" href="https://web.numanxstudio.com/demos/sukoon-clinic.html">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3'/%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3C/g%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -74,20 +74,21 @@ window.CLINIC = {
 <meta property="og:site_name" content="Sukoon Family Clinic">
 <meta property="og:title" content="Sukoon Family Clinic – General Physician in Quetta">
 <meta property="og:description" content="Dr. Ayesha Noor (MBBS, FCPS). Mon–Sat 5–9 PM, Jinnah Road. Book on WhatsApp.">
-<meta property="og:url" content="https://example.com/">
-<meta property="og:image" content="https://example.com/og-image.png">
+<meta property="og:url" content="https://web.numanxstudio.com/demos/sukoon-clinic.html">
+<meta property="og:image" content="https://web.numanxstudio.com/demos/og/sukoon-clinic.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sukoon Family Clinic, General Physician in Quetta">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://web.numanxstudio.com/demos/og/sukoon-clinic.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
   "name": "Sukoon Family Clinic",
   "description": "General Physician clinic in Quetta. Dr. Ayesha Noor, MBBS, FCPS (Medicine).",
-  "url": "https://example.com/",
-  "image": "https://example.com/og-image.png",
+  "url": "https://web.numanxstudio.com/demos/sukoon-clinic.html",
+  "image": "https://web.numanxstudio.com/demos/og/sukoon-clinic.png",
   "telephone": "+923000000000",
   "medicalSpecialty": "PrimaryCare",
   "priceRange": "Rs. 1,000",
@@ -167,6 +168,9 @@ p{margin:0}
 .doc strong{color:var(--ink)}
 .hero-ur{font-size:1.45rem;color:var(--accent-dark);margin:14px 0 22px;text-align:left}
 .cta{display:flex;flex-direction:column;gap:12px}
+.hero-side{display:grid;gap:16px;align-self:start}
+.hero-photo{margin:0;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10;background:var(--accent-soft)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .facts{list-style:none;margin:0;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);display:grid;gap:16px;align-self:start}
 .facts li{display:flex;gap:12px;align-items:flex-start}
 .facts .ic{color:var(--accent);margin-top:2px}
@@ -333,11 +337,14 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
         <a class="btn btn-ghost" data-tel href="tel:+923000000000"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call Now</a>
       </div>
     </div>
+    <div class="hero-side">
+    <figure class="hero-photo"><img src="img/sukoon/room-wide.webp" width="1600" height="893" alt="Bright consultation room at the clinic" fetchpriority="high" decoding="async"></figure>
     <ul class="facts">
       <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><div><b>Clinic hours</b><span id="hours-summary">Monday – Saturday, 5:00 PM – 9:00 PM</span></div></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><div><b>Address</b><span data-k="ADDRESS">Shop 4, Jinnah Road, Quetta</span></div></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg><div><b>Consultation fee</b><span data-k="CONSULTATION_FEE">Rs. 1,000</span></div></li>
     </ul>
+    </div>
   </div>
 </section>
 

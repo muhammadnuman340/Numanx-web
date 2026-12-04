@@ -116,6 +116,10 @@
     .stat strong { display: block; font-family: var(--font-display); font-size: 20px; color: var(--emerald); }
     .stat span { font-size: 12px; color: var(--muted); }
 
+    .hero__side { display: grid; gap: 14px; }
+    .hero__photo { margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 10; background: var(--panel); border: 1px solid var(--line); }
+    .hero__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     /* Featured Quetta map card in hero */
     .hero__card {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -171,8 +175,9 @@
       border-bottom: 1px solid var(--line); overflow: hidden;
       display: grid; place-items: center;
     }
+    .prop__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .prop__badges {
-      position: absolute; top: 10px; left: 10px; right: 10px;
+      position: absolute; z-index: 1; top: 10px; left: 10px; right: 10px;
       display: flex; justify-content: space-between; gap: 6px;
     }
     .badge-purpose { background: var(--emerald); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
@@ -286,6 +291,8 @@
           </div>
         </div>
 
+        <div class="hero__side">
+        <figure class="hero__photo"><img src="img/zarghoon/aerial-wide.webp" width="1600" height="893" alt="Aerial view of a planned housing society in Quetta with the mountains behind it" fetchpriority="high" decoding="async"></figure>
         <aside class="hero__card" aria-label="Quick area filter">
           <div class="hero__card-top">
             <strong>Explore Quetta Areas</strong>
@@ -301,6 +308,7 @@
             <button type="button" class="area-chip" data-jump-area="All">All Quetta</button>
           </div>
         </aside>
+        </div>
       </div>
     </section>
 
@@ -458,7 +466,7 @@
         note: 'Prime residential plot in DHA Quetta Early Bird sector with wide carpeted road access.'
       },
       {
-        id: 'jt-house', title: '10 Marla Brand New Double-Story House', area: 'Jinnah Town', type: 'House', purpose: 'For Sale',
+        id: 'jt-house', title: '10 Marla Brand New Double-Story House', area: 'Jinnah Town', type: 'House', purpose: 'For Sale', img: 'img/zarghoon/house-wide.webp',
         price: 'PKR 3.60 Crore', size: '10 Marla', facing: '5 Bed · 2 Kitchen · Car Porch', status: 'Ready to Move',
         note: 'Solid construction family house near main Jinnah Town commercial market with gas and water.'
       },
@@ -574,7 +582,7 @@
               <span class="badge-purpose ${p.purpose === 'For Rent' ? 'badge-purpose--rent' : ''}">${p.purpose}</span>
               <span class="badge-area">${p.area}</span>
             </div>
-            ${blueprintSvg(p.type)}
+            ${p.img ? `<img class="prop__photo" src="${p.img}" width="1600" height="893" alt="${p.title}" loading="lazy" decoding="async">` : blueprintSvg(p.type)}
           </div>
           <div class="prop__body">
             <p class="prop__price">${p.price}</p>

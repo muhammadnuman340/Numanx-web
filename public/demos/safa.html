@@ -191,6 +191,19 @@
       position: relative;
       width: 100%;
     }
+    /* Real clinic photo behind the hero, softened so the copy and CBCT canvas stay readable */
+    .journey-sticky { position: relative; }
+    .hero-photo { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+    .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, oklch(0.982 0.006 185 / 0.9) 0%, oklch(0.982 0.006 185 / 0.72) 50%, oklch(0.982 0.006 185 / 0.96) 100%); }
+    @media (min-width: 1024px) {
+      .hero-photo::after { background: linear-gradient(90deg, oklch(0.982 0.006 185 / 0.95) 0%, oklch(0.982 0.006 185 / 0.6) 40%, oklch(0.982 0.006 185 / 0.15) 100%); }
+    }
+    .journey-sticky > .hero-photo + div { position: relative; z-index: 1; }
+    .smile-photo { position: relative; margin: 0 0 1.5rem; border-radius: var(--radius-outer); overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--border-light-strong); background: var(--surface-porcelain); }
+    @media (min-width: 768px) { .smile-photo { aspect-ratio: 21 / 8; } }
+    .smile-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .smile-photo figcaption { position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: oklch(0.982 0.006 185 / 0.9); color: var(--ink-primary); }
     @media (min-width: 1024px) {
       .journey-track {
         min-height: 250vh;
@@ -806,6 +819,10 @@
   ============================================================ -->
   <section id="journey" class="journey-track pt-8 pb-16 lg:py-0" style="background: var(--surface-pearl);">
     <div class="journey-sticky">
+      <picture class="hero-photo" aria-hidden="true">
+        <source media="(min-width: 768px)" srcset="img/safa/room-wide.webp" width="1600" height="893">
+        <img src="img/safa/room-tall.webp" width="900" height="1205" alt="" fetchpriority="high" decoding="async">
+      </picture>
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 w-full py-6 lg:py-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <!-- LEFT 5 COLS: Editorial Clinical Copy + Phase Telemetry -->
@@ -1329,6 +1346,14 @@
           </div>
         </div>
       </div>
+
+      <figure class="smile-photo reveal">
+        <picture>
+          <source media="(min-width: 768px)" srcset="img/safa/smile-wide.webp" width="1600" height="893">
+          <img src="img/safa/smile-tall.webp" width="900" height="1205" alt="Close-up of a natural, confident smile after treatment" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Natural Radiant Harmony</figcaption>
+      </figure>
 
       <div class="reveal space-y-4">
         <div id="baCompareFrame" class="ba-frame" role="region" aria-label="Before and After Clinical Shade and Alignment Comparison">

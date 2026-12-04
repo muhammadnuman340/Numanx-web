@@ -534,6 +534,14 @@
       background: var(--surface-1);
     }
     .space-panel.is-open { flex: 4.4; }
+    .space-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    /* Real food photo behind the hero, dimmed so text and the Handi stay readable */
+    .hero-photo { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+    .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, oklch(0.15 0.025 162 / 0.6) 0%, oklch(0.15 0.025 162 / 0.4) 45%, oklch(0.15 0.025 162 / 0.95) 100%); }
+    @media (min-width: 1024px) {
+      .hero-photo::after { background: linear-gradient(90deg, oklch(0.15 0.025 162 / 0.92) 0%, oklch(0.15 0.025 162 / 0.5) 40%, oklch(0.15 0.025 162 / 0.15) 100%); }
+    }
     .space-panel .space-vert {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
@@ -759,6 +767,10 @@
        + CIRCULAR INLAID MARBLE SHOWCASE PEDESTAL
   ============================================================ -->
   <section id="showcase" class="relative pt-10 pb-16 lg:py-20 overflow-x-clip">
+    <picture class="hero-photo" aria-hidden="true">
+      <source media="(min-width: 768px)" srcset="img/zafraan/dum-wide.webp" width="1600" height="893">
+      <img src="img/zafraan/dum-tall.webp" width="900" height="1205" alt="" fetchpriority="high" decoding="async">
+    </picture>
     <!-- Ambient Emerald-Saffron Halo (shifts with Dum Aroma Dial) -->
     <div id="heroAmbientWash" class="absolute inset-0 pointer-events-none transition-all duration-700"
          style="background: radial-gradient(circle at 72% 48%, rgba(212, 162, 76, 0.16) 0%, rgba(224, 122, 70, 0.08) 32%, transparent 66%);"></div>
@@ -1728,7 +1740,7 @@
           { title: 'Family Majlis', tag: 'Private Cushioned Alcoves', desc: 'Silk-draped family seating with carved walnut tables, dedicated hostess service, and serene acoustics.', bg: 'linear-gradient(155deg, #2E2414 0%, #111814 100%)' },
           { title: 'Saffron Lounge', tag: 'Samovar & Confectionery', desc: 'Low emerald velvet banquettes ideal for evening Kashmiri chai, rabab recitals, and shahi desserts.', bg: 'linear-gradient(155deg, #3C1829 0%, #121715 100%)' },
           { title: 'Live Handi Bar', tag: 'Copper & Aroma Counter', desc: 'Front-row granite counter where chefs crack open dough-sealed Dum Pukht handis tableside.', bg: 'linear-gradient(155deg, #472415 0%, #121916 100%)' },
-          { title: 'Private Banquet', tag: 'Up to 24 Honoured Guests', desc: 'Sound-insulated cedar vault curated for executive dinners, dawat banquets, and family milestones.', bg: 'linear-gradient(155deg, #1A2F2A 0%, #0C1814 100%)' },
+          { title: 'Private Banquet', tag: 'Up to 24 Honoured Guests', desc: 'Sound-insulated cedar vault curated for executive dinners, dawat banquets, and family milestones.', bg: 'linear-gradient(155deg, #1A2F2A 0%, #0C1814 100%)', img: 'img/zafraan/banquet-wide.webp' },
         ],
 
         sweetsDeck: [
@@ -2907,6 +2919,7 @@ Location: ${BRAND_CONFIG.address}
           panel.className = `space-panel ${idx === 0 ? 'is-open' : ''}`;
           panel.style.background = sp.bg;
           panel.innerHTML = `
+            ${sp.img ? `<img class="space-photo" src="${sp.img}" alt="" loading="lazy" decoding="async">` : ''}
             <div class="absolute inset-0 bg-gradient-to-t from-[#0A1913]/90 via-transparent to-transparent pointer-events-none"></div>
             <div class="space-vert absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
               <span class="font-display font-bold text-2xl text-[#F8F3EA] tracking-wide">${sp.title}</span>

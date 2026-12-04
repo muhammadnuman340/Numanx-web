@@ -162,6 +162,16 @@
       width: 100%;
       overflow: hidden;
     }
+    /* Real food photo behind the hero, dimmed so text and the Thaal stay readable */
+    .hero-photo { position: absolute; inset: 0; pointer-events: none; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+    .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,9,8,0.55) 0%, rgba(11,9,8,0.35) 45%, rgba(11,9,8,0.92) 100%); }
+    @media (min-width: 1024px) {
+      .hero-photo::after { background: linear-gradient(90deg, rgba(11,9,8,0.92) 0%, rgba(11,9,8,0.5) 40%, rgba(11,9,8,0.15) 100%); }
+    }
+    .feast-photo { margin: 0 0 2.5rem; border-radius: 1.5rem; overflow: hidden; aspect-ratio: 16 / 10; background: #1A1513; }
+    @media (min-width: 768px) { .feast-photo { aspect-ratio: 21 / 8; } }
+    .feast-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* Mobile & Tablet (< 1024px): Centered, Perfectly Round, Zero Overlap */
     .thaal-anchor {
@@ -728,6 +738,10 @@
        SECTION 2: HERO ROTATING BRASS THAAL (ZERO MOBILE OVERLAP)
   ============================================================ -->
   <section id="hero" class="hero-stage bg-obsidian text-ivory flex flex-col lg:flex-row lg:items-center pt-8 pb-14 lg:py-0">
+    <picture class="hero-photo" aria-hidden="true">
+      <source media="(min-width: 768px)" srcset="img/angara/sajji-wide.webp" width="1600" height="893">
+      <img src="img/angara/sajji-tall.webp" width="900" height="1205" alt="" fetchpriority="high" decoding="async">
+    </picture>
     <!-- Warm Tandoor Ambient Glow -->
     <div id="heroAmbientGlow" class="absolute inset-0 pointer-events-none transition-all duration-700"
          style="background: radial-gradient(circle at 24% 38%, rgba(158, 27, 27, 0.44) 0%, rgba(212, 163, 89, 0.09) 42%, transparent 68%);"></div>
@@ -838,6 +852,10 @@
           Tap dishes to place brass bowls onto the perfectly round carved walnut tabletop. Choose your Spice &amp; Charcoal Intensity to tune live embers.
         </p>
       </div>
+
+      <figure class="feast-photo reveal">
+        <img src="img/angara/feast-wide.webp" width="1600" height="893" alt="A full Pakistani dastarkhwan spread with sajji, naan, pulao and chutneys in brass bowls" loading="lazy" decoding="async">
+      </figure>
 
       <!-- 3-Column Desktop / Stacked Mobile Layout -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
