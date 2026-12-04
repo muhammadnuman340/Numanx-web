@@ -18,7 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a confident local shop offer, plain words, no hype
+/* MOTION light, Tier 2: hero rises in, sections reveal on scroll, tactile buttons, smooth FAQ
+   VOICE occasion: a confident local shop offer, plain words, no hype
    IDEA a bright bazaar signboard: yellow board, black lettering, the offer painted large
    PICTURE two phones showing sample sites a clinic and a gym owner would recognise
    COLOUR signboard yellow ground, black ink, WhatsApp green only on the action
@@ -152,11 +153,60 @@ details p{color:var(--muted);margin-top:8px;max-width:70ch}
 .small{font-size:13px;color:var(--muted)}
 footer{padding:26px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-.fab{position:fixed;right:16px;bottom:16px;z-index:10;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 20px #0004}
+.fab{isolation:isolate;position:fixed;right:16px;bottom:16px;z-index:10;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 20px #0004}
 @media(max-width:900px){.navl{display:none}.work{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hgrid,.ogrid,.fgrid{grid-template-columns:minmax(0,1fr)}.prob,.pk,.terms,.ba{grid-template-columns:minmax(0,1fr)}.phones{height:400px}.ph{width:180px}.ph1{left:4%}.ph2{right:2%}}
 @media(max-width:420px){.pop{transform:scale(.86);transform-origin:left bottom}.n2{transform-origin:right top}.ph{width:156px}.phones{height:350px;margin-bottom:56px}.cap{bottom:-48px;max-width:none}.work{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.ph1{animation:f 6s ease-in-out infinite}@keyframes f{50%{transform:rotate(-6deg) translateY(-8px)}}}
+
+/* MOTION (NumanX motion layer): orientation and feedback only; the offer and
+   WhatsApp buttons are clickable from the first paint. transform/opacity only. */
+:root{--e:cubic-bezier(.22,1,.36,1)}
+.btn{transition:transform 180ms var(--e),background-color 180ms ease,box-shadow 180ms ease}
+.btn:active{transform:translateY(0) scale(.98)}
+@media(hover:hover){
+ .btn:hover{transform:translate(var(--mx,0px),calc(var(--my,0px) - 2px))}
+ .card,.mini,.feat div,.side{transition:transform 280ms var(--e),box-shadow 280ms var(--e),border-color 280ms ease}
+ .card:hover,.mini:hover,.feat div:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(0,0,0,.35)}
+ .card.top:hover,.side.yes:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--sign)}
+ .feat div:hover{border-color:#111}
+ .mini .top{transition:filter 280ms ease}.mini:hover .top{filter:saturate(1.15) brightness(1.05)}
+}
+.navl a,footer a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size 280ms var(--e)}
+.navl a:hover,.navl a:focus-visible{text-decoration:none;background-size:100% 2px}
+/* hero: text rises in on load, phones and notifications follow */
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.92)}}
+.hgrid>div:first-child>*{animation:up 600ms var(--e) both}
+.hgrid>div:first-child>:nth-child(2){animation-delay:60ms}
+.hgrid>div:first-child>:nth-child(3){animation-delay:120ms}
+.hgrid>div:first-child>:nth-child(4){animation-delay:180ms}
+.hgrid>div:first-child>:nth-child(5){animation-delay:240ms}
+.phones{animation:up 800ms 150ms var(--e) both}
+.pop.n2{animation:pop 500ms 900ms var(--e) both}
+.pop.n1{animation:pop 500ms 1500ms var(--e) both}
+/* scroll reveal: JS adds .rv, then .on when in view, staggered per group */
+.rv{opacity:0;transform:translateY(16px);transition:opacity 550ms ease-out,transform 550ms var(--e);transition-delay:calc(var(--i,0) * 70ms)}
+.rv.on{opacity:1;transform:none}
+.step.rv::before{transform:scale(.4);transition:transform 450ms cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i,0) * 70ms + 200ms)}
+.step.rv.on::before{transform:none}
+.prob div{border-top-color:transparent;background:linear-gradient(#111,#111) 0 0/0 3px no-repeat}
+.prob div.rv{transition-property:opacity,transform,background-size;transition-duration:550ms,550ms,700ms}
+.prob div.on,.prob div:not(.rv){background-size:100% 3px}
+/* FAQ: smooth open where the browser supports it, + turns into × */
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height 300ms ease-out,content-visibility 300ms allow-discrete}
+details[open]::details-content{height:auto}
+summary::after{transition:transform 280ms var(--e)}
+details[open] summary::after{content:"+";transform:rotate(45deg)}
+/* WhatsApp bubble: three gentle pulses after a few seconds, then stops */
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);z-index:-1;animation:ring 1.8s 4s ease-out 3 both}
+@keyframes ring{from{transform:scale(1);opacity:.55}to{transform:scale(1.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+ .rv,.step.rv::before{opacity:1;transform:none}
+ .fab::before{display:none}
+}
 </style>
 </head>
 <body>
@@ -358,6 +408,34 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   document.body.appendChild(a); a.click(); a.remove();
   document.getElementById("fmsg").textContent = "WhatsApp should open now. If it doesn't, message " + SHOW + ".";
  });
+}
+
+// MOTION: scroll reveals (staggered per group) and a magnetic main button
+{
+ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const groups = [".band h2", ".band .lead", ".prob > div", ".ba > .side", ".offer .ctas", ".step", ".feat > div", ".pk > .card", ".note", ".work > .mini", ".terms > div", ".faqw > details", ".final .fgrid"];
+ if (!reduce && "IntersectionObserver" in window) {
+  const els = new Set();
+  groups.forEach(sel => document.querySelectorAll(sel).forEach(el => { if (!el.closest(".hero")) els.add(el); }));
+  const io = new IntersectionObserver((entries, obs) => {
+   entries.filter(e => e.isIntersecting).forEach((e, i) => {
+    e.target.style.setProperty("--i", Math.min(i, 6));
+    e.target.classList.add("on");
+    obs.unobserve(e.target);
+   });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  els.forEach(el => { el.classList.add("rv"); io.observe(el); });
+ }
+ if (!reduce && matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".hero .btn.wa, .final .btn.wa").forEach(b => {
+   b.addEventListener("pointermove", e => {
+    const r = b.getBoundingClientRect();
+    b.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 2 - 1) * 6 + "px");
+    b.style.setProperty("--my", ((e.clientY - r.top) / r.height * 2 - 1) * 4 + "px");
+   });
+   b.addEventListener("pointerleave", () => { b.style.removeProperty("--mx"); b.style.removeProperty("--my"); });
+  });
+ }
 }
 </script>
 </body>
