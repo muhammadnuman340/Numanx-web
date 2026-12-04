@@ -1,0 +1,124 @@
+---
+// Answers "Will this guy disappear?" with real facts and real live products.
+import { Image } from 'astro:assets';
+import photo from '../../assets/numan.jpg';
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import { site, isPlaceholder } from '../../data/site';
+import type { IconName } from '../../lib/icons';
+
+const accountability: { icon: IconName; label: string; value: string }[] = [
+  { icon: 'graduation', label: 'IT Student', value: 'University of Balochistan' },
+  { icon: 'whatsapp', label: 'Direct WhatsApp', value: site.phone },
+  { icon: 'shield', label: 'PKR 0 upfront', value: '50/50 after approval' },
+  { icon: 'key', label: 'Full ownership', value: 'Domain in your name' },
+];
+---
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container about">
+    <Image
+      src={photo}
+      format="webp"
+      quality={82}
+      widths={[480, 960]}
+      sizes="(min-width: 900px) 352px, 100vw"
+      alt="Muhammad Numan, founder of NumanX Studio in Quetta"
+      width={480}
+      height={560}
+      loading="lazy"
+      decoding="async"
+      class="about__img"
+    />
+    <div>
+      <SectionHeading
+        id="about-title"
+        eyebrow="Who builds your website"
+        title="Hi, I’m Muhammad Numan."
+        ur="میں محمد نعمان ہوں، کوئٹہ سے۔"
+      />
+      <div class="measure stack">
+        <p>
+          I’m an IT student at the University of Balochistan and the founder of {site.brand}. I live and work in Quetta, so I
+          understand how business here works: WhatsApp first, Urdu and English mixed, and customers who want answers fast.
+        </p>
+        <p>
+          You deal with me directly, not a call centre. You get my WhatsApp number, and I’m the one who builds and updates your site.
+        </p>
+        <p class="about__ur" lang="ur" dir="rtl">
+          آپ کا کام براہ راست مجھ سے ہوگا۔ میرا واٹس ایپ نمبر آپ کے پاس ہوگا، اور ویب سائٹ میں خود بناتا اور اپڈیٹ کرتا ہوں۔
+        </p>
+      </div>
+
+      <ul class="about__facts" aria-label="Direct accountability facts">
+        {accountability.map((f) => (
+          <li class="about__fact">
+            <Icon name={f.icon} size={18} />
+            <div>
+              <strong>{f.label}</strong>
+              <span class="small muted">{f.value}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="about__h">Things I’ve built that you can try right now</h3>
+      <ul class="about__proof">
+        {site.proof.map((p) => (
+          <li>
+            {isPlaceholder(p.url) ? (
+              <span class="card about__link"><strong>{p.name}</strong><span class="small muted">{p.what} <span class="ph">{p.url}</span></span></span>
+            ) : (
+              <a href={p.url} class="card about__link" target="_blank" rel="noopener">
+                <div class="about__link-head">
+                  <strong>{p.name} <Icon name="external" size={16} /></strong>
+                  <span class="badge badge--outline about__pill">Live product</span>
+                </div>
+                <span class="small muted">{p.what}</span>
+                <span class="small gold">{p.url.replace('https://', '')}</span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { display: grid; gap: var(--nx-space-7); align-items: start; }
+  @media (min-width: 900px) { .about { grid-template-columns: minmax(16rem, 0.8fr) 1.6fr; } }
+  .about__img {
+    display: block; width: 100%; max-width: 22rem; aspect-ratio: 6 / 7; height: auto;
+    object-fit: cover; object-position: center 20%;
+    background: var(--nx-panel); border: var(--nx-border); border-radius: var(--nx-radius);
+  }
+  .about__ur { font-size: 1.05em; }
+  .about__facts {
+    list-style: none;
+    display: grid;
+    gap: var(--nx-space-3);
+    margin-top: var(--nx-space-5);
+  }
+  @media (min-width: 540px) { .about__facts { grid-template-columns: repeat(2, 1fr); } }
+  .about__fact {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.65rem;
+    align-items: start;
+    padding: 0.8rem 1rem;
+    background: var(--nx-panel);
+    border: var(--nx-border);
+    border-radius: var(--nx-radius-sm);
+  }
+  .about__fact :global(svg) { color: var(--nx-gold-text); margin-top: 0.15rem; }
+  .about__fact div { display: grid; gap: 0.1rem; }
+  .about__fact strong { font-size: var(--nx-step--1); line-height: 1.3; }
+  .about__h { font-size: var(--nx-step-1); margin-top: var(--nx-space-6); }
+  .about__proof { list-style: none; display: grid; gap: var(--nx-space-3); }
+  @media (min-width: 640px) { .about__proof { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .about__proof { grid-template-columns: repeat(3, 1fr); } }
+  .about__link { display: grid !important; gap: 0.35rem; height: 100%; align-content: start; }
+  .about__link-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+  .about__link strong { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .about__pill { padding: 0.15rem 0.55rem; font-size: 0.72rem; line-height: 1.35; }
+</style>

@@ -1,0 +1,33 @@
+---
+// Main CTA everywhere: "Get your FREE demo website".
+import Icon from './Icon.astro';
+
+interface Props {
+  position: string;
+  type?: string; // business slug, pre-selects the form
+  showUrdu?: boolean;
+  label?: string;
+  size?: 'sm' | 'md';
+  block?: boolean;
+  class?: string;
+}
+const { position, type, showUrdu = false, label = 'Get your FREE demo website', size = 'md', block = false, class: className } = Astro.props;
+const href = type ? `/demo?type=${type}` : '/demo';
+---
+<a
+  href={href}
+  class:list={['btn', 'btn--primary', 'demo-btn', size === 'sm' && 'btn--sm', block && 'btn--block', showUrdu && 'demo-btn--bi', className]}
+  data-track={`demo-${position}`}
+>
+  <span class="demo-btn__text">
+    <span>{label}</span>
+    {showUrdu && <span lang="ur" dir="rtl">مفت ڈیمو ویب سائٹ حاصل کریں</span>}
+  </span>
+  <Icon name="arrow-right" />
+</a>
+
+<style>
+  .demo-btn--bi { padding-block: 0.6rem; }
+  .demo-btn__text { display: inline-flex; flex-direction: column; align-items: flex-start; }
+  .demo-btn--bi .demo-btn__text [lang='ur'] { font-size: 0.95em; line-height: 2.05; margin-top: -0.1em; }
+</style>

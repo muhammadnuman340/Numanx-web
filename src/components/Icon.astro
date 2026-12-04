@@ -1,0 +1,21 @@
+---
+import { icons, type IconName } from '../lib/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  label?: string; // set only when the icon carries meaning on its own
+}
+const { name, size = 20, class: className, label } = Astro.props;
+const Cmp = icons[name];
+---
+<Cmp
+  size={size}
+  stroke-width={1.75}
+  class={className}
+  aria-hidden={label ? undefined : 'true'}
+  aria-label={label}
+  role={label ? 'img' : undefined}
+  focusable="false"
+/>

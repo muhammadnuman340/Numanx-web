@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoForm from '../components/DemoForm.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { pageMessages } from '../lib/whatsapp';
+import { professionalService, breadcrumbs } from '../lib/schema';
+
+const msg = pageMessages.demo;
+---
+<Base
+  title="Free Demo Website for Your Quetta Business | NumanX Studio"
+  description="Answer four quick questions and get a free demo of your own business website on WhatsApp within 24 hours. No payment until you approve."
+  schema={[professionalService(), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Free demo', path: '/demo' }])]}
+  waMessage={msg}
+  hideStickyDemo
+>
+  <section class="section demo">
+    <div class="container demo__inner">
+      <div class="demo__copy">
+        <p class="eyebrow">Free demo website</p>
+        <h1>Get your <span class="mark">FREE</span> demo website</h1>
+        <p class="demo__ur" lang="ur" dir="rtl">مفت ڈیمو ویب سائٹ حاصل کریں</p>
+        <p class="lede">Four quick questions. Then WhatsApp opens with your answers already typed. Press send, and you’ll get your demo within {site.demoHours} hours.</p>
+        <ol class="demo__steps">
+          <li><Icon name="form" size={20} /> <span>Fill this form (2 minutes)</span></li>
+          <li><Icon name="whatsapp" size={20} /> <span>Press send on WhatsApp</span></li>
+          <li><Icon name="clock" size={20} /> <span>Get your demo in {site.demoHours} hours</span></li>
+          <li><Icon name="shield" size={20} /> <span>Pay only if you approve it</span></li>
+        </ol>
+        <p class="small muted">Rather just chat?</p>
+        <WhatsAppButton message={msg} position="demo-page" />
+      </div>
+      <DemoForm page="Demo page" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .demo { padding-top: clamp(2rem, 1rem + 4vw, 4.5rem); }
+  .demo__inner { display: grid; gap: var(--nx-space-7); align-items: start; }
+  @media (min-width: 960px) { .demo__inner { grid-template-columns: 1fr 1fr; } }
+  .demo h1 { font-size: var(--nx-step-4); margin-bottom: var(--nx-space-2); }
+  .demo__ur { font-size: var(--nx-step-2); }
+  .demo__steps { list-style: none; display: grid; gap: var(--nx-space-3); margin: var(--nx-space-5) 0 var(--nx-space-6); counter-reset: d; }
+  .demo__steps li { display: flex; gap: 0.75rem; align-items: center; font-weight: 500; }
+  .demo__steps :global(svg) { color: var(--nx-gold-text); }
+  @media (max-width: 959px) { .demo__copy .lede { margin-bottom: 0; } .demo__steps, .demo__copy > .small, .demo__copy > .btn { display: none; } }
+</style>

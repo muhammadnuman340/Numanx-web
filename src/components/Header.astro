@@ -1,0 +1,124 @@
+---
+import DemoButton from './DemoButton.astro';
+
+interface Props {
+  type?: string;
+}
+const { type } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const links = [
+  { href: '/#businesses', label: 'Businesses' },
+  { href: '/#how', label: 'How it works' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/#faq', label: 'FAQ' },
+];
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="logo">
+      <span class="logo__mark" aria-hidden="true">N</span>
+      <span class="logo__text">NumanX <span>Studio</span></span><span class="sr-only">, home</span>
+    </a>
+    <nav aria-label="Main" class="site-nav">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button
+        type="button"
+        class="lang-toggle"
+        data-lang-toggle
+        aria-pressed="false"
+        aria-label="English only. Turn on Urdu translations"
+        title="Add Urdu translations"
+      >
+        <span class="lang-toggle__add">+ <span lang="ur" dir="rtl" data-keep-ur>اردو</span></span>
+        <span class="lang-toggle__on">EN<span class="lang-toggle__plus" aria-hidden="true">+</span><span lang="ur" dir="rtl" data-keep-ur>اردو</span></span>
+      </button>
+      <DemoButton position="header" type={type} size="sm" label="Free demo" class="site-header__cta" />
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: var(--nx-border);
+  }
+  .site-header__inner { display: flex; align-items: center; gap: var(--nx-space-2); min-height: 64px; }
+  .logo { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; min-height: var(--nx-tap); flex-shrink: 0; }
+  .logo__mark {
+    display: grid; place-items: center; width: 2rem; height: 2rem;
+    background: var(--nx-yellow); color: var(--nx-on-yellow);
+    border-radius: 9px;
+    font-family: var(--nx-font-display); font-weight: 900; font-size: 1.1rem;
+  }
+  .logo__text { font-family: var(--nx-font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: -0.02em; }
+  .logo__text span { font-weight: 700; color: var(--nx-muted); }
+  .site-nav { margin-left: auto; display: none; }
+  .site-nav ul { display: flex; gap: var(--nx-space-1); list-style: none; }
+  .site-nav a {
+    display: inline-flex; align-items: center; min-height: var(--nx-tap); padding-inline: 0.8rem;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem; color: var(--nx-muted); border-radius: 8px;
+  }
+  .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--nx-text); }
+  .site-header__actions { margin-left: auto; display: inline-flex; align-items: center; gap: var(--nx-space-2); flex-shrink: 0; }
+  .lang-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--nx-tap); padding: 0 0.7rem;
+    border-radius: var(--nx-radius-pill);
+    border: 1px solid #8a8a86;
+    background: var(--nx-panel);
+    color: var(--nx-text);
+    font-size: 0.8rem; font-weight: 600; line-height: 1;
+    cursor: pointer; white-space: nowrap;
+  }
+  .lang-toggle:hover { border-color: var(--nx-text); background: var(--nx-page); }
+  .lang-toggle__add { display: inline-flex; align-items: center; gap: 0.25rem; }
+  .lang-toggle__on { display: none; align-items: center; gap: 0.2rem; }
+  .lang-toggle__plus { opacity: 0.7; font-weight: 400; }
+  .lang-toggle [lang='ur'] { font-size: 1.05em; line-height: 2; }
+  :global(html:not([data-lang='en'])) .lang-toggle { background: var(--nx-text); color: var(--nx-page); border-color: var(--nx-text); }
+  :global(html:not([data-lang='en'])) .lang-toggle__add { display: none; }
+  :global(html:not([data-lang='en'])) .lang-toggle__on { display: inline-flex; }
+
+  /* Decorative reading progress bar: pure CSS Scroll-Driven Animation, zero JS */
+  .scroll-progress { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lang-toggle { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease), color var(--nx-dur) var(--nx-ease); }
+    @supports (animation-timeline: scroll()) {
+      @keyframes nx-scroll-progress {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      .scroll-progress {
+        display: block;
+        position: absolute;
+        inset: auto 0 -1px 0;
+        height: 3px;
+        background: var(--nx-yellow);
+        transform-origin: 0 50%;
+        pointer-events: none;
+        animation: nx-scroll-progress auto linear;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  @media (max-width: 420px) {
+    .logo__text span { display: none; }
+    .site-header__cta { padding-inline: 0.75rem; }
+  }
+  @media (min-width: 880px) {
+    .site-header__inner { gap: var(--nx-space-5); }
+    .logo__mark { width: 2.1rem; height: 2.1rem; font-size: 1.15rem; }
+    .logo__text { font-size: 1.1rem; }
+    .site-nav { display: block; }
+    .site-header__actions { margin-left: 0; gap: var(--nx-space-3); }
+  }
+</style>

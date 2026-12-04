@@ -1,0 +1,61 @@
+---
+// Upsell + answers "Who will update it?"
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { carePlan, formatPrice } from '../../data/packages';
+import type { IconName } from '../../lib/icons';
+
+interface Props {
+  context: string;
+}
+const { context } = Astro.props;
+const icons: IconName[] = ['server', 'edit', 'backup', 'refresh'];
+---
+<section class="section section--panel" id="care" aria-labelledby="care-title">
+  <div class="container care">
+    <div>
+      <SectionHeading
+        id="care-title"
+        eyebrow="“Who will update it?”"
+        title="I will. Every month."
+        ur="ویب سائٹ کون اپڈیٹ کرے گا؟ میں کروں گا۔ ہر مہینے۔"
+        lede="New prices, new photos, new timings: send them on WhatsApp and I update your site. You never touch anything technical."
+      />
+      <div class="care__price">
+        <span class="care__amount">{formatPrice(carePlan.price)}</span>
+        <span class="care__unit">PKR · per month</span>
+      </div>
+      <p class="small muted">Monthly, separate from the one-time website price. Stop any time.</p>
+      <WhatsAppButton
+        message={`Hi Numan, I saw your ${context} page. I want to ask about the monthly care plan.`}
+        position="care"
+        label="Ask about the care plan"
+      />
+    </div>
+    <ul class="care__list">
+      {carePlan.features.map((f, i) => (
+        <li class="card reveal">
+          <span class="icon-dot"><Icon name={icons[i] ?? 'check'} /></span>
+          <div>
+            <h3>{f.title}</h3>
+            <p class="muted">{f.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .care { display: grid; gap: var(--nx-space-7); }
+  @media (min-width: 960px) { .care { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .care__price { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-bottom: var(--nx-space-1); }
+  .care__amount { font-family: var(--nx-font-display); font-weight: 900; font-size: var(--nx-step-4); line-height: 1; letter-spacing: -0.03em; }
+  .care__unit { font-weight: 600; color: var(--nx-muted); }
+  .care__list { list-style: none; display: grid; gap: var(--nx-space-3); }
+  @media (min-width: 600px) { .care__list { grid-template-columns: 1fr 1fr; } }
+  .care__list li { display: grid; gap: var(--nx-space-3); align-content: start; }
+  .care__list h3 { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-1); }
+  .care__list p { margin: 0; font-size: var(--nx-step--1); }
+</style>

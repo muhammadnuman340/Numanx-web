@@ -1,0 +1,76 @@
+---
+// Only true claims. Edit here if anything stops being true.
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+const items: { icon: IconName; en: string; sub: string; ur: string }[] = [
+  {
+    icon: 'map-pin',
+    en: 'Local Quetta developer',
+    sub: 'University of Balochistan IT',
+    ur: 'کوئٹہ کا اپنا ڈویلپر',
+  },
+  {
+    icon: 'clock',
+    en: '24-hour free demo',
+    sub: 'See your site before paying',
+    ur: '۲۴ گھنٹے میں مفت ڈیمو',
+  },
+  {
+    icon: 'wallet',
+    en: '50 / 50 safe payment',
+    sub: 'JazzCash, Easypaisa or bank',
+    ur: 'منظوری کے بعد آدھی ادائیگی',
+  },
+  {
+    icon: 'key',
+    en: 'Full ownership',
+    sub: 'Domain registered in your name',
+    ur: 'ڈومین مکمل آپ کے نام',
+  },
+];
+---
+<section class="trust" aria-label="Why people trust NumanX Studio">
+  <ul class="container trust__list">
+    {items.map((i) => (
+      <li>
+        <Icon name={i.icon} size={20} />
+        <span class="trust__en">{i.en}</span>
+        <span class="trust__sub small muted">{i.sub}</span>
+        <span class="trust__ur" lang="ur" dir="rtl">{i.ur}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .trust { border-block: var(--nx-border); background: var(--nx-panel); }
+  .trust__list { list-style: none; display: grid; gap: 0; }
+  .trust__list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.1rem;
+    align-items: start;
+    padding: var(--nx-space-4) 0;
+  }
+  .trust__list li + li { border-top: var(--nx-border); }
+  .trust__list :global(svg) { grid-row: span 3; color: var(--nx-gold-text); margin-top: 0.15rem; }
+  .trust__en { font-weight: 700; line-height: 1.3; }
+  .trust__sub { line-height: 1.4; }
+  .trust__ur { font-size: 1em; color: var(--nx-muted); line-height: var(--nx-urdu-leading); }
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .trust__list { grid-template-columns: repeat(2, 1fr); }
+    .trust__list li { padding: var(--nx-space-4) var(--nx-space-5); }
+    .trust__list li:nth-child(odd) { padding-left: 0; }
+    .trust__list li:nth-child(even) { border-left: var(--nx-border); padding-right: 0; }
+    .trust__list li:nth-child(2) { border-top: 0; }
+  }
+  @media (min-width: 1024px) {
+    .trust__list { grid-template-columns: repeat(4, 1fr); }
+    .trust__list li { padding: var(--nx-space-5) var(--nx-space-5); }
+    .trust__list li:first-child { padding-left: 0; }
+    .trust__list li:last-child { padding-right: 0; }
+    .trust__list li + li { border-top: 0; border-left: var(--nx-border); }
+  }
+</style>

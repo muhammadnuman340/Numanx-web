@@ -1,0 +1,43 @@
+---
+import DemoForm from '../DemoForm.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import Icon from '../Icon.astro';
+import { site } from '../../data/site';
+
+interface Props {
+  page: string;
+  message: string;
+  type?: string;
+  title?: string;
+}
+const { page, message, type, title = 'Get your FREE demo website' } = Astro.props;
+---
+<section class="section final" id="demo" aria-labelledby="final-title">
+  <div class="container final__inner">
+    <div>
+      <p class="eyebrow">Free, no obligation</p>
+      <h2 id="final-title">{title}</h2>
+      <p class="final__ur" lang="ur" dir="rtl">مفت ڈیمو ویب سائٹ حاصل کریں</p>
+      <p class="lede">Answer four quick questions. You get a demo of your own website on WhatsApp within {site.demoHours} hours.</p>
+      <ul class="final__list">
+        <li><Icon name="check" size={18} /> No payment now</li>
+        <li><Icon name="check" size={18} /> Pay only if you approve the demo</li>
+        <li><Icon name="check" size={18} /> Talk to me directly, in Urdu or English</li>
+      </ul>
+      <p class="small muted">Prefer to just talk?</p>
+      <WhatsAppButton message={message} position="final" />
+    </div>
+    <DemoForm page={page} type={type} idPrefix="final" />
+  </div>
+</section>
+
+<style>
+  .final { border-top: var(--nx-border); }
+  .final__inner { display: grid; gap: var(--nx-space-7); align-items: start; }
+  @media (min-width: 960px) { .final__inner { grid-template-columns: 1fr 1fr; } }
+  .final h2 { margin-bottom: var(--nx-space-2); }
+  .final__ur { font-size: var(--nx-step-2); }
+  .final__list { list-style: none; display: grid; gap: var(--nx-space-2); margin-bottom: var(--nx-space-6); }
+  .final__list li { display: flex; gap: 0.6rem; align-items: center; font-weight: 500; }
+  .final__list :global(svg) { color: var(--nx-success); }
+</style>

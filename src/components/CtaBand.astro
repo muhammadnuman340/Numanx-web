@@ -1,0 +1,49 @@
+---
+// The call to action that sits after every 2 sections. Can answer one objection inline.
+import DemoButton from './DemoButton.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+interface Props {
+  n: number; // position on the page, for tracking: cta-1, cta-2 ...
+  message: string;
+  type?: string;
+  title?: string;
+  ur?: string;
+  objection?: string; // short answer to a worry, shown above the buttons
+}
+const {
+  n,
+  message,
+  type,
+  title = 'See your website before you pay a single rupee.',
+  ur = 'پہلے اپنی ویب سائٹ دیکھیں، پھر فیصلہ کریں۔',
+  objection,
+} = Astro.props;
+---
+<aside class="cta-band" aria-label="Get a free demo">
+  <div class="container cta-band__inner">
+    <div class="cta-band__copy">
+      {objection && <p class="cta-band__obj">{objection}</p>}
+      <p class="cta-band__title">{title}</p>
+      <p class="cta-band__ur" lang="ur" dir="rtl">{ur}</p>
+    </div>
+    <div class="btn-row cta-band__btns">
+      <DemoButton position={`cta-${n}`} type={type} />
+      <WhatsAppButton message={message} position={`cta-${n}`} />
+    </div>
+  </div>
+</aside>
+
+<style>
+  .cta-band { padding-block: var(--nx-space-6); }
+  .cta-band__inner {
+    display: grid; gap: var(--nx-space-5); align-items: center;
+    padding-block: var(--nx-space-6);
+    border-top: 3px solid var(--nx-text);
+    border-bottom: var(--nx-border);
+  }
+  @media (min-width: 900px) { .cta-band__inner { grid-template-columns: 1fr auto; } }
+  .cta-band__obj { font-size: var(--nx-step--1); font-weight: 600; color: var(--nx-gold-text); margin-bottom: var(--nx-space-2); }
+  .cta-band__title { font-family: var(--nx-font-display); font-weight: 800; font-size: var(--nx-step-2); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: var(--nx-space-1); }
+  .cta-band__ur { margin: 0; color: var(--nx-muted); }
+</style>

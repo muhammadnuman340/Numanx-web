@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  ur?: string;
+  lede?: string;
+  center?: boolean;
+  id?: string;
+}
+const { eyebrow, title, ur, lede, center = false, id } = Astro.props;
+---
+<header class:list={['sh', center && 'center']}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2 id={id} set:html={title} />
+  {ur && <p class="sh__ur" lang="ur" dir="rtl">{ur}</p>}
+  {lede && <p class="lede">{lede}</p>}
+</header>
+
+<style>
+  .sh { margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); max-width: 46rem; }
+  .sh.center { margin-inline: auto; }
+  .sh h2 { margin-bottom: var(--nx-space-2); }
+  .sh__ur { font-size: var(--nx-step-2); color: var(--nx-text); margin-bottom: var(--nx-space-4); }
+  .sh .lede { margin-top: var(--nx-space-2); }
+</style>

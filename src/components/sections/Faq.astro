@@ -1,0 +1,74 @@
+---
+// FAQ with native <details>: works by keyboard and with no JavaScript.
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import type { Faq } from '../../data/faq';
+
+interface Props {
+  items: Faq[];
+  moreHref?: string;
+  moreLabel?: string;
+}
+const { items, moreHref, moreLabel = 'See all questions →' } = Astro.props;
+---
+<section class="section section--panel" id="faq" aria-labelledby="faq-title">
+  <div class="container faq">
+    <div>
+      <SectionHeading id="faq-title" eyebrow="Questions" title="Common questions" ur="اکثر پوچھے جانے والے سوال" />
+      {moreHref && <a href={moreHref} class="faq__more small">{moreLabel}</a>}
+    </div>
+    <div class="faq__list">
+      {items.map((f) => (
+        <details class="faq__item">
+          <summary>
+            <span class="faq__q">
+              <span>{f.q}</span>
+              <span lang="ur" dir="rtl" class="faq__qur">{f.qUr}</span>
+            </span>
+            <span class="faq__icon"><Icon name="arrow-right" size={18} /></span>
+          </summary>
+          <div class="faq__a">
+            <p>{f.a}</p>
+            <p lang="ur" dir="rtl">{f.aUr}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { display: grid; gap: var(--nx-space-5); }
+  @media (min-width: 960px) { .faq { grid-template-columns: 0.8fr 1.6fr; align-items: start; } }
+  .faq__list { border-top: var(--nx-border); }
+  .faq__item { border-bottom: var(--nx-border); }
+  summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; gap: var(--nx-space-4); align-items: center;
+    min-height: var(--nx-tap); padding-block: var(--nx-space-4);
+  }
+  summary::-webkit-details-marker { display: none; }
+  .faq__q { display: grid; gap: 0.15rem; font-weight: 600; font-size: var(--nx-step-1); }
+  .faq__qur { font-weight: 400; font-size: 1.05em; color: var(--nx-muted); line-height: var(--nx-urdu-leading); }
+  .faq__icon { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: var(--nx-border); background: var(--nx-page); }
+  .faq__item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  .faq__item:not([open])::details-content { block-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq__icon :global(svg) { transition: rotate var(--nx-dur) var(--nx-ease); }
+    .faq__icon { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease); }
+    .faq__item::details-content {
+      transition: block-size var(--nx-dur-md) var(--nx-ease), content-visibility var(--nx-dur-md) var(--nx-ease), display var(--nx-dur-md) var(--nx-ease);
+      transition-behavior: allow-discrete;
+    }
+  }
+  details[open] .faq__icon { background: var(--nx-yellow); border-color: var(--nx-yellow); }
+  details[open] .faq__icon :global(svg) { rotate: 90deg; }
+  .faq__a { padding-bottom: var(--nx-space-5); max-width: 44rem; }
+  .faq__a p:first-child { color: var(--nx-text); }
+  .faq__a p[lang='ur'] { color: var(--nx-muted); margin: 0; }
+  .faq__more { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-weight: 600; }
+</style>

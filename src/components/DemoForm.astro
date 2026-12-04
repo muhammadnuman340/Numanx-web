@@ -1,0 +1,85 @@
+---
+// Free demo request form. On submit, src/scripts/demo-form.ts turns the answers into a
+// WhatsApp message and opens wa.me. No backend.
+import Icon from './Icon.astro';
+import { businesses } from '../data/businesses';
+import { areas } from '../data/site';
+
+interface Props {
+  idPrefix?: string; // unique ids when two forms could exist on one site
+  page: string; // where the form sits, goes into the message
+  type?: string;
+}
+const { idPrefix = 'df', page, type } = Astro.props;
+const id = (n: string) => `${idPrefix}-${n}`;
+const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name })), { slug: 'other', label: 'Other' }];
+---
+<form class="demo-form card" data-demo-form data-page={page} aria-describedby={id('note')}>
+  <div class="field">
+    <label for={id('business')}>Business name <span lang="ur" dir="rtl" class="lbl-ur">کاروبار کا نام</span></label>
+    <input id={id('business')} name="business" class="input" type="text" required autocomplete="organization" maxlength="80" placeholder="e.g. your shop or clinic name" />
+  </div>
+
+  <div class="field">
+    <label for={id('type')}>Business type <span lang="ur" dir="rtl" class="lbl-ur">کاروبار کی قسم</span></label>
+    <select id={id('type')} name="type" class="select" required>
+      <option value="" disabled selected={!type}>Choose one</option>
+      {typeOptions.map((o) => (
+        <option value={o.label} data-slug={o.slug} selected={o.slug === type}>{o.label}</option>
+      ))}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for={id('area')}>Area of Quetta <span lang="ur" dir="rtl" class="lbl-ur">علاقہ</span></label>
+    <select id={id('area')} name="area" class="select" required>
+      <option value="" disabled selected>Choose your area</option>
+      {areas.map((a) => <option value={a}>{a}</option>)}
+    </select>
+  </div>
+
+  <fieldset class="field">
+    <legend>Do you have a logo? <span lang="ur" dir="rtl" class="lbl-ur">کیا آپ کا لوگو ہے؟</span></legend>
+    <div class="choice-row">
+      <label class="choice"><input type="radio" name="logo" value="Yes" required /> Yes</label>
+      <label class="choice"><input type="radio" name="logo" value="No" /> No</label>
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for={id('extra')}>Anything else? <span class="hint">(optional)</span></label>
+    <textarea id={id('extra')} name="extra" class="textarea" maxlength="500" placeholder="e.g. I want my menu online and a WhatsApp order button."></textarea>
+  </div>
+
+  <button type="submit" class="btn btn--primary btn--block" data-track={`demo-submit-${page}`}>
+    <Icon name="send" /> Send on WhatsApp
+  </button>
+  <p class="small demo-form__trust">
+    <Icon name="shield" size={16} />
+    <span>PKR 0 upfront · No spam · Opens directly in WhatsApp with Muhammad Numan</span>
+  </p>
+  <p class="small muted demo-form__note" id={id('note')}>
+    This opens WhatsApp with your answers already typed. Just press send. Nothing is stored on this website.
+  </p>
+</form>
+
+<style>
+  .demo-form { display: grid; gap: var(--nx-space-5); }
+  .lbl-ur { font-weight: 400; color: var(--nx-muted); margin-inline-start: 0.4rem; font-size: 1.05em; line-height: var(--nx-urdu-leading); }
+  .demo-form__trust {
+    margin: -0.5rem 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    color: var(--nx-text);
+    text-align: center;
+  }
+  .demo-form__trust :global(svg) { color: var(--nx-gold-text); flex-shrink: 0; }
+  .demo-form__note { margin: -0.75rem 0 0; text-align: center; }
+</style>
+
+<script>
+  import '../scripts/demo-form';
+</script>

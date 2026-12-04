@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- =====================================================================
+     STEP 0: PREVIEW LOCK (for pitching). Set ON: false once the client pays.
+     While ON: a "preview" bar and a watermark show on every screen, Google is
+     told not to index the page, and the page locks after EXPIRES or when it
+     is opened on a domain that isn't in ALLOWED_HOSTS.
+     ===================================================================== -->
+<script>
+if (window.self !== window.top) { document.documentElement.dataset.embedded = "1"; }
+window.PREVIEW = {
+  ON:              true,
+  EXPIRES:         "",                  // Public sample on web.numanxstudio.com — never expires
+  ALLOWED_HOSTS:   [],                  // e.g. ["numanx-demos.netlify.app"]. [] = any domain
+  STUDIO_WHATSAPP: "923368983061"       // Your NumanX Studio WhatsApp, for the "Get this website" button
+};
+</script>
+
+<!-- =====================================================================
+     STEP 1 OF 2: CLINIC DETAILS. Edit these values to rebrand the page.
+     Everything on the page (text, buttons, map, form, timings) reads from here.
+     ===================================================================== -->
+<script>
+window.CLINIC = {
+  SITE_URL:        "https://example.com/",          // Live address of this page, ending in "/"
+  CLINIC_NAME:     "Sukoon Family Clinic",
+  DOCTOR_NAME:     "Dr. Ayesha Noor",
+  QUALIFICATION:   "MBBS, FCPS (Medicine)",
+  SPECIALTY:       "General Physician",
+  YEARS_EXPERIENCE:"10",                             // Number only, e.g. "12"
+  ADDRESS:         "Shop 4, Jinnah Road, Quetta",
+  PHONE:           "+92 300 0000000",                // Shown on the page and used for "Call Now"
+  WHATSAPP:        "923000000000",                   // Any format works: 0300..., +92 300..., 92300...
+  CONSULTATION_FEE:"Rs. 1,000",
+  FEE_NOTE:        "Pay at the clinic. No online payment needed.",   // Leave "" to hide
+  GOOGLE_MAPS_LINK:"https://maps.google.com/?q=Jinnah+Road+Quetta",  // Share link for "Get directions"
+  MAP_QUERY:       "Jinnah Road, Quetta",            // Address or "lat,lng" for the embedded map
+  DOCTOR_PHOTO:    "",                               // e.g. "doctor.jpg" (square, ~600px). "" shows initials
+  URDU_TAGLINE:    "آپ کی صحت، ہماری اولین ترجیح",
+  ABOUT:           "A general physician in Quetta who sees adults and children for everyday illnesses, long-term conditions such as blood pressure and diabetes, and routine check-ups. Every patient gets time to ask questions and understand their treatment.",
+
+  // Opening hours. Each row covers one or more days. Use full English day names.
+  TIMINGS: [
+    { days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], label: "Monday – Saturday", hours: "5:00 PM – 9:00 PM" },
+    { days: ["Sunday"], label: "Sunday", hours: "Closed", closed: true }
+  ],
+
+  // Testimonials stay hidden until you switch them on.
+  // Only add real feedback, with the patient's permission. Never invent reviews.
+  SHOW_TESTIMONIALS: false,
+  TESTIMONIALS: [
+    // { quote: "Patient's own words", name: "First name, area" }
+  ]
+};
+</script>
+
+<!-- =====================================================================
+     STEP 2 OF 2: LINK PREVIEW + GOOGLE TAGS. Edit these by hand too.
+     WhatsApp, Facebook and most crawlers do not run JavaScript, so they
+     cannot read the config above. Copy the same details in here.
+     og:image must be a full https:// address. Make the image at index.html?og
+     ===================================================================== -->
+<title>Sukoon Family Clinic – General Physician in Quetta</title>
+<meta name="description" content="Sukoon Family Clinic, Jinnah Road, Quetta. Dr. Ayesha Noor (MBBS, FCPS), General Physician. Mon–Sat 5–9 PM. Book an appointment on WhatsApp or call +92 300 0000000.">
+<link rel="canonical" href="https://example.com/">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cg transform='translate(4 4)' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3'/%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_PK">
+<meta property="og:site_name" content="Sukoon Family Clinic">
+<meta property="og:title" content="Sukoon Family Clinic – General Physician in Quetta">
+<meta property="og:description" content="Dr. Ayesha Noor (MBBS, FCPS). Mon–Sat 5–9 PM, Jinnah Road. Book on WhatsApp.">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sukoon Family Clinic, General Physician in Quetta">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": "Sukoon Family Clinic",
+  "description": "General Physician clinic in Quetta. Dr. Ayesha Noor, MBBS, FCPS (Medicine).",
+  "url": "https://example.com/",
+  "image": "https://example.com/og-image.png",
+  "telephone": "+923000000000",
+  "medicalSpecialty": "PrimaryCare",
+  "priceRange": "Rs. 1,000",
+  "currenciesAccepted": "PKR",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Shop 4, Jinnah Road",
+    "addressLocality": "Quetta",
+    "addressRegion": "Balochistan",
+    "addressCountry": "PK"
+  },
+  "hasMap": "https://maps.google.com/?q=Jinnah+Road+Quetta",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "17:00",
+    "closes": "21:00"
+  }]
+}
+</script>
+<!-- ===================== END OF EDITABLE AREA ===================== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="urdu-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap"></noscript>
+
+<style>
+:root{
+  --accent:#0f766e;      /* teal 700 */
+  --accent-dark:#115e59;
+  --accent-soft:#eaf5f3;
+  --ink:#10201f;
+  --muted:#4f6260;
+  --line:#e2ebe9;
+  --surface:#f7faf9;
+  --bg:#ffffff;
+  --radius:16px;
+  --wrap:1080px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.2;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;direction:rtl;line-height:2.1;font-weight:400}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:8px 14px;z-index:50}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px;border-radius:6px}
+
+/* Header */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.nav{display:none;gap:22px}
+.nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.nav a:hover{color:var(--accent)}
+.top-call{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;font-size:.95rem;white-space:nowrap}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid var(--accent);cursor:pointer;font-family:inherit;transition:background-color .15s,color .15s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn-ghost{background:#fff;color:var(--accent)}
+.btn-ghost:hover{background:var(--accent-soft)}
+
+/* Hero */
+.hero{padding:44px 0 56px}
+.hero-grid{display:grid;gap:32px}
+.eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);font-weight:600;font-size:.88rem;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem);margin-bottom:12px}
+.doc{font-size:1.1rem;color:var(--muted)}
+.doc strong{color:var(--ink)}
+.hero-ur{font-size:1.45rem;color:var(--accent-dark);margin:14px 0 22px;text-align:left}
+.cta{display:flex;flex-direction:column;gap:12px}
+.facts{list-style:none;margin:0;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);display:grid;gap:16px;align-self:start}
+.facts li{display:flex;gap:12px;align-items:flex-start}
+.facts .ic{color:var(--accent);margin-top:2px}
+.facts b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+#hours-summary{white-space:pre-line}
+
+/* Sections */
+.section{padding:56px 0;border-top:1px solid var(--line)}
+.alt{background:var(--surface)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:28px}
+.head h2{font-size:clamp(1.5rem,5vw,2rem)}
+.head .ur{font-size:1.25rem;color:var(--accent-dark)}
+.lead{color:var(--muted);max-width:60ch}
+
+/* Services */
+.cards{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;gap:16px;align-items:flex-start}
+.card .badge{width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.card .badge .ic{width:24px;height:24px}
+.card h3{font-size:1.08rem}
+.card .ur{font-size:1rem;color:var(--muted);line-height:1.9;margin:2px 0 4px;text-align:left}
+.card p{color:var(--muted);font-size:.95rem}
+
+/* About */
+.about{display:grid;gap:28px;align-items:center}
+.photo{width:180px;aspect-ratio:1;border-radius:24px;background:var(--accent-soft);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;font-size:3rem;font-weight:700;letter-spacing:.02em;line-height:1}
+.photo .photo-cue{font-size:.78rem;font-weight:500;letter-spacing:0;opacity:.75;line-height:1.2}
+.photo img{width:100%;height:100%;object-fit:cover}
+.about h3{font-size:1.4rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px;padding:0;list-style:none}
+.chips li{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.93rem;font-weight:500}
+.chips .ic{color:var(--accent)}
+
+/* Timings */
+.time-grid{display:grid;gap:20px}
+.table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px 20px;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--surface);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td:last-child{text-align:right;font-weight:500}
+tr.closed td:last-child{color:var(--muted);font-weight:400}
+tr.today td{background:var(--accent-soft)}
+tr.today td:first-child::after{content:"Today";margin-left:8px;font-size:.72rem;font-weight:700;color:#fff;background:var(--accent);padding:2px 8px;border-radius:999px;vertical-align:2px}
+.fee{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;align-self:start}
+.fee .ic{width:28px;height:28px;color:var(--accent)}
+.fee b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:10px}
+.fee .amt{font-size:2rem;font-weight:700;margin:2px 0 6px}
+.fee p{color:var(--muted);font-size:.93rem}
+
+/* Location */
+.loc{display:grid;gap:20px}
+.map{width:100%;height:320px;border:0;border-radius:var(--radius);background:var(--accent-soft)}
+.addr{display:flex;gap:12px;align-items:flex-start;font-size:1.05rem;margin-bottom:18px}
+.addr .ic{color:var(--accent);margin-top:4px}
+
+/* Form */
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:18px;max-width:640px}
+.field{display:grid;gap:6px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;font-size:.95rem}
+.field label .ur{font-weight:400;font-size:.95rem;color:var(--muted);line-height:1.8}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #cbd9d6;border-radius:12px;padding:12px 14px;min-height:50px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,118,110,.18)}
+.hint{font-size:.86rem;color:var(--muted)}
+
+/* Testimonials (hidden by default) */
+.quotes{display:grid;gap:14px}
+.quotes figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.quotes blockquote{margin:0 0 10px}
+.quotes figcaption{color:var(--muted);font-size:.93rem}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:36px 0 28px;color:var(--muted);font-size:.95rem}
+footer .wrap{display:grid;gap:10px}
+footer .name{color:var(--ink);font-weight:700;font-size:1.05rem}
+footer a{color:var(--muted)}
+footer p{display:flex;gap:10px;align-items:flex-start}
+footer p.credit{display:block;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem}
+
+/* Sticky WhatsApp bar (mobile) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+.sticky .btn{flex:1;min-height:50px}
+.sticky .call{flex:0 0 50px;padding:0}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+
+@media (min-width:600px){
+  .cta{flex-direction:row;flex-wrap:wrap}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:auto 1fr}
+  .quotes{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:860px){
+  .nav{display:flex}
+  .hero{padding:72px 0 80px}
+  .hero-grid{grid-template-columns:1.35fr 1fr;align-items:center}
+  .section{padding:80px 0}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .card{flex-direction:column}
+  .photo{width:240px}
+  .time-grid{grid-template-columns:1.6fr 1fr}
+  .loc{grid-template-columns:1fr 1.6fr;align-items:start}
+  .map{height:380px}
+  .sticky{display:none}
+  body{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* Open Graph image maker (index.html?og) */
+.og-mode{padding:0;background:#e9efee}
+.og-mode canvas{display:block}
+.og-tools{padding:24px;max-width:1200px;font-size:15px}
+.og-tools .btn{margin:12px 0}
+</style>
+<style>html[data-embedded="1"] .preview-bar, html[data-embedded="1"] #previewBar, html[data-embedded="1"] .pv-bar, html[data-embedded="1"] .pv-mark { display: none !important; }</style>
+</head>
+<body>
+
+<!-- Lucide icons (ISC licence), inlined so no icon library has to load -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="i-messages" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+  <symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+  <symbol id="i-baby" viewBox="0 0 24 24"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></symbol>
+  <symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+  <symbol id="i-navigation" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" data-k="CLINIC_NAME">Sukoon Family Clinic</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#doctor">Doctor</a>
+      <a href="#timings">Timings</a>
+      <a href="#location">Location</a>
+      <a href="#book">Book</a>
+    </nav>
+    <a class="top-call" data-tel href="tel:+923000000000"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span data-k="PHONE">+92 300 0000000</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><span data-k="SPECIALTY">General Physician</span> in Quetta</p>
+      <h1 data-k="CLINIC_NAME">Sukoon Family Clinic</h1>
+      <p class="doc"><strong data-k="DOCTOR_NAME">Dr. Ayesha Noor</strong> · <span data-k="QUALIFICATION">MBBS, FCPS (Medicine)</span></p>
+      <p class="ur hero-ur" lang="ur" dir="rtl" data-k="URDU_TAGLINE">آپ کی صحت، ہماری اولین ترجیح</p>
+      <div class="cta">
+        <a class="btn btn-primary" data-wa href="https://wa.me/923000000000"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>Book Appointment on WhatsApp</a>
+        <a class="btn btn-ghost" data-tel href="tel:+923000000000"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call Now</a>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><div><b>Clinic hours</b><span id="hours-summary">Monday – Saturday, 5:00 PM – 9:00 PM</span></div></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><div><b>Address</b><span data-k="ADDRESS">Shop 4, Jinnah Road, Quetta</span></div></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg><div><b>Consultation fee</b><span data-k="CONSULTATION_FEE">Rs. 1,000</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. SERVICES -->
+<section class="section alt" id="services">
+  <div class="wrap">
+    <div class="head"><h2>Services</h2><p class="ur" lang="ur" dir="rtl">ہماری خدمات</p></div>
+    <ul class="cards">
+      <li class="card"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-stethoscope"/></svg></span><div><h3>General check-up</h3><p class="ur" lang="ur" dir="rtl">جنرل چیک اپ</p><p>A full routine examination to catch problems early.</p></div></li>
+      <li class="card"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-messages"/></svg></span><div><h3>Consultation</h3><p class="ur" lang="ur" dir="rtl">ڈاکٹر سے مشورہ</p><p>Unhurried one-to-one time to talk through your symptoms and treatment.</p></div></li>
+      <li class="card"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-flask"/></svg></span><div><h3>Lab tests</h3><p class="ur" lang="ur" dir="rtl">لیبارٹری ٹیسٹ</p><p>Common blood and urine tests arranged, with the results explained.</p></div></li>
+      <li class="card"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-heart-pulse"/></svg></span><div><h3>BP and sugar check</h3><p class="ur" lang="ur" dir="rtl">بلڈ پریشر اور شوگر چیک</p><p>Quick blood pressure and blood sugar readings, with advice on what they mean.</p></div></li>
+      <li class="card"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-baby"/></svg></span><div><h3>Child care</h3><p class="ur" lang="ur" dir="rtl">بچوں کی دیکھ بھال</p><p>Check-ups and treatment for babies and children.</p></div></li>
+      <li class="card"><span class="badge"><svg class="ic" aria-hidden="true"><use href="#i-calendar-check"/></svg></span><div><h3>Follow-up</h3><p class="ur" lang="ur" dir="rtl">فالو اپ معائنہ</p><p>Review visits to track your progress and adjust treatment.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. ABOUT THE DOCTOR -->
+<section class="section" id="doctor">
+  <div class="wrap">
+    <div class="head"><h2>About the doctor</h2><p class="ur" lang="ur" dir="rtl">ڈاکٹر کا تعارف</p></div>
+    <div class="about">
+      <div class="photo" id="photo" role="img" aria-label="Photo of the doctor"><span id="initials">AN</span><span class="photo-cue">Your photo here</span></div>
+      <div>
+        <h3 data-k="DOCTOR_NAME">Dr. Ayesha Noor</h3>
+        <p class="lead"><span data-k="SPECIALTY">General Physician</span></p>
+        <ul class="chips">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg><span data-k="QUALIFICATION">MBBS, FCPS (Medicine)</span></li>
+          <li id="exp-chip"><svg class="ic" aria-hidden="true"><use href="#i-stethoscope"/></svg><span><span data-k="YEARS_EXPERIENCE">10</span>+ years of experience</span></li>
+        </ul>
+        <p class="lead" data-k="ABOUT">A general physician in Quetta who sees adults and children for everyday illnesses, long-term conditions such as blood pressure and diabetes, and routine check-ups. Every patient gets time to ask questions and understand their treatment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS: hidden by default.
+     Switch on with SHOW_TESTIMONIALS: true in the config, and add only real,
+     permission-given patient feedback to TESTIMONIALS. Do not add sample quotes here:
+     crawlers read hidden text too. -->
+<section class="section alt" id="testimonials" hidden>
+  <div class="wrap">
+    <div class="head"><h2>What patients say</h2><p class="ur" lang="ur" dir="rtl">مریضوں کی رائے</p></div>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<!-- 4. TIMINGS AND FEE -->
+<section class="section alt" id="timings">
+  <div class="wrap">
+    <div class="head"><h2>Timings and fee</h2><p class="ur" lang="ur" dir="rtl">اوقاتِ کار اور فیس</p></div>
+    <div class="time-grid">
+      <div class="table-card">
+        <table>
+          <thead><tr><th scope="col">Day</th><th scope="col" style="text-align:right">Hours</th></tr></thead>
+          <tbody id="hours">
+            <tr><td>Monday</td><td>5:00 PM – 9:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>5:00 PM – 9:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>5:00 PM – 9:00 PM</td></tr>
+            <tr><td>Thursday</td><td>5:00 PM – 9:00 PM</td></tr>
+            <tr><td>Friday</td><td>5:00 PM – 9:00 PM</td></tr>
+            <tr><td>Saturday</td><td>5:00 PM – 9:00 PM</td></tr>
+            <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fee">
+        <svg class="ic" aria-hidden="true"><use href="#i-banknote"/></svg>
+        <b>Consultation fee</b>
+        <p class="amt" data-k="CONSULTATION_FEE">Rs. 1,000</p>
+        <p id="fee-note" data-k="FEE_NOTE">Pay at the clinic. No online payment needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. LOCATION -->
+<section class="section" id="location">
+  <div class="wrap">
+    <div class="head"><h2>Location</h2><p class="ur" lang="ur" dir="rtl">کلینک کا پتہ</p></div>
+    <div class="loc">
+      <div>
+        <p class="addr"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><span data-k="ADDRESS">Shop 4, Jinnah Road, Quetta</span></p>
+        <a class="btn btn-ghost" data-maps href="https://maps.google.com/?q=Jinnah+Road+Quetta" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-navigation"/></svg>Get directions</a>
+      </div>
+      <!-- The map only loads when a visitor scrolls near it, to keep the page fast on mobile data -->
+      <iframe class="map" id="map" title="Map showing the clinic location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- 6. BOOKING FORM -->
+<section class="section alt" id="book">
+  <div class="wrap">
+    <div class="head"><h2>Book an appointment</h2><p class="ur" lang="ur" dir="rtl">اپوائنٹمنٹ بک کریں</p></div>
+    <p class="lead" style="margin-bottom:22px">Fill this in and tap the button. WhatsApp opens with your message ready to send.</p>
+    <form class="form" id="book-form" novalidate>
+      <div class="field">
+        <label for="f-name"><span>Your name</span><span class="ur" lang="ur" dir="rtl">آپ کا نام</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="60">
+      </div>
+      <div class="field">
+        <label for="f-phone"><span>Phone number</span><span class="ur" lang="ur" dir="rtl">فون نمبر</span></label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="03XX XXXXXXX">
+      </div>
+      <div class="field">
+        <label for="f-day"><span>Preferred day</span><span class="ur" lang="ur" dir="rtl">پسندیدہ دن</span></label>
+        <select id="f-day" name="day" required>
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+          <option>Thursday</option><option>Friday</option><option>Saturday</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-problem"><span>Problem, in short</span><span class="ur" lang="ur" dir="rtl">مختصر تکلیف</span></label>
+        <textarea id="f-problem" name="problem" maxlength="300" placeholder="e.g. fever for 3 days"></textarea>
+        <span class="hint">Optional. Please don't share anything you'd rather tell the doctor in person.</span>
+      </div>
+      <button class="btn btn-primary" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>Send on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- 7. FOOTER -->
+<footer>
+  <div class="wrap">
+    <span class="name" data-k="CLINIC_NAME">Sukoon Family Clinic</span>
+    <p><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><a data-tel href="tel:+923000000000"><span data-k="PHONE">+92 300 0000000</span></a></p>
+    <p><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg><span data-k="ADDRESS">Shop 4, Jinnah Road, Quetta</span></p>
+    <p class="credit">© <span id="year">2026</span> <span data-k="CLINIC_NAME">Sukoon Family Clinic</span> · Website by NumanX Studio</p>
+  </div>
+</footer>
+
+<!-- Sticky WhatsApp bar, phones only -->
+<div class="sticky">
+  <a class="btn btn-primary" data-wa href="https://wa.me/923000000000"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg>Book on WhatsApp</a>
+  <a class="btn btn-ghost call" data-tel href="tel:+923000000000" aria-label="Call the clinic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
+</div>
+
+<script>
+(function () {
+  var C = window.CLINIC; if (!C) return;
+  var DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  var $ = function (s) { return document.querySelector(s); };
+  var each = function (s, fn) { Array.prototype.forEach.call(document.querySelectorAll(s), fn); };
+  var digits = function (n) { return String(n || "").replace(/\D/g, "").replace(/^00/, "").replace(/^0/, "92"); };
+  var wa = digits(C.WHATSAPP), tel = "+" + digits(C.PHONE);
+  var waLink = function (msg) { return "https://wa.me/" + wa + "?text=" + encodeURIComponent(msg); };
+
+  // Text
+  each("[data-k]", function (el) { var v = C[el.getAttribute("data-k")]; if (v != null) el.textContent = v; });
+  if (!C.FEE_NOTE) $("#fee-note").hidden = true;
+  if (!C.YEARS_EXPERIENCE) $("#exp-chip").hidden = true;
+  $("#year").textContent = new Date().getFullYear();
+
+  // Links
+  each("[data-wa]", function (a) { a.href = waLink("Assalam o Alaikum. I would like to book an appointment at " + C.CLINIC_NAME + "."); });
+  each("[data-tel]", function (a) { a.href = "tel:" + tel; });
+  each("[data-maps]", function (a) { a.href = C.GOOGLE_MAPS_LINK; });
+  var map = $("#map"), loadMap = function () { map.src = "https://maps.google.com/maps?q=" + encodeURIComponent(C.MAP_QUERY) + "&z=16&output=embed"; };
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { loadMap(); io.disconnect(); } }, { rootMargin: "400px" });
+    io.observe(map);
+  } else loadMap();
+
+  // Doctor photo or initials
+  var initials = C.DOCTOR_NAME.replace(/^(dr|prof)\.?\s+/i, "").split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase();
+  $("#initials").textContent = initials;
+  if (C.DOCTOR_PHOTO) {
+    var img = new Image(480, 480); img.src = C.DOCTOR_PHOTO; img.alt = C.DOCTOR_NAME; img.loading = "lazy";
+    var ph = $("#photo"); ph.textContent = ""; ph.removeAttribute("role"); ph.removeAttribute("aria-label"); ph.appendChild(img);
+  }
+
+  // Timings table, hero summary, form day list
+  var byDay = {}, open = [];
+  C.TIMINGS.forEach(function (t) { t.days.forEach(function (d) { byDay[d] = t; }); });
+  var today = DAYS[(new Date().getDay() + 6) % 7], tbody = $("#hours"); tbody.textContent = "";
+  DAYS.forEach(function (d) {
+    var t = byDay[d], tr = document.createElement("tr");
+    var closed = !t || t.closed;
+    tr.innerHTML = "<td></td><td></td>";
+    tr.children[0].textContent = d;
+    tr.children[1].textContent = t ? t.hours : "Closed";
+    if (closed) tr.className = "closed"; else open.push(d);
+    if (d === today) tr.className += " today";
+    tbody.appendChild(tr);
+  });
+  var openRows = C.TIMINGS.filter(function (t) { return !t.closed; });
+  if (openRows.length) $("#hours-summary").textContent = openRows.map(function (t) { return t.label + ", " + t.hours; }).join("\n");
+  var sel = $("#f-day"); sel.textContent = "";
+  open.concat(["Any day"]).forEach(function (d) { sel.add(new Option(d, d, false, d === today)); });
+
+  // Testimonials (off unless switched on in the config)
+  if (C.SHOW_TESTIMONIALS && C.TESTIMONIALS && C.TESTIMONIALS.length) {
+    var box = $("#quotes");
+    C.TESTIMONIALS.forEach(function (q) {
+      var f = document.createElement("figure");
+      f.innerHTML = "<blockquote></blockquote><figcaption></figcaption>";
+      f.children[0].textContent = "“" + q.quote + "”";
+      f.children[1].textContent = q.name;
+      box.appendChild(f);
+    });
+    $("#testimonials").hidden = false;
+  }
+
+  // Booking form: opens WhatsApp with a pre-filled message
+  $("#book-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fName = $("#f-name"), fPhone = $("#f-phone"), name = fName.value.trim(), phone = fPhone.value.trim(), problem = $("#f-problem").value.trim();
+    var warn = function (el, text) { el.setCustomValidity(text); el.reportValidity(); el.focus(); el.addEventListener("input", function () { el.setCustomValidity(""); }, { once: true }); };
+    if (!name) return warn(fName, "Please enter your name");
+    if (phone.replace(/\D/g, "").length < 10) return warn(fPhone, "Please enter a valid phone number");
+    var msg = "Assalam o Alaikum. I would like to book an appointment at " + C.CLINIC_NAME + ".\n\n" +
+      "Name: " + name + "\nPhone: " + phone + "\nPreferred day: " + $("#f-day").value +
+      (problem ? "\nProblem: " + problem : "");
+    location.href = waLink(msg);
+  });
+
+  // Open Graph image maker. Visit index.html?og, then download and upload as og-image.png
+  if (/[?&]og\b/.test(location.search)) makeOgImage();
+
+  function makeOgImage() {
+    var link = document.getElementById("urdu-font");
+    var ready = link.media === "all" ? Promise.resolve() : new Promise(function (r) { link.addEventListener("load", r); setTimeout(r, 4000); });
+    ready.then(function () {
+      return Promise.race([document.fonts.load('44px "Noto Nastaliq Urdu"', C.URDU_TAGLINE), new Promise(function (r) { setTimeout(r, 4000); })]);
+    }).catch(function () {}).then(draw);
+  }
+
+  function draw() {
+    var W = 1200, H = 630, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var x = cv.getContext("2d"), SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+    var icon = function (paths, circles, px, py, s, color) {
+      x.save(); x.translate(px, py); x.scale(s, s); x.strokeStyle = color; x.lineWidth = 2; x.lineCap = "round"; x.lineJoin = "round";
+      paths.forEach(function (d) { x.stroke(new Path2D(d)); });
+      (circles || []).forEach(function (c) { x.beginPath(); x.arc(c[0], c[1], c[2], 0, Math.PI * 2); x.stroke(); });
+      x.restore();
+    };
+    var fit = function (text, max, size, weight) {
+      do { x.font = weight + " " + size + "px " + SANS; size -= 2; } while (x.measureText(text).width > max && size > 30);
+    };
+    x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
+    // Icon tile
+    x.fillStyle = "#0f766e"; x.beginPath(); x.roundRect(80, 72, 112, 112, 26); x.fill();
+    icon(["M11 2v2","M5 2v2","M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1","M8 15a6 6 0 0 0 12 0v-3"], [[20,10,2]], 100, 92, 3, "#ffffff");
+    // Specialty label
+    x.textBaseline = "middle"; x.fillStyle = "#0f766e"; x.font = "600 34px " + SANS;
+    x.fillText(C.SPECIALTY + " in Quetta", 224, 128);
+    // Clinic name
+    x.textBaseline = "alphabetic"; x.fillStyle = "#10201f"; fit(C.CLINIC_NAME, 1040, 84, "700");
+    x.fillText(C.CLINIC_NAME, 80, 310);
+    // Doctor
+    x.fillStyle = "#4f6260"; fit(C.DOCTOR_NAME + " · " + C.QUALIFICATION, 1040, 38, "500");
+    x.fillText(C.DOCTOR_NAME + " · " + C.QUALIFICATION, 80, 378);
+    var first = C.TIMINGS.filter(function (t) { return !t.closed; })[0];
+    if (first) { fit(first.label + ", " + first.hours, 1040, 32, "400"); x.fillText(first.label + ", " + first.hours, 80, 436); }
+    // Bottom band
+    x.fillStyle = "#0f766e"; x.fillRect(0, 510, W, 120);
+    icon(["M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"], null, 80, 550, 1.75, "#ffffff");
+    x.fillStyle = "#ffffff"; x.textBaseline = "middle"; x.font = "700 38px " + SANS;
+    x.fillText(C.PHONE, 136, 571);
+    x.direction = "rtl"; x.textAlign = "right"; x.font = '36px "Noto Nastaliq Urdu","Urdu Typesetting",serif';
+    x.fillText(C.URDU_TAGLINE, 1120, 574);
+
+    document.body.className = "og-mode"; document.body.textContent = "";
+    document.body.appendChild(cv);
+    var tools = document.createElement("div"); tools.className = "og-tools";
+    tools.innerHTML = '<p><b>Link preview image (1200 × 630)</b></p><a class="btn btn-primary" download="og-image.png">Download og-image.png</a>' +
+      '<p>Upload it next to index.html, then set og:image in the head to the full address, e.g. https://yourdomain.com/og-image.png</p>';
+    tools.querySelector("a").href = cv.toDataURL("image/png");
+    document.body.appendChild(tools);
+  }
+})();
+</script>
+<!-- PREVIEW LOCK. Controlled by window.PREVIEW at the top of this file. -->
+<style>
+.pv-bar{position:relative;z-index:45;background:#111827;color:#fff;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;text-align:center}
+.pv-bar a{color:#111827;background:#fde68a;border-radius:6px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.pv-mark{position:fixed;inset:0;z-index:40;pointer-events:none;background-repeat:repeat}
+.pv-lock{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.85);display:grid;place-items:center;padding:24px}
+.pv-lock>div{max-width:420px;text-align:center;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111827;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:28px;box-shadow:0 10px 30px rgba(17,24,39,.12)}
+.pv-lock h2{font:700 1.4rem/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 8px}
+.pv-lock p{margin:0;color:#4b5563}
+.pv-lock a{display:inline-flex;margin-top:18px;background:#111827;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}
+html.pv-locked,html.pv-locked body{overflow:hidden}
+.pv-blur{filter:blur(6px)}
+</style>
+<script>
+(function () {
+  var P = window.PREVIEW;
+  if (!P || !P.ON || /[?&]og\b/.test(location.search)) return;
+
+  var robots = document.createElement("meta"); robots.name = "robots"; robots.content = "noindex, nofollow";
+  document.head.appendChild(robots);
+
+  var name = (window.CLINIC && window.CLINIC.CLINIC_NAME) || "this clinic";
+  var studio = "https://wa.me/" + String(P.STUDIO_WHATSAPP || "").replace(/\D/g, "").replace(/^00/, "").replace(/^0/, "92") +
+    "?text=" + encodeURIComponent("Assalam o Alaikum. I saw the website preview for " + name + " and want to go live.");
+  var hosts = P.ALLOWED_HOSTS || [];
+  var okHost = !hosts.length || ["", "localhost", "127.0.0.1"].concat(hosts).indexOf(location.hostname) > -1;
+  var end = P.EXPIRES ? new Date(P.EXPIRES + "T23:59:59") : null;
+  var expired = end && new Date() > end;
+
+  // Top bar
+  var bar = document.createElement("div"); bar.className = "pv-bar";
+  bar.innerHTML = "<span></span><a target=\"_blank\" rel=\"noopener\">Get this website</a>";
+  bar.firstChild.textContent = "Website preview by NumanX Studio" +
+    (end && !expired ? " · available until " + end.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "");
+  bar.lastChild.href = studio;
+  document.body.insertBefore(bar, document.body.firstChild);
+
+  // Watermark on every screen, so screenshots can't be used as the real site
+  var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='220'><text x='180' y='115' text-anchor='middle' transform='rotate(-24 180 110)' fill='#111827' fill-opacity='0.09' font-family='system-ui,Segoe UI,Arial,sans-serif' font-size='22' font-weight='700'>PREVIEW · NumanX Studio</text></svg>";
+  var mark = document.createElement("div"); mark.className = "pv-mark"; mark.setAttribute("aria-hidden", "true");
+  mark.style.backgroundImage = "url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\")";
+  document.body.appendChild(mark);
+
+  // Lock after the expiry date, or on a domain that isn't allowed
+  if (expired || !okHost) {
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== bar && el !== mark && el.tagName !== "SCRIPT") { el.inert = true; el.classList.add("pv-blur"); }
+    });
+    var lock = document.createElement("div"); lock.className = "pv-lock";
+    lock.setAttribute("role", "dialog"); lock.setAttribute("aria-modal", "true"); lock.setAttribute("aria-labelledby", "pv-title");
+    lock.innerHTML = "<div><h2 id=\"pv-title\"></h2><p></p><a target=\"_blank\" rel=\"noopener\">Contact NumanX Studio</a></div>";
+    lock.querySelector("h2").textContent = expired ? "This preview has ended" : "This preview isn't available here";
+    lock.querySelector("p").textContent = "To put the " + name + " website online, contact NumanX Studio.";
+    lock.querySelector("a").href = studio;
+    document.body.appendChild(lock);
+    document.documentElement.classList.add("pv-locked");
+  }
+})();
+</script>
+</body>
+</html>

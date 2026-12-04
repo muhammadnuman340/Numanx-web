@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import Packages from '../components/sections/Packages.astro';
+import CarePlan from '../components/sections/CarePlan.astro';
+import Faq from '../components/sections/Faq.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+import { packages, addOns, carePlan, billingLabel, formatPrice } from '../data/packages';
+import { faqs } from '../data/faq';
+import { site } from '../data/site';
+import { pageMessages } from '../lib/whatsapp';
+import { professionalService, breadcrumbs, faqPage } from '../lib/schema';
+
+const msg = pageMessages.pricing;
+
+// Feature-by-package comparison. true = included, string = detail, false = not included.
+const rows: { label: string; v: (boolean | string)[] }[] = [
+  { label: 'Pages', v: ['1 page', 'Up to 5 pages', 'Bespoke multi-section / custom'] },
+  { label: 'Delivery time', v: ['4–5 days', '7–8 days', '10–14 days'] },
+  { label: 'Made for phones, fast on slow internet', v: [true, true, true] },
+  { label: 'WhatsApp button', v: [true, true, true] },
+  { label: 'Google Maps location', v: [true, true, true] },
+  { label: 'Urdu + English', v: [false, true, true] },
+  { label: 'Google Business Profile setup', v: [false, true, true] },
+  { label: 'Contact or booking form (to WhatsApp)', v: [false, true, true] },
+  { label: 'Menu, services, gallery or product list', v: [false, true, true] },
+  { label: 'Interactive builders & digital passes (ANGARA / SAFA style)', v: [false, false, true] },
+  { label: 'Booking system or admin panel', v: [false, false, true] },
+  { label: 'Free demo before you pay', v: [true, true, true] },
+];
+---
+<Base
+  title="Website Prices in Quetta (PKR) | Packages & Care Plan | NumanX Studio"
+  description="Website design prices in Quetta, in PKR. Starter (12,000), Business (25,000) and Signature (45,000+) packages, monthly care plan, and add-ons. Free demo in 24 hours."
+  schema={[professionalService(), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing' }]), faqPage(faqs)]}
+  waMessage={msg}
+>
+  <section class="section price-hero">
+    <div class="container">
+      <p class="eyebrow">Pricing</p>
+      <h1>Website prices for Quetta businesses</h1>
+      <p class="price-hero__ur" lang="ur" dir="rtl">واضح قیمتیں، کوئی چھپی فیس نہیں۔ پہلے مفت ڈیمو۔</p>
+      <p class="lede">All prices in Pakistani rupees. The website is a one-time payment. Hosting and edits are monthly, only if you want them. The demo is always free.</p>
+      <ul class="price-legend">
+        <li><span class="badge badge--outline">One-time</span> pay once, the website is yours</li>
+        <li><span class="badge badge--outline">Monthly</span> care plan: hosting, edits, backups</li>
+        <li><span class="badge badge--outline">Yearly</span> domain renewal</li>
+      </ul>
+    </div>
+  </section>
+
+  <Packages context="Pricing" heading={false} />
+
+  <section class="section section--panel" aria-labelledby="compare-title">
+    <div class="container">
+      <SectionHeading id="compare-title" eyebrow="Compare" title="What’s in each package" ur="ہر پیکج میں کیا شامل ہے" />
+      <div class="cmp" role="region" aria-labelledby="compare-title" tabindex="0">
+        <table>
+          <caption class="sr-only">Package comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              {packages.map((p) => (
+                <th scope="col" class:list={[p.popular && 'cmp__pop']}>
+                  {p.name}
+                  <span class="cmp__price">{formatPrice(p.price)}{p.billing !== 'quote' && ` PKR · ${billingLabel[p.billing]}`}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                {r.v.map((v, i) => (
+                  <td class:list={[packages[i]?.popular && 'cmp__popcol']}>
+                    {v === true && <><Icon name="check" size={18} label="Included" /></>}
+                    {v === false && <><Icon name="minus" size={18} label="Not included" /></>}
+                    {typeof v === 'string' && v}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand n={1} message={msg} objection="Not sure which one? Get the free demo first. I’ll suggest the right package for your business." />
+
+  <CarePlan context="Pricing" />
+
+  <section class="section" aria-labelledby="addons-title">
+    <div class="container">
+      <SectionHeading id="addons-title" eyebrow="Add-ons" title="Extras, if you need them" ur="اضافی سروسز" />
+      <div class="cmp addons" role="region" aria-labelledby="addons-title" tabindex="0">
+        <table>
+          <caption class="sr-only">Add-ons and their prices</caption>
+          <thead><tr><th scope="col">Add-on</th><th scope="col">Price (PKR)</th><th scope="col">How often</th></tr></thead>
+          <tbody>
+            {addOns.map((a) => (
+              <tr>
+                <th scope="row">{a.name}{a.note && <span class="small muted addons__note">{a.note}</span>}</th>
+                <td>{formatPrice(a.price)}</td>
+                <td><span class="badge badge--outline">{billingLabel[a.billing]}</span></td>
+              </tr>
+            ))}
+            <tr>
+              <th scope="row">{carePlan.name}<span class="small muted addons__note">Hosting, edits, backups, updates.</span></th>
+              <td>{formatPrice(carePlan.price)}</td>
+              <td><span class="badge badge--outline">{billingLabel.monthly}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted pay-note">
+        <strong>Payment:</strong> {site.paymentMethods.join(', ')}. 50% after you approve the demo, 50% when your site goes live. <strong>Domain renewal is yearly.</strong>
+      </p>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+  <FinalCta page="Pricing" message={msg} />
+</Base>
+
+<style>
+  .price-hero { padding-bottom: 0; }
+  .price-hero h1 { font-size: var(--nx-step-4); max-width: 18ch; margin-bottom: var(--nx-space-2); }
+  .price-hero__ur { font-size: var(--nx-step-1); }
+  .price-legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--nx-space-3) var(--nx-space-6); margin-top: var(--nx-space-5); font-size: var(--nx-step--1); color: var(--nx-muted); }
+  .price-legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .cmp { overflow-x: auto; border: var(--nx-border); border-radius: var(--nx-radius); background: var(--nx-page); }
+  .cmp table { min-width: 640px; }
+  .addons table { min-width: 520px; }
+  .cmp th, .cmp td { padding: var(--nx-space-3) var(--nx-space-4); text-align: left; border-bottom: var(--nx-border); vertical-align: middle; }
+  .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+  .cmp thead th { background: var(--nx-panel); font-family: var(--nx-font-display); font-weight: 800; font-size: var(--nx-step-1); vertical-align: bottom; }
+  .cmp thead th.cmp__pop { background: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .cmp__price { display: block; font-family: var(--nx-font-body); font-weight: 600; font-size: var(--nx-step--1); }
+  .cmp thead th:not(.cmp__pop) .cmp__price { color: var(--nx-muted); }
+  .cmp tbody th { font-weight: 500; }
+  .cmp td.cmp__popcol { background: #fffdf5; }
+  .cmp td :global(svg[aria-label='Included']) { color: var(--nx-success); }
+  .cmp td :global(svg[aria-label='Not included']) { color: #767672; }
+  .addons__note { display: block; font-weight: 400; }
+  .pay-note { margin-top: var(--nx-space-4); }
+</style>

@@ -1,0 +1,84 @@
+---
+// Only promises Numan can always keep.
+import Icon from '../Icon.astro';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const steps = [
+  {
+    num: '01',
+    title: 'PKR 0 upfront',
+    desc: 'I build your 24-hour preview first with zero advance payment and zero obligation.',
+  },
+  {
+    num: '02',
+    title: 'Free demo edits',
+    desc: 'See your real business name on your phone and ask for changes before paying a single rupee.',
+  },
+  {
+    num: '03',
+    title: 'Walk away free',
+    desc: 'Don’t love it? Pay nothing, no questions asked. When you go live, your domain is in your name.',
+  },
+];
+---
+<section class:list={['section', compact ? 'guarantee-wrap--compact' : 'section--panel']} aria-labelledby="guarantee-title">
+  <div class="container">
+    <div class="guarantee reveal">
+      <div class="guarantee__head">
+        <span class="guarantee__icon"><Icon name="shield" size={32} /></span>
+        <div>
+          <p class="eyebrow">Zero-risk protection</p>
+          <h2 id="guarantee-title">Free demo. No payment until you approve.</h2>
+          <p class="guarantee__ur" lang="ur" dir="rtl">مفت ڈیمو۔ جب تک آپ منظور نہ کریں، کوئی ادائیگی نہیں۔</p>
+        </div>
+      </div>
+      <ol class="guarantee__steps">
+        {steps.map((s) => (
+          <li class="guarantee__step">
+            <span class="guarantee__num">{s.num}</span>
+            <h3>{s.title}</h3>
+            <p class="small muted">{s.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .guarantee-wrap--compact { padding-top: 0; padding-bottom: var(--nx-section-y); }
+  .guarantee {
+    display: grid; gap: var(--nx-space-6);
+    padding: clamp(1.25rem, 1rem + 2.5vw, 2.75rem);
+    background: var(--nx-page); border: 2px solid var(--nx-text); border-radius: var(--nx-radius);
+  }
+  .guarantee__head { display: grid; gap: var(--nx-space-4); align-items: start; }
+  @media (min-width: 700px) { .guarantee__head { grid-template-columns: auto 1fr; align-items: center; } }
+  .guarantee__icon { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .guarantee h2 { font-size: var(--nx-step-3); margin-bottom: var(--nx-space-2); }
+  .guarantee__ur { font-size: var(--nx-step-1); margin: 0; }
+  .guarantee__steps { list-style: none; display: grid; gap: var(--nx-space-4); }
+  @media (min-width: 768px) { .guarantee__steps { grid-template-columns: repeat(3, 1fr); } }
+  .guarantee__step {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding: var(--nx-space-4);
+    background: var(--nx-panel);
+    border: var(--nx-border);
+    border-radius: var(--nx-radius-sm);
+  }
+  .guarantee__num {
+    font-family: var(--nx-font-display);
+    font-weight: 800;
+    font-size: var(--nx-step--1);
+    letter-spacing: 0.06em;
+    color: var(--nx-gold-text);
+  }
+  .guarantee__step h3 { font-size: var(--nx-step-1); margin: 0; }
+  .guarantee__step p { margin: 0; }
+</style>

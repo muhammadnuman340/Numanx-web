@@ -1,0 +1,113 @@
+// Packages and add-ons. Prices are placeholders until you set them (see PLACEHOLDERS.md).
+// "billing" drives the one-time vs monthly vs yearly labels everywhere.
+
+export type Billing = 'one-time' | 'monthly' | 'yearly' | 'quote';
+
+export interface Package {
+  id: string;
+  name: string;
+  nameUr: string;
+  price: string; // shown as-is
+  billing: Billing;
+  delivery: string;
+  forWho: string;
+  popular?: boolean;
+  features: string[];
+  cta: string;
+}
+
+export const packages: Package[] = [
+  {
+    id: 'starter',
+    name: 'Starter',
+    nameUr: 'اسٹارٹر',
+    price: '12,000',
+    billing: 'one-time',
+    delivery: '4–5 days',
+    forWho: 'For a small shop or service that needs to be found.',
+    features: [
+      'One-page website, made for phones',
+      'WhatsApp button on every screen',
+      'Google Maps location',
+      'Your timings, services and contact details',
+      'Fast loading, even on slow internet',
+    ],
+    cta: 'Start with Starter',
+  },
+  {
+    id: 'business',
+    name: 'Business',
+    nameUr: 'بزنس',
+    price: '25,000',
+    billing: 'one-time',
+    delivery: '7–8 days',
+    forWho: 'For businesses that want more customers from Google.',
+    popular: true,
+    features: [
+      'Up to 5 pages',
+      'Urdu + English',
+      'Google Business Profile setup',
+      'Contact or booking form that sends to WhatsApp',
+      'Menu, services, gallery or product list',
+      'Everything in Starter',
+    ],
+    cta: 'Choose Business',
+  },
+  {
+    id: 'signature',
+    name: 'Signature',
+    nameUr: 'پریمیم / سگنیچر',
+    price: '45,000+',
+    billing: 'one-time',
+    delivery: '10–14 days',
+    forWho: 'Like our ANGARA, ZAFRAAN & SAFA demos: bespoke interactive brand sites.',
+    features: [
+      'Custom art direction & bespoke animations',
+      'Interactive menu, order or care-plan builder & digital passes',
+      'Booking system or admin panel to manage content',
+      'Built around your brand from scratch',
+      'Everything in Business',
+    ],
+    cta: 'Ask about Signature',
+  },
+];
+
+export const carePlan = {
+  id: 'care',
+  name: 'Monthly care plan',
+  nameUr: 'ماہانہ دیکھ بھال',
+  price: '2,500',
+  billing: 'monthly' as Billing,
+  features: [
+    { title: 'Hosting', text: 'Your site stays online and fast. No server headaches.' },
+    { title: 'Edits', text: 'New prices, new photos, new timings: send them on WhatsApp and I update your site. Up to 2 small edits a month. Adding a new page is charged separately based on your package.' },
+    { title: 'Backups', text: 'Regular copies of your site, so nothing is ever lost.' },
+    { title: 'Updates', text: 'Security and software updates, done for you.' },
+  ],
+};
+
+export interface AddOn {
+  id: string;
+  name: string;
+  price: string;
+  billing: Billing;
+  note?: string;
+}
+
+export const addOns: AddOn[] = [
+  { id: 'domain', name: 'Domain name (yourbusiness.com or .pk)', price: '4,500', billing: 'yearly', note: 'Registered in your name. Domain renewal is yearly.' },
+  { id: 'logo', name: 'Logo design', price: '3,500', billing: 'one-time' },
+  { id: 'banners', name: 'Social media banners (Facebook, Instagram, WhatsApp)', price: '2,500', billing: 'one-time' },
+  { id: 'gbp', name: 'Google Business Profile setup only (no website)', price: '4,000', billing: 'one-time' },
+  { id: 'extra-page', name: 'Adding a new page to an existing site', price: 'Per package', billing: 'quote', note: 'Up to 2 small edits/month are included in the care plan; adding a new page is priced as per your package.' },
+];
+
+export const billingLabel: Record<Billing, string> = {
+  'one-time': 'one-time',
+  monthly: 'per month',
+  yearly: 'per year',
+  quote: 'custom quote',
+};
+
+/** Trim price strings; callers render "PKR" alongside numeric prices. */
+export const formatPrice = (p: string) => p.trim();

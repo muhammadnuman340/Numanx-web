@@ -1,0 +1,183 @@
+---
+// A phone drawn in CSS showing either a lightweight static sample (business pages without live demo)
+// or a crisp WebP facade -> click-to-run scaled 375px <iframe> (home + Restaurants/Clinics/Real Estate).
+import Icon from './Icon.astro';
+import type { LiveDemo } from '../data/liveDemos';
+
+interface Props {
+  label?: string;
+  tagline?: string;
+  sections?: string[];
+  cta?: string;
+  size?: 'lg' | 'sm';
+  liveDemo?: LiveDemo;
+}
+const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo } = Astro.props;
+---
+<figure
+  class:list={['phone', `phone--${size}`, liveDemo && 'phone--live']}
+  aria-label={liveDemo ? `Interactive sample: ${liveDemo.name} inside a phone` : `Sample design: ${label} website on a phone`}
+>
+  <div class="phone__frame">
+    <div class="phone__notch" aria-hidden="true"></div>
+    {liveDemo ? (
+      <div
+        class="phone__screen phone__screen--live"
+        data-phone-screen
+        style={`--p-bg:${liveDemo.theme.bg};--p-fg:${liveDemo.theme.fg};--p-accent:${liveDemo.theme.accent};--p-muted:${liveDemo.theme.muted};--p-panel:${liveDemo.theme.panel};`}
+      >
+        <div class="pl__facade" data-phone-facade>
+          <img
+            src={liveDemo.thumb}
+            alt={`Preview of ${liveDemo.name}`}
+            width="390"
+            height="608"
+            decoding="async"
+            fetchpriority="low"
+            class="pl__thumb"
+            data-pl-thumb
+          />
+          <div class="pl__scrim">
+            <span class="pl__badge">Sample · <span data-pl-tab>{liveDemo.tab}</span></span>
+            <span class="pl__title" data-pl-headline>{liveDemo.headline}</span>
+            <span class="pl__tag" data-pl-tagline>{liveDemo.tagline}</span>
+            <button
+              type="button"
+              class="btn btn--primary btn--sm pl__run"
+              data-run-demo
+              data-track={`hero-run-${liveDemo.id}`}
+            >
+              <Icon name="play" size={16} /> Run live demo
+            </button>
+            <span class="pl__hint">Tap to scroll &amp; test real site</span>
+          </div>
+        </div>
+        <div class="pl__stage" data-phone-stage hidden>
+          <div class="pl__livebar">
+            <span class="pl__status"><i aria-hidden="true"></i> LIVE · <span data-pl-live-name>{liveDemo.tab}</span></span>
+            <button type="button" class="pl__stop" data-stop-demo aria-label="Close live preview">Reset</button>
+          </div>
+          <div class="pl__viewport" data-phone-viewport></div>
+        </div>
+      </div>
+    ) : (
+      <div class="phone__screen" aria-hidden="true">
+        <div class="ps__bar">
+          <span class="ps__logo">{label.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
+          <span class="ps__name">{label}</span>
+        </div>
+        <div class="ps__hero">
+          <span class="ps__kicker">Quetta</span>
+          <span class="ps__title">{label}</span>
+          <span class="ps__tag">{tagline}</span>
+          <span class="ps__btn">{cta}</span>
+        </div>
+        <div class="ps__img"></div>
+        <ul class="ps__list">
+          {sections.map((s) => <li><span>{s}</span><span class="ps__chev">›</span></li>)}
+        </ul>
+        <div class="ps__wa">WhatsApp</div>
+      </div>
+    )}
+  </div>
+  {!liveDemo && <figcaption class="phone__cap"><span class="badge badge--outline">Sample design</span></figcaption>}
+</figure>
+
+<style>
+  .phone { margin: 0; display: grid; justify-items: center; gap: var(--nx-space-3); }
+  .phone__frame {
+    position: relative;
+    width: 270px; aspect-ratio: 9 / 18.5;
+    background: #111; border-radius: 40px; padding: 10px;
+  }
+  .phone--live .phone__frame { width: min(290px, calc(100vw - 2.5rem)); aspect-ratio: 9 / 17.8; }
+  .phone--sm .phone__frame { width: 200px; border-radius: 30px; padding: 7px; }
+  .phone__notch { position: absolute; top: 18px; left: 50%; translate: -50% 0; width: 70px; height: 18px; background: #111; border-radius: 10px; z-index: 4; pointer-events: none; }
+  .phone--sm .phone__notch { top: 12px; width: 52px; height: 13px; }
+  .phone__screen {
+    position: relative;
+    height: 100%; background: #fff; border-radius: 31px; overflow: hidden;
+    display: flex; flex-direction: column; font-size: 11px; line-height: 1.35; color: #111;
+  }
+  .phone--sm .phone__screen { border-radius: 24px; font-size: 8.5px; }
+
+  /* ---- Live WebP facade + iframe stage ---- */
+  .phone__screen--live { background: var(--p-bg); color: #fff; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pl__facade { transition: opacity 140ms var(--nx-ease); }
+    .pl__facade.is-swapping { opacity: 0.25; }
+  }
+  .pl__facade { position: relative; height: 100%; width: 100%; overflow: hidden; background: var(--p-bg); }
+  .pl__thumb {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
+  }
+  .pl__scrim {
+    position: absolute; inset: auto 0 0 0;
+    display: grid; gap: 6px; padding: 36px 14px 16px;
+    background: linear-gradient(180deg, rgba(17, 17, 17, 0) 0%, rgba(17, 17, 17, 0.88) 38%, rgba(17, 17, 17, 0.97) 100%);
+    color: #fff; text-align: center; justify-items: center;
+  }
+  .pl__badge {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 3px 9px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.14); color: #fff;
+  }
+  .pl__title { font-family: var(--nx-font-display); font-weight: 900; font-size: 18px; line-height: 1.1; color: #fff; }
+  .pl__tag { font-size: 11px; color: #e2e2df; line-height: 1.35; }
+  .pl__run { width: 100%; font-size: 13px; min-height: 44px; margin-top: 4px; }
+  .pl__hint { font-size: 10.5px; color: #d6d6d2; }
+
+  .pl__stage { display: flex; flex-direction: column; height: 100%; background: var(--p-bg); }
+  .pl__stage[hidden], .pl__facade[hidden] { display: none; }
+  .pl__livebar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 34px 12px 6px;
+    background: #111; color: #fff; font-size: 10.5px; font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+  }
+  .pl__status { display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.04em; }
+  .pl__status i { width: 7px; height: 7px; border-radius: 50%; background: var(--nx-yellow); display: inline-block; }
+  .pl__stop {
+    background: transparent; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff;
+    border-radius: 99px; padding: 3px 9px; font-size: 10px; font-weight: 600; cursor: pointer;
+  }
+  .pl__stop:hover { background: var(--nx-yellow); color: #111; border-color: var(--nx-yellow); }
+  .pl__viewport { position: relative; flex: 1; overflow: hidden; background: var(--p-bg); }
+  .pl__viewport :global(iframe) {
+    position: absolute; top: 0; left: 0;
+    width: 375px;
+    height: var(--iframe-h, 740px);
+    border: 0;
+    transform-origin: 0 0;
+    transform: scale(var(--phone-scale, 0.72));
+    background: #fff;
+  }
+
+  /* ---- Static business-page wireframe ---- */
+  .ps__bar { display: flex; align-items: center; gap: 6px; padding: 40px 14px 10px; border-bottom: 1px solid var(--nx-line); }
+  .phone--sm .ps__bar { padding: 28px 10px 7px; }
+  .ps__logo { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--nx-yellow); font-weight: 800; font-size: 0.85em; }
+  .ps__name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps__hero { display: grid; gap: 4px; padding: 14px; background: var(--nx-panel); }
+  .phone--sm .ps__hero { padding: 10px; }
+  .ps__kicker { font-size: 0.8em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--nx-gold-text); }
+  .ps__title { font-family: var(--nx-font-display); font-weight: 900; font-size: 1.9em; line-height: 1; letter-spacing: -0.03em; }
+  .ps__tag { color: var(--nx-muted); }
+  .ps__btn { justify-self: start; margin-top: 6px; padding: 6px 12px; border-radius: 99px; background: var(--nx-yellow); font-weight: 700; }
+  .ps__img {
+    height: 70px; margin: 12px 14px 4px; border-radius: 10px;
+    background: repeating-linear-gradient(135deg, #f1f1ee 0 8px, #fafaf8 8px 16px);
+    border: 1px solid var(--nx-line);
+  }
+  .phone--sm .ps__img { height: 46px; margin: 8px 10px 2px; }
+  .ps__list { list-style: none; padding: 4px 14px; margin: 0; }
+  .phone--sm .ps__list { padding: 2px 10px; }
+  .ps__list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--nx-line); font-weight: 500; }
+  .phone--sm .ps__list li { padding: 5px 0; }
+  .ps__chev { color: var(--nx-muted); }
+  .ps__wa { margin: auto 14px 16px; padding: 8px; text-align: center; border-radius: 99px; background: #111; color: #fff; font-weight: 600; }
+  .phone--sm .ps__wa { margin: auto 10px 10px; padding: 5px; }
+</style>

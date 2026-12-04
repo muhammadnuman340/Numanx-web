@@ -1,0 +1,23 @@
+{
+  "name": "numanx-web",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NumanX Studio sales funnel for small businesses in Quetta — web.numanxstudio.com",
+  "scripts": {
+    "dev": "astro dev",
+    "og": "node scripts/og-image.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource/archivo": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/noto-nastaliq-urdu": "^5.3.0",
+    "@lucide/astro": "^1.83.0",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.5"
+  }
+}

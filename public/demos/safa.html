@@ -1,0 +1,3691 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SAFA — Dental &amp; Aesthetics Studio | NumanX Studio Concept</title>
+
+  <!-- Curated 3-Tier Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Anti-Slop Gate · P5 H5 E5 S5 R5 V5 · Silhouette: Editorial Broadsheet + Spatial Clinical Workbench */
+
+    :root {
+      /* 60% Primary Light Clinical Surfaces */
+      --surface-pearl: oklch(0.982 0.006 185);
+      --surface-porcelain: oklch(0.955 0.010 185);
+      --surface-card: oklch(0.996 0.002 185);
+      --surface-glass-light: oklch(0.982 0.006 185 / 0.88);
+
+      /* 30% Dark Architectural Contrast Bands */
+      --surface-teal: oklch(0.21 0.038 198);
+      --surface-teal-elevated: oklch(0.26 0.040 198);
+      --surface-teal-glass: oklch(0.21 0.038 198 / 0.94);
+
+      /* Specular 1px Hairline Borders */
+      --border-light: oklch(0.21 0.038 198 / 0.11);
+      --border-light-strong: oklch(0.21 0.038 198 / 0.22);
+      --border-dark: oklch(0.98 0.006 185 / 0.12);
+      --border-dark-strong: oklch(0.98 0.006 185 / 0.24);
+
+      /* Text Hierarchy (WCAG AA/AAA calibrated) */
+      --ink-primary: oklch(0.21 0.032 198);
+      --ink-secondary: oklch(0.40 0.025 196);
+      --ink-muted: oklch(0.50 0.020 195);
+      --ink-on-dark: oklch(0.97 0.006 185);
+      --ink-on-dark-muted: oklch(0.80 0.015 190);
+
+      /* 10% Focal Clinical Accents */
+      --accent-teal: oklch(0.46 0.105 186);
+      --accent-teal-hover: oklch(0.40 0.105 186);
+      --accent-gold: oklch(0.72 0.095 82);
+      --accent-gold-soft: oklch(0.86 0.065 82);
+      --accent-verified: oklch(0.55 0.13 155);
+
+      /* Dynamic Pedestal Tint Tokens */
+      --pedestal-tint: oklch(0.978 0.008 92);
+
+      /* Concentric Radii & Calibrated Motion Springs */
+      --radius-outer: 24px;
+      --radius-inner: 14px;
+      --ease-clinical: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.24, 0.64, 1);
+      --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* overflow-x: clip preserves position: sticky while eliminating horizontal scroll */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
+      background-color: var(--surface-pearl);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.025em;
+      line-height: 1.06;
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Architectural Hairline Surfaces */
+    .clinical-surface {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.9) inset, 0 18px 42px oklch(0.21 0.038 198 / 0.06);
+    }
+
+    .surgical-surface {
+      background-color: var(--surface-teal-elevated);
+      border: 1px solid var(--border-dark);
+      box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.07) inset, 0 22px 48px oklch(0.12 0.03 198 / 0.34);
+    }
+
+    /* 44px Min Hit Targets & Fluid Tactile Feedback */
+    .btn-clinical {
+      min-height: 44px;
+      transition: transform 110ms ease-out, background-color 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+    }
+    .btn-clinical:active {
+      transform: scale(0.97);
+    }
+    .btn-clinical:focus-visible,
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--surface-porcelain); }
+    ::-webkit-scrollbar-thumb { background: oklch(0.46 0.105 186 / 0.55); border-radius: 99px; border: 2px solid var(--surface-porcelain); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ============================================================
+       1. CALM SVG STROKE PRELOADER & BREATHING REVEAL
+    ============================================================ */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--surface-pearl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.85s var(--ease-curtain), opacity 0.5s ease;
+      will-change: transform, opacity;
+    }
+    #preloader.is-hidden {
+      transform: translateY(-104%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .crest-stroke {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: crestDraw 1.25s var(--ease-clinical) forwards;
+    }
+    .crest-breath {
+      transform-origin: center;
+      animation: calmBreath 2.8s ease-in-out infinite;
+    }
+    .preloader-progress-fill {
+      width: 0%;
+      animation: barFill 1.5s var(--ease-clinical) forwards;
+    }
+    @keyframes crestDraw { to { stroke-dashoffset: 0; } }
+    @keyframes calmBreath {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+    @keyframes barFill { to { width: 100%; } }
+
+    /* ============================================================
+       3. SCROLL-SCRUBBED CANVAS CLINICAL JOURNEY
+    ============================================================ */
+    .journey-track {
+      position: relative;
+      width: 100%;
+    }
+    @media (min-width: 1024px) {
+      .journey-track {
+        min-height: 250vh;
+      }
+      .journey-sticky {
+        position: sticky;
+        top: 76px;
+        min-height: calc(100vh - 76px);
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .clinical-canvas-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      border: 1px solid var(--border-light-strong);
+      box-shadow: 0 24px 56px oklch(0.21 0.038 198 / 0.14);
+      background-color: var(--surface-teal);
+    }
+    @media (max-width: 640px) {
+      .clinical-canvas-shell {
+        aspect-ratio: 4 / 3;
+      }
+    }
+    #journeyCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Range Slider Styling */
+    .clinical-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: oklch(0.21 0.038 198 / 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+    .clinical-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      border: 3px solid var(--surface-card);
+      box-shadow: 0 4px 12px oklch(0.21 0.038 198 / 0.25);
+      transition: transform 120ms ease;
+    }
+    .clinical-range::-webkit-slider-thumb:active {
+      transform: scale(1.14);
+    }
+    .clinical-range::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      border: 3px solid var(--surface-card);
+      box-shadow: 0 4px 12px oklch(0.21 0.038 198 / 0.25);
+    }
+
+    /* ============================================================
+       4. 3D PERSPECTIVE TREATMENT PEDESTAL + Z-INDEX WATERMARK
+    ============================================================ */
+    #treatments {
+      background-color: var(--pedestal-tint);
+      transition: background-color 0.65s var(--ease-clinical);
+    }
+
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+    .watermark-word {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(74px, 16vw, 220px);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: oklch(0.21 0.038 198 / 0.055);
+      white-space: nowrap;
+      transition: transform 0.65s var(--ease-clinical), opacity 0.4s ease;
+    }
+    .watermark-word.is-shifting {
+      opacity: 0;
+      transform: translateX(32px) scale(0.96);
+    }
+
+    /* Perfectly Round Stage (Mobile 1:1 Circle -> Desktop 3D Perspective Orbit) */
+    .pedestal-stage {
+      position: relative;
+      width: min(84vw, 370px);
+      height: min(84vw, 370px);
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      margin: 0 auto;
+      z-index: 10;
+      touch-action: pan-y;
+    }
+
+    .pedestal-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, oklch(0.996 0.002 185) 0%, oklch(0.955 0.010 185) 68%, oklch(0.91 0.018 185) 100%);
+      border: 1.5px solid var(--border-light-strong);
+      box-shadow:
+        0 28px 64px oklch(0.21 0.038 198 / 0.12),
+        inset 0 0 0 12px oklch(0.996 0.002 185 / 0.85),
+        inset 0 0 0 13px oklch(0.72 0.095 82 / 0.35);
+      transition: transform 0.85s var(--ease-spring);
+      will-change: transform;
+    }
+
+    .pedestal-ring::after {
+      content: '';
+      position: absolute;
+      inset: 22%;
+      border-radius: 50%;
+      border: 1px dashed oklch(0.46 0.105 186 / 0.25);
+      pointer-events: none;
+    }
+
+    .pedestal-slot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 30%;
+      height: 30%;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+    }
+    .pedestal-upright {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      transition: transform 0.85s var(--ease-spring);
+      will-change: transform;
+    }
+    .pedestal-medallion {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12%;
+      box-shadow: 0 10px 24px oklch(0.21 0.038 198 / 0.1);
+      transition: transform 0.55s var(--ease-spring), border-color 0.3s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+    }
+    .pedestal-slot:not(.is-active) .pedestal-medallion {
+      transform: scale(0.76);
+      opacity: 0.72;
+    }
+    .pedestal-slot:not(.is-active):hover .pedestal-medallion {
+      transform: scale(0.86);
+      opacity: 0.95;
+    }
+    .pedestal-slot.is-active .pedestal-medallion {
+      transform: scale(1.24);
+      opacity: 1;
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 6px oklch(0.46 0.105 186 / 0.14), 0 18px 36px oklch(0.21 0.038 198 / 0.18);
+    }
+
+    @media (min-width: 1024px) {
+      .pedestal-stage {
+        width: 470px;
+        height: 470px;
+        perspective: 1150px;
+      }
+      .pedestal-tilt-shell {
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transform: rotateX(22deg);
+      }
+      .pedestal-ring {
+        transform-style: preserve-3d;
+      }
+    }
+
+    /* ============================================================
+       5. EXPLODED-VIEW INTERACTIVE IMPLANT ANATOMY
+    ============================================================ */
+    .implant-stage {
+      position: relative;
+      min-height: 470px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .implant-layer {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transition: transform 0.55s var(--ease-clinical);
+      will-change: transform;
+    }
+    .implant-callout {
+      transition: opacity 0.35s ease, transform 0.45s var(--ease-clinical);
+    }
+
+    /* ============================================================
+       6. PERFECTLY ROUND CLINICAL SMILE & CARE DIAL
+    ============================================================ */
+    .care-dial-circle {
+      position: relative;
+      width: min(86vw, 390px);
+      height: min(86vw, 390px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin: 0 auto;
+      background: radial-gradient(circle at 35% 30%, oklch(0.996 0.002 185) 0%, oklch(0.955 0.010 185) 72%, oklch(0.92 0.015 185) 100%);
+      border: 1.5px solid var(--border-light-strong);
+      box-shadow:
+        0 26px 56px oklch(0.21 0.038 198 / 0.1),
+        inset 0 0 0 12px oklch(0.996 0.002 185 / 0.9),
+        inset 0 0 0 13.5px oklch(0.46 0.105 186 / 0.2);
+    }
+    .care-dial-circle::before {
+      content: '';
+      position: absolute;
+      inset: 16%;
+      border-radius: 50%;
+      border: 1px dashed oklch(0.21 0.038 198 / 0.16);
+      pointer-events: none;
+    }
+    .care-node {
+      position: absolute;
+      width: clamp(54px, 14vw, 76px);
+      height: clamp(54px, 14vw, 76px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      background: var(--surface-card);
+      border: 1.5px solid var(--accent-teal);
+      box-shadow: 0 10px 22px oklch(0.21 0.038 198 / 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.55s var(--ease-spring), opacity 0.28s ease, box-shadow 0.25s ease;
+      z-index: 12;
+      padding: 6px;
+    }
+    .care-node.is-placed {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .care-node:hover,
+    .care-node.is-highlighted {
+      transform: translate(-50%, -50%) scale(1.14);
+      box-shadow: 0 0 0 5px oklch(0.46 0.105 186 / 0.18), 0 14px 26px oklch(0.21 0.038 198 / 0.18);
+      z-index: 20;
+    }
+
+    /* ============================================================
+       7. 1:1 BEFORE & AFTER CLINICAL COMPARISON SLIDER
+    ============================================================ */
+    .ba-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 290px;
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      cursor: ew-resize;
+      border: 1px solid var(--border-light-strong);
+      box-shadow: 0 24px 56px oklch(0.21 0.038 198 / 0.12);
+      background-color: var(--surface-teal);
+    }
+    @media (max-width: 640px) {
+      .ba-frame {
+        aspect-ratio: 4 / 3;
+        min-height: 260px;
+      }
+    }
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .ba-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, transparent 0%, var(--accent-gold) 15%, #ffffff 50%, var(--accent-gold) 85%, transparent 100%);
+      transform: translateX(-50%);
+      z-index: 20;
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      z-index: 25;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background-color: var(--surface-card);
+      color: var(--ink-primary);
+      border: 2px solid var(--accent-teal);
+      box-shadow: 0 10px 26px oklch(0.21 0.038 198 / 0.35), 0 0 0 5px oklch(0.996 0.002 185 / 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ew-resize;
+      touch-action: none;
+    }
+
+    /* ============================================================
+       8. EXPANDING HORIZONTAL ACCORDION CLINIC TOUR
+    ============================================================ */
+    .clinic-accordion {
+      display: flex;
+      gap: 12px;
+      height: 450px;
+      width: 100%;
+    }
+    .clinic-panel {
+      position: relative;
+      flex: 1;
+      min-width: 60px;
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      cursor: pointer;
+      transition: flex 0.62s var(--ease-clinical);
+      border: 1px solid var(--border-dark);
+      background-color: var(--surface-teal-elevated);
+    }
+    .clinic-panel.is-open { flex: 4.5; }
+    .clinic-panel .panel-vert {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      transition: opacity 0.25s ease;
+    }
+    .clinic-panel.is-open .panel-vert { opacity: 0; pointer-events: none; }
+    .clinic-panel .panel-body {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.35s ease 0.1s, transform 0.42s var(--ease-clinical) 0.1s;
+    }
+    .clinic-panel.is-open .panel-body { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .clinic-accordion { flex-direction: column; height: 570px; gap: 10px; }
+      .clinic-panel { min-width: auto; min-height: 54px; }
+      .clinic-panel.is-open { flex: 4.2; }
+      .clinic-panel .panel-vert { writing-mode: horizontal-tb; transform: none; }
+    }
+
+    /* ============================================================
+       9. 3D HARDCOVER PATIENT CARE & PROTOCOL GUIDE BOOK
+    ============================================================ */
+    .book-viewport {
+      perspective: 2200px;
+      width: 100%;
+      max-width: 940px;
+      height: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .book-shell {
+      position: relative;
+      width: 900px;
+      height: 500px;
+      transform-style: preserve-3d;
+      transition: transform 0.78s var(--ease-clinical);
+    }
+    .book-shell.is-closed { transform: translateX(-225px); }
+    .book-crease {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 42px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(16,44,50,0.2), transparent 36%, rgba(16,44,50,0.24) 50%, transparent 64%, transparent);
+      z-index: 60;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .book-shell.is-closed .book-crease { opacity: 0; }
+    .book-leaf {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1);
+      cursor: pointer;
+    }
+    .book-leaf.is-flipped { transform: rotateY(-180deg); }
+    .leaf-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .leaf-front { border-radius: 0 18px 18px 0; box-shadow: 12px 18px 36px oklch(0.21 0.038 198 / 0.16); }
+    .leaf-back { transform: rotateY(180deg); border-radius: 18px 0 0 18px; box-shadow: -12px 18px 36px oklch(0.21 0.038 198 / 0.16); }
+    .book-base-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      border-radius: 0 18px 18px 0;
+      background: var(--surface-card);
+      box-shadow: 16px 22px 46px oklch(0.21 0.038 198 / 0.16);
+      z-index: 1;
+      overflow: hidden;
+    }
+    .mobile-spread-in {
+      animation: mobSpread 0.35s var(--ease-clinical);
+    }
+    @keyframes mobSpread {
+      from { opacity: 0; transform: perspective(850px) rotateY(-10deg) scale(0.98); }
+      to { opacity: 1; transform: perspective(850px) rotateY(0deg) scale(1); }
+    }
+
+    /* ============================================================
+       10. LIVE 3D-TILTING APPOINTMENT PASS
+    ============================================================ */
+    .pass-tilt {
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+      will-change: transform;
+      position: relative;
+    }
+    .pass-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), oklch(0.86 0.065 82 / 0.28) 0%, rgba(255,255,255,0.08) 38%, transparent 70%);
+    }
+    .pass-tilt:hover .pass-glare { opacity: 1; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease-clinical), transform 0.65s var(--ease-clinical);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Reduced Motion Accessibility Gate */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="selection:bg-[#1b7a78] selection:text-white">
+
+  <!-- ============================================================
+       SECTION 1: CALM SVG STROKE PRELOADER & BREATHING REVEAL
+  ============================================================ -->
+  <div id="preloader" role="dialog" aria-label="Loading SAFA Dental & Aesthetics Studio">
+    <div class="flex flex-col items-center px-6 text-center max-w-sm w-full">
+      <svg viewBox="0 0 180 120" class="w-36 sm:w-44 h-auto overflow-visible crest-breath" aria-hidden="true">
+        <!-- Geometric Enamel-Lotus Crest -->
+        <path d="M90 14 C108 32 120 50 114 74 C110 90 100 102 90 106 C80 102 70 90 66 74 C60 50 72 32 90 14 Z"
+              fill="none" stroke="oklch(0.46 0.105 186)" stroke-width="2" class="crest-stroke" />
+        <path d="M90 28 C118 38 136 56 130 78 C124 94 106 102 90 106 C74 102 56 94 50 78 C44 56 62 38 90 28 Z"
+              fill="none" stroke="oklch(0.72 0.095 82)" stroke-width="1.6" class="crest-stroke" />
+        <path d="M90 46 L96 62 L90 78 L84 62 Z"
+              fill="none" stroke="oklch(0.21 0.038 198)" stroke-width="1.4" class="crest-stroke" />
+      </svg>
+
+      <div class="mt-3">
+        <span id="preBrandName" class="font-display font-bold text-4xl sm:text-5xl tracking-[0.16em]" style="color: var(--ink-primary);">SAFA</span>
+        <p id="preBrandSub" class="font-mono text-[10px] uppercase tracking-[0.28em] mt-1" style="color: var(--accent-teal);">
+          DENTAL &amp; AESTHETICS STUDIO
+        </p>
+      </div>
+
+      <!-- Subtle Hairline Progress Bar -->
+      <div class="w-48 h-[2px] rounded-full overflow-hidden mt-6" style="background: var(--border-light);">
+        <div class="preloader-progress-fill h-full" style="background: var(--accent-teal);"></div>
+      </div>
+
+      <button id="skipIntroBtn" type="button"
+              class="btn-clinical mt-7 px-6 rounded-full border font-mono text-[11px] uppercase tracking-[0.2em] hover:bg-white"
+              style="border-color: var(--border-light-strong); color: var(--ink-secondary);">
+        Skip Intro →
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SECTION 2: STICKY ZERO-OVERFLOW CLINICAL NAVBAR
+  ============================================================ -->
+  <header class="sticky top-0 z-50 w-full max-w-[100vw] backdrop-blur-md border-b"
+          style="background: var(--surface-glass-light); border-color: var(--border-light);">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 h-[64px] lg:h-[76px] flex items-center justify-between gap-2">
+      <!-- Brand Emblem -->
+      <a href="#journey" class="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 border"
+             style="background: var(--surface-card); border-color: var(--border-light-strong);">
+          <svg viewBox="0 0 36 36" class="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true">
+            <path d="M18 5 C23 11 26 16 24.5 23 C23.5 27 20.8 30 18 31 C15.2 30 12.5 27 11.5 23 C10 16 13 11 18 5 Z"
+                  fill="none" stroke="oklch(0.46 0.105 186)" stroke-width="1.9" />
+            <path d="M18 10 C25 13 30 18 28.5 24 C27 28 22 30 18 31 C14 30 9 28 7.5 24 C6 18 11 13 18 10 Z"
+                  fill="none" stroke="oklch(0.72 0.095 82)" stroke-width="1.4" />
+          </svg>
+        </div>
+        <div class="leading-none min-w-0">
+          <span id="navBrandName" class="font-display font-bold text-xl sm:text-2xl tracking-[0.12em] block truncate" style="color: var(--ink-primary);">SAFA</span>
+          <span id="navBrandSub" class="hidden sm:block font-mono text-[9px] uppercase tracking-[0.22em] mt-0.5" style="color: var(--accent-teal);">DENTAL &amp; AESTHETICS</span>
+        </div>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden xl:flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.14em]" style="color: var(--ink-secondary);">
+        <a href="#journey" class="hover:text-[oklch(0.46_0.105_186)] transition">Journey</a>
+        <a href="#treatments" class="hover:text-[oklch(0.46_0.105_186)] transition">Treatments</a>
+        <a href="#implant-lab" class="hover:text-[oklch(0.46_0.105_186)] transition">Implant Lab</a>
+        <a href="#care-plan" class="hover:text-[oklch(0.46_0.105_186)] transition">Care Plan</a>
+        <a href="#clinic-tour" class="hover:text-[oklch(0.46_0.105_186)] transition">Clinic Tour</a>
+        <a href="#protocol-guide" class="hover:text-[oklch(0.46_0.105_186)] transition">Guide</a>
+      </nav>
+
+      <!-- Right Compact Controls (Zero Overflow at 360px) -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- Compact PKR/USD Switch -->
+        <button id="navCurrBtn" type="button" title="Switch Currency (PKR / USD)"
+                class="btn-clinical px-2.5 sm:px-3 rounded-full border font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider"
+                style="background: var(--surface-card); border-color: var(--border-light-strong); color: var(--ink-primary);">
+          PKR
+        </button>
+
+        <!-- Calm Chime SFX Toggle (OFF by default for medical calm) -->
+        <button id="navSfxBtn" type="button" title="Toggle Optional Calm Clinical Chime SFX"
+                class="btn-clinical px-2.5 sm:px-3 rounded-full border font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5"
+                style="background: var(--surface-card); border-color: var(--border-light-strong); color: var(--ink-secondary);">
+          <span id="navSfxDot" class="w-2 h-2 rounded-full shrink-0" style="background: oklch(0.72 0.02 195);"></span>
+          <span id="navSfxLabel" class="hidden sm:inline">SFX OFF</span>
+          <span id="navSfxShort" class="sm:hidden">SFX</span>
+        </button>
+
+        <!-- Care Plan Counter -->
+        <a href="#care-plan" title="Your Care Plan"
+           class="btn-clinical relative w-11 h-11 rounded-full border flex items-center justify-center shrink-0"
+           style="background: var(--surface-card); border-color: var(--border-light-strong); color: var(--ink-primary);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <span id="navPlanBadge"
+                class="tabular-nums absolute -top-1 -right-1 w-5 h-5 rounded-full text-white font-mono font-bold text-[10px] flex items-center justify-center shadow"
+                style="background: var(--accent-teal);">
+            2
+          </span>
+        </a>
+
+        <!-- Primary CTA -->
+        <a href="#book-visit"
+           class="btn-clinical px-3.5 sm:px-5 rounded-full text-white font-bold text-[11px] sm:text-xs uppercase tracking-[0.12em] flex items-center justify-center shadow-sm whitespace-nowrap"
+           style="background: var(--surface-teal);">
+          <span class="sm:hidden">BOOK</span>
+          <span class="hidden sm:inline">BOOK VISIT</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SECTION 3: SCROLL-SCRUBBED CANVAS CLINICAL JOURNEY
+       (Blueprint -> Micro-Prep -> Ceramic Layering -> Radiant Harmony)
+  ============================================================ -->
+  <section id="journey" class="journey-track pt-8 pb-16 lg:py-0" style="background: var(--surface-pearl);">
+    <div class="journey-sticky">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 w-full py-6 lg:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- LEFT 5 COLS: Editorial Clinical Copy + Phase Telemetry -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="flex flex-wrap items-center gap-2 pb-3 border-b" style="border-color: var(--border-light);">
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em]" style="color: var(--accent-teal);">
+                <span class="w-2 h-2 rounded-full" style="background: var(--accent-verified);"></span>
+                CLASS-B STERILE STUDIO
+              </span>
+              <span style="color: var(--border-light-strong);">·</span>
+              <span id="heroCitiesText" class="font-mono text-[11px] uppercase tracking-[0.16em]" style="color: var(--ink-muted);">
+                QUETTA · ISLAMABAD · KARACHI
+              </span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-6xl xl:text-[66px]" style="color: var(--ink-primary);">
+              Precision Restorative Dentistry, <span class="italic" style="color: var(--accent-teal);">Calmly</span> Engineered.
+            </h1>
+
+            <p class="text-sm sm:text-base max-w-[52ch]" style="color: var(--ink-secondary);">
+              From 3D CBCT millimeter mapping to conservative 0.3mm ceramic layering, every smile restoration at SAFA is digitally calibrated before we ever begin.
+            </p>
+
+            <!-- Active Phase Card (Hairline Flat Panel — Zero Nested Cards) -->
+            <div class="clinical-surface rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span id="phaseBadge" class="font-mono text-[11px] font-bold uppercase tracking-[0.18em]" style="color: var(--accent-teal);">
+                  PHASE 01 · CBCT BLUEPRINT
+                </span>
+                <span id="phasePctReadout" class="tabular-nums font-mono text-xs font-bold px-2.5 py-1 rounded-full"
+                      style="background: var(--surface-porcelain); color: var(--ink-primary);">
+                  0%
+                </span>
+              </div>
+              <h2 id="phaseHeadline" class="font-display font-bold text-2xl sm:text-3xl" style="color: var(--ink-primary);">
+                Architectural CBCT Blueprint
+              </h2>
+              <p id="phaseCaption" class="text-xs sm:text-sm" style="color: var(--ink-secondary);">
+                Sub-millimeter intraoral scanning maps enamel thickness, gum symmetry, and bite alignment in deep surgical contrast.
+              </p>
+
+              <!-- Interactive Scrub Slider + 4 Phase Buttons -->
+              <div class="pt-2 space-y-3">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-[10px] uppercase tracking-wider shrink-0" style="color: var(--ink-muted);">Scrub</span>
+                  <input id="journeyScrubRange" type="range" min="0" max="100" value="8" class="clinical-range"
+                         aria-label="Scrub through the 4-phase Smile and Enamel Restoration journey" />
+                </div>
+                <div class="grid grid-cols-4 gap-1.5" id="phaseButtons">
+                  <button type="button" data-phase="0" class="phase-btn btn-clinical min-h-[38px] px-1 rounded-xl font-mono text-[10px] font-bold uppercase border">01 Scan</button>
+                  <button type="button" data-phase="1" class="phase-btn btn-clinical min-h-[38px] px-1 rounded-xl font-mono text-[10px] font-bold uppercase border">02 Margin</button>
+                  <button type="button" data-phase="2" class="phase-btn btn-clinical min-h-[38px] px-1 rounded-xl font-mono text-[10px] font-bold uppercase border">03 Ceramic</button>
+                  <button type="button" data-phase="3" class="phase-btn btn-clinical min-h-[38px] px-1 rounded-xl font-mono text-[10px] font-bold uppercase border">04 Harmony</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#book-visit"
+                 class="btn-clinical px-6 rounded-full text-white font-bold text-xs uppercase tracking-[0.14em] flex items-center justify-center shadow-md"
+                 style="background: var(--surface-teal);">
+                Schedule 30-Min Consultation →
+              </a>
+              <a href="#care-plan"
+                 class="btn-clinical px-5 rounded-full border font-mono font-bold text-xs uppercase tracking-[0.12em] flex items-center justify-center hover:bg-white"
+                 style="border-color: var(--border-light-strong); color: var(--ink-primary);">
+                Estimate Care Plan
+              </a>
+            </div>
+          </div>
+
+          <!-- RIGHT 7 COLS: Live Procedural HTML5 Canvas 2D Restoration Stage -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="clinical-canvas-shell">
+              <canvas id="journeyCanvas" aria-label="Interactive 4-phase dental blueprint to porcelain smile restoration canvas"></canvas>
+
+              <!-- Minimal Clinical Overlay Telemetry -->
+              <div class="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.16em] backdrop-blur-sm border pointer-events-none"
+                   id="canvasModeTag"
+                   style="background: oklch(0.21 0.038 198 / 0.78); border-color: var(--border-dark); color: var(--ink-on-dark);">
+                CBCT · 0.3mm CALIBRATION
+              </div>
+
+              <div class="absolute bottom-3.5 right-3.5 px-3 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.14em] backdrop-blur-sm border pointer-events-none hidden sm:block"
+                   style="background: oklch(0.996 0.002 185 / 0.88); border-color: var(--border-light); color: var(--ink-primary);">
+                Scroll page or drag slider to inspect layers
+              </div>
+            </div>
+
+            <!-- Compact Verified Clinical Strip -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-3 font-mono text-[11px] tabular-nums">
+              <div class="px-3.5 py-2.5 rounded-xl border" style="background: var(--surface-card); border-color: var(--border-light);">
+                <span class="block text-[9px] uppercase tracking-wider" style="color: var(--ink-muted);">Enamel Prep</span>
+                <strong style="color: var(--ink-primary);">0.3 mm</strong>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl border" style="background: var(--surface-card); border-color: var(--border-light);">
+                <span class="block text-[9px] uppercase tracking-wider" style="color: var(--ink-muted);">Shade Accuracy</span>
+                <strong style="color: var(--accent-teal);">BL3 · Vita 3D</strong>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl border" style="background: var(--surface-card); border-color: var(--border-light);">
+                <span class="block text-[9px] uppercase tracking-wider" style="color: var(--ink-muted);">Sterility Class</span>
+                <strong style="color: var(--accent-verified);">EN 13060-B</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4: 3D PERSPECTIVE TREATMENT PEDESTAL +
+       CALM THEME MORPH & Z-INDEX WATERMARK
+  ============================================================ -->
+  <section id="treatments" class="relative py-20 sm:py-28 border-y overflow-x-clip" style="border-color: var(--border-light);">
+    <!-- Giant Layered Z-Index Watermark Behind Stage -->
+    <div class="watermark-layer" aria-hidden="true">
+      <span id="pedestalWatermark" class="watermark-word">VENEERS</span>
+    </div>
+
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-teal);">
+            02 · SIGNATURE SPECIALTIES
+          </span>
+          <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--ink-primary);">
+            Four Pillars of <span class="italic" style="color: var(--accent-teal);">Clinical Craft</span>
+          </h2>
+        </div>
+
+        <!-- Specialty Selector Pills -->
+        <div id="pedestalPills" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Perfectly Circular / 3D Perspective Orbit Stage -->
+        <div class="lg:col-span-6 flex flex-col items-center reveal">
+          <div id="pedestalTouchArea" class="pedestal-stage">
+            <div class="pedestal-tilt-shell w-full h-full">
+              <div id="pedestalRing" class="pedestal-ring">
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none text-center px-6">
+                  <div>
+                    <span class="font-display font-bold text-xl sm:text-2xl tracking-[0.18em] block" style="color: oklch(0.21 0.038 198 / 0.22);">SAFA</span>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.24em]" style="color: oklch(0.21 0.038 198 / 0.34);">3D PEDESTAL</span>
+                  </div>
+                </div>
+                <div id="pedestalSlots" class="absolute inset-0"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 mt-7">
+            <button id="pedPrevBtn" type="button" aria-label="Previous Treatment"
+                    class="btn-clinical w-11 h-11 rounded-full border flex items-center justify-center hover:bg-white"
+                    style="background: var(--surface-card); border-color: var(--border-light-strong); color: var(--ink-primary);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <span class="font-mono text-[11px] uppercase tracking-[0.18em]" style="color: var(--ink-muted);">
+              Swipe or Orbit · ← / →
+            </span>
+            <button id="pedNextBtn" type="button" aria-label="Next Treatment"
+                    class="btn-clinical w-11 h-11 rounded-full border flex items-center justify-center hover:bg-white"
+                    style="background: var(--surface-card); border-color: var(--border-light-strong); color: var(--ink-primary);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 6 Cols: Editorial Clinical Specification Panel -->
+        <div class="lg:col-span-6 reveal">
+          <div id="pedestalSpecBox" class="clinical-surface rounded-[24px] p-6 sm:p-9 space-y-6 transition-opacity duration-300">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b" style="border-color: var(--border-light);">
+              <span id="specTag" class="font-mono text-xs font-bold uppercase tracking-[0.18em]" style="color: var(--accent-teal);">
+                01 / 04 · COSMETIC CERAMICS
+              </span>
+              <span id="specFeePill" class="tabular-nums font-mono font-bold text-lg sm:text-xl px-4 py-1.5 rounded-full text-white"
+                    style="background: var(--surface-teal);">
+                Rs. 38,000
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <h3 id="specTitle" class="font-display font-bold text-3xl sm:text-5xl" style="color: var(--ink-primary);">
+                Porcelain E.max Veneers
+              </h3>
+              <p id="specDesc" class="text-sm sm:text-base" style="color: var(--ink-secondary);">
+                Ultra-thin Swiss lithium disilicate shells hand-layered for natural translucency, stain resistance, and conservative enamel preservation.
+              </p>
+            </div>
+
+            <!-- 3-Column Clinical Telemetry (Hairline Divided) -->
+            <div class="grid grid-cols-3 divide-x border-y py-4 font-mono text-xs tabular-nums"
+                 style="border-color: var(--border-light); --tw-divide-opacity: 1;">
+              <div class="pr-3">
+                <span class="block text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">Sessions</span>
+                <strong id="specSessions" class="text-sm mt-1 block" style="color: var(--ink-primary);">2 Visits</strong>
+              </div>
+              <div class="px-3">
+                <span class="block text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">Comfort</span>
+                <strong id="specComfort" class="text-sm mt-1 block" style="color: var(--accent-verified);">Pain-Free</strong>
+              </div>
+              <div class="pl-3">
+                <span class="block text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">Warranty</span>
+                <strong id="specWarranty" class="text-sm mt-1 block" style="color: var(--ink-primary);">10 Years</strong>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="addSpotlightToPlanBtn" type="button"
+                      class="btn-clinical px-6 rounded-full text-white font-bold text-xs uppercase tracking-[0.14em]"
+                      style="background: var(--accent-teal);">
+                + Add to My Care Plan
+              </button>
+              <a href="#book-visit"
+                 class="btn-clinical px-5 rounded-full border font-mono font-bold text-xs uppercase tracking-[0.12em] flex items-center"
+                 style="border-color: var(--border-light-strong); color: var(--ink-primary);">
+                Book Assessment
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5: EXPLODED-VIEW INTERACTIVE IMPLANT ANATOMY
+       (Deep Surgical Teal Architectural Contrast Band)
+  ============================================================ -->
+  <section id="implant-lab" class="py-20 sm:py-28 relative overflow-x-clip"
+           style="background: var(--surface-teal); color: var(--ink-on-dark);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- LEFT 5 COLS: Educational Narrative & Precision Controls -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-gold);">
+              03 · BIOCOMPATIBLE ENGINEERING
+            </span>
+            <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--ink-on-dark);">
+              Exploded-View <span class="italic" style="color: var(--accent-gold-soft);">Implant Anatomy</span>
+            </h2>
+          </div>
+
+          <p class="text-sm sm:text-base" style="color: var(--ink-on-dark-muted);">
+            Understand every precision component before treatment. Separate the four engineered layers of our Swiss Grade-5 Titanium implant to inspect how strength meets natural translucency.
+          </p>
+
+          <!-- Explode / Assemble Control Box -->
+          <div class="surgical-surface rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-xs uppercase tracking-[0.16em]" style="color: var(--accent-gold-soft);">Layer Separation</span>
+              <span id="implantPctLabel" class="tabular-nums font-mono text-sm font-bold text-white">0% Assembled</span>
+            </div>
+
+            <input id="implantRange" type="range" min="0" max="100" value="0" class="clinical-range"
+                   aria-label="Separate the four anatomical layers of the Swiss dental implant" />
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button id="toggleExplodeBtn" type="button"
+                      class="btn-clinical flex-1 px-5 rounded-xl font-bold text-xs uppercase tracking-[0.14em]"
+                      style="background: var(--accent-gold); color: var(--ink-primary);">
+                Explode Anatomy ↕
+              </button>
+              <button id="assembleImplantBtn" type="button"
+                      class="btn-clinical px-5 rounded-xl border font-mono text-xs uppercase tracking-[0.14em]"
+                      style="border-color: var(--border-dark-strong); color: var(--ink-on-dark);">
+                Assemble
+              </button>
+            </div>
+          </div>
+
+          <!-- 4-Layer Spec Legend (Clean Hairline Rows) -->
+          <div class="divide-y border-y text-xs" style="border-color: var(--border-dark); --tw-divide-opacity: 1;">
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div><strong class="text-white block">01. Translucent Zirconia Crown</strong><span style="color: var(--ink-on-dark-muted);">Vita-matched ceramic enamel contour</span></div>
+              <span class="font-mono text-[10px] uppercase" style="color: var(--accent-gold-soft);">1,200 MPa</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div><strong class="text-white block">02. Custom Titanium Abutment</strong><span style="color: var(--ink-on-dark-muted);">CAD/CAM milled anti-rotation core</span></div>
+              <span class="font-mono text-[10px] uppercase" style="color: var(--accent-gold-soft);">Grade-5 Ti</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div><strong class="text-white block">03. Bio-Seal Gingival Collar</strong><span style="color: var(--ink-on-dark-muted);">Soft-tissue barrier preventing micro-gaps</span></div>
+              <span class="font-mono text-[10px] uppercase" style="color: var(--accent-gold-soft);">Hermetic Seal</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div><strong class="text-white block">04. Osseointegrated Fixture</strong><span style="color: var(--ink-on-dark-muted);">Hydrophilic micro-threaded Swiss root</span></div>
+              <span class="font-mono text-[10px] uppercase" style="color: var(--accent-gold-soft);">98.6% Survival</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 7 COLS: Interactive 4-Layer SVG Exploded Stage -->
+        <div class="lg:col-span-7 reveal">
+          <div class="surgical-surface rounded-[24px] p-6 sm:p-10 relative overflow-hidden">
+            <!-- Subtle Technical Grid Lines -->
+            <div class="absolute inset-0 opacity-15 pointer-events-none"
+                 style="background-image: linear-gradient(to right, oklch(0.98 0.006 185 / 0.14) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.98 0.006 185 / 0.14) 1px, transparent 1px); background-size: 36px 36px;"></div>
+
+            <div class="implant-stage">
+              <!-- Layer 1: Translucent Zirconia Crown -->
+              <div id="impLayer1" class="implant-layer w-40 sm:w-48" style="transform: translate3d(-50%, -132px, 0);">
+                <svg viewBox="0 0 180 120" class="w-full h-auto drop-shadow-2xl">
+                  <defs>
+                    <linearGradient id="zircGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="55%" stop-color="#EEF5F4" />
+                      <stop offset="100%" stop-color="#C8DCD9" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M36 42 C36 16, 68 12, 90 22 C112 12, 144 16, 144 42 C144 74, 134 102, 120 108 L60 108 C46 102, 36 74, 36 42 Z"
+                        fill="url(#zircGrad)" stroke="#D4B475" stroke-width="2" />
+                  <path d="M56 38 C64 26, 78 28, 90 34" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />
+                </svg>
+                <div class="implant-callout hidden sm:flex items-center gap-2 absolute left-[102%] top-1/2 -translate-y-1/2 whitespace-nowrap opacity-0" data-callout="1">
+                  <span class="w-10 h-[1px]" style="background: var(--accent-gold);"></span>
+                  <span class="font-mono text-[11px] px-2.5 py-1 rounded-full border" style="background: var(--surface-teal); border-color: var(--accent-gold); color: var(--accent-gold-soft);">01 · Zirconia Crown</span>
+                </div>
+              </div>
+
+              <!-- Layer 2: Custom Titanium Abutment -->
+              <div id="impLayer2" class="implant-layer w-28 sm:w-32" style="transform: translate3d(-50%, -44px, 0);">
+                <svg viewBox="0 0 140 90" class="w-full h-auto drop-shadow-xl">
+                  <defs>
+                    <linearGradient id="tiAbut" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#7B979B" />
+                      <stop offset="40%" stop-color="#DCE8EA" />
+                      <stop offset="75%" stop-color="#90ADB1" />
+                      <stop offset="100%" stop-color="#526B70" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M44 12 L96 12 L106 62 L34 62 Z" fill="url(#tiAbut)" stroke="#F4F9F9" stroke-width="1.4" />
+                  <rect x="52" y="62" width="36" height="20" rx="3" fill="#6B868A" stroke="#D4B475" stroke-width="1.5" />
+                </svg>
+                <div class="implant-callout hidden sm:flex items-center gap-2 absolute right-[104%] top-1/2 -translate-y-1/2 whitespace-nowrap opacity-0" data-callout="2">
+                  <span class="font-mono text-[11px] px-2.5 py-1 rounded-full border" style="background: var(--surface-teal); border-color: var(--border-dark-strong); color: var(--ink-on-dark);">02 · Titanium Abutment</span>
+                  <span class="w-10 h-[1px]" style="background: var(--border-dark-strong);"></span>
+                </div>
+              </div>
+
+              <!-- Layer 3: Bio-Seal Gingival Collar -->
+              <div id="impLayer3" class="implant-layer w-36 sm:w-44" style="transform: translate3d(-50%, 10px, 0);">
+                <svg viewBox="0 0 180 56" class="w-full h-auto drop-shadow-lg">
+                  <ellipse cx="90" cy="28" rx="68" ry="18" fill="oklch(0.46 0.105 186 / 0.32)" stroke="oklch(0.72 0.095 82)" stroke-width="1.8" />
+                  <ellipse cx="90" cy="28" rx="44" ry="10" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="6 4" />
+                </svg>
+                <div class="implant-callout hidden sm:flex items-center gap-2 absolute left-[102%] top-1/2 -translate-y-1/2 whitespace-nowrap opacity-0" data-callout="3">
+                  <span class="w-10 h-[1px]" style="background: var(--accent-gold);"></span>
+                  <span class="font-mono text-[11px] px-2.5 py-1 rounded-full border" style="background: var(--surface-teal); border-color: var(--accent-gold); color: var(--accent-gold-soft);">03 · Bio-Seal Collar</span>
+                </div>
+              </div>
+
+              <!-- Layer 4: Osseointegrated Titanium Fixture -->
+              <div id="impLayer4" class="implant-layer w-28 sm:w-32" style="transform: translate3d(-50%, 38px, 0);">
+                <svg viewBox="0 0 140 160" class="w-full h-auto drop-shadow-2xl">
+                  <defs>
+                    <linearGradient id="tiFix" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#587175" />
+                      <stop offset="38%" stop-color="#C8DADC" />
+                      <stop offset="72%" stop-color="#769196" />
+                      <stop offset="100%" stop-color="#3F5458" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M40 12 L100 12 L92 128 C90 144, 78 152, 70 152 C62 152, 50 144, 48 128 Z" fill="url(#tiFix)" stroke="#D4B475" stroke-width="1.6" />
+                  <!-- Micro-Thread Grooves -->
+                  <g stroke="#24383C" stroke-width="3" stroke-linecap="round">
+                    <line x1="41" y1="30" x2="99" y2="24" />
+                    <line x1="42" y1="48" x2="98" y2="42" />
+                    <line x1="43" y1="66" x2="97" y2="60" />
+                    <line x1="44" y1="84" x2="96" y2="78" />
+                    <line x1="46" y1="102" x2="94" y2="96" />
+                    <line x1="48" y1="120" x2="92" y2="114" />
+                  </g>
+                </svg>
+                <div class="implant-callout hidden sm:flex items-center gap-2 absolute right-[104%] top-1/2 -translate-y-1/2 whitespace-nowrap opacity-0" data-callout="4">
+                  <span class="font-mono text-[11px] px-2.5 py-1 rounded-full border" style="background: var(--surface-teal); border-color: var(--border-dark-strong); color: var(--ink-on-dark);">04 · Swiss Ti Fixture</span>
+                  <span class="w-10 h-[1px]" style="background: var(--border-dark-strong);"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6: INTERACTIVE "BUILD YOUR CARE PLAN" WORKBENCH
+  ============================================================ -->
+  <section id="care-plan" class="py-20 sm:py-28" style="background: var(--surface-pearl);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-teal);">
+            04 · TRANSPARENT FEE WORKBENCH
+          </span>
+          <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--ink-primary);">
+            Build Your <span class="italic" style="color: var(--accent-teal);">Care Plan</span>
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base max-w-md" style="color: var(--ink-secondary);">
+          Select procedures to compose your personal smile plan on the circular clinical dial, view transparent 0% installment options, and attach it directly to your visit.
+        </p>
+      </div>
+
+      <!-- 3-Column Asymmetric Workbench -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- LEFT 4 COLS: Categorized Treatment Selector -->
+        <div class="lg:col-span-4 space-y-4 order-2 lg:order-1 reveal">
+          <div id="careCatTabs" class="flex flex-wrap gap-1.5"></div>
+          <div id="careTreatmentList" class="space-y-2.5 max-h-[470px] overflow-y-auto pr-1 no-scrollbar"></div>
+        </div>
+
+        <!-- CENTER 4 COLS: Perfectly Circular Interactive Clinical Smile & Care Dial -->
+        <div class="lg:col-span-4 flex flex-col items-center order-1 lg:order-2 reveal">
+          <div class="care-dial-circle flex items-center justify-center">
+            <!-- Center Focus Telemetry -->
+            <div class="text-center px-6 relative z-10 pointer-events-none">
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] block" style="color: var(--accent-teal);">ACTIVE CARE DIAL</span>
+              <span id="dialCenterCount" class="tabular-nums font-display font-bold text-5xl block leading-none mt-1" style="color: var(--ink-primary);">2</span>
+              <span id="dialCenterVisits" class="tabular-nums font-mono text-[11px] block mt-1" style="color: var(--ink-secondary);">3 Est. Visits</span>
+              <span id="dialFocusLabel" class="font-mono text-[10px] uppercase tracking-wider mt-2 inline-block px-2.5 py-1 rounded-full"
+                    style="background: var(--surface-porcelain); color: var(--ink-primary);">
+                Cosmetic Focus
+              </span>
+            </div>
+
+            <!-- Radial Selected Nodes Layer -->
+            <div id="careDialNodes" class="absolute inset-0"></div>
+          </div>
+
+          <p id="careSpotlightNote" class="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-center min-h-[20px]" style="color: var(--accent-teal);">
+            Tap any node on the dial to inspect procedure details
+          </p>
+        </div>
+
+        <!-- RIGHT 4 COLS: Clean Hairline Ledger (Zero Nested Cards) -->
+        <div class="lg:col-span-4 order-3 reveal">
+          <div class="clinical-surface rounded-[24px] overflow-hidden">
+            <div class="px-6 py-4 flex items-center justify-between border-b" style="background: var(--surface-teal); border-color: var(--border-dark);">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-white leading-none">Care Estimate Ledger</h3>
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em]" style="color: var(--accent-gold-soft);">No Hidden Charges</span>
+              </div>
+              <span id="ledgerCountChip" class="tabular-nums px-3 py-1 rounded-full font-mono text-xs font-bold"
+                    style="background: var(--accent-gold); color: var(--ink-primary);">
+                2 Items
+              </span>
+            </div>
+
+            <div class="p-6">
+              <!-- Selected Treatments Divide-Y List -->
+              <div id="careLedgerRows" class="divide-y max-h-[210px] overflow-y-auto no-scrollbar" style="border-color: var(--border-light);"></div>
+
+              <!-- Totals Telemetry -->
+              <div class="mt-4 pt-4 border-t space-y-2.5 font-mono text-xs tabular-nums" style="border-color: var(--border-light);">
+                <div class="flex justify-between" style="color: var(--ink-secondary);">
+                  <span>Estimated Visits</span>
+                  <strong id="ledgerVisits" style="color: var(--ink-primary);">3 Visits</strong>
+                </div>
+                <div class="flex items-baseline justify-between pt-2 border-t" style="border-color: var(--border-light);">
+                  <span class="font-sans font-bold uppercase text-[11px] tracking-wider" style="color: var(--ink-primary);">Estimated Total</span>
+                  <strong id="ledgerTotalFee" class="text-2xl" style="color: var(--accent-teal);">Rs. 43,000</strong>
+                </div>
+                <div class="flex items-center justify-between py-2.5 px-3 rounded-xl text-[11px]" style="background: var(--surface-porcelain);">
+                  <span class="font-sans font-semibold" style="color: var(--ink-secondary);">3-Month 0% Installment</span>
+                  <strong id="ledgerInstallment" style="color: var(--ink-primary);">Rs. 14,333 / mo</strong>
+                </div>
+              </div>
+
+              <!-- Ledger Action Buttons -->
+              <div class="mt-5 space-y-2.5">
+                <button id="lockCarePlanBtn" type="button"
+                        class="btn-clinical w-full px-5 rounded-xl text-white font-bold text-xs uppercase tracking-[0.14em]"
+                        style="background: var(--surface-teal);">
+                  Lock Care Plan → Book Visit
+                </button>
+                <button id="sendPlanWaBtn" type="button"
+                        class="btn-clinical w-full px-5 rounded-xl text-white font-bold text-xs uppercase tracking-[0.14em]"
+                        style="background: var(--accent-verified);">
+                  Send Plan via WhatsApp
+                </button>
+                <button id="clearCarePlanBtn" type="button"
+                        class="btn-clinical w-full px-4 rounded-xl border font-mono text-[11px] uppercase tracking-[0.16em]"
+                        style="border-color: var(--border-light-strong); color: var(--ink-secondary);">
+                  Reset Care Plan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7: INTERACTIVE 1:1 "BEFORE & AFTER" CLINICAL SLIDER
+  ============================================================ -->
+  <section id="results" class="py-20 sm:py-28 border-y" style="background: var(--surface-porcelain); border-color: var(--border-light);">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10 reveal">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-teal);">
+            05 · CLINICAL OUTCOME VERIFICATION
+          </span>
+          <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--ink-primary);">
+            Shade &amp; Harmony <span class="italic" style="color: var(--accent-teal);">Comparison</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-5 flex flex-col sm:items-end gap-3">
+          <p class="text-sm lg:text-right max-w-md" style="color: var(--ink-secondary);">
+            Drag directly across the clinical arch to compare Pre-Treatment Shade (B3) against E.max Ceramic Harmony (BL3).
+          </p>
+          <div class="inline-flex items-center gap-1.5 p-1 rounded-full border" style="background: var(--surface-card); border-color: var(--border-light-strong);">
+            <button type="button" data-ba-snap="12" class="ba-snap-btn btn-clinical min-h-[38px] px-3.5 rounded-full font-mono text-[11px] font-bold uppercase">Before</button>
+            <button type="button" data-ba-snap="50" class="ba-snap-btn btn-clinical min-h-[38px] px-3.5 rounded-full font-mono text-[11px] font-bold uppercase">50 / 50</button>
+            <button type="button" data-ba-snap="88" class="ba-snap-btn btn-clinical min-h-[38px] px-3.5 rounded-full font-mono text-[11px] font-bold uppercase">After</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal space-y-4">
+        <div id="baCompareFrame" class="ba-frame" role="region" aria-label="Before and After Clinical Shade and Alignment Comparison">
+          <!-- AFTER LAYER (Post-Treatment E.max BL3 Harmony) -->
+          <div id="baAfterLayer" class="ba-layer"></div>
+          <!-- BEFORE LAYER (Clipped by pointer X: Pre-Treatment B3 & Mild Crowding) -->
+          <div id="baBeforeLayer" class="ba-layer" style="clip-path: inset(0 50% 0 0);"></div>
+
+          <!-- Labels -->
+          <div class="absolute top-3.5 left-3.5 z-10 px-3 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] backdrop-blur-sm border pointer-events-none"
+               style="background: oklch(0.21 0.038 198 / 0.84); border-color: var(--border-dark); color: var(--ink-on-dark);">
+            Pre-Treatment · Shade B3
+          </div>
+          <div class="absolute top-3.5 right-3.5 z-10 px-3 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] backdrop-blur-sm border pointer-events-none"
+               style="background: oklch(0.46 0.105 186 / 0.92); border-color: rgba(255,255,255,0.35); color: #ffffff;">
+            E.max Harmony · Shade BL3
+          </div>
+
+          <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] tabular-nums border pointer-events-none whitespace-nowrap"
+               style="background: oklch(0.996 0.002 185 / 0.92); border-color: var(--border-light-strong); color: var(--ink-primary);">
+            Harmony Unveiled: <strong id="baReadout" style="color: var(--accent-teal);">50%</strong>
+          </div>
+
+          <!-- Divider & 1:1 Grab Handle -->
+          <div id="baLine" class="ba-line" style="left: 50%;"></div>
+          <button id="baHandle" type="button" class="ba-handle" style="left: 50%;"
+                  role="slider" aria-label="Drag to compare before and after treatment" aria-valuemin="6" aria-valuemax="94" aria-valuenow="50">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Case Metrics Footer Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs tabular-nums">
+          <div class="clinical-surface rounded-2xl px-5 py-3.5 flex items-center justify-between">
+            <span style="color: var(--ink-muted);">CASE DURATION</span>
+            <strong style="color: var(--ink-primary);">2 Clinical Visits</strong>
+          </div>
+          <div class="clinical-surface rounded-2xl px-5 py-3.5 flex items-center justify-between">
+            <span style="color: var(--ink-muted);">PREPARATION</span>
+            <strong style="color: var(--accent-teal);">0.3mm Conservative</strong>
+          </div>
+          <div class="clinical-surface rounded-2xl px-5 py-3.5 flex items-center justify-between">
+            <span style="color: var(--ink-muted);">SHADE SHIFT</span>
+            <strong style="color: var(--accent-verified);">Vita B3 → BL3</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 8: EXPANDING HORIZONTAL ACCORDION CLINIC TOUR
+  ============================================================ -->
+  <section id="clinic-tour" class="py-20 sm:py-28" style="background: var(--surface-teal); color: var(--ink-on-dark);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-gold);">
+            06 · HYGIENE &amp; ARCHITECTURE TOUR
+          </span>
+          <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--ink-on-dark);">
+            Inside <span class="italic" style="color: var(--accent-gold-soft);">SAFA Studio</span>
+          </h2>
+        </div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em]" style="color: var(--ink-on-dark-muted);">
+          Hover or tap any suite to expand
+        </p>
+      </div>
+
+      <div id="clinicAccordion" class="clinic-accordion reveal"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 9: 3D HARDCOVER "PATIENT CARE & PROTOCOL GUIDE" BOOK
+  ============================================================ -->
+  <section id="protocol-guide" class="py-20 sm:py-28 border-b" style="background: var(--surface-pearl); border-color: var(--border-light);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+        <span class="font-mono text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-teal);">
+          07 · INTERACTIVE PATIENT HANDBOOK
+        </span>
+        <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--ink-primary);">
+          Patient Care &amp; <span class="italic" style="color: var(--accent-teal);">Protocol Guide</span>
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8 reveal">
+        <button id="guidePrevBtn" type="button"
+                class="btn-clinical px-5 rounded-full clinical-surface text-xs font-bold uppercase tracking-widest">
+          ← Prev
+        </button>
+        <span id="guideStatusChip" class="tabular-nums px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-[0.16em] text-white"
+              style="background: var(--surface-teal);">
+          Cover Closed
+        </span>
+        <button id="guideNextBtn" type="button"
+                class="btn-clinical px-5 rounded-full text-white text-xs font-bold uppercase tracking-widest shadow-sm"
+                style="background: var(--accent-teal);">
+          Turn Page →
+        </button>
+        <button id="guideCloseBtn" type="button"
+                class="btn-clinical px-4 rounded-full border text-xs font-bold uppercase tracking-widest"
+                style="border-color: var(--border-light-strong); color: var(--ink-secondary);">
+          Close
+        </button>
+      </div>
+
+      <!-- Desktop 3D Book -->
+      <div class="hidden lg:block reveal">
+        <div class="book-viewport">
+          <div id="guideBookShell" class="book-shell is-closed">
+            <div class="book-crease"></div>
+            <div id="guideBaseRight" class="book-base-right"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Tap-to-Flip Spreads -->
+      <div class="lg:hidden max-w-md mx-auto space-y-4 reveal">
+        <div id="mobileGuideTabs" class="flex flex-wrap justify-center gap-1.5"></div>
+        <div id="mobileGuideHost"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 10: SPLIT APPOINTMENT DASHBOARD +
+       REAL DOWNLOADABLE CANVAS PNG APPOINTMENT PASS
+  ============================================================ -->
+  <section id="book-visit" class="py-20 sm:py-28" style="background: var(--surface-porcelain);">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="font-mono text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-teal);">
+          08 · INSTANT DIGITAL CHECK-IN PASS
+        </span>
+        <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--ink-primary);">
+          Reserve Your <span class="italic" style="color: var(--accent-teal);">Consultation</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+        <!-- LEFT 7 COLS: Clean Appointment Scheduler -->
+        <div class="lg:col-span-7 clinical-surface rounded-[24px] p-6 sm:p-9">
+          <form id="appointmentForm" class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b" style="border-color: var(--border-light);">
+              <div>
+                <h3 class="font-display font-bold text-3xl leading-none" style="color: var(--ink-primary);">Patient Scheduling</h3>
+                <p id="bookAddressSub" class="font-mono text-[11px] mt-1" style="color: var(--ink-muted);">Jinnah Town &amp; Patel Road, Quetta</p>
+              </div>
+              <span id="attachedPlanPill" class="px-3 py-1 rounded-full font-mono text-[11px] tabular-nums border"
+                    style="background: var(--surface-porcelain); border-color: var(--border-light-strong); color: var(--accent-teal);">
+                ✦ 2 Treatments Attached
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="ptName" class="block font-mono text-[11px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--ink-secondary);">Patient Name</label>
+                <input id="ptName" type="text" required placeholder="e.g. Dr. Ayesha Kamran"
+                       class="w-full min-h-[44px] px-4 rounded-xl border text-sm bg-white"
+                       style="border-color: var(--border-light-strong); color: var(--ink-primary);" />
+              </div>
+              <div>
+                <label for="ptPhone" class="block font-mono text-[11px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--ink-secondary);">Phone / WhatsApp</label>
+                <input id="ptPhone" type="tel" required placeholder="+92 300 1234567"
+                       class="w-full min-h-[44px] px-4 rounded-xl border font-mono text-sm bg-white"
+                       style="border-color: var(--border-light-strong); color: var(--ink-primary);" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="ptBranch" class="block font-mono text-[11px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--ink-secondary);">Clinic Branch</label>
+                <select id="ptBranch" class="w-full min-h-[44px] px-3.5 rounded-xl border text-sm bg-white"
+                        style="border-color: var(--border-light-strong); color: var(--ink-primary);">
+                  <option value="Quetta — Jinnah Town">Quetta — Jinnah Town</option>
+                  <option value="Quetta — Patel Road">Quetta — Patel Road</option>
+                  <option value="Islamabad — F-6 Markaz">Islamabad — F-6 Markaz</option>
+                  <option value="Karachi — Clifton Block 4">Karachi — Clifton Block 4</option>
+                </select>
+              </div>
+              <div>
+                <label for="ptDoctor" class="block font-mono text-[11px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--ink-secondary);">Attending Specialist</label>
+                <select id="ptDoctor" class="w-full min-h-[44px] px-3.5 rounded-xl border text-sm bg-white"
+                        style="border-color: var(--border-light-strong); color: var(--ink-primary);"></select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+              <div class="sm:col-span-5">
+                <label for="ptDate" class="block font-mono text-[11px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--ink-secondary);">Preferred Date</label>
+                <input id="ptDate" type="date" required
+                       class="w-full min-h-[44px] px-3.5 rounded-xl border font-mono text-sm bg-white"
+                       style="border-color: var(--border-light-strong); color: var(--ink-primary);" />
+              </div>
+              <div class="sm:col-span-7">
+                <span class="block font-mono text-[11px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--ink-secondary);">Time Slot</span>
+                <div id="timeSlotPills" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                  <button type="button" data-slot="11:00 AM" class="slot-btn btn-clinical min-h-[44px] rounded-xl font-mono text-[11px] font-bold border">11:00 AM</button>
+                  <button type="button" data-slot="02:30 PM" class="slot-btn btn-clinical min-h-[44px] rounded-xl font-mono text-[11px] font-bold border">02:30 PM</button>
+                  <button type="button" data-slot="05:00 PM" class="slot-btn btn-clinical min-h-[44px] rounded-xl font-mono text-[11px] font-bold border">05:00 PM</button>
+                  <button type="button" data-slot="07:30 PM" class="slot-btn btn-clinical min-h-[44px] rounded-xl font-mono text-[11px] font-bold border">07:30 PM</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button type="submit"
+                      class="btn-clinical py-3.5 px-5 rounded-xl text-white font-bold text-xs uppercase tracking-[0.14em] shadow-sm"
+                      style="background: var(--surface-teal);">
+                Confirm Appointment →
+              </button>
+              <button id="confirmApptWaBtn" type="button"
+                      class="btn-clinical py-3.5 px-5 rounded-xl text-white font-bold text-xs uppercase tracking-[0.14em] shadow-sm"
+                      style="background: var(--accent-verified);">
+                Confirm via WhatsApp
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT 5 COLS: Live 3D-Tilting Pearl & Surgical Teal VIP Appointment Pass -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div id="vipPassCard"
+               class="pass-tilt rounded-[24px] p-6 sm:p-7 border-2 shadow-xl overflow-hidden flex flex-col justify-between min-h-[400px]"
+               style="background: linear-gradient(145deg, oklch(0.22 0.040 198) 0%, oklch(0.18 0.034 198) 62%, oklch(0.26 0.046 186) 100%); border-color: var(--accent-gold); color: var(--ink-on-dark);">
+            <div class="pass-glare"></div>
+
+            <div class="relative z-10 flex items-start justify-between gap-2 pb-4 border-b" style="border-color: var(--border-dark);">
+              <div>
+                <span id="passStatusChip" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-[0.18em]"
+                      style="background: oklch(0.72 0.095 82 / 0.2); color: var(--accent-gold-soft);">
+                  ● LIVE PASS PREVIEW
+                </span>
+                <h4 class="font-display font-bold text-3xl mt-2 leading-none" style="color: var(--accent-gold-soft);">APPOINTMENT PASS</h4>
+                <p id="passStudioLine" class="font-mono text-[10px] uppercase tracking-[0.2em] mt-1" style="color: var(--ink-on-dark-muted);">
+                  SAFA · DENTAL &amp; AESTHETICS STUDIO
+                </p>
+              </div>
+              <span id="passRefCode" class="tabular-nums px-3 py-1.5 rounded-xl font-mono font-bold text-xs shrink-0 text-white"
+                    style="background: var(--accent-teal);">
+                #SFA-8241
+              </span>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-2 gap-4 py-5 font-mono text-xs">
+              <div class="min-w-0">
+                <span class="block text-[10px] uppercase tracking-wider" style="color: var(--accent-gold-soft);">Patient</span>
+                <span id="passPtName" class="font-sans font-bold text-base text-white block truncate mt-0.5">Valued Patient</span>
+              </div>
+              <div class="min-w-0">
+                <span class="block text-[10px] uppercase tracking-wider" style="color: var(--accent-gold-soft);">Specialist</span>
+                <span id="passDoctor" class="font-sans font-bold text-sm text-white block truncate mt-0.5">Dr. Hina Baloch</span>
+              </div>
+              <div class="min-w-0">
+                <span class="block text-[10px] uppercase tracking-wider" style="color: var(--accent-gold-soft);">Branch</span>
+                <span id="passBranch" class="font-sans font-semibold text-xs text-white block truncate mt-0.5">Quetta — Jinnah Town</span>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-wider" style="color: var(--accent-gold-soft);">Schedule</span>
+                <span id="passSchedule" class="tabular-nums font-bold text-xs block mt-0.5" style="color: var(--accent-gold-soft);">—</span>
+              </div>
+            </div>
+
+            <div id="passCareSummary" class="relative z-10 px-3.5 py-2.5 rounded-xl border font-mono text-[11px] tabular-nums mb-4"
+                 style="background: oklch(0.98 0.006 185 / 0.08); border-color: var(--border-dark); color: var(--accent-gold-soft);">
+              Care Plan: 2 Treatments · Rs. 43,000
+            </div>
+
+            <div class="relative z-10 pt-4 border-t border-dashed flex items-center justify-between gap-4" style="border-color: var(--border-dark-strong);">
+              <div class="text-[11px] leading-relaxed" style="color: var(--ink-on-dark-muted);">
+                <span class="font-mono uppercase block text-[10px] tracking-wider" style="color: var(--accent-gold-soft);">Express Digital Check-In</span>
+                Present QR pass at reception for zero-wait triage.
+              </div>
+              <div id="passQrBox" class="w-16 h-16 shrink-0 rounded-xl p-1.5 shadow" style="background: var(--surface-card);"></div>
+            </div>
+          </div>
+
+          <!-- Real High-DPI Offscreen Canvas PNG Export -->
+          <button id="downloadPassPngBtn" type="button"
+                  class="btn-clinical w-full py-3.5 px-5 rounded-xl font-mono font-bold text-xs uppercase tracking-[0.14em] border shadow-sm"
+                  style="background: var(--surface-card); border-color: var(--border-light-strong); color: var(--ink-primary);">
+            ⬇ Download Appointment Pass (PNG)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER (GUARDED ATTRIBUTION)
+  ============================================================ -->
+  <footer id="siteFooter" class="pt-16 pb-24 sm:pb-14 border-t"
+          style="background: var(--surface-teal); border-color: var(--border-dark); color: var(--ink-on-dark);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b" style="border-color: var(--border-dark);">
+        <div class="lg:col-span-6 space-y-4">
+          <h2 class="font-display font-bold text-4xl sm:text-5xl text-white">
+            Clinical Precision, <span class="italic" style="color: var(--accent-gold-soft);">Quietly Delivered.</span>
+          </h2>
+          <p class="text-sm max-w-md" style="color: var(--ink-on-dark-muted);">
+            Single-file, config-driven medical &amp; dental web architecture with scroll-scrubbed Canvas visualizers, direct-manipulation comparisons, and instant PNG passes.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#book-visit" class="btn-clinical px-5 rounded-full font-bold text-xs uppercase tracking-widest flex items-center"
+               style="background: var(--accent-gold); color: var(--ink-primary);">
+              Book Consultation
+            </a>
+            <button id="replayIntroBtn" type="button"
+                    class="btn-clinical px-5 rounded-full border font-mono text-xs uppercase tracking-widest"
+                    style="border-color: var(--border-dark-strong); color: var(--ink-on-dark);">
+              ↺ Replay Intro
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2 text-sm" style="color: var(--ink-on-dark-muted);">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-[0.2em] mb-3" style="color: var(--accent-gold-soft);">Clinic Branches</h4>
+          <p><strong class="text-white">Quetta:</strong> Jinnah Town &amp; Patel Road</p>
+          <p><strong class="text-white">Islamabad:</strong> Sector F-6 Markaz</p>
+          <p><strong class="text-white">Karachi:</strong> Clifton Block 4</p>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2 text-sm" style="color: var(--ink-on-dark-muted);">
+          <h4 class="font-mono text-xs font-bold uppercase tracking-[0.2em] mb-3" style="color: var(--accent-gold-soft);">Hours &amp; Portfolio</h4>
+          <p>Mon – Sat: 10:30 AM – 9:00 PM</p>
+          <p>Sunday: Emergency On-Call</p>
+          <button id="footerInquiryBtn" type="button"
+                  class="mt-2 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider underline underline-offset-4"
+                  style="color: var(--accent-gold-soft);">
+            Want a Clinic Site Like This? →
+          </button>
+        </div>
+      </div>
+
+      <div id="numanx-footer-credit" class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px]"
+           style="color: var(--ink-on-dark-muted);">
+        <p>© 2026 SAFA Dental &amp; Aesthetics Concept — Designed &amp; Engineered by <strong style="color: var(--accent-gold-soft);">NumanX Studio</strong>.</p>
+        <p class="uppercase tracking-[0.14em]">OKLCH Clinical System · Scroll Canvas · PNG Pass · Integrity Guard</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       COLLAPSIBLE FLOATING "CONCEPT BY NUMANX STUDIO" BAR
+       (Collapsed by default at bottom-right on mobile)
+  ============================================================ -->
+  <div id="numanx-attribution-bar" class="fixed bottom-3 right-3 md:bottom-4 md:left-4 md:right-auto z-[130] max-w-[calc(100vw-1.5rem)]">
+    <!-- Expanded Desktop / User-Expanded Bar -->
+    <div id="portfolioExpanded"
+         class="hidden md:flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-2xl md:rounded-full backdrop-blur-md border shadow-2xl"
+         style="background: var(--surface-teal-glass); border-color: oklch(0.72 0.095 82 / 0.5); color: var(--ink-on-dark);">
+      <div class="flex items-center gap-2 pr-1">
+        <span class="w-2 h-2 rounded-full" style="background: var(--accent-gold);"></span>
+        <span class="font-mono text-[11px] font-bold">
+          Concept by <span style="color: var(--accent-gold-soft);">NumanX Studio</span>
+        </span>
+      </div>
+
+      <div class="flex items-center rounded-full p-0.5 border font-mono text-[10px] font-bold"
+           style="background: var(--surface-teal-elevated); border-color: var(--border-dark);">
+        <button type="button" data-curr="PKR" class="bar-curr-btn px-2.5 py-1 rounded-full transition">PKR</button>
+        <button type="button" data-curr="USD" class="bar-curr-btn px-2.5 py-1 rounded-full transition">USD</button>
+      </div>
+
+      <button id="barSfxBtn" type="button"
+              class="px-2.5 py-1.5 rounded-full border font-mono text-[10px] font-bold"
+              style="background: var(--surface-teal-elevated); border-color: var(--border-dark); color: var(--ink-on-dark-muted);">
+        🔇 SFX OFF
+      </button>
+
+      <button id="openShieldModalBtn" type="button"
+              class="px-2.5 py-1.5 rounded-full border font-mono text-[10px] font-bold"
+              style="background: oklch(0.32 0.07 155 / 0.55); border-color: oklch(0.65 0.12 155 / 0.5); color: oklch(0.90 0.08 155);">
+        🛡️ Shield
+      </button>
+
+      <button id="openInquiryModalBtn" type="button"
+              class="px-3.5 py-1.5 rounded-full font-extrabold text-[11px] uppercase tracking-wider"
+              style="background: var(--accent-gold); color: var(--ink-primary);">
+        Want a Clinic Site Like This? →
+      </button>
+
+      <button id="collapseBarBtn" type="button" aria-label="Collapse Portfolio Bar"
+              class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs flex items-center justify-center">
+        −
+      </button>
+    </div>
+
+    <!-- Sleek Mobile Corner Pill (Default on < 768px — NEVER blocks content) -->
+    <button id="portfolioCollapsedPill" type="button"
+            class="btn-clinical flex md:hidden items-center gap-2 px-3.5 rounded-full backdrop-blur-md border font-mono text-[11px] font-bold shadow-xl"
+            style="background: var(--surface-teal-glass); border-color: oklch(0.72 0.095 82 / 0.55); color: var(--ink-on-dark);">
+      <span class="w-2 h-2 rounded-full" style="background: var(--accent-gold);"></span>
+      <span>NumanX · <span id="pillCurrText" style="color: var(--accent-gold-soft);">PKR</span></span>
+      <span class="opacity-35">|</span>
+      <span style="color: var(--accent-gold-soft);">Hire ↗</span>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       MODAL 1: WHATSAPP CARE PLAN / APPOINTMENT MESSAGE PREVIEW
+  ============================================================ -->
+  <div id="waModal" class="fixed inset-0 z-[210] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-[24px] p-6 sm:p-7 surgical-surface" style="color: var(--ink-on-dark);">
+      <button id="closeWaModalBtn" type="button" aria-label="Close WhatsApp Preview"
+              class="btn-clinical absolute top-4 right-4 w-10 h-10 min-h-[40px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+        ✕
+      </button>
+
+      <span class="font-mono text-[10px] uppercase tracking-[0.2em]" style="color: var(--accent-gold-soft);">Formatted Clinic Dispatch</span>
+      <h3 id="waModalTitle" class="font-display font-bold text-3xl text-white mt-1">WhatsApp Summary</h3>
+      <p class="text-xs mt-1" style="color: var(--ink-on-dark-muted);">Copy this structured summary or send it directly to reception via WhatsApp.</p>
+
+      <pre id="waPreviewBox"
+           class="mt-4 p-4 rounded-xl border font-mono text-xs leading-relaxed whitespace-pre-wrap max-h-[240px] overflow-y-auto no-scrollbar"
+           style="background: var(--surface-teal); border-color: var(--border-dark); color: var(--ink-on-dark);"></pre>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-5">
+        <button id="copyWaBtn" type="button"
+                class="btn-clinical px-4 rounded-xl border font-mono font-bold text-xs uppercase tracking-wider"
+                style="border-color: var(--border-dark-strong); color: var(--accent-gold-soft);">
+          Copy Summary
+        </button>
+        <a id="openWaExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+           class="btn-clinical px-4 rounded-xl text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center"
+           style="background: var(--accent-verified);">
+          Send on WhatsApp ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 2: NUMANX STUDIO INQUIRY & ANTI-CLONE SHIELD MODAL
+  ============================================================ -->
+  <div id="studioModal" class="fixed inset-0 z-[220] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto no-scrollbar rounded-[24px] p-6 sm:p-8 surgical-surface" style="color: var(--ink-on-dark);">
+      <button id="closeStudioModalBtn" type="button" aria-label="Close Studio Modal"
+              class="btn-clinical absolute top-4 right-4 w-10 h-10 min-h-[40px] rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+        ✕
+      </button>
+
+      <!-- 2-Tab Switcher -->
+      <div class="inline-flex p-1 rounded-full border mb-5 font-mono text-[11px] font-bold"
+           style="background: var(--surface-teal); border-color: var(--border-dark);">
+        <button id="tabBtnInquiry" type="button" class="px-4 py-2 rounded-full transition">Clinic Packages</button>
+        <button id="tabBtnShield" type="button" class="px-4 py-2 rounded-full transition">🛡️ Protection Shield</button>
+      </div>
+
+      <!-- TAB 1: CLINIC WEBSITE PACKAGES -->
+      <div id="paneInquiry" class="space-y-4">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.22em]" style="color: var(--accent-gold-soft);">NumanX Studio · Medical Web Engineering</span>
+          <h3 class="font-display font-bold text-3xl text-white mt-1">Commission Your Clinic Website</h3>
+          <p class="text-xs sm:text-sm mt-1.5" style="color: var(--ink-on-dark-muted);">
+            Select a tier below to view instant pricing in <span id="modalCurrLabel" class="font-mono font-bold text-white">PKR</span>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2" id="pkgTierBtns">
+          <button type="button" data-pkg="essential" class="pkg-btn btn-clinical p-2.5 rounded-xl border text-left">
+            <span class="font-mono text-[10px] uppercase block" style="color: var(--accent-gold-soft);">Essential</span>
+            <span class="font-bold text-xs block mt-0.5 text-white">Clinic Site</span>
+          </button>
+          <button type="button" data-pkg="signature" class="pkg-btn btn-clinical p-2.5 rounded-xl border text-left">
+            <span class="font-mono text-[10px] uppercase block" style="color: var(--accent-gold-soft);">Signature</span>
+            <span class="font-bold text-xs block mt-0.5 text-white">Like SAFA</span>
+          </button>
+          <button type="button" data-pkg="complete" class="pkg-btn btn-clinical p-2.5 rounded-xl border text-left">
+            <span class="font-mono text-[10px] uppercase block" style="color: var(--accent-gold-soft);">Complete</span>
+            <span class="font-bold text-xs block mt-0.5 text-white">Digital Clinic</span>
+          </button>
+        </div>
+
+        <div class="p-4 rounded-xl border flex items-center justify-between gap-3"
+             style="background: var(--surface-teal); border-color: var(--border-dark-strong);">
+          <div>
+            <strong id="pkgTitle" class="text-sm text-white block">Interactive Signature Clinic</strong>
+            <span id="pkgMeta" class="font-mono text-[11px]" style="color: var(--ink-on-dark-muted);">7–14 Days · Care Builder + PNG Pass</span>
+          </div>
+          <span id="pkgPrice" class="tabular-nums font-mono font-bold text-lg shrink-0" style="color: var(--accent-gold-soft);">Rs. 115,000</span>
+        </div>
+
+        <form id="studioBriefForm" class="space-y-3">
+          <input id="briefClinicName" type="text" required placeholder="Your Name / Clinic Name"
+                 class="w-full min-h-[44px] px-4 rounded-xl border text-sm text-white placeholder-white/45"
+                 style="background: var(--surface-teal); border-color: var(--border-dark);" />
+          <input id="briefContact" type="text" required placeholder="WhatsApp Number or Email"
+                 class="w-full min-h-[44px] px-4 rounded-xl border font-mono text-sm text-white placeholder-white/45"
+                 style="background: var(--surface-teal); border-color: var(--border-dark);" />
+          <button type="submit"
+                  class="btn-clinical w-full py-3.5 rounded-xl font-extrabold text-xs uppercase tracking-[0.14em]"
+                  style="background: var(--accent-gold); color: var(--ink-primary);">
+            Request Free Demo for My Clinic →
+          </button>
+        </form>
+      </div>
+
+      <!-- TAB 2: ANTI-CLONE SHIELD & LIVE SELF-HEAL TEST -->
+      <div id="paneShield" class="hidden space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-[0.22em]" style="color: oklch(0.82 0.12 155);">Self-Defending Client Shield</span>
+            <h3 class="font-display font-bold text-3xl text-white mt-1">Integrity Guard Armed</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full font-mono text-[10px] font-bold border"
+                style="background: oklch(0.32 0.08 155 / 0.5); border-color: oklch(0.65 0.12 155 / 0.5); color: oklch(0.90 0.08 155);">
+            ● ACTIVE
+          </span>
+        </div>
+
+        <div class="space-y-2.5 text-xs">
+          <div class="p-3.5 rounded-xl border flex items-start justify-between gap-3" style="background: var(--surface-teal); border-color: var(--border-dark);">
+            <div>
+              <strong class="block" style="color: var(--accent-gold-soft);">IIFE Runtime Vault &amp; Zero Global Leak</strong>
+              <span style="color: var(--ink-on-dark-muted);">Clinic config, fee schedules, and integrity token live inside an isolated closure.</span>
+            </div>
+            <span class="font-mono shrink-0" style="color: oklch(0.82 0.12 155);">LOCKED</span>
+          </div>
+          <div class="p-3.5 rounded-xl border flex items-start justify-between gap-3" style="background: var(--surface-teal); border-color: var(--border-dark);">
+            <div>
+              <strong class="block" style="color: var(--accent-gold-soft);">MutationObserver Attribution Guard</strong>
+              <span style="color: var(--ink-on-dark-muted);">Watches NumanX Studio floating bar &amp; footer credit; auto-heals if deleted or hidden.</span>
+            </div>
+            <span class="font-mono shrink-0" style="color: oklch(0.82 0.12 155);">ARMED</span>
+          </div>
+          <div class="p-3.5 rounded-xl border flex items-start justify-between gap-3" style="background: var(--surface-teal); border-color: var(--border-dark);">
+            <div>
+              <strong class="block" style="color: var(--accent-gold-soft);">Configurable Domain Lock</strong>
+              <span style="color: var(--ink-on-dark-muted);">Host: <code id="shieldHostCode" class="font-mono text-white"></code></span>
+            </div>
+            <span id="shieldModeBadge" class="font-mono shrink-0" style="color: var(--accent-gold-soft);">PREVIEW</span>
+          </div>
+        </div>
+
+        <button id="testSelfHealBtn" type="button"
+                class="btn-clinical w-full py-3.5 rounded-xl text-white font-extrabold text-xs uppercase tracking-[0.14em]"
+                style="background: var(--accent-verified);">
+          ⚡ Test Attribution Guard Self-Heal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Intrusive Toast Stack -->
+  <div id="toastStack" class="fixed top-20 right-3 sm:right-6 z-[260] flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-1.5rem)]"></div>
+
+  <!-- ============================================================
+       CONFIG-DRIVEN CLINICAL ENGINE & SELF-DEFENDING RUNTIME
+  ============================================================ -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ============================================================
+         0. CONFIG-DRIVEN AGENCY ARCHITECTURE (EDIT IN 2 MINUTES)
+         Supports optional URL preset: ?clinic=noor or ?clinic=safa
+      ============================================================ */
+      const CLINIC_PRESETS = {
+        safa: {
+          brandName: 'SAFA',
+          subtitle: 'DENTAL & AESTHETICS STUDIO',
+          cities: 'Quetta · Islamabad · Karachi',
+          address: 'Jinnah Town & Patel Road, Quetta',
+          whatsappNumber: '923368983061',
+        },
+        noor: {
+          brandName: 'NOOR',
+          subtitle: 'PRECISION DENTAL & IMPLANT CENTER',
+          cities: 'Quetta · Lahore · Islamabad',
+          address: 'Zarghoon Road, Quetta',
+          whatsappNumber: '923368983061',
+        },
+      };
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const presetKey = (urlParams.get('clinic') || 'safa').toLowerCase();
+      const chosenPreset = CLINIC_PRESETS[presetKey] || CLINIC_PRESETS.safa;
+
+      const BRAND_CONFIG = {
+        brandName: chosenPreset.brandName,
+        subtitle: chosenPreset.subtitle,
+        studioName: 'NumanX Studio',
+        cities: chosenPreset.cities,
+        address: chosenPreset.address,
+        whatsappNumber: chosenPreset.whatsappNumber,
+        exchangeRate: 280,
+        defaultCurrency: 'PKR',
+        strictDomainLock: false, // Set to true before deploying exclusively to numanxstudio.com
+        allowedHosts: [
+          '', 'localhost', '127.0.0.1', 'numanxstudio.com', 'www.numanxstudio.com',
+          'googleusercontent.com', 'webcontainer.io', 'pages.dev', 'netlify.app', 'vercel.app'
+        ],
+
+        doctors: [
+          { id: 'hina', name: 'Dr. Hina Baloch', role: 'Lead Cosmetic Prosthodontist · BDS, FCPS' },
+          { id: 'salman', name: 'Dr. Salman Tareen', role: 'Swiss Implantologist · BDS, MSc (Zurich)' },
+          { id: 'zainab', name: 'Dr. Zainab Achakzai', role: '3D Orthodontist · Clear Aligner Specialist' },
+          { id: 'kamran', name: 'Dr. Kamran Durrani', role: 'Endodontics & Laser Specialist' },
+        ],
+
+        specialties: [
+          {
+            id: 'veneers',
+            index: '01 / 04 · COSMETIC CERAMICS',
+            name: 'Porcelain E.max Veneers',
+            short: 'Veneers',
+            watermark: 'VENEERS',
+            tint: 'oklch(0.978 0.008 92)',
+            pricePkr: 38000,
+            sessions: '2 Visits',
+            comfort: 'Pain-Free',
+            warranty: '10 Years',
+            desc: 'Ultra-thin Swiss lithium disilicate shells hand-layered for natural enamel translucency, permanent stain resistance, and conservative 0.3mm preparation.',
+          },
+          {
+            id: 'aligners',
+            index: '02 / 04 · DIGITAL ORTHODONTICS',
+            name: '3D Clear Aligners',
+            short: 'Aligners',
+            watermark: 'ALIGNERS',
+            tint: 'oklch(0.962 0.014 210)',
+            pricePkr: 145000,
+            sessions: '6–12 Months',
+            comfort: 'Removable',
+            warranty: '5-Yr Retainer',
+            desc: 'Virtually invisible medical-grade trays mapped from your 3D intraoral scan so you can preview your final alignment before wearing Tray 01.',
+          },
+          {
+            id: 'implants',
+            index: '03 / 04 · SWISS RESTORATIVE',
+            name: 'Swiss Titanium Implants',
+            short: 'Implants',
+            watermark: 'IMPLANTS',
+            tint: 'oklch(0.960 0.014 162)',
+            pricePkr: 125000,
+            sessions: '2 Stages',
+            comfort: 'Guided Micro',
+            warranty: 'Lifetime Root',
+            desc: 'Computer-guided Swiss Grade-5 Titanium fixtures paired with custom zirconia crowns engineered for seamless chewing strength and gum harmony.',
+          },
+          {
+            id: 'laser',
+            index: '04 / 04 · COLD-LIGHT AESTHETICS',
+            name: 'Cold-Light Laser Whitening',
+            short: 'Whitening',
+            watermark: 'LASER',
+            tint: 'oklch(0.972 0.010 68)',
+            pricePkr: 24000,
+            sessions: '1 Visit (45m)',
+            comfort: 'Zero-Zing Gel',
+            warranty: '12–18 Months',
+            desc: 'Desensitizing nano-hydroxyapatite gel activated by cold clinical blue light—lifting 4 to 6 Vita shades safely in a single serene session.',
+          },
+        ],
+
+        treatments: [
+          { id: 'veneers',  name: 'Porcelain E.max Veneer (Per Tooth)', short: 'Veneer',   cat: 'Cosmetic',           pricePkr: 38000, visits: 2 },
+          { id: 'laser',    name: 'Cold-Light Laser Whitening',         short: 'Laser',    cat: 'Preventive & Laser', pricePkr: 24000, visits: 1 },
+          { id: 'aligners', name: '3D Clear Aligners (Full Arch)',      short: 'Aligners', cat: 'Cosmetic',           pricePkr: 145000, visits: 4 },
+          { id: 'implants', name: 'Swiss Titanium Implant + Crown',     short: 'Implant',  cat: 'Restorative',        pricePkr: 125000, visits: 2 },
+          { id: 'cbct',     name: '3D CBCT & Smile Design Scan',        short: '3D Scan',  cat: 'Preventive & Laser', pricePkr: 5000,  visits: 1 },
+          { id: 'zirconia', name: 'Monolithic Zirconia Crown',          short: 'Crown',    cat: 'Restorative',        pricePkr: 26000, visits: 2 },
+          { id: 'scaling',  name: 'Ultrasonic Biofilm & Air-Polish',    short: 'Polish',   cat: 'Preventive & Laser', pricePkr: 7500,  visits: 1 },
+          { id: 'bonding',  name: 'Composite Edge Bonding',             short: 'Bonding',  cat: 'Cosmetic',           pricePkr: 14000, visits: 1 },
+        ],
+
+        tourSuites: [
+          { num: '01', title: 'Class-B Autoclave Sterilization', tag: 'EN 13060-B Certified', desc: 'Dedicated glass-walled sterilization core with triple-vacuum steam autoclaves and barcoded sterile pouches opened in front of every patient.' },
+          { num: '02', title: '3D Intraoral Digital Scanning', tag: 'Zero Messy Impressions', desc: 'Optical micro-cameras capture 6,000 frames per second to render a comfortable, radiation-free 3D map of your teeth and gums in under 90 seconds.' },
+          { num: '03', title: 'Calm Recovery Lounge', tag: 'Acoustic Serenity', desc: 'Warm alabaster acoustics, herbal chamomile infusions, and private post-treatment recovery seating designed to remove clinical anxiety.' },
+          { num: '04', title: 'Specialist Clinical Board', tag: 'Multidisciplinary Care', desc: 'Prosthodontists, implantologists, and orthodontists review complex aesthetic cases together on calibrated 4K diagnostic monitors.' },
+          { num: '05', title: 'Painless Laser Suite', tag: 'Er:YAG Soft-Tissue Tech', desc: 'Minimally invasive cold-light whitening and gentle laser gum contouring engineered for rapid healing and whisper-quiet comfort.' },
+        ],
+      };
+
+      /* ============================================================
+         1. DOMAIN LOCK, RUNTIME VAULT & TOAST SYSTEM
+      ============================================================ */
+      const currentHost = (window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : '';
+      const isHostAllowed = BRAND_CONFIG.allowedHosts.some(h => h === '' ? currentHost === '' : (currentHost === h || currentHost.endsWith('.' + h)));
+
+      if (BRAND_CONFIG.strictDomainLock && !isHostAllowed) {
+        document.body.innerHTML = `<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#122E34;color:#F7FAF9;font-family:sans-serif;padding:24px;text-align:center;"><div style="max-width:440px;padding:32px;border-radius:20px;border:1px solid #C5A76B;background:#193C44;"><div style="color:#DFC48C;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;">NumanX Studio Domain Lock</div><h1 style="margin:12px 0;font-size:26px;">Unauthorized Mirror Detected</h1><p style="color:#B9CDD0;font-size:14px;">This interactive clinical showcase is licensed exclusively to NumanX Studio.</p></div></div>`;
+        return;
+      }
+
+      // IIFE-Scoped Runtime Vault Verification Signature
+      const _VAULT_TOKEN = btoa(unescape(encodeURIComponent(JSON.stringify({
+        clinic: BRAND_CONFIG.brandName,
+        owner: BRAND_CONFIG.studioName,
+        engine: 'SAFA-CLINICAL-V1',
+        ts: 2026
+      }))));
+
+      function haptic(ms = 10) {
+        try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(ms); } catch (_) {}
+      }
+
+      function showToast(msg, tone = 'teal') {
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        const border = tone === 'verified' ? 'oklch(0.55 0.13 155)' : 'oklch(0.72 0.095 82)';
+        const icon = tone === 'verified' ? '🛡️' : '✦';
+        const node = document.createElement('div');
+        node.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border-l-4 text-xs font-semibold shadow-2xl -translate-y-2 opacity-0 transition-all duration-300';
+        node.style.background = 'oklch(0.21 0.038 198 / 0.96)';
+        node.style.borderLeftColor = border;
+        node.style.color = '#F7FAF9';
+        node.innerHTML = `<span class="shrink-0">${icon}</span><span>${msg}</span>`;
+        stack.appendChild(node);
+        requestAnimationFrame(() => node.classList.remove('-translate-y-2', 'opacity-0'));
+        setTimeout(() => {
+          node.classList.add('-translate-y-2', 'opacity-0');
+          setTimeout(() => node.remove(), 300);
+        }, 3200);
+      }
+
+      // Right-click & SVG drag deterrent on showcase visuals
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target && (e.target.closest('canvas') || e.target.closest('svg') || e.target.closest('#vipPassCard'))) {
+          e.preventDefault();
+          haptic(12);
+          showToast('Protected Clinical Architecture — Engineered by NumanX Studio', 'verified');
+        }
+      });
+      document.addEventListener('dragstart', (e) => {
+        if (e.target && (e.target.tagName === 'SVG' || e.target.closest('svg'))) e.preventDefault();
+      });
+
+      /* ============================================================
+         2. CALM WEB AUDIO API ENGINE (OFF BY DEFAULT FOR SERENITY)
+      ============================================================ */
+      const CalmAudio = (() => {
+        let ctx = null;
+        let enabled = false; // Strictly OFF by default for medical serenity
+
+        function getCtx() {
+          if (!enabled) return null;
+          try {
+            if (!ctx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return null;
+              ctx = new AC();
+            }
+            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+            return ctx;
+          } catch (_) { return null; }
+        }
+
+        function ceramicChime(bright = true) {
+          const c = getCtx(); if (!c) return;
+          const now = c.currentTime;
+          const freqs = bright ? [880, 1318.5] : [659.25, 987.77];
+          freqs.forEach((f, idx) => {
+            const osc = c.createOscillator(), g = c.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(idx === 0 ? 0.045 : 0.02, now + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+            osc.connect(g); g.connect(c.destination);
+            osc.start(now); osc.stop(now + 0.3);
+          });
+        }
+
+        function paperRustle() {
+          const c = getCtx(); if (!c) return;
+          const now = c.currentTime;
+          const len = Math.floor(c.sampleRate * 0.18);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+          const src = c.createBufferSource(); src.buffer = buf;
+          const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(2000, now);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.055, now + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+          src.connect(flt); flt.connect(g); g.connect(c.destination);
+          src.start(now);
+        }
+
+        function confirmChord() {
+          const c = getCtx(); if (!c) return;
+          const now = c.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const osc = c.createOscillator(), g = c.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + i * 0.06);
+            g.gain.setValueAtTime(0.0001, now + i * 0.06);
+            g.gain.linearRampToValueAtTime(0.04, now + i * 0.06 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.55);
+            osc.connect(g); g.connect(c.destination);
+            osc.start(now + i * 0.06); osc.stop(now + i * 0.06 + 0.6);
+          });
+        }
+
+        function toggle() {
+          enabled = !enabled;
+          if (enabled) ceramicChime(true);
+          return enabled;
+        }
+        return { ceramicChime, paperRustle, confirmChord, toggle, isEnabled: () => enabled };
+      })();
+
+      /* ============================================================
+         3. CURRENCY ENGINE (PKR / USD) & BRAND HYDRATION
+      ============================================================ */
+      let activeCurrency = BRAND_CONFIG.defaultCurrency;
+
+      function fmtFee(pkr) {
+        if (activeCurrency === 'USD') {
+          const usd = pkr / BRAND_CONFIG.exchangeRate;
+          return '$' + (usd >= 100 ? Math.round(usd).toLocaleString('en-US') : usd.toFixed(0));
+        }
+        return 'Rs. ' + Math.round(pkr).toLocaleString('en-PK');
+      }
+
+      document.getElementById('preBrandName').textContent = BRAND_CONFIG.brandName;
+      document.getElementById('preBrandSub').textContent = BRAND_CONFIG.subtitle;
+      document.getElementById('navBrandName').textContent = BRAND_CONFIG.brandName;
+      document.getElementById('navBrandSub').textContent = BRAND_CONFIG.subtitle;
+      document.getElementById('heroCitiesText').textContent = BRAND_CONFIG.cities.toUpperCase();
+      document.getElementById('bookAddressSub').textContent = BRAND_CONFIG.address;
+      document.getElementById('passStudioLine').textContent = `${BRAND_CONFIG.brandName} · ${BRAND_CONFIG.subtitle}`;
+
+      // Populate Specialist Select
+      const docSelect = document.getElementById('ptDoctor');
+      docSelect.innerHTML = BRAND_CONFIG.doctors.map(d => `<option value="${d.name}">${d.name} — ${d.role.split('·')[0].trim()}</option>`).join('');
+
+      /* ============================================================
+         4. PRELOADER CONTROLLER
+      ============================================================ */
+      const preloaderEl = document.getElementById('preloader');
+      let preTimer = null;
+      function dismissPreloader() { clearTimeout(preTimer); preloaderEl.classList.add('is-hidden'); }
+      function replayPreloader() {
+        preloaderEl.classList.remove('is-hidden');
+        const svg = preloaderEl.querySelector('svg');
+        svg.parentNode.replaceChild(svg.cloneNode(true), svg);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        clearTimeout(preTimer);
+        preTimer = setTimeout(dismissPreloader, 1750);
+      }
+      document.getElementById('skipIntroBtn').addEventListener('click', () => { haptic(8); dismissPreloader(); });
+      document.getElementById('replayIntroBtn').addEventListener('click', () => { haptic(10); replayPreloader(); });
+      window.addEventListener('load', () => { preTimer = setTimeout(dismissPreloader, 1550); });
+
+      /* ============================================================
+         5. SCROLL-SCRUBBED 4-PHASE CANVAS CLINICAL JOURNEY
+         (Capped DPR <= 2, Off-Screen Pause via IntersectionObserver)
+      ============================================================ */
+      const PHASES = [
+        {
+          badge: 'PHASE 01 · CBCT BLUEPRINT',
+          tag: 'CBCT · 0.3mm CALIBRATION',
+          title: 'Architectural CBCT Blueprint',
+          desc: 'Sub-millimeter intraoral scanning maps enamel thickness, gingival symmetry, and bite balance in deep surgical contrast.',
+          target: 8,
+        },
+        {
+          badge: 'PHASE 02 · DIGITAL MARGIN & MICRO-PREP',
+          tag: 'MICRO-PREP · 0.3mm ENAMEL ARC',
+          title: 'Digital Margin & Micro-Prep',
+          desc: 'Blueprint lines dissolve into translucent clinical vectors as champagne calibration arcs trace conservative 0.3mm margins.',
+          target: 38,
+        },
+        {
+          badge: 'PHASE 03 · CERAMIC LAYERING & SHADE',
+          tag: 'PORCELAIN · VITA B3 → BL3',
+          title: 'Ceramic Layering & Shade Calibration',
+          desc: 'Deep diagnostic teal transitions into warm alabaster light as hand-layered E.max porcelain contours illuminate.',
+          target: 64,
+        },
+        {
+          badge: 'PHASE 04 · NATURAL RADIANT HARMONY',
+          tag: 'VERIFIED · ANTERIOR SYMMETRY',
+          title: 'Natural Radiant Harmony',
+          desc: 'A balanced, luminous anterior smile arch calibrated to facial proportion—verified with subtle specular light sweep.',
+          target: 96,
+        },
+      ];
+
+      const JourneyCanvas = (() => {
+        const canvas = document.getElementById('journeyCanvas');
+        const ctx = canvas.getContext('2d');
+        const section = document.getElementById('journey');
+        const slider = document.getElementById('journeyScrubRange');
+        let W = 0, H = 0;
+        let currentProgress = 0.08;
+        let targetProgress = 0.08;
+        let manualOverride = false;
+        let isVisible = true;
+        let rafId = null;
+        let animClock = 0;
+
+        function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+        function lerp(a, b, t) { return a + (b - a) * t; }
+
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = Math.max(300, rect.width);
+          H = Math.max(220, rect.height);
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawToothContour(cx, cy, tw, th, fillStyle, strokeStyle, lineW, glossAlpha) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.beginPath();
+          // Calm rounded anterior tooth contour
+          ctx.moveTo(-tw * 0.44, -th * 0.42);
+          ctx.bezierCurveTo(-tw * 0.2, -th * 0.54, tw * 0.2, -th * 0.54, tw * 0.44, -th * 0.42);
+          ctx.bezierCurveTo(tw * 0.54, -th * 0.14, tw * 0.50, th * 0.34, tw * 0.36, th * 0.48);
+          ctx.quadraticCurveTo(0, th * 0.54, -tw * 0.36, th * 0.48);
+          ctx.bezierCurveTo(-tw * 0.50, th * 0.34, -tw * 0.54, -th * 0.14, -tw * 0.44, -th * 0.42);
+          ctx.closePath();
+
+          if (fillStyle) {
+            ctx.fillStyle = fillStyle;
+            ctx.fill();
+          }
+          if (strokeStyle) {
+            ctx.strokeStyle = strokeStyle;
+            ctx.lineWidth = lineW;
+            ctx.stroke();
+          }
+          if (glossAlpha > 0.02) {
+            ctx.beginPath();
+            ctx.moveTo(-tw * 0.24, -th * 0.28);
+            ctx.quadraticCurveTo(-tw * 0.06, -th * 0.36, tw * 0.14, -th * 0.28);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${glossAlpha.toFixed(3)})`;
+            ctx.lineWidth = Math.max(2, tw * 0.06);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function renderFrame(p) {
+          animClock += 0.018;
+          ctx.clearRect(0, 0, W, H);
+
+          // Smooth background morph: Phase 1-2 Deep Surgical Teal -> Phase 3-4 Warm Alabaster Pearl
+          const morphT = clamp((p - 0.42) / 0.34, 0, 1);
+          const bgR = Math.round(lerp(18, 245, morphT));
+          const bgG = Math.round(lerp(46, 250, morphT));
+          const bgB = Math.round(lerp(52, 249, morphT));
+          ctx.fillStyle = `rgb(${bgR}, ${bgG}, ${bgB})`;
+          ctx.fillRect(0, 0, W, H);
+
+          // Soft Radial Clinical Glow
+          const glow = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.04, W * 0.5, H * 0.5, W * 0.55);
+          if (morphT < 0.5) {
+            glow.addColorStop(0, `rgba(43, 143, 140, ${(0.24 * (1 - morphT)).toFixed(3)})`);
+            glow.addColorStop(1, 'rgba(18, 46, 52, 0)');
+          } else {
+            glow.addColorStop(0, `rgba(197, 167, 107, ${(0.18 * morphT).toFixed(3)})`);
+            glow.addColorStop(1, 'rgba(245, 250, 249, 0)');
+          }
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, W, H);
+
+          // 1. Blueprint Millimeter Grid (Fades out smoothly across Phase 2-3)
+          const gridAlpha = clamp(1 - (p - 0.18) / 0.42, 0, 1);
+          if (gridAlpha > 0.01) {
+            const step = Math.max(24, Math.round(W / 24));
+            ctx.strokeStyle = `rgba(162, 224, 220, ${(0.14 * gridAlpha).toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let x = 0; x <= W; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+            for (let y = 0; y <= H; y += step) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+            ctx.stroke();
+
+            // Measurement Ruler Ticks on Left & Top
+            ctx.strokeStyle = `rgba(216, 186, 126, ${(0.55 * gridAlpha).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(W * 0.12, H * 0.84);
+            ctx.lineTo(W * 0.88, H * 0.84);
+            for (let i = 0; i <= 12; i++) {
+              const rx = W * 0.12 + (W * 0.76) * (i / 12);
+              ctx.moveTo(rx, H * 0.84);
+              ctx.lineTo(rx, H * 0.84 + (i % 3 === 0 ? 10 : 5));
+            }
+            ctx.stroke();
+          }
+
+          // 2. Six Symmetrical Anterior Teeth Geometry
+          const toothSpecs = [
+            { ox: -2.42, oy: -0.05, sw: 0.74, sh: 0.82 },
+            { ox: -1.52, oy: -0.02, sw: 0.84, sh: 0.90 },
+            { ox: -0.54, oy:  0.00, sw: 1.00, sh: 1.00 },
+            { ox:  0.54, oy:  0.00, sw: 1.00, sh: 1.00 },
+            { ox:  1.52, oy: -0.02, sw: 0.84, sh: 0.90 },
+            { ox:  2.42, oy: -0.05, sw: 0.74, sh: 0.82 },
+          ];
+          const unitW = Math.min(W * 0.125, H * 0.21);
+          const unitH = unitW * 1.24;
+          const archCenterY = H * 0.50;
+
+          // Subtle Soft Gingival Harmony Arch Behind Teeth (appears Phase 2+)
+          const gumAlpha = clamp((p - 0.22) / 0.35, 0, 1);
+          if (gumAlpha > 0.02) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(W * 0.14, archCenterY - unitH * 0.35);
+            ctx.quadraticCurveTo(W * 0.5, archCenterY - unitH * 0.88, W * 0.86, archCenterY - unitH * 0.35);
+            ctx.strokeStyle = morphT > 0.5
+              ? `rgba(210, 165, 165, ${(0.55 * gumAlpha).toFixed(3)})`
+              : `rgba(216, 186, 126, ${(0.45 * gumAlpha).toFixed(3)})`;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Ceramic Layering Opacity (Phase 3-4)
+          const ceramicAlpha = clamp((p - 0.44) / 0.32, 0, 1);
+          const marginArcAlpha = clamp(1 - Math.abs(p - 0.38) / 0.24, 0, 1);
+
+          toothSpecs.forEach((t, idx) => {
+            // Subtle micro-alignment convergence from Phase 1 to Phase 4
+            const settle = clamp(p / 0.75, 0, 1);
+            const preJitterY = (idx % 2 === 0 ? 1 : -1) * (1 - settle) * 5;
+            const cx = W * 0.5 + t.ox * unitW * 0.98;
+            const cy = archCenterY + t.oy * unitH + preJitterY;
+            const tw = unitW * t.sw;
+            const th = unitH * t.sh;
+
+            // Fill gradient when porcelain forms
+            let fill = null;
+            if (ceramicAlpha > 0.02) {
+              const tg = ctx.createLinearGradient(cx, cy - th * 0.5, cx, cy + th * 0.5);
+              tg.addColorStop(0, `rgba(255, 255, 253, ${(ceramicAlpha).toFixed(3)})`);
+              tg.addColorStop(0.75, `rgba(245, 249, 248, ${(ceramicAlpha).toFixed(3)})`);
+              tg.addColorStop(1, `rgba(224, 236, 236, ${(ceramicAlpha * 0.96).toFixed(3)})`);
+              fill = tg;
+            } else {
+              fill = `rgba(45, 152, 148, ${(0.10 + p * 0.12).toFixed(3)})`;
+            }
+
+            const strokeCol = morphT > 0.5
+              ? `rgba(26, 72, 78, ${(0.24 + 0.12 * ceramicAlpha).toFixed(3)})`
+              : `rgba(130, 224, 218, ${(0.85 - 0.3 * morphT).toFixed(3)})`;
+
+            drawToothContour(cx, cy, tw, th, fill, strokeCol, morphT > 0.5 ? 1.5 : 1.6, ceramicAlpha * 0.85);
+
+            // Phase 2: 0.3mm Veneer Margin Calibration Arcs
+            if (marginArcAlpha > 0.04) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(cx, cy - th * 0.08, tw * 0.48, Math.PI * 1.12, Math.PI * 1.88);
+              ctx.strokeStyle = `rgba(216, 186, 126, ${(marginArcAlpha * 0.95).toFixed(3)})`;
+              ctx.lineWidth = 2;
+              ctx.setLineDash([4, 3]);
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+
+          // Phase 1: Sweeping CBCT Scan Beam
+          if (p < 0.34) {
+            const scanAlpha = clamp(1 - p / 0.34, 0, 1);
+            const scanX = W * 0.12 + ((Math.sin(animClock * 1.4) + 1) * 0.5) * (W * 0.76);
+            const beam = ctx.createLinearGradient(scanX - 38, 0, scanX + 38, 0);
+            beam.addColorStop(0, 'rgba(84, 214, 206, 0)');
+            beam.addColorStop(0.5, `rgba(116, 234, 226, ${(0.38 * scanAlpha).toFixed(3)})`);
+            beam.addColorStop(1, 'rgba(84, 214, 206, 0)');
+            ctx.fillStyle = beam;
+            ctx.fillRect(scanX - 38, H * 0.16, 76, H * 0.68);
+          }
+
+          // Phase 4: Subtle Diagonal Specular Light Sweep + Champagne Proportion Calipers
+          if (p > 0.70) {
+            const harmT = clamp((p - 0.70) / 0.25, 0, 1);
+            const sweepPos = ((animClock * 0.22) % 1.6) - 0.3;
+            const sx = W * sweepPos;
+            ctx.save();
+            ctx.globalAlpha = harmT * 0.42;
+            const sheen = ctx.createLinearGradient(sx - 60, 0, sx + 60, H);
+            sheen.addColorStop(0, 'rgba(255,255,255,0)');
+            sheen.addColorStop(0.5, 'rgba(255,255,255,0.85)');
+            sheen.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = sheen;
+            ctx.fillRect(0, 0, W, H);
+            ctx.restore();
+
+            // Golden Ratio Proportion Bracket
+            ctx.save();
+            ctx.strokeStyle = `rgba(186, 150, 82, ${(harmT * 0.65).toFixed(3)})`;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(W * 0.26, H * 0.77);
+            ctx.lineTo(W * 0.74, H * 0.77);
+            ctx.moveTo(W * 0.5, H * 0.74);
+            ctx.lineTo(W * 0.5, H * 0.80);
+            ctx.stroke();
+
+            ctx.fillStyle = `rgba(26, 72, 78, ${(harmT * 0.85).toFixed(3)})`;
+            ctx.font = `600 ${Math.max(10, Math.round(W * 0.017))}px "JetBrains Mono", monospace`;
+            ctx.textAlign = 'center';
+            ctx.fillText('1.618 GOLDEN SMILE HARMONY · VERIFIED', W * 0.5, H * 0.86);
+            ctx.restore();
+          }
+
+          // Subtle HUD Coordinate Corner Reticles
+          ctx.strokeStyle = morphT > 0.5 ? 'rgba(26, 72, 78, 0.22)' : 'rgba(216, 186, 126, 0.45)';
+          ctx.lineWidth = 1.5;
+          const m = 18, cLen = 14;
+          ctx.beginPath();
+          ctx.moveTo(m, m + cLen); ctx.lineTo(m, m); ctx.lineTo(m + cLen, m);
+          ctx.moveTo(W - m - cLen, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + cLen);
+          ctx.moveTo(m, H - m - cLen); ctx.lineTo(m, H - m); ctx.lineTo(m + cLen, H - m);
+          ctx.moveTo(W - m - cLen, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - cLen);
+          ctx.stroke();
+        }
+
+        function updatePhaseUI(p) {
+          const pct = Math.round(p * 100);
+          document.getElementById('phasePctReadout').textContent = `${pct}%`;
+          if (!manualOverride) slider.value = String(pct);
+
+          const idx = p < 0.25 ? 0 : p < 0.50 ? 1 : p < 0.75 ? 2 : 3;
+          const ph = PHASES[idx];
+          document.getElementById('phaseBadge').textContent = ph.badge;
+          document.getElementById('phaseHeadline').textContent = ph.title;
+          document.getElementById('phaseCaption').textContent = ph.desc;
+          document.getElementById('canvasModeTag').textContent = ph.tag;
+
+          document.querySelectorAll('.phase-btn').forEach((b, i) => {
+            const act = i === idx;
+            b.style.backgroundColor = act ? 'var(--surface-teal)' : 'var(--surface-card)';
+            b.style.borderColor = act ? 'var(--surface-teal)' : 'var(--border-light-strong)';
+            b.style.color = act ? '#ffffff' : 'var(--ink-secondary)';
+          });
+        }
+
+        function computeScrollProgress() {
+          if (window.innerWidth < 1024 || manualOverride) return;
+          const rect = section.getBoundingClientRect();
+          const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+          if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
+            targetProgress = clamp((-rect.top) / scrollable, 0, 1);
+          } else if (rect.top > 0) {
+            targetProgress = 0.08;
+          } else if (rect.bottom < window.innerHeight) {
+            targetProgress = 1;
+          }
+        }
+
+        function tick() {
+          if (!isVisible) { rafId = null; return; }
+          currentProgress += (targetProgress - currentProgress) * 0.14;
+          renderFrame(currentProgress);
+          updatePhaseUI(currentProgress);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function startLoop() {
+          if (!rafId && isVisible) rafId = requestAnimationFrame(tick);
+        }
+
+        function init() {
+          resize();
+          window.addEventListener('resize', resize);
+          window.addEventListener('scroll', () => {
+            if (window.innerWidth >= 1024) manualOverride = false;
+            computeScrollProgress();
+          }, { passive: true });
+
+          slider.addEventListener('input', () => {
+            manualOverride = true;
+            targetProgress = Number(slider.value) / 100;
+            startLoop();
+          });
+
+          document.querySelectorAll('.phase-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const pIdx = Number(btn.dataset.phase);
+              manualOverride = true;
+              targetProgress = PHASES[pIdx].target / 100;
+              slider.value = String(PHASES[pIdx].target);
+              haptic(10);
+              CalmAudio.ceramicChime(true);
+              startLoop();
+            });
+          });
+
+          // Pause off-screen rendering via IntersectionObserver
+          const visObs = new IntersectionObserver((entries) => {
+            isVisible = entries[0].isIntersecting;
+            if (isVisible) startLoop();
+          }, { threshold: 0.02 });
+          visObs.observe(section);
+
+          startLoop();
+        }
+
+        return { init };
+      })();
+
+      /* ============================================================
+         6. CUSTOM SVG SPECIALTY ILLUSTRATIONS & 3D TREATMENT PEDESTAL
+      ============================================================ */
+      function specialtySVG(id) {
+        const map = {
+          veneers: `<svg viewBox="0 0 120 120" class="w-full h-full">
+            <defs><linearGradient id="vnG" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#EBF4F3"/><stop offset="100%" stop-color="#C9DFDD"/></linearGradient></defs>
+            <path d="M28 40 C28 18, 52 16, 60 24 C68 16, 92 18, 92 40 C92 68, 84 96, 72 102 L48 102 C36 96, 28 68, 28 40 Z" fill="url(#vnG)" stroke="oklch(0.46 0.105 186)" stroke-width="2.4"/>
+            <path d="M40 38 C46 28, 54 29, 60 34" fill="none" stroke="oklch(0.72 0.095 82)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M76 28 L82 22 M84 36 L92 34" stroke="oklch(0.72 0.095 82)" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+          aligners: `<svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M18 68 C20 34, 44 22, 60 22 C76 22, 100 34, 102 68 C102 82, 92 88, 82 84 C74 80, 68 74, 60 74 C52 74, 46 80, 38 84 C28 88, 18 82, 18 68 Z"
+                  fill="oklch(0.46 0.105 186 / 0.12)" stroke="oklch(0.46 0.105 186)" stroke-width="2.6"/>
+            <path d="M30 62 C34 40, 48 34, 60 34 C72 34, 86 40, 90 62" fill="none" stroke="oklch(0.72 0.095 82)" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <circle cx="44" cy="48" r="3" fill="oklch(0.46 0.105 186)"/><circle cx="60" cy="44" r="3" fill="oklch(0.46 0.105 186)"/><circle cx="76" cy="48" r="3" fill="oklch(0.46 0.105 186)"/>
+          </svg>`,
+          implants: `<svg viewBox="0 0 120 120" class="w-full h-full">
+            <path d="M38 28 C38 16, 52 14, 60 19 C68 14, 82 16, 82 28 C82 42, 76 52, 70 54 L50 54 C44 52, 38 42, 38 28 Z" fill="#F2F8F8" stroke="oklch(0.21 0.038 198)" stroke-width="2.2"/>
+            <rect x="50" y="54" width="20" height="10" rx="2" fill="oklch(0.72 0.095 82)"/>
+            <path d="M47 64 L73 64 L68 100 C67 106, 63 108, 60 108 C57 108, 53 106, 52 100 Z" fill="oklch(0.46 0.105 186 / 0.25)" stroke="oklch(0.46 0.105 186)" stroke-width="2.2"/>
+            <path d="M48 74 L72 72 M49 84 L71 82 M51 94 L69 92" stroke="oklch(0.21 0.038 198)" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+          laser: `<svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="60" cy="60" r="36" fill="oklch(0.46 0.105 186 / 0.10)" stroke="oklch(0.46 0.105 186 / 0.45)" stroke-width="1.6"/>
+            <path d="M60 18 L66 48 L96 54 L66 60 L60 90 L54 60 L24 54 L54 48 Z" fill="oklch(0.72 0.095 82 / 0.28)" stroke="oklch(0.46 0.105 186)" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="60" cy="54" r="6" fill="oklch(0.46 0.105 186)"/>
+          </svg>`,
+        };
+        return map[id] || map.veneers;
+      }
+
+      let activeSpecIdx = 0;
+      let pedestalDeg = 0;
+
+      function layoutPedestalSlots() {
+        const ring = document.getElementById('pedestalRing');
+        const radius = (ring.offsetWidth || 340) * 0.36;
+        // Put active item at the front-bottom (90°) so it faces the viewer on the tilted pedestal
+        const baseDeg = 90;
+        document.querySelectorAll('#pedestalSlots .pedestal-slot').forEach((slot, idx) => {
+          const rad = ((baseDeg + idx * 90) * Math.PI) / 180;
+          slot.style.transform = `translate(-50%, -50%) translate(${Math.cos(rad) * radius}px, ${Math.sin(rad) * radius}px)`;
+        });
+      }
+
+      function initPedestal() {
+        const slotsEl = document.getElementById('pedestalSlots');
+        const pillsEl = document.getElementById('pedestalPills');
+        slotsEl.innerHTML = '';
+        pillsEl.innerHTML = '';
+
+        BRAND_CONFIG.specialties.forEach((sp, idx) => {
+          const slot = document.createElement('div');
+          slot.className = `pedestal-slot ${idx === 0 ? 'is-active' : ''}`;
+          slot.innerHTML = `<div class="pedestal-upright"><div class="pedestal-medallion">${specialtySVG(sp.id)}</div></div>`;
+          slot.addEventListener('click', () => rotatePedestalTo(idx));
+          slotsEl.appendChild(slot);
+
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.textContent = sp.short;
+          pill.className = 'spec-pill btn-clinical min-h-[40px] px-4 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider border';
+          pill.addEventListener('click', () => rotatePedestalTo(idx));
+          pillsEl.appendChild(pill);
+        });
+
+        layoutPedestalSlots();
+        renderPedestal(false);
+      }
+
+      function rotatePedestalTo(target) {
+        const len = BRAND_CONFIG.specialties.length;
+        const next = ((target % len) + len) % len;
+        if (next === activeSpecIdx) return;
+        let delta = next - activeSpecIdx;
+        if (delta > len / 2) delta -= len;
+        if (delta < -len / 2) delta += len;
+        activeSpecIdx = next;
+        pedestalDeg -= delta * 90;
+        haptic(12);
+        CalmAudio.ceramicChime(true);
+        renderPedestal(true);
+      }
+
+      function renderPedestal(animate = true) {
+        const sp = BRAND_CONFIG.specialties[activeSpecIdx];
+        document.documentElement.style.setProperty('--pedestal-tint', sp.tint);
+        document.getElementById('pedestalRing').style.transform = `rotate(${pedestalDeg}deg)`;
+
+        document.querySelectorAll('#pedestalSlots .pedestal-slot').forEach((slot, i) => {
+          slot.classList.toggle('is-active', i === activeSpecIdx);
+          slot.querySelector('.pedestal-upright').style.transform = `rotate(${-pedestalDeg}deg)`;
+        });
+
+        document.querySelectorAll('.spec-pill').forEach((p, i) => {
+          const act = i === activeSpecIdx;
+          p.style.backgroundColor = act ? 'var(--surface-teal)' : 'var(--surface-card)';
+          p.style.borderColor = act ? 'var(--surface-teal)' : 'var(--border-light-strong)';
+          p.style.color = act ? '#ffffff' : 'var(--ink-secondary)';
+        });
+
+        const wm = document.getElementById('pedestalWatermark');
+        const box = document.getElementById('pedestalSpecBox');
+        if (animate) {
+          wm.classList.add('is-shifting');
+          box.style.opacity = '0.35';
+        }
+        setTimeout(() => {
+          wm.textContent = sp.watermark;
+          document.getElementById('specTag').textContent = sp.index;
+          document.getElementById('specTitle').textContent = sp.name;
+          document.getElementById('specDesc').textContent = sp.desc;
+          document.getElementById('specFeePill').textContent = fmtFee(sp.pricePkr);
+          document.getElementById('specSessions').textContent = sp.sessions;
+          document.getElementById('specComfort').textContent = sp.comfort;
+          document.getElementById('specWarranty').textContent = sp.warranty;
+          wm.classList.remove('is-shifting');
+          box.style.opacity = '1';
+        }, animate ? 180 : 0);
+      }
+
+      document.getElementById('pedPrevBtn').addEventListener('click', () => rotatePedestalTo(activeSpecIdx - 1));
+      document.getElementById('pedNextBtn').addEventListener('click', () => rotatePedestalTo(activeSpecIdx + 1));
+      document.getElementById('addSpotlightToPlanBtn').addEventListener('click', () => {
+        const sp = BRAND_CONFIG.specialties[activeSpecIdx];
+        toggleCareTreatment(sp.id, true);
+        showToast(`${sp.name} added to your Care Plan.`);
+      });
+
+      // Touch Swipe on Pedestal
+      let pedStartX = 0;
+      const pedTouch = document.getElementById('pedestalTouchArea');
+      pedTouch.addEventListener('touchstart', (e) => { if (e.touches && e.touches[0]) pedStartX = e.touches[0].clientX; }, { passive: true });
+      pedTouch.addEventListener('touchend', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          const dx = e.changedTouches[0].clientX - pedStartX;
+          if (Math.abs(dx) > 36) rotatePedestalTo(dx < 0 ? activeSpecIdx + 1 : activeSpecIdx - 1);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', layoutPedestalSlots);
+
+      /* ============================================================
+         7. EXPLODED-VIEW INTERACTIVE IMPLANT ANATOMY
+      ============================================================ */
+      const implantRange = document.getElementById('implantRange');
+      let implantExploded = false;
+
+      function applyImplantSeparation(pct) {
+        const t = Math.max(0, Math.min(100, pct)) / 100;
+        implantRange.value = String(Math.round(t * 100));
+        implantExploded = t > 0.5;
+
+        document.getElementById('implantPctLabel').textContent =
+          t === 0 ? '0% Assembled' : t === 1 ? '100% Exploded' : `${Math.round(t * 100)}% Separated`;
+
+        document.getElementById('toggleExplodeBtn').textContent = implantExploded ? 'Assemble Anatomy ↕' : 'Explode Anatomy ↕';
+
+        // Smooth vertical translate3d offsets for the 4 anatomical layers
+        const y1 = -132 - t * 68;
+        const y2 = -44 - t * 24;
+        const y3 = 10 + t * 22;
+        const y4 = 38 + t * 68;
+        document.getElementById('impLayer1').style.transform = `translate3d(-50%, ${y1.toFixed(1)}px, 0)`;
+        document.getElementById('impLayer2').style.transform = `translate3d(-50%, ${y2.toFixed(1)}px, 0)`;
+        document.getElementById('impLayer3').style.transform = `translate3d(-50%, ${y3.toFixed(1)}px, 0)`;
+        document.getElementById('impLayer4').style.transform = `translate3d(-50%, ${y4.toFixed(1)}px, 0)`;
+
+        const calloutVis = t > 0.35 ? Math.min(1, (t - 0.35) / 0.35) : 0;
+        document.querySelectorAll('.implant-callout').forEach(el => {
+          el.style.opacity = calloutVis.toFixed(2);
+        });
+      }
+
+      implantRange.addEventListener('input', () => applyImplantSeparation(Number(implantRange.value)));
+      document.getElementById('toggleExplodeBtn').addEventListener('click', () => {
+        haptic(12); CalmAudio.ceramicChime(!implantExploded);
+        applyImplantSeparation(implantExploded ? 0 : 100);
+      });
+      document.getElementById('assembleImplantBtn').addEventListener('click', () => {
+        haptic(10); CalmAudio.ceramicChime(false);
+        applyImplantSeparation(0);
+      });
+
+      /* ============================================================
+         8. INTERACTIVE "BUILD YOUR CARE PLAN" WORKBENCH
+      ============================================================ */
+      const CARE_CATS = ['All', 'Cosmetic', 'Restorative', 'Preventive & Laser'];
+      let activeCareCat = 'All';
+      const selectedCareIds = new Set(['veneers', 'cbct']);
+
+      function getCareSummary() {
+        const list = BRAND_CONFIG.treatments.filter(t => selectedCareIds.has(t.id));
+        const totalPkr = list.reduce((s, x) => s + x.pricePkr, 0);
+        const visits = list.reduce((s, x) => s + x.visits, 0);
+        return { list, totalPkr, visits, count: list.length };
+      }
+
+      function toggleCareTreatment(id, forceAdd = false) {
+        if (forceAdd) selectedCareIds.add(id);
+        else if (selectedCareIds.has(id)) selectedCareIds.delete(id);
+        else selectedCareIds.add(id);
+        haptic(10);
+        CalmAudio.ceramicChime(selectedCareIds.has(id));
+        renderCareWorkbench();
+        syncAppointmentPass();
+      }
+
+      function renderCareCategories() {
+        const host = document.getElementById('careCatTabs');
+        host.innerHTML = '';
+        CARE_CATS.forEach(cat => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = cat;
+          const act = activeCareCat === cat;
+          btn.className = 'btn-clinical min-h-[38px] px-3.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider border';
+          btn.style.backgroundColor = act ? 'var(--surface-teal)' : 'var(--surface-card)';
+          btn.style.borderColor = act ? 'var(--surface-teal)' : 'var(--border-light-strong)';
+          btn.style.color = act ? '#ffffff' : 'var(--ink-secondary)';
+          btn.addEventListener('click', () => { activeCareCat = cat; renderCareCategories(); renderCareWorkbench(); });
+          host.appendChild(btn);
+        });
+      }
+
+      function renderCareWorkbench() {
+        const listEl = document.getElementById('careTreatmentList');
+        listEl.innerHTML = '';
+        const { list, totalPkr, visits, count } = getCareSummary();
+
+        BRAND_CONFIG.treatments.forEach(tr => {
+          if (activeCareCat !== 'All' && tr.cat !== activeCareCat) return;
+          const isSel = selectedCareIds.has(tr.id);
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'btn-clinical w-full text-left p-3.5 rounded-2xl border flex items-center justify-between gap-3';
+          row.style.backgroundColor = isSel ? 'oklch(0.46 0.105 186 / 0.08)' : 'var(--surface-card)';
+          row.style.borderColor = isSel ? 'var(--accent-teal)' : 'var(--border-light)';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate" style="color: var(--ink-primary);">${tr.name}</div>
+              <div class="flex items-center gap-2 font-mono text-[11px] tabular-nums mt-0.5">
+                <strong style="color: var(--accent-teal);">${fmtFee(tr.pricePkr)}</strong>
+                <span style="color: var(--ink-muted);">· ${tr.visits} ${tr.visits > 1 ? 'Visits' : 'Visit'}</span>
+              </div>
+            </div>
+            <span class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold text-sm"
+                  style="background: ${isSel ? 'var(--accent-teal)' : 'var(--surface-porcelain)'}; color: ${isSel ? '#ffffff' : 'var(--ink-primary)'};">
+              ${isSel ? '✓' : '+'}
+            </span>`;
+          row.addEventListener('click', () => toggleCareTreatment(tr.id));
+          listEl.appendChild(row);
+        });
+
+        // Radial Nodes on Perfectly Circular Care Dial
+        const dialHost = document.getElementById('careDialNodes');
+        dialHost.innerHTML = '';
+        const allLen = BRAND_CONFIG.treatments.length;
+        BRAND_CONFIG.treatments.forEach((tr, idx) => {
+          const angle = (-90 + (360 / allLen) * idx) * (Math.PI / 180);
+          const x = 50 + Math.cos(angle) * 38;
+          const y = 50 + Math.sin(angle) * 38;
+          const isSel = selectedCareIds.has(tr.id);
+          const node = document.createElement('button');
+          node.type = 'button';
+          node.className = `care-node ${isSel ? 'is-placed' : ''}`;
+          node.style.left = `${x}%`;
+          node.style.top = `${y}%`;
+          node.innerHTML = `
+            <span class="font-mono text-[9px] font-bold uppercase leading-tight text-center" style="color: var(--accent-teal);">${tr.short}</span>
+            <span class="tabular-nums font-mono text-[8px] mt-0.5" style="color: var(--ink-muted);">${tr.visits}v</span>`;
+          node.addEventListener('click', () => {
+            haptic(8);
+            document.getElementById('careSpotlightNote').textContent = `${tr.name} · ${fmtFee(tr.pricePkr)} (${tr.visits} Visit${tr.visits > 1 ? 's' : ''})`;
+          });
+          dialHost.appendChild(node);
+        });
+
+        // Update Center Telemetry & Ledger
+        document.getElementById('dialCenterCount').textContent = count;
+        document.getElementById('dialCenterVisits').textContent = `${visits} Est. Visit${visits === 1 ? '' : 's'}`;
+        document.getElementById('dialFocusLabel').textContent = count === 0 ? 'Select Procedures' : (list[0].cat + ' Focus');
+        document.getElementById('navPlanBadge').textContent = count;
+        document.getElementById('ledgerCountChip').textContent = `${count} Item${count === 1 ? '' : 's'}`;
+        document.getElementById('ledgerVisits').textContent = `${visits} Visit${visits === 1 ? '' : 's'}`;
+        document.getElementById('ledgerTotalFee').textContent = fmtFee(totalPkr);
+        document.getElementById('ledgerInstallment').textContent = `${fmtFee(totalPkr / 3)} / mo`;
+
+        const rowsHost = document.getElementById('careLedgerRows');
+        rowsHost.innerHTML = list.length === 0
+          ? `<p class="text-xs italic py-6 text-center" style="color: var(--ink-muted);">No treatments selected yet.</p>`
+          : list.map(tr => `
+            <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold truncate" style="color: var(--ink-primary);">${tr.name}</span>
+              <span class="tabular-nums font-mono font-bold shrink-0" style="color: var(--accent-teal);">${fmtFee(tr.pricePkr)}</span>
+            </div>`).join('');
+      }
+
+      document.getElementById('clearCarePlanBtn').addEventListener('click', () => {
+        selectedCareIds.clear();
+        haptic(10); CalmAudio.ceramicChime(false);
+        renderCareWorkbench(); syncAppointmentPass();
+        showToast('Care Plan reset.');
+      });
+
+      document.getElementById('lockCarePlanBtn').addEventListener('click', () => {
+        const { count } = getCareSummary();
+        if (count === 0) { showToast('Select at least one treatment first.'); return; }
+        syncAppointmentPass();
+        haptic(14); CalmAudio.confirmChord();
+        document.getElementById('book-visit').scrollIntoView({ behavior: 'smooth' });
+        showToast('Care Plan locked & attached to your Appointment Pass.');
+      });
+
+      function openWhatsappModal(title, message) {
+        document.getElementById('waModalTitle').textContent = title;
+        document.getElementById('waPreviewBox').textContent = message;
+        document.getElementById('openWaExternalLink').href = `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+        const m = document.getElementById('waModal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        haptic(10); CalmAudio.ceramicChime(true);
+      }
+
+      document.getElementById('sendPlanWaBtn').addEventListener('click', () => {
+        const { list, totalPkr, visits, count } = getCareSummary();
+        if (count === 0) { showToast('Select treatments first to generate a WhatsApp plan.'); return; }
+        const lines = list.map(t => `• ${t.name} — ${fmtFee(t.pricePkr)}`).join('\n');
+        const msg =
+`Assalam-o-Alaikum ${BRAND_CONFIG.brandName} Reception,
+I built the following Care Plan on your website:
+
+${lines}
+
+Estimated Visits: ${visits}
+Estimated Total: ${fmtFee(totalPkr)}
+3-Month 0% Installment: ${fmtFee(totalPkr / 3)} / month
+
+Please share available consultation slots.`;
+        openWhatsappModal('Care Plan · WhatsApp Dispatch', msg);
+      });
+
+      document.getElementById('copyWaBtn').addEventListener('click', () => {
+        const text = document.getElementById('waPreviewBox').textContent;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); ta.remove();
+          haptic(10); showToast('Copied summary to clipboard!');
+        } catch (_) {
+          showToast('Click "Send on WhatsApp" to dispatch directly.');
+        }
+      });
+
+      document.getElementById('closeWaModalBtn').addEventListener('click', () => {
+        document.getElementById('waModal').classList.add('hidden');
+        document.getElementById('waModal').classList.remove('flex');
+      });
+      document.getElementById('waModal').addEventListener('click', (e) => {
+        if (e.target.id === 'waModal') { e.currentTarget.classList.add('hidden'); e.currentTarget.classList.remove('flex'); }
+      });
+
+      /* ============================================================
+         9. 1:1 BEFORE & AFTER CLINICAL COMPARISON SLIDER (setPointerCapture)
+      ============================================================ */
+      function initBeforeAfterSlider() {
+        // Non-graphic architectural clinical SVG: Pre-Treatment Shade B3
+        document.getElementById('baBeforeLayer').innerHTML = `
+          <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <rect width="960" height="540" fill="#1B343A"/>
+            <g stroke="rgba(220,235,235,0.08)" stroke-width="1">
+              <line x1="0" y1="270" x2="960" y2="270"/><line x1="480" y1="0" x2="480" y2="540"/>
+            </g>
+            <!-- Mildly Uneven Gingival Line -->
+            <path d="M150 220 Q480 140 810 220" fill="none" stroke="#C5A3A3" stroke-width="4" opacity="0.5"/>
+            <!-- Shade B3 Warm-Ivory Teeth with Subtle Misalignment & Edge Wear -->
+            <g stroke="#8A7E66" stroke-width="2">
+              <rect x="200" y="218" width="76" height="114" rx="22" transform="rotate(-4 238 275)" fill="#E4D7BA"/>
+              <rect x="284" y="206" width="84" height="128" rx="24" transform="rotate(3 326 270)" fill="#E2D3B4"/>
+              <rect x="374" y="198" width="98" height="142" rx="26" transform="rotate(-2 423 269)" fill="#E6D7B7"/>
+              <rect x="486" y="202" width="98" height="138" rx="26" transform="rotate(2.5 535 271)" fill="#E2D2B1"/>
+              <rect x="592" y="208" width="84" height="126" rx="24" transform="rotate(-3.5 634 271)" fill="#E5D6B8"/>
+              <rect x="684" y="220" width="76" height="112" rx="22" transform="rotate(4 722 276)" fill="#E3D5B6"/>
+            </g>
+            <!-- Diagnostic Misalignment Vector Callout -->
+            <line x1="360" y1="354" x2="600" y2="348" stroke="#D4B475" stroke-width="1.8" stroke-dasharray="6 4"/>
+            <text x="235" y="420" fill="#E6D7B7" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">PRE-TREATMENT · VITA SHADE B3</text>
+          </svg>`;
+
+        // Non-graphic architectural clinical SVG: Post-Treatment E.max Harmony BL3
+        document.getElementById('baAfterLayer').innerHTML = `
+          <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="bl3Tooth" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="78%" stop-color="#F5FAFA"/>
+                <stop offset="100%" stop-color="#DDECEB"/>
+              </linearGradient>
+            </defs>
+            <rect width="960" height="540" fill="#F2F7F6"/>
+            <path d="M150 216 Q480 144 810 216" fill="none" stroke="#E0B8BC" stroke-width="4" opacity="0.7"/>
+            <!-- Luminous Symmetrical BL3 Ceramic Arch -->
+            <g stroke="#246B6D" stroke-width="1.6">
+              <rect x="200" y="212" width="78" height="118" rx="24" fill="url(#bl3Tooth)"/>
+              <rect x="284" y="204" width="86" height="130" rx="26" fill="url(#bl3Tooth)"/>
+              <rect x="376" y="196" width="100" height="146" rx="28" fill="url(#bl3Tooth)"/>
+              <rect x="484" y="196" width="100" height="146" rx="28" fill="url(#bl3Tooth)"/>
+              <rect x="590" y="204" width="86" height="130" rx="26" fill="url(#bl3Tooth)"/>
+              <rect x="682" y="212" width="78" height="118" rx="24" fill="url(#bl3Tooth)"/>
+            </g>
+            <!-- Specular Enamel Glint Highlights -->
+            <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9">
+              <line x1="398" y1="224" x2="438" y2="224"/><line x1="506" y1="224" x2="546" y2="224"/>
+              <line x1="304" y1="230" x2="338" y2="230"/><line x1="612" y1="230" x2="646" y2="230"/>
+            </g>
+            <!-- Symmetrical Horizon Line -->
+            <line x1="200" y1="342" x2="760" y2="342" stroke="#1E7B79" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <text x="530" y="420" fill="#185C5E" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">E.MAX HARMONY · VITA SHADE BL3</text>
+          </svg>`;
+
+        const frame = document.getElementById('baCompareFrame');
+        const before = document.getElementById('baBeforeLayer');
+        const line = document.getElementById('baLine');
+        const handle = document.getElementById('baHandle');
+        const readout = document.getElementById('baReadout');
+        let dividerX = 50;
+        let isDragging = false;
+        let grabOffsetPx = 0;
+
+        function setDivider(pct) {
+          dividerX = Math.max(6, Math.min(94, pct));
+          before.style.clipPath = `inset(0 ${(100 - dividerX).toFixed(2)}% 0 0)`;
+          line.style.left = `${dividerX}%`;
+          handle.style.left = `${dividerX}%`;
+          const unveiled = Math.round(100 - dividerX);
+          handle.setAttribute('aria-valuenow', unveiled);
+          readout.textContent = `${unveiled}%`;
+        }
+
+        frame.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          try { frame.setPointerCapture(e.pointerId); } catch (_) {}
+          const rect = frame.getBoundingClientRect();
+          const handleCenterX = rect.left + (dividerX / 100) * rect.width;
+          // Preserve grab offset if user grabbed the handle itself
+          grabOffsetPx = Math.abs(e.clientX - handleCenterX) < 30 ? (e.clientX - handleCenterX) : 0;
+          setDivider(((e.clientX - grabOffsetPx - rect.left) / rect.width) * 100);
+        });
+        frame.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const rect = frame.getBoundingClientRect();
+          setDivider(((e.clientX - grabOffsetPx - rect.left) / rect.width) * 100);
+        });
+        const endDrag = (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          try { frame.releasePointerCapture(e.pointerId); } catch (_) {}
+        };
+        frame.addEventListener('pointerup', endDrag);
+        frame.addEventListener('pointercancel', endDrag);
+
+        handle.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); setDivider(dividerX - 6); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); setDivider(dividerX + 6); }
+        });
+
+        document.querySelectorAll('.ba-snap-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetUnveiled = Number(btn.dataset.baSnap);
+            setDivider(100 - targetUnveiled);
+            haptic(8); CalmAudio.ceramicChime(true);
+            document.querySelectorAll('.ba-snap-btn').forEach(b => {
+              const act = b === btn;
+              b.style.backgroundColor = act ? 'var(--surface-teal)' : 'transparent';
+              b.style.color = act ? '#ffffff' : 'var(--ink-secondary)';
+            });
+          });
+        });
+
+        // Initial highlight for 50/50 button
+        const midBtn = document.querySelector('.ba-snap-btn[data-ba-snap="50"]');
+        if (midBtn) { midBtn.style.backgroundColor = 'var(--surface-teal)'; midBtn.style.color = '#ffffff'; }
+        setDivider(50);
+      }
+
+      /* ============================================================
+         10. EXPANDING HORIZONTAL ACCORDION CLINIC TOUR
+      ============================================================ */
+      function initClinicAccordion() {
+        const host = document.getElementById('clinicAccordion');
+        host.innerHTML = '';
+        const bgs = [
+          'linear-gradient(155deg, oklch(0.27 0.05 194) 0%, oklch(0.18 0.035 198) 100%)',
+          'linear-gradient(155deg, oklch(0.30 0.06 184) 0%, oklch(0.19 0.036 198) 100%)',
+          'linear-gradient(155deg, oklch(0.28 0.04 168) 0%, oklch(0.19 0.034 198) 100%)',
+          'linear-gradient(155deg, oklch(0.29 0.045 206) 0%, oklch(0.18 0.036 198) 100%)',
+          'linear-gradient(155deg, oklch(0.32 0.055 186) 0%, oklch(0.18 0.035 198) 100%)',
+        ];
+        BRAND_CONFIG.tourSuites.forEach((s, idx) => {
+          const panel = document.createElement('div');
+          panel.className = `clinic-panel ${idx === 0 ? 'is-open' : ''}`;
+          panel.style.background = bgs[idx % bgs.length];
+          panel.innerHTML = `
+            <svg viewBox="0 0 320 440" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" aria-hidden="true">
+              <circle cx="${160 + (idx % 2 === 0 ? 40 : -40)}" cy="140" r="110" fill="none" stroke="#DFC48C" stroke-width="1.2"/>
+              <line x1="0" y1="220" x2="320" y2="220" stroke="#FFFFFF" stroke-width="0.8" stroke-dasharray="6 6"/>
+              <rect x="40" y="60" width="240" height="320" rx="20" fill="none" stroke="#FFFFFF" stroke-width="0.8"/>
+            </svg>
+            <div class="absolute inset-0 bg-gradient-to-t from-[oklch(0.16_0.03_198/0.92)] via-transparent to-transparent pointer-events-none"></div>
+            <div class="panel-vert absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+              <span class="font-display font-bold text-xl sm:text-2xl text-white tracking-wide">${s.num}. ${s.title}</span>
+            </div>
+            <div class="panel-body absolute inset-x-0 bottom-0 p-6 sm:p-7">
+              <span class="inline-block px-3 py-1 rounded-full font-mono font-bold text-[10px] uppercase tracking-[0.18em] mb-2.5"
+                    style="background: var(--accent-gold); color: var(--ink-primary);">${s.tag}</span>
+              <h3 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">${s.num}. ${s.title}</h3>
+              <p class="mt-2 text-xs sm:text-sm max-w-md" style="color: var(--ink-on-dark-muted);">${s.desc}</p>
+            </div>`;
+          const openPanel = () => {
+            host.querySelectorAll('.clinic-panel').forEach(p => p.classList.remove('is-open'));
+            panel.classList.add('is-open');
+          };
+          panel.addEventListener('mouseenter', openPanel);
+          panel.addEventListener('click', () => { haptic(8); openPanel(); });
+          host.appendChild(panel);
+        });
+      }
+
+      /* ============================================================
+         11. 3D HARDCOVER "PATIENT CARE & PROTOCOL GUIDE" BOOK
+      ============================================================ */
+      let guidePage = 0;
+
+      function getGuideSpreads() {
+        return [
+          {
+            num: '01', title: 'Sterilization Protocol', sub: 'Hospital-Grade EN 13060-B',
+            bg: 'linear-gradient(150deg, oklch(0.23 0.042 198) 0%, oklch(0.17 0.032 198) 100%)',
+            rows: [
+              { k: 'Ultrasonic Bath', v: 'Enzymatic cycle', d: 'Instruments immersed prior to vacuum sterilization.' },
+              { k: 'Class-B Autoclave', v: '134°C · 3x Vacuum', d: 'Validated spore-tested cycle for hollow handpieces.' },
+              { k: 'Sealed Pouches', v: 'Opened Chairside', d: 'Color-changing chemical indicator shown to patient.' },
+              { k: 'HEPA Air Exchange', v: '12 Cycles / Hr', d: 'Medical-grade filtration in every treatment suite.' },
+            ],
+          },
+          {
+            num: '02', title: 'First 30-Min Visit', sub: 'Calm, Unhurried Diagnostics',
+            bg: 'linear-gradient(150deg, oklch(0.28 0.055 186) 0%, oklch(0.19 0.036 198) 100%)',
+            rows: [
+              { k: '01 · Lounge Welcome', v: '5 Mins', d: 'Digital intake & quiet conversation about your goals.' },
+              { k: '02 · 3D Optical Scan', v: '10 Mins', d: 'No putty trays—instant 3D enamel & bite model.' },
+              { k: '03 · Shade & Plan', v: '10 Mins', d: 'Review options side-by-side on 4K chairside screen.' },
+              { k: '04 · Written Quote', v: '5 Mins', d: 'Transparent fixed fee & optional 0% installment plan.' },
+            ],
+          },
+          {
+            num: '03', title: 'Transparent Fee Schedule', sub: `Live Rates (${activeCurrency})`,
+            bg: 'linear-gradient(150deg, oklch(0.25 0.040 198) 0%, oklch(0.21 0.045 170) 100%)',
+            rows: [
+              { k: '3D CBCT & Smile Design', v: fmtFee(5000), d: 'Full digital scan + specialist consultation.' },
+              { k: 'Cold-Light Laser Whitening', v: fmtFee(24000), d: 'Single 45-min zero-sensitivity whitening session.' },
+              { k: 'Porcelain E.max Veneer', v: fmtFee(38000), d: 'Per tooth · includes 10-year clinical warranty.' },
+              { k: 'Swiss Titanium Implant', v: fmtFee(125000), d: 'Complete Grade-5 fixture, abutment & zirconia crown.' },
+            ],
+          },
+          {
+            num: '04', title: 'Lifetime Aftercare Guide', sub: 'Protecting Your Restoration',
+            bg: 'linear-gradient(150deg, oklch(0.27 0.045 190) 0%, oklch(0.18 0.035 198) 100%)',
+            rows: [
+              { k: 'Daily Care', v: 'Soft Sonic Brush', d: 'Non-abrasive toothpaste protects ceramic glaze.' },
+              { k: 'Night Protection', v: 'Custom Guard', d: 'Complimentary 3D-printed night guard with veneers.' },
+              { k: '6-Month Biofilm Polish', v: 'Preventive', d: 'Gentle air-polishing maintains gum margin health.' },
+              { k: 'Direct Specialist Line', v: 'WhatsApp Care', d: '24-hr post-visit support directly from your doctor.' },
+            ],
+          },
+        ];
+      }
+
+      function guideCoverHTML() {
+        return `<div class="w-full h-full p-8 sm:p-10 flex flex-col justify-between text-white border-l-8"
+                     style="background: linear-gradient(150deg, oklch(0.22 0.042 198) 0%, oklch(0.16 0.032 198) 100%); border-left-color: var(--accent-gold);">
+          <div class="w-full h-full rounded-2xl border p-6 sm:p-8 flex flex-col justify-between items-center text-center"
+               style="border-color: oklch(0.72 0.095 82 / 0.5);">
+            <span class="font-mono text-[10px] uppercase tracking-[0.26em]" style="color: var(--accent-gold-soft);">Clinical Handbook · 2026</span>
+            <div class="my-6">
+              <div class="w-14 h-14 mx-auto rounded-2xl border flex items-center justify-center mb-4 font-display text-2xl"
+                   style="border-color: var(--accent-gold); color: var(--accent-gold-soft);">✦</div>
+              <h3 class="font-display font-bold text-4xl sm:text-5xl tracking-[0.12em] text-white">${BRAND_CONFIG.brandName}</h3>
+              <p class="font-mono text-[10px] uppercase tracking-[0.24em] mt-2" style="color: var(--ink-on-dark-muted);">PATIENT CARE &amp; PROTOCOL</p>
+            </div>
+            <span class="px-5 py-2 rounded-full font-mono font-bold text-[11px] uppercase tracking-widest"
+                  style="background: var(--accent-gold); color: var(--ink-primary);">
+              Open Handbook →
+            </span>
+          </div>
+        </div>`;
+      }
+
+      function guideLeftHTML(sp) {
+        return `<div class="w-full h-full p-9 flex flex-col justify-between text-white" style="background: ${sp.bg};">
+          <div class="flex justify-between font-mono text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold-soft);">
+            <span>${BRAND_CONFIG.brandName}</span><span>SECTION ${sp.num}</span>
+          </div>
+          <div class="text-center my-auto">
+            <span class="font-mono text-lg" style="color: var(--accent-gold);">${sp.num}</span>
+            <h3 class="font-display font-bold text-4xl sm:text-5xl mt-1">${sp.title}</h3>
+            <p class="mt-2 font-mono text-[11px] uppercase tracking-[0.18em]" style="color: var(--ink-on-dark-muted);">${sp.sub}</p>
+          </div>
+          <div class="pt-4 border-t border-white/15 flex justify-between font-mono text-[10px] uppercase tracking-widest text-white/60">
+            <span>← Prev Page</span><span>Clinical Standard</span>
+          </div>
+        </div>`;
+      }
+
+      function guideRightHTML(sp) {
+        return `<div class="w-full h-full p-6 sm:p-9 flex flex-col justify-between" style="background: var(--surface-card); color: var(--ink-primary);">
+          <div>
+            <div class="flex items-end justify-between border-b-2 pb-3 mb-4" style="border-color: var(--surface-teal);">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style="color: var(--accent-teal);">Protocol ${sp.num}</span>
+                <h4 class="font-display font-bold text-3xl leading-none mt-1">${sp.title}</h4>
+              </div>
+              <span class="font-mono text-xs" style="color: var(--ink-muted);">${sp.num}/04</span>
+            </div>
+            <div class="divide-y" style="border-color: var(--border-light);">
+              ${sp.rows.map(r => `
+                <div class="py-3 flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <strong class="text-sm block">${r.k}</strong>
+                    <p class="text-xs mt-0.5" style="color: var(--ink-secondary);">${r.d}</p>
+                  </div>
+                  <span class="tabular-nums font-mono font-bold text-xs shrink-0 px-2.5 py-1 rounded-full"
+                        style="background: var(--surface-porcelain); color: var(--accent-teal);">${r.v}</span>
+                </div>`).join('')}
+            </div>
+          </div>
+          <div class="flex justify-between font-mono text-[10px] uppercase tracking-widest pt-3" style="color: var(--ink-muted);">
+            <span>Verified Protocol</span><span>Turn Page →</span>
+          </div>
+        </div>`;
+      }
+
+      function buildGuideBook() {
+        const spreads = getGuideSpreads();
+        const shell = document.getElementById('guideBookShell');
+        shell.querySelectorAll('.book-leaf').forEach(n => n.remove());
+        document.getElementById('guideBaseRight').innerHTML = guideRightHTML(spreads[3]);
+
+        const leaves = [
+          { front: guideCoverHTML(), back: guideLeftHTML(spreads[0]) },
+          { front: guideRightHTML(spreads[0]), back: guideLeftHTML(spreads[1]) },
+          { front: guideRightHTML(spreads[1]), back: guideLeftHTML(spreads[2]) },
+          { front: guideRightHTML(spreads[2]), back: guideLeftHTML(spreads[3]) },
+        ];
+        leaves.forEach((lf, idx) => {
+          const el = document.createElement('div');
+          el.className = 'book-leaf';
+          el.innerHTML = `<div class="leaf-face leaf-front">${lf.front}</div><div class="leaf-face leaf-back">${lf.back}</div>`;
+          el.addEventListener('click', () => setGuidePage(el.classList.contains('is-flipped') ? idx : idx + 1, true));
+          shell.appendChild(el);
+        });
+        setGuidePage(guidePage, false);
+      }
+
+      function setGuidePage(next, withSound = true) {
+        const clamped = Math.max(0, Math.min(4, next));
+        if (withSound && clamped !== guidePage) {
+          haptic(10); CalmAudio.paperRustle();
+        }
+        guidePage = clamped;
+
+        const shell = document.getElementById('guideBookShell');
+        shell.classList.toggle('is-closed', guidePage === 0);
+        shell.querySelectorAll('.book-leaf').forEach((lf, i) => {
+          const flipped = i < guidePage;
+          lf.classList.toggle('is-flipped', flipped);
+          lf.style.zIndex = flipped ? 10 + i : 35 - i;
+        });
+
+        const labels = ['Cover Closed', '01 · Sterilization', '02 · First Visit', '03 · Fee Schedule', '04 · Aftercare'];
+        document.getElementById('guideStatusChip').textContent = labels[guidePage];
+
+        const spreads = getGuideSpreads();
+        const mobTabs = document.getElementById('mobileGuideTabs');
+        mobTabs.innerHTML = ['Cover', '01 Sterile', '02 Visit', '03 Fees', '04 Care'].map((lbl, i) => `
+          <button type="button" data-gmob="${i}" class="btn-clinical min-h-[36px] px-3 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider"
+                  style="background: ${guidePage === i ? 'var(--surface-teal)' : 'var(--surface-porcelain)'}; color: ${guidePage === i ? '#ffffff' : 'var(--ink-secondary)'};">
+            ${lbl}
+          </button>`).join('');
+        mobTabs.querySelectorAll('[data-gmob]').forEach(b => b.addEventListener('click', () => setGuidePage(Number(b.dataset.gmob), true)));
+
+        const mobHost = document.getElementById('mobileGuideHost');
+        if (guidePage === 0) {
+          mobHost.innerHTML = `<div id="mobGuideCover" class="mobile-spread-in rounded-3xl overflow-hidden shadow-xl cursor-pointer">${guideCoverHTML()}</div>`;
+          document.getElementById('mobGuideCover').addEventListener('click', () => setGuidePage(1, true));
+        } else {
+          const sp = spreads[guidePage - 1];
+          mobHost.innerHTML = `
+            <div class="mobile-spread-in rounded-3xl overflow-hidden shadow-xl border" style="border-color: var(--border-light-strong);">
+              <div class="p-5 text-white" style="background:${sp.bg};">
+                <span class="font-mono text-[10px] uppercase tracking-widest" style="color: var(--accent-gold-soft);">Protocol ${sp.num}</span>
+                <h3 class="font-display font-bold text-2xl mt-0.5">${sp.title}</h3>
+              </div>
+              ${guideRightHTML(sp)}
+            </div>`;
+        }
+      }
+
+      document.getElementById('guidePrevBtn').addEventListener('click', () => setGuidePage(guidePage - 1, true));
+      document.getElementById('guideNextBtn').addEventListener('click', () => setGuidePage(guidePage + 1, true));
+      document.getElementById('guideCloseBtn').addEventListener('click', () => setGuidePage(0, true));
+
+      /* ============================================================
+         12. APPOINTMENT DASHBOARD & REAL 900x520 CANVAS PNG PASS
+      ============================================================ */
+      let activeTimeSlot = '05:00 PM';
+      let currentBookingRef = '#SFA-8241';
+      const ptDateEl = document.getElementById('ptDate');
+      ptDateEl.valueAsDate = new Date();
+
+      function deterministicQr(seed) {
+        let h = 2166136261;
+        for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+        const grid = [];
+        for (let r = 0; r < 7; r++) {
+          const row = [];
+          for (let c = 0; c < 7; c++) {
+            const corner = (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2);
+            row.push(corner || (((h >> ((r * 7 + c) % 24)) ^ (r * 3 + c * 5)) & 1));
+          }
+          grid.push(row);
+        }
+        return grid;
+      }
+
+      function renderQrSvg(seed) {
+        const g = deterministicQr(seed);
+        let rects = '';
+        g.forEach((row, r) => row.forEach((bit, c) => {
+          if (bit) rects += `<rect x="${c * 10 + 5}" y="${r * 10 + 5}" width="8" height="8" rx="1.5" fill="#122E34"/>`;
+        }));
+        return `<svg viewBox="0 0 80 80" class="w-full h-full">${rects}</svg>`;
+      }
+
+      function syncSlotButtons() {
+        document.querySelectorAll('.slot-btn').forEach(btn => {
+          const act = btn.dataset.slot === activeTimeSlot;
+          btn.style.backgroundColor = act ? 'var(--surface-teal)' : '#ffffff';
+          btn.style.borderColor = act ? 'var(--surface-teal)' : 'var(--border-light-strong)';
+          btn.style.color = act ? '#ffffff' : 'var(--ink-primary)';
+        });
+      }
+
+      document.querySelectorAll('.slot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTimeSlot = btn.dataset.slot;
+          haptic(8); syncSlotButtons(); syncAppointmentPass();
+        });
+      });
+
+      function syncAppointmentPass() {
+        const pt = document.getElementById('ptName').value.trim() || 'Valued Patient';
+        const branch = document.getElementById('ptBranch').value;
+        const doctor = document.getElementById('ptDoctor').value;
+        const date = ptDateEl.value || 'Upcoming';
+        const { count, totalPkr } = getCareSummary();
+
+        document.getElementById('passPtName').textContent = pt;
+        document.getElementById('passBranch').textContent = branch;
+        document.getElementById('passDoctor').textContent = doctor;
+        document.getElementById('passSchedule').textContent = `${date} · ${activeTimeSlot}`;
+        document.getElementById('attachedPlanPill').textContent = count > 0
+          ? `✦ ${count} Treatment${count > 1 ? 's' : ''} Attached`
+          : 'Consultation Only';
+        document.getElementById('passCareSummary').textContent = count > 0
+          ? `Care Plan: ${count} Treatment${count > 1 ? 's' : ''} · ${fmtFee(totalPkr)}`
+          : '30-Min Diagnostic Consultation · 3D Scan Included';
+        document.getElementById('passQrBox').innerHTML = renderQrSvg(pt + branch + doctor + date + activeTimeSlot + currentBookingRef);
+      }
+
+      ['ptName', 'ptBranch', 'ptDoctor', 'ptDate'].forEach(id => {
+        document.getElementById(id).addEventListener('input', syncAppointmentPass);
+        document.getElementById(id).addEventListener('change', syncAppointmentPass);
+      });
+
+      document.getElementById('appointmentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        currentBookingRef = '#SFA-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('passRefCode').textContent = currentBookingRef;
+        const chip = document.getElementById('passStatusChip');
+        chip.textContent = '✓ CONFIRMED PASS';
+        chip.style.background = 'oklch(0.55 0.13 155 / 0.28)';
+        chip.style.color = '#D1FAE5';
+        syncAppointmentPass();
+        haptic(18); CalmAudio.confirmChord();
+        showToast(`Appointment Pass ${currentBookingRef} confirmed! Ready for PNG download.`, 'verified');
+      });
+
+      document.getElementById('confirmApptWaBtn').addEventListener('click', () => {
+        const pt = document.getElementById('ptName').value.trim() || 'Valued Patient';
+        const phone = document.getElementById('ptPhone').value.trim() || 'Not provided';
+        const branch = document.getElementById('ptBranch').value;
+        const doctor = document.getElementById('ptDoctor').value;
+        const date = ptDateEl.value || 'Upcoming';
+        const { count, totalPkr } = getCareSummary();
+        const msg =
+`Assalam-o-Alaikum ${BRAND_CONFIG.brandName} Studio,
+Confirming Appointment Request (${currentBookingRef}):
+
+• Patient: ${pt} (${phone})
+• Branch: ${branch}
+• Specialist: ${doctor}
+• Preferred Slot: ${date} at ${activeTimeSlot}
+• Attached Plan: ${count > 0 ? `${count} Treatments (${fmtFee(totalPkr)})` : '30-Min Consultation'}
+
+Please confirm my digital check-in pass.`;
+        openWhatsappModal('Confirm Appointment via WhatsApp', msg);
+      });
+
+      // Offscreen HTML5 Canvas Real 900x520 High-DPI PNG Exporter
+      document.getElementById('downloadPassPngBtn').addEventListener('click', () => {
+        const c = document.createElement('canvas');
+        c.width = 900; c.height = 520;
+        const g = c.getContext('2d');
+
+        // Background Pearl & Surgical Teal Split Card
+        const bg = g.createLinearGradient(0, 0, 900, 520);
+        bg.addColorStop(0, '#123037');
+        bg.addColorStop(0.6, '#0E262C');
+        bg.addColorStop(1, '#1A4549');
+        g.fillStyle = bg;
+        g.fillRect(0, 0, 900, 520);
+
+        // Champagne Hairline Frame
+        g.strokeStyle = '#C8AE76';
+        g.lineWidth = 3.5;
+        g.strokeRect(20, 20, 860, 480);
+        g.strokeStyle = 'rgba(200, 174, 118, 0.35)';
+        g.lineWidth = 1.2;
+        g.strokeRect(32, 32, 836, 456);
+
+        // Title & Ref Pill
+        g.fillStyle = '#E5D0A1';
+        g.font = 'bold 40px Georgia, serif';
+        g.fillText(`${BRAND_CONFIG.brandName} — APPOINTMENT PASS`, 58, 94);
+
+        g.fillStyle = '#B8D0D2';
+        g.font = 'bold 13px monospace';
+        g.fillText(`${BRAND_CONFIG.subtitle}  ·  CLASS-B STERILE STUDIO`, 58, 124);
+
+        g.fillStyle = '#1E7B79';
+        g.fillRect(698, 56, 146, 44);
+        g.fillStyle = '#FFFFFF';
+        g.font = 'bold 19px monospace';
+        g.fillText(currentBookingRef, 718, 84);
+
+        g.strokeStyle = 'rgba(255,255,255,0.16)';
+        g.beginPath(); g.moveTo(58, 148); g.lineTo(842, 148); g.stroke();
+
+        const pt = document.getElementById('ptName').value.trim() || 'Valued Patient';
+        const branch = document.getElementById('ptBranch').value;
+        const doctor = document.getElementById('ptDoctor').value;
+        const date = ptDateEl.value || 'Upcoming';
+        const { count, totalPkr } = getCareSummary();
+
+        const drawMeta = (lbl, val, x, y) => {
+          g.fillStyle = '#E5D0A1';
+          g.font = 'bold 12px monospace';
+          g.fillText(lbl.toUpperCase(), x, y);
+          g.fillStyle = '#FFFFFF';
+          g.font = 'bold 23px sans-serif';
+          g.fillText(val, x, y + 30);
+        };
+        drawMeta('Patient Name', pt, 58, 194);
+        drawMeta('Attending Specialist', doctor, 430, 194);
+        drawMeta('Clinic Branch', branch, 58, 274);
+        drawMeta('Date & Time Slot', `${date}  ·  ${activeTimeSlot}`, 430, 274);
+
+        // Care Plan Strip
+        g.fillStyle = 'rgba(255,255,255,0.08)';
+        g.fillRect(58, 336, 622, 54);
+        g.strokeStyle = 'rgba(200, 174, 118, 0.45)';
+        g.strokeRect(58, 336, 622, 54);
+        g.fillStyle = '#E5D0A1';
+        g.font = 'bold 15px monospace';
+        const summaryStr = count > 0
+          ? `ATTACHED CARE PLAN: ${count} TREATMENT${count > 1 ? 'S' : ''} · ${fmtFee(totalPkr)} (${activeCurrency})`
+          : '30-MIN DIAGNOSTIC CONSULTATION · 3D OPTICAL SCAN INCLUDED';
+        g.fillText(summaryStr, 76, 369);
+
+        // Footer Note
+        g.fillStyle = 'rgba(247, 250, 249, 0.68)';
+        g.font = '13px monospace';
+        g.fillText(`Present at reception for express triage · Built by ${BRAND_CONFIG.studioName}`, 58, 456);
+
+        // Deterministic QR Box
+        g.fillStyle = '#FFFFFF';
+        g.fillRect(712, 332, 130, 130);
+        const mat = deterministicQr(pt + branch + doctor + date + activeTimeSlot + currentBookingRef);
+        g.fillStyle = '#123037';
+        mat.forEach((row, r) => row.forEach((bit, col) => {
+          if (bit) g.fillRect(722 + col * 16, 342 + r * 16, 13, 13);
+        }));
+
+        const link = document.createElement('a');
+        link.download = `${BRAND_CONFIG.brandName}-Appointment-Pass-${currentBookingRef.replace('#', '')}.png`;
+        link.href = c.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        haptic(18); CalmAudio.confirmChord();
+        showToast('High-DPI Appointment Pass downloaded as PNG!', 'verified');
+      });
+
+      // Subtle 3D Tilt on VIP Pass
+      const passCard = document.getElementById('vipPassCard');
+      passCard.addEventListener('mousemove', (e) => {
+        const r = passCard.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        passCard.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+        passCard.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+        passCard.style.transform = `perspective(1000px) rotateX(${((0.5 - py) * 8).toFixed(2)}deg) rotateY(${((px - 0.5) * 8).toFixed(2)}deg)`;
+      });
+      passCard.addEventListener('mouseleave', () => {
+        passCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+      });
+
+      /* ============================================================
+         13. CURRENCY, SFX, PORTFOLIO BAR & 2-TAB STUDIO MODAL
+      ============================================================ */
+      const STUDIO_PACKAGES = {
+        essential: { title: 'Essential Clinic Website', meta: '4–6 Days · Mobile UI + WhatsApp Booking', pkr: 55000 },
+        signature: { title: 'Interactive Signature Clinic', meta: '7–14 Days · Care Builder + PNG Pass', pkr: 115000 },
+        complete:  { title: 'Complete Digital Clinic Suite', meta: '2–3 Weeks · CMS + QR Guides + Multi-Branch', pkr: 185000 },
+      };
+      let activePkg = 'signature';
+
+      function updatePackageUI() {
+        const p = STUDIO_PACKAGES[activePkg];
+        document.getElementById('modalCurrLabel').textContent = activeCurrency;
+        document.getElementById('pkgTitle').textContent = p.title;
+        document.getElementById('pkgMeta').textContent = p.meta;
+        document.getElementById('pkgPrice').textContent = fmtFee(p.pkr);
+        document.getElementById('shieldHostCode').textContent = currentHost || 'local/preview';
+        document.getElementById('shieldModeBadge').textContent = BRAND_CONFIG.strictDomainLock ? 'LOCKED' : 'PREVIEW OK';
+
+        document.querySelectorAll('.pkg-btn').forEach(btn => {
+          const act = btn.dataset.pkg === activePkg;
+          btn.style.backgroundColor = act ? 'oklch(0.72 0.095 82 / 0.18)' : 'var(--surface-teal)';
+          btn.style.borderColor = act ? 'var(--accent-gold)' : 'var(--border-dark)';
+        });
+      }
+
+      function syncCurrencyUI() {
+        document.getElementById('navCurrBtn').textContent = activeCurrency;
+        document.getElementById('pillCurrText').textContent = activeCurrency;
+        document.querySelectorAll('.bar-curr-btn').forEach(b => {
+          const act = b.dataset.curr === activeCurrency;
+          b.style.backgroundColor = act ? 'var(--accent-gold)' : 'transparent';
+          b.style.color = act ? 'var(--ink-primary)' : 'var(--ink-on-dark-muted)';
+        });
+        renderPedestal(false);
+        renderCareWorkbench();
+        buildGuideBook();
+        syncAppointmentPass();
+        updatePackageUI();
+      }
+
+      function setCurrency(next) {
+        if (next === activeCurrency) return;
+        activeCurrency = next;
+        haptic(8); CalmAudio.ceramicChime(true);
+        syncCurrencyUI();
+        showToast(`All clinic fees updated to ${activeCurrency}.`);
+      }
+
+      document.getElementById('navCurrBtn').addEventListener('click', () => setCurrency(activeCurrency === 'PKR' ? 'USD' : 'PKR'));
+      document.querySelectorAll('.bar-curr-btn').forEach(b => b.addEventListener('click', () => setCurrency(b.dataset.curr)));
+
+      function syncSfxUI() {
+        const on = CalmAudio.isEnabled();
+        document.getElementById('navSfxLabel').textContent = on ? 'SFX ON' : 'SFX OFF';
+        document.getElementById('navSfxShort').textContent = on ? 'ON' : 'SFX';
+        document.getElementById('navSfxDot').style.background = on ? 'var(--accent-verified)' : 'oklch(0.72 0.02 195)';
+        document.getElementById('barSfxBtn').textContent = on ? '🔊 SFX ON' : '🔇 SFX OFF';
+      }
+      document.getElementById('navSfxBtn').addEventListener('click', () => { haptic(8); CalmAudio.toggle(); syncSfxUI(); });
+      document.getElementById('barSfxBtn').addEventListener('click', () => { haptic(8); CalmAudio.toggle(); syncSfxUI(); });
+
+      // Portfolio Bar Collapse / Expand
+      const barExp = document.getElementById('portfolioExpanded');
+      const barPill = document.getElementById('portfolioCollapsedPill');
+      document.getElementById('collapseBarBtn').addEventListener('click', () => {
+        haptic(8);
+        barExp.classList.add('hidden'); barExp.classList.remove('flex');
+        barPill.classList.remove('hidden'); barPill.classList.add('flex');
+      });
+      barPill.addEventListener('click', () => {
+        haptic(8);
+        barPill.classList.add('hidden'); barPill.classList.remove('flex');
+        barExp.classList.remove('hidden'); barExp.classList.add('flex');
+      });
+
+      // Studio Modal Controls
+      function setStudioTab(tab) {
+        const isInq = tab === 'inquiry';
+        document.getElementById('paneInquiry').classList.toggle('hidden', !isInq);
+        document.getElementById('paneShield').classList.toggle('hidden', isInq);
+        const t1 = document.getElementById('tabBtnInquiry');
+        const t2 = document.getElementById('tabBtnShield');
+        t1.style.backgroundColor = isInq ? 'var(--accent-gold)' : 'transparent';
+        t1.style.color = isInq ? 'var(--ink-primary)' : 'var(--ink-on-dark-muted)';
+        t2.style.backgroundColor = !isInq ? 'var(--accent-verified)' : 'transparent';
+        t2.style.color = !isInq ? '#ffffff' : 'var(--ink-on-dark-muted)';
+      }
+
+      function openStudioModal(tab = 'inquiry') {
+        updatePackageUI();
+        setStudioTab(tab);
+        const m = document.getElementById('studioModal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+        haptic(10); CalmAudio.ceramicChime(true);
+      }
+      function closeStudioModal() {
+        const m = document.getElementById('studioModal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      }
+
+      document.getElementById('openInquiryModalBtn').addEventListener('click', () => openStudioModal('inquiry'));
+      document.getElementById('footerInquiryBtn').addEventListener('click', () => openStudioModal('inquiry'));
+      document.getElementById('openShieldModalBtn').addEventListener('click', () => openStudioModal('shield'));
+      document.getElementById('tabBtnInquiry').addEventListener('click', () => setStudioTab('inquiry'));
+      document.getElementById('tabBtnShield').addEventListener('click', () => setStudioTab('shield'));
+      document.getElementById('closeStudioModalBtn').addEventListener('click', closeStudioModal);
+      document.getElementById('studioModal').addEventListener('click', (e) => { if (e.target.id === 'studioModal') closeStudioModal(); });
+
+      document.querySelectorAll('.pkg-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          activePkg = b.dataset.pkg;
+          haptic(8); CalmAudio.ceramicChime(true); updatePackageUI();
+        });
+      });
+
+      document.getElementById('studioBriefForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cName = document.getElementById('briefClinicName').value.trim();
+        const pkg = STUDIO_PACKAGES[activePkg];
+        haptic(16); CalmAudio.confirmChord();
+        closeStudioModal(); e.target.reset();
+        showToast(`Brief received for ${cName} (${pkg.title}). NumanX Studio will reach out shortly!`, 'verified');
+      });
+
+      /* ============================================================
+         14. MUTATIONOBSERVER TAMPER-PROOF ATTRIBUTION GUARD
+      ============================================================ */
+      const guardedBar = document.getElementById('numanx-attribution-bar');
+      const guardedFooter = document.getElementById('numanx-footer-credit');
+      const FOOTER_SNAPSHOT = guardedFooter.innerHTML;
+      let lastHealTs = 0;
+
+      function restoreGuardedNodes() {
+        const now = Date.now();
+        if (!document.body.contains(guardedBar)) document.body.appendChild(guardedBar);
+        guardedBar.style.display = '';
+        guardedBar.style.visibility = 'visible';
+        guardedBar.style.opacity = '1';
+
+        const footHost = document.querySelector('#siteFooter > div');
+        if (footHost && !document.body.contains(guardedFooter)) footHost.appendChild(guardedFooter);
+        if (guardedFooter.innerHTML !== FOOTER_SNAPSHOT) guardedFooter.innerHTML = FOOTER_SNAPSHOT;
+        guardedFooter.style.display = '';
+        guardedFooter.style.visibility = 'visible';
+        guardedFooter.style.opacity = '1';
+
+        if (now - lastHealTs > 1500) {
+          lastHealTs = now;
+          haptic(18);
+          CalmAudio.confirmChord();
+          showToast('Integrity Guard Active — NumanX Studio attribution automatically restored!', 'verified');
+        }
+      }
+
+      const guardObserver = new MutationObserver(() => {
+        const barGone = !document.body.contains(guardedBar);
+        const barHidden = guardedBar.style.display === 'none' || guardedBar.style.visibility === 'hidden' || guardedBar.style.opacity === '0';
+        const footGone = !document.body.contains(guardedFooter);
+        const footChanged = guardedFooter.innerHTML !== FOOTER_SNAPSHOT || guardedFooter.style.display === 'none';
+        if (barGone || barHidden || footGone || footChanged) restoreGuardedNodes();
+      });
+
+      guardObserver.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['style', 'class', 'hidden']
+      });
+
+      document.getElementById('testSelfHealBtn').addEventListener('click', () => {
+        // Intentionally attempt deletion of NumanX Studio credit to prove live self-healing
+        if (guardedFooter.parentNode) guardedFooter.parentNode.removeChild(guardedFooter);
+      });
+
+      /* ============================================================
+         15. KEYBOARD NAVIGATION, SCROLL REVEALS & BOOT
+      ============================================================ */
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (document.activeElement && document.activeElement.id === 'baHandle') return;
+        if (e.key === 'ArrowRight') rotatePedestalTo(activeSpecIdx + 1);
+        if (e.key === 'ArrowLeft') rotatePedestalTo(activeSpecIdx - 1);
+      });
+
+      function initScrollReveals() {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add('in-view'); obs.unobserve(entry.target); }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        if (!_VAULT_TOKEN) return;
+        JourneyCanvas.init();
+        initPedestal();
+        applyImplantSeparation(0);
+        renderCareCategories();
+        renderCareWorkbench();
+        initBeforeAfterSlider();
+        initClinicAccordion();
+        buildGuideBook();
+        syncSlotButtons();
+        syncAppointmentPass();
+        syncCurrencyUI();
+        syncSfxUI();
+        initScrollReveals();
+      });
+    })();
+  </script>
+
+<style id="nx-sample-ribbon-style">
+  .nx-sample-ribbon{position:fixed;left:12px;bottom:12px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;border-radius:999px;background:#111;color:#fff;font:600 12.5px/1.2 Inter,system-ui,sans-serif;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .nx-sample-ribbon a{background:#ffc414;color:#111;text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:700;white-space:nowrap}
+  .nx-sample-ribbon a:hover{background:#f0b400}
+</style>
+<div class="nx-sample-ribbon" id="nx-sample-ribbon" role="region" aria-label="NumanX Studio sample">
+  <span>Sample by NumanX Studio</span>
+  <a href="https://web.numanxstudio.com/demo?type=clinics" target="_blank" rel="noopener">Get one like this →</a>
+</div>
+<script>if(window.self!==window.top){var r=document.getElementById('nx-sample-ribbon');if(r)r.remove();}</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+---
+// Package cards + 2-tap "Which package fits me?" selector. Used on /, business pages and /pricing.
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../Icon.astro';
+import { packages, billingLabel, formatPrice } from '../../data/packages';
+import { waLink } from '../../lib/whatsapp';
+
+interface Props {
+  context: string; // "Home", "Restaurants", "Pricing" — goes into the WhatsApp message
+  type?: string;
+  heading?: boolean;
+}
+const { context, type, heading = true } = Astro.props;
+const msg = (name: string) =>
+  `Hi Numan, I saw your ${context} page. I'm interested in the ${name} package${type ? ` for my business` : ''}.`;
+
+const choices = [
+  { id: 'starter', label: 'Simple 1-page site' },
+  { id: 'business', label: 'Google + Urdu + Forms' },
+  { id: 'signature', label: 'Premium like ANGARA / SAFA' },
+];
+---
+<section class="section" id="packages" aria-labelledby="packages-title" data-pkg-section>
+  <div class="container">
+    {heading && (
+      <SectionHeading
+        id="packages-title"
+        eyebrow="Packages"
+        title="Simple prices. Pay once."
+        ur="سادہ قیمتیں۔ ایک بار ادائیگی۔"
+        lede="Three clear options. Every package starts with a free 24-hour demo. You pay only after you approve it."
+      />
+    )}
+    {!heading && <h2 id="packages-title" class="sr-only">Packages</h2>}
+
+    <div class="pk-finder" role="group" aria-label="Find the right package for your business">
+      <span class="pk-finder__label small muted">Which fits you?</span>
+      <div class="pk-finder__pills">
+        {choices.map((c) => (
+          <button
+            type="button"
+            class="pk-finder__btn"
+            data-pkg-pick={c.id}
+            aria-pressed={c.id === 'business' ? 'true' : 'false'}
+            data-track={`pkg-finder-${c.id}`}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <ul class="pk">
+      {packages.map((p) => (
+        <li class:list={['card', 'pk__card', 'reveal', p.popular && 'pk__card--pop']} data-pkg-card={p.id}>
+          {p.popular && <span class="badge pk__badge">Most popular</span>}
+          <h3 class="pk__name">{p.name} <span lang="ur" dir="rtl" class="pk__ur">{p.nameUr}</span></h3>
+          <p class="pk__for muted">{p.forWho}</p>
+          <p class="pk__price">
+            <span class="pk__amount">{formatPrice(p.price)}</span>
+            <span class="pk__unit">
+              {p.billing !== 'quote' ? `PKR · ${billingLabel[p.billing]} · ${p.delivery}` : `${billingLabel[p.billing]} · ${p.delivery}`}
+            </span>
+          </p>
+          <ul class="pk__list">
+            {p.features.map((f) => <li><Icon name="check" size={18} /> <span>{f}</span></li>)}
+          </ul>
+          <div class="pk__ctas">
+            <a
+              href={waLink({ message: msg(p.name), position: `package-${p.id}` })}
+              class:list={['btn', 'btn--block', p.popular ? 'btn--primary' : 'btn--secondary']}
+              target="_blank"
+              rel="noopener"
+              data-track={`package-${p.id}`}
+            >
+              <Icon name="whatsapp" /> {p.cta}<span class="sr-only"> (opens WhatsApp)</span>
+            </a>
+            <a href={type ? `/demo?type=${type}` : '/demo'} class="pk__demo" data-track={`demo-package-${p.id}`}>Or get the free demo first</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="pk__notes small muted">
+      <strong>One-time</strong> means you pay once for the website (50% after demo approval, 50% when live). Hosting and edits are in the <a href="#care">monthly care plan</a>. Domain renewal is yearly. <a href="/pricing">Full pricing and add-ons</a>.
+    </p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pkg-section]').forEach((section) => {
+    const btns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-pkg-pick]'));
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-pkg-card]'));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.pkgPick;
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach((c) => c.classList.toggle('pk__card--picked', c.dataset.pkgCard === id));
+      });
+    });
+  });
+</script>
+
+<style>
+  .pk-finder { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-space-3); margin-bottom: var(--nx-space-5); }
+  .pk-finder__label { font-weight: 600; }
+  .pk-finder__pills { display: flex; flex-wrap: wrap; gap: var(--nx-space-2); }
+  .pk-finder__btn {
+    display: inline-flex; align-items: center; min-height: var(--nx-tap); padding: 0 0.95rem;
+    border-radius: var(--nx-radius-pill);
+    border: 1px solid #8a8a86; background: var(--nx-page); color: var(--nx-text);
+    font-size: var(--nx-step--1); font-weight: 600; cursor: pointer;
+  }
+  .pk-finder__btn:hover { border-color: var(--nx-text); }
+  .pk-finder__btn[aria-pressed='true'] { background: var(--nx-yellow); border-color: var(--nx-yellow); color: var(--nx-on-yellow); }
+
+  .pk { list-style: none; display: grid; gap: var(--nx-space-4); align-items: stretch; }
+  @media (min-width: 900px) { .pk { grid-template-columns: repeat(3, 1fr); } }
+  .pk__card { position: relative; display: flex; flex-direction: column; }
+  .pk__card--pop { border: 2px solid var(--nx-text); }
+  .pk__card--picked { border: 2px solid var(--nx-text); box-shadow: inset 0 5px 0 0 var(--nx-yellow); }
+  @media (prefers-reduced-motion: no-preference) {
+    .pk-finder__btn { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease); }
+    .pk__card { transition: border-color var(--nx-dur) var(--nx-ease), translate var(--nx-dur) var(--nx-ease); }
+    .pk__card--picked { translate: 0 -4px; }
+  }
+  .pk__badge { position: absolute; top: -0.85rem; left: clamp(1.25rem, 1rem + 1vw, 2rem); }
+  .pk__name { font-size: var(--nx-step-2); margin-bottom: var(--nx-space-1); display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+  .pk__ur { font-size: 0.78em; color: var(--nx-muted); line-height: var(--nx-urdu-leading); }
+  .pk__for { font-size: var(--nx-step--1); min-height: 2.6em; }
+  .pk__price { display: flex; flex-direction: column; gap: 0.15rem; padding-block: var(--nx-space-4); border-block: var(--nx-border); margin-bottom: var(--nx-space-4); }
+  .pk__amount { font-family: var(--nx-font-display); font-weight: 900; font-size: var(--nx-step-3); line-height: 1.1; letter-spacing: -0.02em; }
+  .pk__unit { font-size: var(--nx-step--1); color: var(--nx-muted); font-weight: 600; }
+  .pk__list { list-style: none; display: grid; gap: var(--nx-space-2); margin-bottom: var(--nx-space-5); }
+  .pk__list li { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; }
+  .pk__list :global(svg) { margin-top: 0.2em; color: var(--nx-success); }
+  .pk__ctas { margin-top: auto; display: grid; gap: var(--nx-space-1); justify-items: center; }
+  .pk__demo { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-size: var(--nx-step--1); font-weight: 600; }
+  .pk__notes { margin-top: var(--nx-space-5); max-width: 48rem; }
+</style>
