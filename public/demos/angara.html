@@ -172,6 +172,7 @@
     .feast-photo { margin: 0 0 2.5rem; border-radius: 1.5rem; overflow: hidden; aspect-ratio: 16 / 10; background: #1A1513; }
     @media (min-width: 768px) { .feast-photo { aspect-ratio: 21 / 8; } }
     .feast-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dish-photo { border: 3px solid #D4A359; background: #1A1513; }
 
     /* Mobile & Tablet (< 1024px): Centered, Perfectly Round, Zero Overlap */
     .thaal-anchor {
@@ -368,7 +369,7 @@
     .dastarkhwan-wood::before {
       content: '';
       position: absolute;
-      inset: 14%;
+      inset: 17%;
       border-radius: 50%;
       border: 1.5px dashed rgba(212, 163, 89, 0.35);
       pointer-events: none;
@@ -376,7 +377,7 @@
     .dastarkhwan-wood::after {
       content: '';
       position: absolute;
-      inset: 38%;
+      inset: 33%;
       border-radius: 50%;
       border: 1px solid rgba(212, 163, 89, 0.25);
       pointer-events: none;
@@ -384,10 +385,10 @@
 
     .dastarkhwan-plate {
       position: absolute;
-      width: clamp(56px, 16vw, 94px);
-      height: clamp(56px, 16vw, 94px);
+      width: 20%;
+      height: auto;
       aspect-ratio: 1 / 1;
-      transform: translate(-50%, -50%) scale(0) rotate(-30deg);
+      transform: translate(-50%, -50%) scale(0);
       opacity: 0;
       transition: transform 0.6s var(--spring), opacity 0.32s ease, filter 0.3s ease;
       cursor: pointer;
@@ -396,10 +397,12 @@
     }
     .dastarkhwan-plate.is-placed {
       opacity: 1;
-      transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
+      transform: translate(-50%, -50%) scale(1);
     }
+    .dastarkhwan-plate.is-center { width: 26%; }
+    .dastarkhwan-plate .dish-photo { border-width: 2px; box-shadow: 0 0 0 4px #2A1A10, 0 0 0 5px rgba(212, 163, 89, 0.7); }
     .dastarkhwan-plate.is-spotlight {
-      transform: translate(-50%, -50%) scale(1.22) rotate(0deg);
+      transform: translate(-50%, -50%) scale(1.16);
       filter: drop-shadow(0 0 20px rgba(212, 163, 89, 0.9));
       z-index: 25;
     }
@@ -1353,6 +1356,8 @@
 
       <div class="split-wrap flex flex-col md:flex-row gap-5 min-h-[380px] reveal">
         <div class="split-half flex-1 relative rounded-[28px] overflow-hidden border border-brass/40 bg-gradient-to-br from-[#2B0808] via-[#7A1414] to-[#9E1B1B] p-8 sm:p-10 flex flex-col justify-between cursor-pointer group">
+          <img src="img/angara/fire.webp" alt="Naan blistering inside a blazing clay tandoor" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#2B0808]/95 via-[#2B0808]/45 to-transparent pointer-events-none"></div>
           <div class="relative z-10 flex items-center justify-between">
             <span class="px-3.5 py-1.5 rounded-full bg-brass/20 border border-brass/50 text-brassLight font-mono text-[11px] uppercase tracking-widest">
               750°F Clay Tandoor
@@ -1368,6 +1373,8 @@
         </div>
 
         <div class="split-half flex-1 relative rounded-[28px] overflow-hidden border border-white/15 bg-gradient-to-br from-[#161210] via-[#261F1C] to-[#3B302B] p-8 sm:p-10 flex flex-col justify-between cursor-pointer group">
+          <img src="img/angara/smoke.webp" alt="A dough-sealed copper pot smoking over coals" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#161210]/95 via-[#161210]/45 to-transparent pointer-events-none"></div>
           <div id="smokeLayer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
           <div class="relative z-10 flex items-center justify-between">
             <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 text-ivory font-mono text-[11px] uppercase tracking-widest">
@@ -1775,10 +1782,10 @@
           { id: 'kulfi',  name: 'Peshawar Matka Kulfi',    cat: 'Chai & Desserts',  pricePkr: 650,  pos: { x: 19, y: 50, rot: -12 } }
         ],
         beverages: [
-          { num: '01', name: 'Kashmiri Pink Chai', pricePkr: 450, bg: 'from-[#2B0E1A] via-[#591933] to-[#0B0908]', liquid: '#F4A4B8', accent: '#FBCFE8', notes: 'Copper Samovar • Crushed Pistachio • Cardamom • Rose' },
-          { num: '02', name: 'Peshawar Matka Kulfi Shake', pricePkr: 650, bg: 'from-[#24160C] via-[#5C3618] to-[#0B0908]', liquid: '#F5D08A', accent: '#FEF3C7', notes: 'Clay-Pot Malai Kulfi • Roasted Almond • Saffron Strand' },
-          { num: '03', name: 'Charcoal Mint Shikanjabeen', pricePkr: 380, bg: 'from-[#0D1F17] via-[#174230] to-[#0B0908]', liquid: '#34D399', accent: '#A7F3D0', notes: 'Smoked Quetta Lime • Kala Namak • Mountain Mint' },
-          { num: '04', name: 'Saffron Badam Thandai', pricePkr: 550, bg: 'from-[#241B0A] via-[#594112] to-[#0B0908]', liquid: '#D4A359', accent: '#FDE68A', notes: 'Stone-Ground Almonds • Fennel • Gold Saffron' }
+          { num: '01', name: 'Kashmiri Pink Chai', img: 'img/angara/drink-pink-chai.webp', pricePkr: 450, bg: 'from-[#2B0E1A] via-[#591933] to-[#0B0908]', liquid: '#F4A4B8', accent: '#FBCFE8', notes: 'Copper Samovar • Crushed Pistachio • Cardamom • Rose' },
+          { num: '02', name: 'Peshawar Matka Kulfi Shake', img: 'img/angara/drink-kulfi-shake.webp', pricePkr: 650, bg: 'from-[#24160C] via-[#5C3618] to-[#0B0908]', liquid: '#F5D08A', accent: '#FEF3C7', notes: 'Clay-Pot Malai Kulfi • Roasted Almond • Saffron Strand' },
+          { num: '03', name: 'Charcoal Mint Shikanjabeen', img: 'img/angara/drink-shikanjabeen.webp', pricePkr: 380, bg: 'from-[#0D1F17] via-[#174230] to-[#0B0908]', liquid: '#34D399', accent: '#A7F3D0', notes: 'Smoked Quetta Lime • Kala Namak • Mountain Mint' },
+          { num: '04', name: 'Saffron Badam Thandai', img: 'img/angara/drink-thandai.webp', pricePkr: 550, bg: 'from-[#241B0A] via-[#594112] to-[#0B0908]', liquid: '#D4A359', accent: '#FDE68A', notes: 'Stone-Ground Almonds • Fennel • Gold Saffron' }
         ],
         bookSpreads: [
           {
@@ -2081,7 +2088,22 @@
         return 'Rs. ' + Math.round(pkr).toLocaleString('en-PK');
       }
 
+      // Real dish photos (circle-cropped). Dishes without a photo yet fall back to the SVG art below.
+      const DISH_PHOTOS = {
+        sajji: 'img/angara/top-sajji.webp',
+        seekh: 'img/angara/seekh.webp',
+        rosh: 'img/angara/rosh.webp',
+        chai: 'img/angara/pink-chai-pot.webp',
+        karahi: 'img/angara/top-karahi.webp',
+        naan: 'img/angara/top-naan.webp',
+        pulao: 'img/angara/pulao.webp',
+        kulfi: 'img/angara/top-kulfi.webp'
+      };
+
       function dishSVG(id) {
+        if (DISH_PHOTOS[id]) {
+          return `<img src="${DISH_PHOTOS[id]}" alt="" loading="lazy" decoding="async" draggable="false" class="dish-photo w-full h-full object-cover rounded-full drop-shadow-2xl">`;
+        }
         const art = {
           sajji: `<svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl"><defs><radialGradient id="bT" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#F0CB85"/><stop offset="70%" stop-color="#C99649"/><stop offset="100%" stop-color="#7D551F"/></radialGradient></defs><circle cx="120" cy="120" r="110" fill="url(#bT)" stroke="#6E4918" stroke-width="3.5"/><circle cx="120" cy="120" r="95" fill="#F5E6C8"/><circle cx="120" cy="120" r="88" fill="#F3D69A"/><path d="M58 134 C54 92, 92 64, 140 72 C176 78, 192 108, 178 142 C164 172, 96 176, 58 134 Z" fill="#8A3B12" stroke="#5A2208" stroke-width="2.5"/><path d="M74 126 C78 96, 114 82, 148 92 C166 98, 170 120, 156 138 C138 156, 92 152, 74 126 Z" fill="#B8561F"/><path d="M88 98 L112 138 M110 88 L136 138 M134 90 L156 132" stroke="#3B1204" stroke-width="4" stroke-linecap="round" opacity="0.65"/><circle cx="164" cy="162" r="21" fill="#D4A359" stroke="#7D551F" stroke-width="2"/><circle cx="164" cy="162" r="16" fill="#15803D"/><circle cx="72" cy="162" r="16" fill="#FDE047" stroke="#A16207" stroke-width="2.5"/><circle cx="72" cy="162" r="10" fill="#FEF08A"/></svg>`,
           rosh: `<svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl"><defs><radialGradient id="cR" cx="30%" cy="28%" r="72%"><stop offset="0%" stop-color="#E89E68"/><stop offset="65%" stop-color="#A85224"/><stop offset="100%" stop-color="#4A1D0A"/></radialGradient><radialGradient id="rB" cx="45%" cy="45%" r="55%"><stop offset="0%" stop-color="#D99B4E"/><stop offset="65%" stop-color="#9A5B22"/><stop offset="100%" stop-color="#592C0C"/></radialGradient></defs><circle cx="120" cy="120" r="110" fill="url(#cR)" stroke="#3B1506" stroke-width="4"/><circle cx="120" cy="120" r="90" fill="url(#rB)"/><ellipse cx="94" cy="100" rx="28" ry="22" fill="#7C3216" stroke="#4A1A08" stroke-width="2"/><ellipse cx="144" cy="136" rx="30" ry="22" fill="#8C3B1A" stroke="#4A1A08" stroke-width="2"/><ellipse cx="146" cy="88" rx="22" ry="18" fill="#E6B86A" stroke="#A16207" stroke-width="2"/><circle cx="88" cy="148" r="16" fill="#FEF3C7" stroke="#D4A359" stroke-width="2"/><path d="M108 118 Q132 108 156 116" stroke="#16A34A" stroke-width="6" stroke-linecap="round" fill="none"/><g fill="#1C1917"><circle cx="116" cy="96" r="2.8"/><circle cx="128" cy="126" r="2.8"/><circle cx="104" cy="132" r="2.5"/></g></svg>`,
@@ -2251,13 +2273,16 @@
       function initDastarkhwan() {
         const layer = document.getElementById('tablePlatesLayer');
         layer.innerHTML = '';
-        DASTARKHWAN_MENU.forEach(item => {
+        DASTARKHWAN_MENU.forEach((item, idx) => {
+          const ringCount = DASTARKHWAN_MENU.length - 1;
+          const isCenter = idx === 0;
+          const angle = (-90 + (idx - 1) * (360 / ringCount)) * Math.PI / 180;
+          const ringRadius = 33; // % of the table, matches the dashed guide ring
           const plate = document.createElement('div');
           plate.id = `dplate-${item.id}`;
-          plate.className = 'dastarkhwan-plate';
-          plate.style.left = `${item.pos.x}%`;
-          plate.style.top = `${item.pos.y}%`;
-          plate.style.setProperty('--rot', `${item.pos.rot}deg`);
+          plate.className = isCenter ? 'dastarkhwan-plate is-center' : 'dastarkhwan-plate';
+          plate.style.left = isCenter ? '50%' : `${(50 + ringRadius * Math.cos(angle)).toFixed(2)}%`;
+          plate.style.top = isCenter ? '50%' : `${(50 + ringRadius * Math.sin(angle)).toFixed(2)}%`;
           plate.innerHTML = dishSVG(item.id);
           plate.addEventListener('mouseenter', () => {
             spotlightId = item.id;
@@ -2343,9 +2368,9 @@
           }`;
           row.innerHTML = `
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 shrink-0">${dishSVG(item.id)}</div>
+              <div class="w-11 h-11 shrink-0">${dishSVG(item.id)}</div>
               <div class="min-w-0">
-                <div class="font-extrabold text-sm text-ink truncate">${item.name}</div>
+                <div class="font-extrabold text-sm leading-snug text-ink line-clamp-2" title="${item.name}">${item.name}</div>
                 <div class="flex items-center gap-2 text-xs text-muted mt-0.5 font-mono">
                   <span class="font-bold text-crimson">${fmtPrice(item.pricePkr)}</span>
                   <span>•</span>
@@ -2424,25 +2449,25 @@
          8. MANIFESTO & 6-PANEL ARCHITECTURAL ACCORDION
       ============================================================ */
       const MANIFESTO_PILLARS = [
-        { tag: 'Acacia Wood', title: 'Quetta Pit Fire', desc: 'Seasoned acacia logs burned down to glowing crimson embers—zero gas shortcuts.', svg: `<svg viewBox="0 0 180 110" class="w-full h-24"><rect width="180" height="110" rx="16" fill="#1A120E"/><circle cx="90" cy="80" r="46" fill="#9E1B1B" opacity="0.45"/><path d="M90 18 C104 42 114 54 110 74 C107 86 98 92 90 92 C78 92 70 82 70 70 C70 54 82 42 90 18 Z" fill="#D4A359"/><path d="M90 44 C96 54 100 62 98 72 C96 78 93 82 90 82 C85 82 82 78 82 71 C82 62 87 54 90 44 Z" fill="#FFF4D6"/></svg>` },
-        { tag: 'Copper & Clay', title: 'Dough-Sealed Dum', desc: 'Heirloom copper handis sealed with whole-wheat dough to lock in marrow broth.', svg: `<svg viewBox="0 0 180 110" class="w-full h-24"><rect width="180" height="110" rx="16" fill="#181310"/><ellipse cx="90" cy="76" rx="52" ry="20" fill="#A85224"/><ellipse cx="90" cy="54" rx="46" ry="14" fill="#D4A359"/><path d="M44 54 Q90 36 136 54" fill="none" stroke="#F6EFE6" stroke-width="5" stroke-linecap="round"/></svg>` },
-        { tag: 'Khewra Salt', title: 'Rock Salt Purity', desc: 'Pink Himalayan rock salt, freshly crushed black pepper, and hand-roasted cumin.', svg: `<svg viewBox="0 0 180 110" class="w-full h-24"><rect width="180" height="110" rx="16" fill="#1B1213"/><polygon points="90,22 126,78 54,78" fill="#F4A4B8" opacity="0.85"/><polygon points="90,22 112,78 90,78" fill="#FDE2E8" opacity="0.7"/></svg>` },
-        { tag: 'Hospitality', title: 'Mehman Nawazi', desc: 'Generous brass thaals crafted for sharing—warmed by live fire and samovar chai.', svg: `<svg viewBox="0 0 180 110" class="w-full h-24"><rect width="180" height="110" rx="16" fill="#131614"/><circle cx="90" cy="56" r="36" fill="none" stroke="#D4A359" stroke-width="3"/><circle cx="90" cy="56" r="24" fill="#9E1B1B" opacity="0.75"/><circle cx="90" cy="56" r="9" fill="#F0CB85"/></svg>` },
+        { tag: 'Acacia Wood', title: 'Quetta Pit Fire', desc: 'Seasoned acacia logs burned down to glowing crimson embers—zero gas shortcuts.', img: 'img/angara/pillar-fire.webp' },
+        { tag: 'Copper & Clay', title: 'Dough-Sealed Dum', desc: 'Heirloom copper handis sealed with whole-wheat dough to lock in marrow broth.', img: 'img/angara/pillar-dum.webp' },
+        { tag: 'Khewra Salt', title: 'Rock Salt Purity', desc: 'Pink Himalayan rock salt, freshly crushed black pepper, and hand-roasted cumin.', img: 'img/angara/pillar-salt.webp' },
+        { tag: 'Hospitality', title: 'Mehman Nawazi', desc: 'Generous brass thaals crafted for sharing—warmed by live fire and samovar chai.', img: 'img/angara/pillar-thaal.webp' },
       ];
 
       const SPACES_DATA = [
-        { title: 'The Tandoor Pit', tag: 'Front Row Heat', desc: 'Watch ustads slap hand-stretched garlic naans onto glowing clay walls and turn whole sajji skewers.', bg: 'from-[#3B0A0A] via-[#7A1414] to-[#0B0908]', img: 'img/angara/naan.webp' },
+        { title: 'The Tandoor Pit', tag: 'Front Row Heat', desc: 'Watch ustads slap hand-stretched garlic naans onto glowing clay walls and turn whole sajji skewers.', bg: 'from-[#3B0A0A] via-[#7A1414] to-[#0B0908]', img: 'img/angara/space-tandoor.webp' },
         { title: 'Balochi Majlis', tag: 'Low Floor Seating', desc: 'Hand-woven Balochi rugs, brass floor cushions, and carved walnut tables lit by copper lanterns.', bg: 'from-[#2E1A0F] via-[#5E3219] to-[#0B0908]', img: 'img/angara/majlis.webp' },
-        { title: 'Brass & Saffron', tag: 'Main Dining Hall', desc: 'Soaring terracotta arches, hammered brass pendants, and marble tables for celebratory dinners.', bg: 'from-[#3B180B] via-[#8A5A24] to-[#0B0908]' },
-        { title: 'Charcoal Courtyard', tag: 'Open Sky Nights', desc: 'Crisp mountain air around sunken stone firepits with live rabab melodies on weekends.', bg: 'from-[#161B29] via-[#262B3D] to-[#0B0908]' },
+        { title: 'Brass & Saffron', tag: 'Main Dining Hall', desc: 'Soaring terracotta arches, hammered brass pendants, and marble tables for celebratory dinners.', bg: 'from-[#3B180B] via-[#8A5A24] to-[#0B0908]', img: 'img/angara/space-hall.webp' },
+        { title: 'Charcoal Courtyard', tag: 'Open Sky Nights', desc: 'Crisp mountain air around sunken stone firepits with live rabab melodies on weekends.', bg: 'from-[#161B29] via-[#262B3D] to-[#0B0908]', img: 'img/angara/space-courtyard.webp' },
         { title: 'Midnight Chai Bar', tag: 'Copper Samovars', desc: 'Steaming copper samovars aerating pink Kashmiri chai, cardamom kehwa, and cold matka kulfi.', bg: 'from-[#3D1224] via-[#7A1D3D] to-[#0B0908]', img: 'img/angara/chai-bar.webp' },
-        { title: 'Private Dastarkhwan', tag: '16-Guest Vault', desc: 'Enclosed cedar-wood salon for family banquets with dedicated tableside carving.', bg: 'from-[#1A261E] via-[#2D4032] to-[#0B0908]' },
+        { title: 'Private Dastarkhwan', tag: '16-Guest Vault', desc: 'Enclosed cedar-wood salon for family banquets with dedicated tableside carving.', bg: 'from-[#1A261E] via-[#2D4032] to-[#0B0908]', img: 'img/angara/space-private.webp' },
       ];
 
       function initManifestoAndSpaces() {
         document.getElementById('manifestoGrid').innerHTML = MANIFESTO_PILLARS.map(p => `
           <div class="group rounded-3xl bg-ash/90 border border-brass/20 hover:border-brass/70 p-5 sm:p-6 transition-all duration-400 hover:-translate-y-1.5">
-            <div class="mb-4 overflow-hidden rounded-2xl">${p.svg}</div>
+            <div class="mb-4 overflow-hidden rounded-2xl h-24 bg-obsidian"><img src="${p.img}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover"></div>
             <span class="inline-block px-3 py-1 rounded-full bg-brass/15 text-brassLight font-mono text-[10px] uppercase tracking-[0.2em]">${p.tag}</span>
             <h3 class="font-serif font-bold text-2xl text-ivory mt-3 group-hover:text-brassLight transition">${p.title}</h3>
             <p class="mt-2 text-xs sm:text-sm text-ivory/65 leading-relaxed">${p.desc}</p>
@@ -2802,20 +2827,14 @@
         const grid = document.getElementById('beverageGrid');
         grid.innerHTML = BEVERAGES.map(b => `
           <div class="tilt-surface rounded-[26px] bg-gradient-to-b ${b.bg} text-ivory p-6 min-h-[390px] flex flex-col justify-between overflow-hidden border border-brass/30 shadow-xl">
+            <img src="${b.img}" alt="${b.name}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-obsidian/10 pointer-events-none"></div>
             <div class="specular-glare"></div>
             <div class="relative z-10 flex items-start justify-between">
-              <span class="px-3.5 py-1 rounded-full bg-white/10 text-brassLight font-mono font-bold text-sm">${fmtPrice(b.pricePkr)}</span>
+              <span class="px-3.5 py-1 rounded-full bg-obsidian/70 text-brassLight font-mono font-bold text-sm">${fmtPrice(b.pricePkr)}</span>
               <span class="font-serif font-extrabold text-5xl text-brass/40 leading-none">${b.num}</span>
             </div>
-            <div class="relative z-10 my-4 flex items-center justify-center">
-              <div class="w-28 h-28 rounded-full blur-3xl opacity-35 absolute" style="background:${b.liquid};"></div>
-              <svg viewBox="0 0 140 160" class="w-28 h-32 relative z-10 drop-shadow-2xl">
-                <path d="M34 38 L106 38 L94 134 C93 142 84 146 70 146 C56 146 47 142 46 134 Z" fill="none" stroke="rgba(240,203,133,0.9)" stroke-width="3.2"/>
-                <path d="M39 58 L101 58 L91 132 C90 138 82 141 70 141 C58 141 50 138 49 132 Z" fill="${b.liquid}" opacity="0.92"/>
-                <ellipse cx="70" cy="58" rx="31" ry="5" fill="${b.accent}"/>
-                <circle cx="96" cy="40" r="10" fill="${b.accent}"/>
-              </svg>
-            </div>
+            <div class="flex-1"></div>
             <div class="relative z-10">
               <h3 class="font-serif font-extrabold text-2xl leading-tight">${b.name}</h3>
               <p class="mt-2 text-xs text-ivory/70 leading-relaxed">${b.notes}</p>
@@ -2834,20 +2853,22 @@
       setInterval(() => { if (!promoHover) promoCard.classList.toggle('is-flipped'); }, 6800);
 
       const MOODS = [
-        { title: 'Maghrib Chai', time: '6:30 PM', desc: 'Steaming pink samovars & crisp samosas as dusk settles.', bg: 'from-[#5B1A33] via-[#3A0E1F] to-obsidian', icon: '🍵' },
-        { title: 'Quetta Winter Fire', time: '8:00 PM', desc: 'Glowing acacia pits, dum pukht rosh & warm brass lanterns.', bg: 'from-crimson via-[#681010] to-obsidian', icon: '🔥' },
-        { title: 'Family Dastarkhwan', time: '9:30 PM', desc: 'Grand brass thaals of lamb sajji & hot garlic naan baskets.', bg: 'from-[#8A5A24] via-[#4D2E0E] to-obsidian', icon: '🥘' },
-        { title: 'Midnight Sajji', time: '11:30 PM', desc: 'Late-night iron karahi & chilled matka kulfi under open skies.', bg: 'from-[#1E2438] via-[#111420] to-obsidian', icon: '🌙' },
+        { title: 'Maghrib Chai', img: 'img/angara/mood-maghrib.webp', time: '6:30 PM', desc: 'Steaming pink samovars & crisp samosas as dusk settles.', bg: 'from-[#5B1A33] via-[#3A0E1F] to-obsidian', icon: '🍵' },
+        { title: 'Quetta Winter Fire', img: 'img/angara/mood-winter-fire.webp', time: '8:00 PM', desc: 'Glowing acacia pits, dum pukht rosh & warm brass lanterns.', bg: 'from-crimson via-[#681010] to-obsidian', icon: '🔥' },
+        { title: 'Family Dastarkhwan', img: 'img/angara/mood-family.webp', time: '9:30 PM', desc: 'Grand brass thaals of lamb sajji & hot garlic naan baskets.', bg: 'from-[#8A5A24] via-[#4D2E0E] to-obsidian', icon: '🥘' },
+        { title: 'Midnight Sajji', img: 'img/angara/mood-midnight.webp', time: '11:30 PM', desc: 'Late-night iron karahi & chilled matka kulfi under open skies.', bg: 'from-[#1E2438] via-[#111420] to-obsidian', icon: '🌙' },
       ];
 
       function initMoodsAndSmoke() {
         document.getElementById('moodGrid').innerHTML = MOODS.map(m => `
           <div class="group relative rounded-[26px] overflow-hidden bg-gradient-to-br ${m.bg} text-ivory p-6 min-h-[260px] flex flex-col justify-between shadow-xl hover:-translate-y-1.5 transition-all duration-400 border border-brass/25">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-white/15 font-mono text-[11px] font-bold uppercase tracking-widest">${m.time}</span>
+            <img src="${m.img}" alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/40 to-obsidian/10 pointer-events-none"></div>
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-obsidian/60 font-mono text-[11px] font-bold uppercase tracking-widest">${m.time}</span>
               <span class="text-4xl transform group-hover:scale-125 group-hover:rotate-12 transition duration-500">${m.icon}</span>
             </div>
-            <div class="mt-12">
+            <div class="relative z-10 mt-12">
               <h3 class="font-serif font-extrabold text-2xl sm:text-3xl group-hover:text-brassLight transition">${m.title}</h3>
               <p class="mt-2 text-xs sm:text-sm text-ivory/80">${m.desc}</p>
             </div>

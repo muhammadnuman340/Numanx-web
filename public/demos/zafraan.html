@@ -399,7 +399,7 @@
     .royal-marble-table::before {
       content: '';
       position: absolute;
-      inset: 14%;
+      inset: 17%;
       border-radius: 50%;
       border: 1.5px dashed rgba(18, 56, 42, 0.25);
       pointer-events: none;
@@ -407,7 +407,7 @@
     .royal-marble-table::after {
       content: '';
       position: absolute;
-      inset: 38%;
+      inset: 33%;
       border-radius: 50%;
       border: 1px solid rgba(180, 130, 52, 0.4);
       pointer-events: none;
@@ -415,10 +415,10 @@
 
     .marble-plate {
       position: absolute;
-      width: clamp(54px, 15vw, 88px);
-      height: clamp(54px, 15vw, 88px);
+      width: 20%;
+      height: auto;
       aspect-ratio: 1 / 1;
-      transform: translate(-50%, -50%) scale(0) rotate(-24deg);
+      transform: translate(-50%, -50%) scale(0);
       opacity: 0;
       transition: transform 0.55s var(--ease-spring), opacity 0.28s ease;
       cursor: pointer;
@@ -427,10 +427,12 @@
     }
     .marble-plate.is-placed {
       opacity: 1;
-      transform: translate(-50%, -50%) scale(1) rotate(var(--rot, 0deg));
+      transform: translate(-50%, -50%) scale(1);
     }
+    .marble-plate.is-center { width: 26%; }
+    .marble-plate .dish-photo { border-width: 2px; box-shadow: 0 0 0 4px #FAF5EC, 0 0 0 5px rgba(200, 153, 72, 0.6); }
     .marble-plate.is-spotlight {
-      transform: translate(-50%, -50%) scale(1.22) rotate(0deg);
+      transform: translate(-50%, -50%) scale(1.16);
       filter: drop-shadow(0 0 18px rgba(212, 162, 76, 0.92));
       z-index: 25;
     }
@@ -535,6 +537,8 @@
     }
     .space-panel.is-open { flex: 4.4; }
     .space-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .dish-photo { border: 3px solid #D4A24C; background: #10241C; }
+    .dum-photo { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; }
     /* Real food photo behind the hero, dimmed so text and the Handi stay readable */
     .hero-photo { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .hero-photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
@@ -926,10 +930,10 @@
 
           <!-- Corner Labels -->
           <div class="absolute top-3.5 left-3.5 z-10 px-3 py-1.5 rounded-full bg-[#0F241B]/85 border border-[#D4A24C]/40 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#F2D492] pointer-events-none">
-            Before · Dough-Sealed Handi
+            Before<span class="hidden sm:inline"> · Dough-Sealed Handi</span>
           </div>
           <div class="absolute top-3.5 right-3.5 z-10 px-3 py-1.5 rounded-full bg-[#B55A2A]/90 border border-[#F2D492]/50 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#FFF9F0] pointer-events-none">
-            After · Unsealed Saffron Dum
+            After<span class="hidden sm:inline"> · Unsealed Saffron Dum</span>
           </div>
 
           <!-- Live Reveal Telemetry Pill -->
@@ -1736,10 +1740,10 @@
         ],
 
         spaces: [
-          { title: 'The Courtyard', tag: 'Starlit Stone Pavilion', desc: 'Open-sky marble courtyard framed by olive trees, brass lanterns, and gentle evening breeze.', bg: 'linear-gradient(155deg, #16382B 0%, #0C1F18 100%)' },
+          { title: 'The Courtyard', tag: 'Starlit Stone Pavilion', desc: 'Open-sky marble courtyard framed by olive trees, brass lanterns, and gentle evening breeze.', bg: 'linear-gradient(155deg, #16382B 0%, #0C1F18 100%)', img: 'img/zafraan/courtyard.webp' },
           { title: 'Family Majlis', tag: 'Private Cushioned Alcoves', desc: 'Silk-draped family seating with carved walnut tables, dedicated hostess service, and serene acoustics.', bg: 'linear-gradient(155deg, #2E2414 0%, #111814 100%)', img: 'img/zafraan/majlis.webp' },
           { title: 'Saffron Lounge', tag: 'Samovar & Confectionery', desc: 'Low emerald velvet banquettes ideal for evening Kashmiri chai, rabab recitals, and shahi desserts.', bg: 'linear-gradient(155deg, #3C1829 0%, #121715 100%)', img: 'img/zafraan/lounge.webp' },
-          { title: 'Live Handi Bar', tag: 'Copper & Aroma Counter', desc: 'Front-row granite counter where chefs crack open dough-sealed Dum Pukht handis tableside.', bg: 'linear-gradient(155deg, #472415 0%, #121916 100%)' },
+          { title: 'Live Handi Bar', tag: 'Copper & Aroma Counter', desc: 'Front-row granite counter where chefs crack open dough-sealed Dum Pukht handis tableside.', bg: 'linear-gradient(155deg, #472415 0%, #121916 100%)', img: 'img/zafraan/handi-bar.webp' },
           { title: 'Private Banquet', tag: 'Up to 24 Honoured Guests', desc: 'Sound-insulated cedar vault curated for executive dinners, dawat banquets, and family milestones.', bg: 'linear-gradient(155deg, #1A2F2A 0%, #0C1814 100%)', img: 'img/zafraan/banquet-wide.webp' },
         ],
 
@@ -2098,7 +2102,23 @@
         return 'Rs. ' + Math.round(pkr).toLocaleString('en-PK');
       }
 
+      // Real dish photos (circle-cropped). Dishes without a photo fall back to the SVG art below.
+      const DISH_PHOTOS = {
+        dumpukht: 'img/zafraan/top-dum.webp',
+        pistachio: 'img/zafraan/top-handi.webp',
+        malai: 'img/zafraan/top-malai.webp',
+        kabuli: 'img/zafraan/top-pulao.webp',
+        roghni: 'img/zafraan/roghni.webp',
+        raita: 'img/zafraan/raita.webp',
+        pinkchai: 'img/zafraan/pink-chai.webp',
+        kulfi: 'img/zafraan/kulfi.webp',
+        tukra: 'img/zafraan/top-tukra.webp'
+      };
+
       function renderDishSVG(id) {
+        if (DISH_PHOTOS[id]) {
+          return `<img src="${DISH_PHOTOS[id]}" alt="" loading="lazy" decoding="async" draggable="false" class="dish-photo w-full h-full object-cover rounded-full drop-shadow-2xl">`;
+        }
         const uid = id + '_' + Math.floor(Math.random() * 9999);
         const map = {
           dumpukht: `<svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-2xl">
@@ -2332,96 +2352,11 @@
          8. "BREAK THE DUM SEAL" 1:1 DIRECT-MANIPULATION SLIDER
       ============================================================ */
       function initDumSealSlider() {
-        // Handcrafted Before SVG: Clay-Sealed Copper Handi Over Glowing Coals
-        document.getElementById('dumBeforeLayer').innerHTML = `
-          <svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-            <defs>
-              <radialGradient id="coalGlow" cx="50%" cy="84%" r="52%">
-                <stop offset="0%" stop-color="#E07A46" stop-opacity="0.72"/>
-                <stop offset="50%" stop-color="#8C3618" stop-opacity="0.32"/>
-                <stop offset="100%" stop-color="#0E2119" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="copperPot" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#6B3116"/>
-                <stop offset="32%" stop-color="#DA8B54"/>
-                <stop offset="68%" stop-color="#A64E23"/>
-                <stop offset="100%" stop-color="#4A1F0C"/>
-              </linearGradient>
-              <linearGradient id="doughCrust" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#F6E2BE"/>
-                <stop offset="100%" stop-color="#C99C5A"/>
-              </linearGradient>
-            </defs>
-            <rect width="960" height="600" fill="#10251D"/>
-            <rect width="960" height="600" fill="url(#coalGlow)"/>
-            <!-- Glowing Charcoal Bed -->
-            <ellipse cx="480" cy="492" rx="250" ry="44" fill="#1F100C"/>
-            <g fill="#E05A2B" opacity="0.88">
-              <ellipse cx="370" cy="488" rx="24" ry="10"/><ellipse cx="430" cy="498" rx="30" ry="12"/>
-              <ellipse cx="500" cy="494" rx="28" ry="11"/><ellipse cx="568" cy="488" rx="26" ry="10"/>
-            </g>
-            <!-- Copper Handi Body -->
-            <path d="M295 290 C280 390, 340 470, 480 470 C620 470, 680 390, 665 290 Z" fill="url(#copperPot)" stroke="#D4A24C" stroke-width="3"/>
-            <ellipse cx="480" cy="290" rx="185" ry="42" fill="#8C411D" stroke="#D4A24C" stroke-width="2.5"/>
-            <!-- Braided Wheat-Dough Dum Seal -->
-            <ellipse cx="480" cy="276" rx="176" ry="38" fill="url(#doughCrust)" stroke="#8F6228" stroke-width="3"/>
-            <path d="M312 276 Q480 318 648 276" fill="none" stroke="#9C6B2F" stroke-width="6" stroke-dasharray="14 8" stroke-linecap="round"/>
-            <!-- Heavy Copper Dome Lid -->
-            <path d="M324 270 C340 164, 620 164, 636 270 Z" fill="url(#copperPot)" stroke="#F2D492" stroke-width="2.5"/>
-            <circle cx="480" cy="176" r="18" fill="#D4A24C" stroke="#FFF4D6" stroke-width="2.5"/>
-            <!-- Callout -->
-            <text x="148" y="348" fill="#F2D492" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">WHEAT-DOUGH SEAL</text>
-            <line x1="296" y1="342" x2="342" y2="286" stroke="#D4A24C" stroke-width="1.6" stroke-dasharray="4 4"/>
-          </svg>`;
+        // Before photo: clay-sealed copper handi over glowing coals
+        document.getElementById('dumBeforeLayer').innerHTML = `<img class="dum-photo" src="img/zafraan/dum-before.webp" alt="A copper handi sealed with a golden dough lid over glowing coals" draggable="false" loading="lazy" decoding="async">`;
 
-        // Handcrafted After SVG: Unsealed Steaming Royal Saffron Biryani & Tender Lamb
-        document.getElementById('dumAfterLayer').innerHTML = `
-          <svg viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-            <defs>
-              <radialGradient id="saffronAura" cx="50%" cy="46%" r="54%">
-                <stop offset="0%" stop-color="#F2C864" stop-opacity="0.34"/>
-                <stop offset="55%" stop-color="#C96F3B" stop-opacity="0.14"/>
-                <stop offset="100%" stop-color="#142E23" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="riceBowl" cx="46%" cy="42%" r="56%">
-                <stop offset="0%" stop-color="#FCE8B2"/>
-                <stop offset="52%" stop-color="#E7B354"/>
-                <stop offset="100%" stop-color="#B06B22"/>
-              </radialGradient>
-            </defs>
-            <rect width="960" height="600" fill="#173428"/>
-            <rect width="960" height="600" fill="url(#saffronAura)"/>
-            <!-- Rising Aromatic Steam Ribbons -->
-            <g stroke="#FAF2E1" stroke-linecap="round" fill="none" opacity="0.34">
-              <path d="M400 220 C370 160, 420 120, 392 62" stroke-width="10"/>
-              <path d="M480 204 C512 146, 458 104, 490 48" stroke-width="14"/>
-              <path d="M558 224 C584 166, 540 126, 566 72" stroke-width="9"/>
-            </g>
-            <!-- Open Copper Vessel Rim -->
-            <circle cx="480" cy="336" r="196" fill="#B8622E" stroke="#F2D492" stroke-width="5"/>
-            <circle cx="480" cy="336" r="176" fill="url(#riceBowl)"/>
-            <!-- Tender Braised Lamb Cuts -->
-            <g fill="#7A2F12" stroke="#4D1906" stroke-width="2.5">
-              <ellipse cx="426" cy="316" rx="46" ry="30" transform="rotate(-16 426 316)"/>
-              <ellipse cx="534" cy="362" rx="50" ry="32" transform="rotate(14 534 362)"/>
-              <ellipse cx="518" cy="276" rx="38" ry="24" transform="rotate(-10 518 276)"/>
-            </g>
-            <!-- Saffron Strands, Mint Leaves & Roasted Garlic -->
-            <g stroke="#E11D48" stroke-width="3.2" stroke-linecap="round">
-              <path d="M454 352 Q472 340 488 352"/><path d="M466 292 Q482 282 496 294"/><path d="M396 368 Q414 358 428 368"/>
-            </g>
-            <g fill="#22C55E">
-              <ellipse cx="478" cy="328" rx="14" ry="7" transform="rotate(-22 478 328)"/>
-              <ellipse cx="492" cy="336" rx="12" ry="6" transform="rotate(28 492 336)"/>
-              <ellipse cx="418" cy="264" rx="11" ry="5" transform="rotate(18 418 264)"/>
-            </g>
-            <circle cx="404" cy="390" r="20" fill="#F8E7C2" stroke="#C49A52" stroke-width="2"/>
-            <!-- Garnish Callouts -->
-            <text x="698" y="250" fill="#F2D492" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">KASHMIR SAFFRON</text>
-            <line x1="690" y1="246" x2="620" y2="278" stroke="#D4A24C" stroke-width="1.6" stroke-dasharray="4 4"/>
-            <text x="698" y="424" fill="#A7F3D0" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">4-HR LAMB SHANK</text>
-            <line x1="690" y1="420" x2="584" y2="378" stroke="#A7F3D0" stroke-width="1.6" stroke-dasharray="4 4"/>
-          </svg>`;
+        // After photo: unsealed steaming saffron biryani and lamb
+        document.getElementById('dumAfterLayer').innerHTML = `<img class="dum-photo" src="img/zafraan/dum-after.webp" alt="The dough seal broken open over steaming saffron rice and lamb" draggable="false" loading="lazy" decoding="async">`;
 
         const frame = document.getElementById('dumCompareFrame');
         const beforeLayer = document.getElementById('dumBeforeLayer');
@@ -2548,13 +2483,16 @@
       function initMarbleTable() {
         const layer = document.getElementById('marblePlatesLayer');
         layer.innerHTML = '';
-        BRAND_CONFIG.tableMenu.forEach(item => {
+        BRAND_CONFIG.tableMenu.forEach((item, idx) => {
+          const ringCount = BRAND_CONFIG.tableMenu.length - 1;
+          const isCenter = idx === 0;
+          const angle = (-90 + (idx - 1) * (360 / ringCount)) * Math.PI / 180;
+          const ringRadius = 33; // % of the table, matches the dashed guide ring
           const plate = document.createElement('div');
           plate.id = `mplate-${item.id}`;
-          plate.className = 'marble-plate';
-          plate.style.left = `${item.pos.x}%`;
-          plate.style.top = `${item.pos.y}%`;
-          plate.style.setProperty('--rot', `${item.pos.rot}deg`);
+          plate.className = isCenter ? 'marble-plate is-center' : 'marble-plate';
+          plate.style.left = isCenter ? '50%' : `${(50 + ringRadius * Math.cos(angle)).toFixed(2)}%`;
+          plate.style.top = isCenter ? '50%' : `${(50 + ringRadius * Math.sin(angle)).toFixed(2)}%`;
           plate.innerHTML = renderDishSVG(item.id);
           plate.addEventListener('mouseenter', () => {
             spotlightPlateId = item.id;
@@ -2634,12 +2572,12 @@
           }`;
           card.innerHTML = `
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 shrink-0">${renderDishSVG(item.id)}</div>
+              <div class="w-12 h-12 shrink-0">${renderDishSVG(item.id)}</div>
               <div class="min-w-0">
-                <div class="font-bold text-sm text-[#F8F3EA] truncate">${item.name}</div>
-                <div class="flex items-center gap-2 font-mono text-xs tabular-nums mt-0.5">
+                <div class="font-bold text-sm leading-snug text-[#F8F3EA] line-clamp-2" title="${item.name}">${item.name}</div>
+                <div class="flex items-center gap-2 font-mono text-xs tabular-nums mt-1 whitespace-nowrap overflow-hidden">
                   <span class="text-[#F2D492] font-bold">${fmtPrice(item.pricePkr)}</span>
-                  <span class="text-[#7C978B] text-[10px] uppercase">${item.cat}</span>
+                  <span class="text-[#7C978B] text-[10px] uppercase truncate">${item.cat}</span>
                 </div>
               </div>
             </div>
@@ -2965,7 +2903,7 @@ Location: ${BRAND_CONFIG.address}
             </div>
             <div class="relative z-10 my-4 flex items-center justify-center">
               <div class="w-28 h-28 rounded-full blur-3xl opacity-30 absolute" style="background:${s.tint};"></div>
-              <div class="w-32 h-32 relative z-10">${renderDishSVG(s.svgType === 'chai' ? 'pinkchai' : s.svgType === 'kulfi' ? 'kulfi' : 'roghni')}</div>
+              <div class="w-32 h-32 relative z-10">${renderDishSVG(s.svgType === 'chai' ? 'pinkchai' : s.svgType === 'kulfi' ? 'kulfi' : 'tukra')}</div>
             </div>
             <div class="relative z-10">
               <h3 class="font-display font-bold text-3xl text-[#F8F3EA]">${s.name}</h3>

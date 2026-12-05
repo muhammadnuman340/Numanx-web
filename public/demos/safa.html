@@ -506,6 +506,8 @@
         min-height: 260px;
       }
     }
+    .ba-photo { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; }
+    .tour-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
     .ba-layer {
       position: absolute;
       inset: 0;
@@ -2026,11 +2028,11 @@
         ],
 
         tourSuites: [
-          { num: '01', title: 'Class-B Autoclave Sterilization', tag: 'EN 13060-B Certified', desc: 'Dedicated glass-walled sterilization core with triple-vacuum steam autoclaves and barcoded sterile pouches opened in front of every patient.' },
-          { num: '02', title: '3D Intraoral Digital Scanning', tag: 'Zero Messy Impressions', desc: 'Optical micro-cameras capture 6,000 frames per second to render a comfortable, radiation-free 3D map of your teeth and gums in under 90 seconds.' },
-          { num: '03', title: 'Calm Recovery Lounge', tag: 'Acoustic Serenity', desc: 'Warm alabaster acoustics, herbal chamomile infusions, and private post-treatment recovery seating designed to remove clinical anxiety.' },
-          { num: '04', title: 'Specialist Clinical Board', tag: 'Multidisciplinary Care', desc: 'Prosthodontists, implantologists, and orthodontists review complex aesthetic cases together on calibrated 4K diagnostic monitors.' },
-          { num: '05', title: 'Painless Laser Suite', tag: 'Er:YAG Soft-Tissue Tech', desc: 'Minimally invasive cold-light whitening and gentle laser gum contouring engineered for rapid healing and whisper-quiet comfort.' },
+          { num: '01', title: 'Class-B Autoclave Sterilization', img: 'img/safa/tour-sterilization.webp', tag: 'EN 13060-B Certified', desc: 'Dedicated glass-walled sterilization core with triple-vacuum steam autoclaves and barcoded sterile pouches opened in front of every patient.' },
+          { num: '02', title: '3D Intraoral Digital Scanning', img: 'img/safa/tour-scan.webp', tag: 'Zero Messy Impressions', desc: 'Optical micro-cameras capture 6,000 frames per second to render a comfortable, radiation-free 3D map of your teeth and gums in under 90 seconds.' },
+          { num: '03', title: 'Calm Recovery Lounge', img: 'img/safa/tour-lounge.webp', tag: 'Acoustic Serenity', desc: 'Warm alabaster acoustics, herbal chamomile infusions, and private post-treatment recovery seating designed to remove clinical anxiety.' },
+          { num: '04', title: 'Specialist Clinical Board', img: 'img/safa/tour-board.webp', tag: 'Multidisciplinary Care', desc: 'Prosthodontists, implantologists, and orthodontists review complex aesthetic cases together on calibrated 4K diagnostic monitors.' },
+          { num: '05', title: 'Painless Laser Suite', img: 'img/safa/tour-laser.webp', tag: 'Er:YAG Soft-Tissue Tech', desc: 'Minimally invasive cold-light whitening and gentle laser gum contouring engineered for rapid healing and whisper-quiet comfort.' },
         ],
       };
 
@@ -2563,7 +2565,18 @@
       /* ============================================================
          6. CUSTOM SVG SPECIALTY ILLUSTRATIONS & 3D TREATMENT PEDESTAL
       ============================================================ */
+      // Real treatment photos (circle-cropped). Ids without a photo fall back to the SVG art below.
+      const SPECIALTY_PHOTOS = {
+        veneers: 'img/safa/veneers.webp',
+        aligners: 'img/safa/aligners.webp',
+        implants: 'img/safa/implant.webp',
+        laser: 'img/safa/whitening.webp'
+      };
+
       function specialtySVG(id) {
+        if (SPECIALTY_PHOTOS[id]) {
+          return `<img src="${SPECIALTY_PHOTOS[id]}" alt="" loading="lazy" decoding="async" draggable="false" class="w-full h-full object-cover rounded-full">`;
+        }
         const map = {
           veneers: `<svg viewBox="0 0 120 120" class="w-full h-full">
             <defs><linearGradient id="vnG" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#EBF4F3"/><stop offset="100%" stop-color="#C9DFDD"/></linearGradient></defs>
@@ -2927,58 +2940,10 @@ Please share available consultation slots.`;
       ============================================================ */
       function initBeforeAfterSlider() {
         // Non-graphic architectural clinical SVG: Pre-Treatment Shade B3
-        document.getElementById('baBeforeLayer').innerHTML = `
-          <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-            <rect width="960" height="540" fill="#1B343A"/>
-            <g stroke="rgba(220,235,235,0.08)" stroke-width="1">
-              <line x1="0" y1="270" x2="960" y2="270"/><line x1="480" y1="0" x2="480" y2="540"/>
-            </g>
-            <!-- Mildly Uneven Gingival Line -->
-            <path d="M150 220 Q480 140 810 220" fill="none" stroke="#C5A3A3" stroke-width="4" opacity="0.5"/>
-            <!-- Shade B3 Warm-Ivory Teeth with Subtle Misalignment & Edge Wear -->
-            <g stroke="#8A7E66" stroke-width="2">
-              <rect x="200" y="218" width="76" height="114" rx="22" transform="rotate(-4 238 275)" fill="#E4D7BA"/>
-              <rect x="284" y="206" width="84" height="128" rx="24" transform="rotate(3 326 270)" fill="#E2D3B4"/>
-              <rect x="374" y="198" width="98" height="142" rx="26" transform="rotate(-2 423 269)" fill="#E6D7B7"/>
-              <rect x="486" y="202" width="98" height="138" rx="26" transform="rotate(2.5 535 271)" fill="#E2D2B1"/>
-              <rect x="592" y="208" width="84" height="126" rx="24" transform="rotate(-3.5 634 271)" fill="#E5D6B8"/>
-              <rect x="684" y="220" width="76" height="112" rx="22" transform="rotate(4 722 276)" fill="#E3D5B6"/>
-            </g>
-            <!-- Diagnostic Misalignment Vector Callout -->
-            <line x1="360" y1="354" x2="600" y2="348" stroke="#D4B475" stroke-width="1.8" stroke-dasharray="6 4"/>
-            <text x="235" y="420" fill="#E6D7B7" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">PRE-TREATMENT · VITA SHADE B3</text>
-          </svg>`;
+        document.getElementById('baBeforeLayer').innerHTML = `<img class="ba-photo" src="img/safa/smile-before.webp" alt="Smile before treatment: slightly yellow teeth with mild crowding" draggable="false" loading="lazy" decoding="async">`;
 
         // Non-graphic architectural clinical SVG: Post-Treatment E.max Harmony BL3
-        document.getElementById('baAfterLayer').innerHTML = `
-          <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
-            <defs>
-              <linearGradient id="bl3Tooth" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="78%" stop-color="#F5FAFA"/>
-                <stop offset="100%" stop-color="#DDECEB"/>
-              </linearGradient>
-            </defs>
-            <rect width="960" height="540" fill="#F2F7F6"/>
-            <path d="M150 216 Q480 144 810 216" fill="none" stroke="#E0B8BC" stroke-width="4" opacity="0.7"/>
-            <!-- Luminous Symmetrical BL3 Ceramic Arch -->
-            <g stroke="#246B6D" stroke-width="1.6">
-              <rect x="200" y="212" width="78" height="118" rx="24" fill="url(#bl3Tooth)"/>
-              <rect x="284" y="204" width="86" height="130" rx="26" fill="url(#bl3Tooth)"/>
-              <rect x="376" y="196" width="100" height="146" rx="28" fill="url(#bl3Tooth)"/>
-              <rect x="484" y="196" width="100" height="146" rx="28" fill="url(#bl3Tooth)"/>
-              <rect x="590" y="204" width="86" height="130" rx="26" fill="url(#bl3Tooth)"/>
-              <rect x="682" y="212" width="78" height="118" rx="24" fill="url(#bl3Tooth)"/>
-            </g>
-            <!-- Specular Enamel Glint Highlights -->
-            <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9">
-              <line x1="398" y1="224" x2="438" y2="224"/><line x1="506" y1="224" x2="546" y2="224"/>
-              <line x1="304" y1="230" x2="338" y2="230"/><line x1="612" y1="230" x2="646" y2="230"/>
-            </g>
-            <!-- Symmetrical Horizon Line -->
-            <line x1="200" y1="342" x2="760" y2="342" stroke="#1E7B79" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <text x="530" y="420" fill="#185C5E" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">E.MAX HARMONY · VITA SHADE BL3</text>
-          </svg>`;
+        document.getElementById('baAfterLayer').innerHTML = `<img class="ba-photo" src="img/safa/smile-after.webp" alt="The same smile after treatment: even, natural white teeth" draggable="false" loading="lazy" decoding="async">`;
 
         const frame = document.getElementById('baCompareFrame');
         const before = document.getElementById('baBeforeLayer');
@@ -3063,11 +3028,7 @@ Please share available consultation slots.`;
           panel.className = `clinic-panel ${idx === 0 ? 'is-open' : ''}`;
           panel.style.background = bgs[idx % bgs.length];
           panel.innerHTML = `
-            <svg viewBox="0 0 320 440" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" aria-hidden="true">
-              <circle cx="${160 + (idx % 2 === 0 ? 40 : -40)}" cy="140" r="110" fill="none" stroke="#DFC48C" stroke-width="1.2"/>
-              <line x1="0" y1="220" x2="320" y2="220" stroke="#FFFFFF" stroke-width="0.8" stroke-dasharray="6 6"/>
-              <rect x="40" y="60" width="240" height="320" rx="20" fill="none" stroke="#FFFFFF" stroke-width="0.8"/>
-            </svg>
+            ${s.img ? `<img class="tour-photo" src="${s.img}" alt="" loading="lazy" decoding="async">` : ''}
             <div class="absolute inset-0 bg-gradient-to-t from-[oklch(0.16_0.03_198/0.92)] via-transparent to-transparent pointer-events-none"></div>
             <div class="panel-vert absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
               <span class="font-display font-bold text-xl sm:text-2xl text-white tracking-wide">${s.num}. ${s.title}</span>

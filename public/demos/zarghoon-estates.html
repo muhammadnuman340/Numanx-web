@@ -461,7 +461,7 @@
     const WA_NUM = '923368983061';
     const LISTINGS = [
       {
-        id: 'dha-1k', title: '1 Kanal Residential Plot — Early Bird Sector', area: 'DHA Quetta', type: 'Plot', purpose: 'For Sale',
+        id: 'dha-1k', img: 'img/zarghoon/plot-dha.webp', title: '1 Kanal Residential Plot — Early Bird Sector', area: 'DHA Quetta', type: 'Plot', purpose: 'For Sale',
         price: 'PKR 1.35 Crore', size: '1 Kanal (20 Marla)', facing: 'Park Facing · 60ft Road', status: 'Balloted · Possession Soon',
         note: 'Prime residential plot in DHA Quetta Early Bird sector with wide carpeted road access.'
       },
@@ -471,22 +471,22 @@
         note: 'Solid construction family house near main Jinnah Town commercial market with gas and water.'
       },
       {
-        id: 'st-plot', title: '8 Marla Corner Residential Plot', area: 'Satellite Town', type: 'Plot', purpose: 'For Sale',
+        id: 'st-plot', img: 'img/zarghoon/plot-satellite.webp', title: '8 Marla Corner Residential Plot', area: 'Satellite Town', type: 'Plot', purpose: 'For Sale',
         price: 'PKR 1.15 Crore', size: '8 Marla', facing: 'Corner · Sun Facing', status: 'Registry / Intiqal Ready',
         note: 'Peaceful residential street in Satellite Town Block 3, walking distance to schools and mosque.'
       },
       {
-        id: 'sr-shop', title: 'Main Boulevard Commercial Showroom', area: 'Samungli Road', type: 'Commercial', purpose: 'For Rent',
+        id: 'sr-shop', img: 'img/zarghoon/showroom.webp', title: 'Main Boulevard Commercial Showroom', area: 'Samungli Road', type: 'Commercial', purpose: 'For Rent',
         price: 'PKR 1.40 Lakh / mo', size: '1,200 Sq.Ft', facing: 'Main Road Front · Parking', status: 'Available Now',
         note: 'High-visibility ground floor showroom on main Samungli Road, ideal for pharmacy, clinic or brand outlet.'
       },
       {
-        id: 'sh-house', title: '12 Marla Family Portion — Ground Floor', area: 'Shahbaz Town', type: 'House', purpose: 'For Rent',
+        id: 'sh-house', img: 'img/zarghoon/portion.webp', title: '12 Marla Family Portion — Ground Floor', area: 'Shahbaz Town', type: 'House', purpose: 'For Rent',
         price: 'PKR 75,000 / mo', size: '12 Marla', facing: '3 Bed · Drawing & Lounge', status: 'Immediate Possession',
         note: 'Clean independent ground portion with separate meter and shaded parking in Shahbaz Town.'
       },
       {
-        id: 'dha-com', title: '4 Marla Commercial Plot — Main Avenue', area: 'DHA Quetta', type: 'Commercial', purpose: 'For Sale',
+        id: 'dha-com', img: 'img/zarghoon/commercial-plot.webp', title: '4 Marla Commercial Plot — Main Avenue', area: 'DHA Quetta', type: 'Commercial', purpose: 'For Sale',
         price: 'PKR 2.20 Crore', size: '4 Marla', facing: 'Main Boulevard · Corner', status: 'Verified File',
         note: 'High-growth commercial investment plot on main boulevard with flexible transfer.'
       }
@@ -582,7 +582,7 @@
               <span class="badge-purpose ${p.purpose === 'For Rent' ? 'badge-purpose--rent' : ''}">${p.purpose}</span>
               <span class="badge-area">${p.area}</span>
             </div>
-            ${p.img ? `<img class="prop__photo" src="${p.img}" width="1600" height="893" alt="${p.title}" loading="lazy" decoding="async">` : blueprintSvg(p.type)}
+            ${p.img ? `<img class="prop__photo" src="${p.img}" width="1376" height="774" alt="${p.title}" loading="lazy" decoding="async">` : blueprintSvg(p.type)}
           </div>
           <div class="prop__body">
             <p class="prop__price">${p.price}</p>
