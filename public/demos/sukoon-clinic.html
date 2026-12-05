@@ -16,7 +16,8 @@ window.PREVIEW = {
   ON:              true,
   EXPIRES:         "",                  // Public sample on web.numanxstudio.com — never expires
   ALLOWED_HOSTS:   [],                  // e.g. ["numanx-demos.netlify.app"]. [] = any domain
-  STUDIO_WHATSAPP: "923368983061"       // Your NumanX Studio WhatsApp, for the "Get this website" button
+  STUDIO_WHATSAPP: "923368983061",      // Your NumanX Studio WhatsApp, for the "Get this website" button
+  GET_URL:         "https://web.numanxstudio.com/demo?type=clinics" // Public sample: the bar button opens the NumanX demo form. "" = WhatsApp
 };
 </script>
 
@@ -266,7 +267,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @media (min-width:860px){
   .nav{display:flex}
   .hero{padding:72px 0 80px}
-  .hero-grid{grid-template-columns:1.35fr 1fr;align-items:center}
+  .hero-grid{grid-template-columns:1.35fr 1fr;align-items:start} /* top-aligned: the text lines up with the top of the photo */
   .section{padding:80px 0}
   .cards{grid-template-columns:repeat(3,1fr)}
   .card{flex-direction:column}
@@ -678,7 +679,8 @@ html.pv-locked,html.pv-locked body{overflow:hidden}
   bar.innerHTML = "<span></span><a target=\"_blank\" rel=\"noopener\">Get this website</a>";
   bar.firstChild.textContent = "Website preview by NumanX Studio" +
     (end && !expired ? " · available until " + end.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "");
-  bar.lastChild.href = studio;
+  bar.lastChild.href = P.GET_URL || studio;
+  if (P.GET_URL) bar.lastChild.textContent = "Get one like this →";
   document.body.insertBefore(bar, document.body.firstChild);
 
   // Watermark on every screen, so screenshots can't be used as the real site
@@ -740,17 +742,5 @@ html.pv-locked,html.pv-locked body{overflow:hidden}
   })();
 </script>
 
-<style id="nx-sample-ribbon-style">
-  .nx-sample-ribbon{position:fixed;left:12px;bottom:12px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;border-radius:999px;background:#111;color:#fff;font:600 12.5px/1.2 Inter,system-ui,sans-serif;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.35)}
-  .nx-sample-ribbon a{background:#ffc414;color:#111;text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:700;white-space:nowrap}
-  .nx-sample-ribbon a:hover{background:#f0b400}
-  /* Phones: sit above the fixed "Book on WhatsApp" bar */
-  @media (max-width:859px){.nx-sample-ribbon{bottom:calc(80px + env(safe-area-inset-bottom))}}
-</style>
-<div class="nx-sample-ribbon" id="nx-sample-ribbon" role="region" aria-label="NumanX Studio sample">
-  <span>Sample by NumanX Studio</span>
-  <a href="https://web.numanxstudio.com/demo?type=clinics" target="_blank" rel="noopener">Get one like this →</a>
-</div>
-<script>if(window.self!==window.top){var r=document.getElementById('nx-sample-ribbon');if(r)r.remove();}</script>
 </body>
 </html>
