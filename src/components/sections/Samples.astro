@@ -13,10 +13,10 @@ interface Props {
 const { only, title = 'Sample designs for Quetta businesses' } = Astro.props;
 
 const targetSlug = only?.[0]?.slug;
-const matchingLive = targetSlug ? liveDemos.filter((d) => d.slug === targetSlug) : liveDemos.slice(0, 4);
+const matchingLive = targetSlug ? liveDemos.filter((d) => d.slug === targetSlug) : liveDemos;
 const showLive = matchingLive.length > 0;
 
-// On the home page, show the 4 clickable live interactive demos; on business pages
+// On the home page, show every clickable live interactive demo; on business pages
 // without live demos yet, show the PhoneMockup card.
 const mockupList = showLive ? [] : (only ?? []);
 ---
@@ -92,7 +92,11 @@ const mockupList = showLive ? [] : (only ?? []);
 
 <style>
   .live-samples { list-style: none; display: grid; gap: var(--nx-space-4); grid-template-columns: 1fr; }
-  @media (min-width: 768px) { .live-samples { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 768px) {
+    .live-samples { grid-template-columns: repeat(2, 1fr); }
+    /* An odd last card sits centred on its own row instead of hugging the left */
+    .live-sample:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--nx-space-4)) / 2); }
+  }
   .live-sample { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
   .live-sample:hover { border-color: var(--nx-text); }
   @media (prefers-reduced-motion: no-preference) {

@@ -1,6 +1,6 @@
 # Next images for the demo pages
 
-**Status, 5 Dec 2026:** all 46 batch-3 images and the 9 top-down round-table photos are made and wired into the site. Only the 4 SAFA sample headshots are left: they are made but have no spot on the page yet.
+**Status, 5 Dec 2026:** every image is made and wired: all 46 batch-3 images, the 9 top-down round-table photos and the 4 SAFA sample headshots. Nothing is left to make.
 
 ## Round table photos: top-down redo, 9 images (done, wired)
 
@@ -81,7 +81,7 @@ Straight top-down overhead shot, camera directly above, perfectly centered, the 
 
 ---
 
-## Last batch: first 7 wired, 4 headshots not wired yet
+## Last batch: all 11 wired
 
 | Downloads file | Save as |
 |----------------|---------|
@@ -92,12 +92,12 @@ Straight top-down overhead shot, camera directly above, perfectly centered, the 
 | `2ba19bec` | `img/zarghoon/showroom.webp` |
 | `7e50db8a` | `img/zarghoon/portion.webp` |
 | `f9b9647c` | `img/zarghoon/commercial-plot.webp` |
-| `eb1fe868` | `img/safa/dr-hina.webp` (sample person; has a small name badge with text) |
+| `eb1fe868` | `img/safa/dr-hina.webp` (sample person; name badge removed) |
 | `51c1f561` | `img/safa/dr-salman.webp` (sample person) |
 | `6b19680f` | `img/safa/dr-kamran.webp` (sample person) |
 | `3c2a1fd2` | `img/safa/dr-zainab.webp` (sample person) |
 
-SAFA still has no team section, so the 4 headshots need a new spot on the page before they can show.
+The 4 headshots are cropped to 4:5 (800×1000) and shown in the new SAFA `#specialists` section (07 · The Specialist Board).
 
 ---
 

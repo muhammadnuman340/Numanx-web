@@ -74,6 +74,18 @@
     .nav a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted); }
     .nav a:hover { color: var(--ink); }
     @media (min-width: 820px) { .nav { display: flex; } }
+
+    /* Section nav: phone/tablet chip row, active state, header offset */
+    .chip-row { border-top: 1px solid var(--line); }
+    .chip-nav { display: flex; align-items: center; gap: 4px; height: 44px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .chip-nav::-webkit-scrollbar { display: none; }
+    .nav-chip { flex: none; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; font-family: var(--font-body); font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none; color: var(--muted); transition: background-color 200ms ease, color 200ms ease; }
+    .nav-chip:hover { color: var(--ink); }
+    .nav-chip.is-active { background: var(--emerald); color: #fff; }
+    .nav [data-spy].is-active { color: var(--emerald); }
+    section[id] { scroll-margin-top: 112px; }
+    @media (min-width: 820px) { section[id] { scroll-margin-top: 76px; } }
+    @media (min-width: 820px) { .chip-row { display: none; } }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1.5px solid transparent;
@@ -264,13 +276,21 @@
         </span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#listings">Listings</a>
-        <a href="#calculator">Marla Calculator</a>
-        <a href="#visit">Book Site Visit</a>
+        <a href="#listings" data-spy="listings">Listings</a>
+        <a href="#calculator" data-spy="calculator">Marla Calculator</a>
+        <a href="#visit" data-spy="visit">Book Site Visit</a>
       </nav>
       <a class="btn btn--primary btn--sm" href="https://wa.me/923368983061?text=Hi%20Numan%2C%20I%20saw%20the%20Zarghoon%20Estates%20real%20estate%20sample%20demo.%20I%20want%20a%20free%20demo%20for%20my%20property%20business." target="_blank" rel="noopener">WhatsApp</a>
     </div>
-  </header>
+      <!-- Phone & tablet section nav: swipeable chips -->
+    <nav aria-label="Sections" class="chip-row">
+      <div id="chipNav" class="chip-nav container">
+        <a href="#listings" data-spy="listings" class="nav-chip">Listings</a>
+        <a href="#calculator" data-spy="calculator" class="nav-chip">Marla Calculator</a>
+        <a href="#visit" data-spy="visit" class="nav-chip">Book Site Visit</a>
+      </div>
+    </nav>
+</header>
 
   <main id="top">
     <section class="hero">
@@ -696,5 +716,42 @@
 
     render();
   </script>
+<script>
+  // Section nav: tap always scrolls (even to the current #hash) and the section in view is highlighted
+  (function () {
+    const links = [...document.querySelectorAll('[data-spy]')];
+    const strip = document.getElementById('chipNav');
+    const sections = [...new Set(links.map(a => a.dataset.spy))].map(id => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return;
+    const smooth = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    links.forEach(a => a.addEventListener('click', e => {
+      const target = document.getElementById(a.dataset.spy);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: smooth(), block: 'start' });
+      history.replaceState(null, '', '#' + a.dataset.spy);
+    }));
+    if (!('IntersectionObserver' in window)) return;
+    let current = '';
+    function setActive(id) {
+      if (id === current) return;
+      current = id;
+      links.forEach(a => {
+        const on = a.dataset.spy === id;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      const chip = strip && strip.querySelector(`[data-spy="${id}"]`);
+      if (chip && strip.offsetParent !== null) {
+        strip.scrollTo({ left: chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2, behavior: smooth() });
+      }
+    }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(sec => obs.observe(sec));
+  })();
+</script>
+
 </body>
 </html>

@@ -277,6 +277,19 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .sticky{display:none}
   body{padding-bottom:0}
 }
+
+    /* Section nav: phone/tablet chip row, active state, header offset */
+    .chip-row { border-top: 1px solid var(--line); }
+    .chip-nav { display: flex; align-items: center; gap: 4px; height: 44px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .chip-nav::-webkit-scrollbar { display: none; }
+    .nav-chip { flex: none; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none; color: var(--muted); transition: background-color 200ms ease, color 200ms ease; }
+    .nav-chip:hover { color: var(--accent); }
+    .nav-chip.is-active { background: var(--accent); color: #fff; }
+    .nav [data-spy].is-active { color: var(--accent); }
+    .top { position: sticky; top: 0; z-index: 40; background: var(--bg); }
+    section[id] { scroll-margin-top: 128px; }
+    @media (min-width: 860px) { section[id] { scroll-margin-top: 76px; } }
+    @media (min-width: 860px) { .chip-row { display: none; } }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 /* Open Graph image maker (index.html?og) */
@@ -312,14 +325,24 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   <div class="wrap">
     <a class="brand" href="#" data-k="CLINIC_NAME">Sukoon Family Clinic</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#services">Services</a>
-      <a href="#doctor">Doctor</a>
-      <a href="#timings">Timings</a>
-      <a href="#location">Location</a>
-      <a href="#book">Book</a>
+      <a href="#services" data-spy="services">Services</a>
+      <a href="#doctor" data-spy="doctor">Doctor</a>
+      <a href="#timings" data-spy="timings">Timings</a>
+      <a href="#location" data-spy="location">Location</a>
+      <a href="#book" data-spy="book">Book</a>
     </nav>
     <a class="top-call" data-tel href="tel:+923000000000"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span data-k="PHONE">+92 300 0000000</span></a>
   </div>
+    <!-- Phone & tablet section nav: swipeable chips -->
+    <nav aria-label="Sections" class="chip-row">
+      <div id="chipNav" class="chip-nav wrap">
+        <a href="#services" data-spy="services" class="nav-chip">Services</a>
+        <a href="#doctor" data-spy="doctor" class="nav-chip">Doctor</a>
+        <a href="#timings" data-spy="timings" class="nav-chip">Timings</a>
+        <a href="#location" data-spy="location" class="nav-chip">Location</a>
+        <a href="#book" data-spy="book" class="nav-chip">Book</a>
+      </div>
+    </nav>
 </header>
 
 <main id="main">
@@ -680,5 +703,54 @@ html.pv-locked,html.pv-locked body{overflow:hidden}
   }
 })();
 </script>
+<script>
+  // Section nav: tap always scrolls (even to the current #hash) and the section in view is highlighted
+  (function () {
+    const links = [...document.querySelectorAll('[data-spy]')];
+    const strip = document.getElementById('chipNav');
+    const sections = [...new Set(links.map(a => a.dataset.spy))].map(id => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return;
+    const smooth = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    links.forEach(a => a.addEventListener('click', e => {
+      const target = document.getElementById(a.dataset.spy);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: smooth(), block: 'start' });
+      history.replaceState(null, '', '#' + a.dataset.spy);
+    }));
+    if (!('IntersectionObserver' in window)) return;
+    let current = '';
+    function setActive(id) {
+      if (id === current) return;
+      current = id;
+      links.forEach(a => {
+        const on = a.dataset.spy === id;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      const chip = strip && strip.querySelector(`[data-spy="${id}"]`);
+      if (chip && strip.offsetParent !== null) {
+        strip.scrollTo({ left: chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2, behavior: smooth() });
+      }
+    }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(sec => obs.observe(sec));
+  })();
+</script>
+
+<style id="nx-sample-ribbon-style">
+  .nx-sample-ribbon{position:fixed;left:12px;bottom:12px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;border-radius:999px;background:#111;color:#fff;font:600 12.5px/1.2 Inter,system-ui,sans-serif;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .nx-sample-ribbon a{background:#ffc414;color:#111;text-decoration:none;padding:6px 12px;border-radius:999px;font-weight:700;white-space:nowrap}
+  .nx-sample-ribbon a:hover{background:#f0b400}
+  /* Phones: sit above the fixed "Book on WhatsApp" bar */
+  @media (max-width:859px){.nx-sample-ribbon{bottom:calc(80px + env(safe-area-inset-bottom))}}
+</style>
+<div class="nx-sample-ribbon" id="nx-sample-ribbon" role="region" aria-label="NumanX Studio sample">
+  <span>Sample by NumanX Studio</span>
+  <a href="https://web.numanxstudio.com/demo?type=clinics" target="_blank" rel="noopener">Get one like this →</a>
+</div>
+<script>if(window.self!==window.top){var r=document.getElementById('nx-sample-ribbon');if(r)r.remove();}</script>
 </body>
 </html>

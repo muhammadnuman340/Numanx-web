@@ -210,11 +210,14 @@
       }
       .journey-sticky {
         position: sticky;
-        top: 76px;
-        min-height: calc(100vh - 76px);
+        top: 120px; /* 76px header row + 44px section chips */
+        min-height: calc(100vh - 120px);
         display: flex;
         align-items: center;
       }
+    }
+    @media (min-width: 1280px) {
+      .journey-sticky { top: 76px; min-height: calc(100vh - 76px); }
     }
 
     .clinical-canvas-shell {
@@ -507,6 +510,10 @@
       }
     }
     .ba-photo { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; user-select: none; }
+    .specialist-card { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease; }
+    .specialist-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px oklch(0.21 0.032 198 / 0.35); }
+    .specialist-card img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .specialist-card:hover img { transform: scale(1.04); }
     .tour-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
     .ba-layer {
       position: absolute;
@@ -690,6 +697,20 @@
       transform: translateY(0);
     }
 
+    /* Section nav: desktop links, phone chips, active state, header offset */
+    .nav-link { position: relative; padding: 6px 0; transition: color 200ms ease; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--accent-teal); transform: scaleX(0); transform-origin: left; transition: transform 250ms ease; }
+    .nav-link:hover, .nav-link.is-active { color: var(--accent-teal); }
+    .nav-link.is-active::after { transform: scaleX(1); }
+    .chip-nav { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding-inline: 12px; }
+    .chip-nav::-webkit-scrollbar { display: none; }
+    .nav-chip { flex: none; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; color: var(--ink-secondary); transition: background-color 200ms ease, color 200ms ease; }
+    .nav-chip:hover { color: var(--accent-teal); }
+    .nav-chip.is-active { background: var(--surface-teal); color: #fff; }
+    section[id] { scroll-margin-top: 112px; }
+    @media (min-width: 1024px) { section[id] { scroll-margin-top: 124px; } }
+    @media (min-width: 1280px) { section[id] { scroll-margin-top: 80px; } }
+
     /* Reduced Motion Accessibility Gate */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -763,13 +784,14 @@
       </a>
 
       <!-- Desktop Anchor Links -->
-      <nav class="hidden xl:flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.14em]" style="color: var(--ink-secondary);">
-        <a href="#journey" class="hover:text-[oklch(0.46_0.105_186)] transition">Journey</a>
-        <a href="#treatments" class="hover:text-[oklch(0.46_0.105_186)] transition">Treatments</a>
-        <a href="#implant-lab" class="hover:text-[oklch(0.46_0.105_186)] transition">Implant Lab</a>
-        <a href="#care-plan" class="hover:text-[oklch(0.46_0.105_186)] transition">Care Plan</a>
-        <a href="#clinic-tour" class="hover:text-[oklch(0.46_0.105_186)] transition">Clinic Tour</a>
-        <a href="#protocol-guide" class="hover:text-[oklch(0.46_0.105_186)] transition">Guide</a>
+      <nav aria-label="Sections" class="hidden xl:flex items-center gap-5 2xl:gap-7 font-mono text-[11px] uppercase tracking-[0.12em] whitespace-nowrap" style="color: var(--ink-secondary);">
+        <a href="#journey" data-spy="journey" class="nav-link">Journey</a>
+        <a href="#treatments" data-spy="treatments" class="nav-link">Treatments</a>
+        <a href="#implant-lab" data-spy="implant-lab" class="nav-link">Implant Lab</a>
+        <a href="#care-plan" data-spy="care-plan" class="nav-link">Care Plan</a>
+        <a href="#clinic-tour" data-spy="clinic-tour" class="nav-link">Clinic Tour</a>
+        <a href="#specialists" data-spy="specialists" class="nav-link">Specialists</a>
+        <a href="#protocol-guide" data-spy="protocol-guide" class="nav-link">Guide</a>
       </nav>
 
       <!-- Right Compact Controls (Zero Overflow at 360px) -->
@@ -813,6 +835,19 @@
         </a>
       </div>
     </div>
+
+    <!-- Phone & tablet section nav: swipeable chips -->
+    <nav aria-label="Sections" class="xl:hidden border-t" style="border-color: var(--border-light);">
+      <div id="chipNav" class="chip-nav max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 h-11 flex items-center gap-1">
+        <a href="#journey" data-spy="journey" class="nav-chip">Journey</a>
+        <a href="#treatments" data-spy="treatments" class="nav-chip">Treatments</a>
+        <a href="#implant-lab" data-spy="implant-lab" class="nav-chip">Implant Lab</a>
+        <a href="#care-plan" data-spy="care-plan" class="nav-chip">Care Plan</a>
+        <a href="#clinic-tour" data-spy="clinic-tour" class="nav-chip">Clinic Tour</a>
+        <a href="#specialists" data-spy="specialists" class="nav-chip">Specialists</a>
+        <a href="#protocol-guide" data-spy="protocol-guide" class="nav-chip">Guide</a>
+      </div>
+    </nav>
   </header>
 
   <!-- ============================================================
@@ -1432,13 +1467,40 @@
   </section>
 
   <!-- ============================================================
+       SECTION 8b: THE SPECIALIST BOARD (team portraits)
+  ============================================================ -->
+  <section id="specialists" class="py-20 sm:py-28 border-b" style="background: var(--surface-porcelain); border-color: var(--border-light);">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-teal);">
+            07 · THE SPECIALIST BOARD
+          </span>
+          <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--ink-primary);">
+            Meet your <span class="italic" style="color: var(--accent-teal);">specialists</span>
+          </h2>
+        </div>
+        <p class="max-w-sm text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          Four specialists, one board. Pick the doctor you want and we hold the slot in their name.
+        </p>
+      </div>
+
+      <div id="specialistGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 reveal"></div>
+
+      <p class="mt-6 font-mono text-[10px] uppercase tracking-[0.16em]" style="color: var(--ink-secondary);">
+        Sample portraits for this concept demo
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
        SECTION 9: 3D HARDCOVER "PATIENT CARE & PROTOCOL GUIDE" BOOK
   ============================================================ -->
   <section id="protocol-guide" class="py-20 sm:py-28 border-b" style="background: var(--surface-pearl); border-color: var(--border-light);">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="text-center max-w-2xl mx-auto mb-8 reveal">
         <span class="font-mono text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-teal);">
-          07 · INTERACTIVE PATIENT HANDBOOK
+          08 · INTERACTIVE PATIENT HANDBOOK
         </span>
         <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--ink-primary);">
           Patient Care &amp; <span class="italic" style="color: var(--accent-teal);">Protocol Guide</span>
@@ -1492,7 +1554,7 @@
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
       <div class="text-center max-w-2xl mx-auto mb-12 reveal">
         <span class="font-mono text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-teal);">
-          08 · INSTANT DIGITAL CHECK-IN PASS
+          09 · INSTANT DIGITAL CHECK-IN PASS
         </span>
         <h2 class="font-display font-bold text-4xl sm:text-6xl mt-2" style="color: var(--ink-primary);">
           Reserve Your <span class="italic" style="color: var(--accent-teal);">Consultation</span>
@@ -1955,10 +2017,10 @@
         ],
 
         doctors: [
-          { id: 'hina', name: 'Dr. Hina Baloch', role: 'Lead Cosmetic Prosthodontist · BDS, FCPS' },
-          { id: 'salman', name: 'Dr. Salman Tareen', role: 'Swiss Implantologist · BDS, MSc (Zurich)' },
-          { id: 'zainab', name: 'Dr. Zainab Achakzai', role: '3D Orthodontist · Clear Aligner Specialist' },
-          { id: 'kamran', name: 'Dr. Kamran Durrani', role: 'Endodontics & Laser Specialist' },
+          { id: 'hina', img: 'img/safa/dr-hina.webp', name: 'Dr. Hina Baloch', role: 'Lead Cosmetic Prosthodontist · BDS, FCPS' },
+          { id: 'salman', img: 'img/safa/dr-salman.webp', name: 'Dr. Salman Tareen', role: 'Swiss Implantologist · BDS, MSc (Zurich)' },
+          { id: 'zainab', img: 'img/safa/dr-zainab.webp', name: 'Dr. Zainab Achakzai', role: '3D Orthodontist · Clear Aligner Specialist' },
+          { id: 'kamran', img: 'img/safa/dr-kamran.webp', name: 'Dr. Kamran Durrani', role: 'Endodontics & Laser Specialist' },
         ],
 
         specialties: [
@@ -3011,6 +3073,41 @@ Please share available consultation slots.`;
       }
 
       /* ============================================================
+         9b. SPECIALIST BOARD: portrait cards that preselect the doctor
+      ============================================================ */
+      function initSpecialists() {
+        const host = document.getElementById('specialistGrid');
+        if (!host) return;
+        host.innerHTML = BRAND_CONFIG.doctors.map(d => {
+          const [title, creds] = d.role.split('·').map(x => x.trim());
+          return `
+          <article class="specialist-card flex flex-col rounded-[20px] sm:rounded-[24px] overflow-hidden border bg-white" style="border-color: var(--border-light);">
+            <div class="relative aspect-[4/5] overflow-hidden" style="background: var(--surface-pearl);">
+              <img src="${d.img}" alt="Portrait of ${d.name}" width="800" height="1000" loading="lazy" decoding="async" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col flex-1 p-3.5 sm:p-5">
+              <h3 class="font-display font-bold text-base sm:text-xl leading-tight" style="color: var(--ink-primary);">${d.name}</h3>
+              <p class="mt-1 text-xs sm:text-sm leading-snug" style="color: var(--accent-teal);">${title}</p>
+              ${creds ? `<p class="mt-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider" style="color: var(--ink-secondary);">${creds}</p>` : ''}
+              <div class="mt-auto pt-3.5">
+                <button type="button" data-book-doctor="${d.name}" aria-label="Book a visit with ${d.name}" class="btn-clinical w-full rounded-full text-white font-bold text-[11px] sm:text-xs uppercase tracking-[0.12em] shadow-sm whitespace-nowrap" style="background: var(--surface-teal);">
+                  Book <span class="hidden sm:inline">with ${d.name.split(' ').slice(0, 2).join(' ')}</span>
+                </button>
+              </div>
+            </div>
+          </article>`;
+        }).join('');
+        host.querySelectorAll('[data-book-doctor]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sel = document.getElementById('ptDoctor');
+            sel.value = btn.dataset.bookDoctor;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            document.getElementById('book-visit').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      /* ============================================================
          10. EXPANDING HORIZONTAL ACCORDION CLINIC TOUR
       ============================================================ */
       function initClinicAccordion() {
@@ -3653,6 +3750,7 @@ Please confirm my digital check-in pass.`;
         renderCareWorkbench();
         initBeforeAfterSlider();
         initClinicAccordion();
+        initSpecialists();
         buildGuideBook();
         syncSlotButtons();
         syncAppointmentPass();
@@ -3662,6 +3760,43 @@ Please confirm my digital check-in pass.`;
       });
     })();
   </script>
+
+<script>
+  // Section nav scroll spy: highlights the section in view in both navs
+  (function () {
+    const links = [...document.querySelectorAll('[data-spy]')];
+    const strip = document.getElementById('chipNav');
+    const ids = [...new Set(links.map(a => a.dataset.spy))];
+    const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+    let current = '';
+    // Always scroll on tap, even when the URL already has this #hash
+    links.forEach(a => a.addEventListener('click', e => {
+      const target = document.getElementById(a.dataset.spy);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ block: 'start' }); // CSS scroll-behavior handles smooth vs reduced motion
+      history.replaceState(null, '', '#' + a.dataset.spy);
+    }));
+    function setActive(id) {
+      if (id === current) return;
+      current = id;
+      links.forEach(a => {
+        const on = a.dataset.spy === id;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      const chip = strip && strip.querySelector(`[data-spy="${id}"]`);
+      if (chip && strip.offsetParent !== null) {
+        strip.scrollTo({ left: chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(sec => obs.observe(sec));
+  })();
+</script>
 
 <style id="nx-sample-ribbon-style">
   .nx-sample-ribbon{position:fixed;left:12px;bottom:12px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;border-radius:999px;background:#111;color:#fff;font:600 12.5px/1.2 Inter,system-ui,sans-serif;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.35)}

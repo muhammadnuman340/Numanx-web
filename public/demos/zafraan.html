@@ -645,6 +645,18 @@
       }
       #aromaCanvas { display: none; }
     }
+
+    /* Section nav: phone/tablet chip row, active state, header offset */
+    .chip-row { border-top: 1px solid var(--border-subtle); }
+    .chip-nav { display: flex; align-items: center; gap: 4px; height: 44px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .chip-nav::-webkit-scrollbar { display: none; }
+    .nav-chip { flex: none; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; text-decoration: none; color: #C5D5CD; transition: background-color 200ms ease, color 200ms ease; }
+    .nav-chip:hover { color: #F2D492; }
+    .nav-chip.is-active { background: #D4A24C; color: #10241C; }
+    header nav:not(.chip-row) [data-spy].is-active { color: #F2D492; }
+    section[id] { scroll-margin-top: 114px; }
+    @media (min-width: 1024px) { section[id] { scroll-margin-top: 124px; } }
+    @media (min-width: 1280px) { section[id] { scroll-margin-top: 80px; } }
   </style>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
@@ -718,11 +730,11 @@
 
       <!-- Desktop Editorial Index Nav -->
       <nav class="hidden xl:flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.14em] text-[#C5D5CD]">
-        <a href="#showcase" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">01</span>Showcase</a>
-        <a href="#dum-reveal" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">02</span>Dum Reveal</a>
-        <a href="#royal-table" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">03</span>Royal Table</a>
-        <a href="#menu-book" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">04</span>Menu Book</a>
-        <a href="#reserve" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">05</span>Reserve</a>
+        <a href="#showcase" data-spy="showcase" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">01</span>Showcase</a>
+        <a href="#dum-reveal" data-spy="dum-reveal" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">02</span>Dum Reveal</a>
+        <a href="#royal-table" data-spy="royal-table" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">03</span>Royal Table</a>
+        <a href="#menu-book" data-spy="menu-book" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">04</span>Menu Book</a>
+        <a href="#reserve" data-spy="reserve" class="hover:text-[#F2D492] transition"><span class="text-[#D4A24C] mr-1">05</span>Reserve</a>
       </nav>
 
       <!-- Right Controls: Compact Mobile -> Full Desktop -->
@@ -764,7 +776,17 @@
         </a>
       </div>
     </div>
-  </header>
+      <!-- Phone & tablet section nav: swipeable chips -->
+    <nav aria-label="Sections" class="chip-row xl:hidden">
+      <div id="chipNav" class="chip-nav max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 font-mono">
+        <a href="#showcase" data-spy="showcase" class="nav-chip">Showcase</a>
+        <a href="#dum-reveal" data-spy="dum-reveal" class="nav-chip">Dum Reveal</a>
+        <a href="#royal-table" data-spy="royal-table" class="nav-chip">Royal Table</a>
+        <a href="#menu-book" data-spy="menu-book" class="nav-chip">Menu Book</a>
+        <a href="#reserve" data-spy="reserve" class="nav-chip">Reserve</a>
+      </div>
+    </nav>
+</header>
 
   <!-- ============================================================
        SECTION 3: HERO — ASYMMETRIC 5:7 EDITORIAL BROADSHEET
@@ -3332,6 +3354,43 @@ Please confirm my table!`;
       });
     })();
   </script>
+
+<script>
+  // Section nav: tap always scrolls (even to the current #hash) and the section in view is highlighted
+  (function () {
+    const links = [...document.querySelectorAll('[data-spy]')];
+    const strip = document.getElementById('chipNav');
+    const sections = [...new Set(links.map(a => a.dataset.spy))].map(id => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return;
+    const smooth = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    links.forEach(a => a.addEventListener('click', e => {
+      const target = document.getElementById(a.dataset.spy);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: smooth(), block: 'start' });
+      history.replaceState(null, '', '#' + a.dataset.spy);
+    }));
+    if (!('IntersectionObserver' in window)) return;
+    let current = '';
+    function setActive(id) {
+      if (id === current) return;
+      current = id;
+      links.forEach(a => {
+        const on = a.dataset.spy === id;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      const chip = strip && strip.querySelector(`[data-spy="${id}"]`);
+      if (chip && strip.offsetParent !== null) {
+        strip.scrollTo({ left: chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2, behavior: smooth() });
+      }
+    }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(sec => obs.observe(sec));
+  })();
+</script>
 
 <style id="nx-sample-ribbon-style">
   .nx-sample-ribbon{position:fixed;left:12px;bottom:12px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;border-radius:999px;background:#111;color:#fff;font:600 12.5px/1.2 Inter,system-ui,sans-serif;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.35)}

@@ -63,7 +63,7 @@
       padding: 0;
       width: 100%;
       max-width: 100vw;
-      overflow-x: hidden;
+      overflow-x: clip; /* clip, not hidden: hidden on html+body breaks the sticky header */
       background-color: var(--ivory);
       color: #1C1613;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -631,6 +631,17 @@
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Section nav: phone/tablet chip row, active state, header offset */
+    .chip-row { border-top: 1px solid rgba(212, 163, 89, 0.2); }
+    .chip-nav { display: flex; align-items: center; gap: 4px; height: 44px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .chip-nav::-webkit-scrollbar { display: none; }
+    .nav-chip { flex: none; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; text-decoration: none; color: rgba(246, 239, 230, 0.72); transition: background-color 200ms ease, color 200ms ease; }
+    .nav-chip:hover { color: #D4A359; }
+    .nav-chip.is-active { background: #D4A359; color: #0B0908; }
+    header nav:not(.chip-row) [data-spy].is-active { color: #D4A359; }
+    section[id] { scroll-margin-top: 112px; }
+    @media (min-width: 1024px) { section[id] { scroll-margin-top: 80px; } }
   </style>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
@@ -700,12 +711,12 @@
 
       <!-- Center Nav Links (Desktop Only) -->
       <nav class="hidden lg:flex items-center gap-7 text-xs font-bold uppercase tracking-[0.18em] text-ivory/80">
-        <a href="#hero" class="hover:text-brass transition">Thaal</a>
-        <a href="#dastarkhwan" class="hover:text-brass transition">Dastarkhwan</a>
-        <a href="#manifesto" class="hover:text-brass transition">Heritage</a>
-        <a href="#spaces" class="hover:text-brass transition">Spaces</a>
-        <a href="#menu-book" class="hover:text-brass transition">Menu Book</a>
-        <a href="#chai-bar" class="hover:text-brass transition">Chai Bar</a>
+        <a href="#hero" data-spy="hero" class="hover:text-brass transition">Thaal</a>
+        <a href="#dastarkhwan" data-spy="dastarkhwan" class="hover:text-brass transition">Dastarkhwan</a>
+        <a href="#manifesto" data-spy="manifesto" class="hover:text-brass transition">Heritage</a>
+        <a href="#spaces" data-spy="spaces" class="hover:text-brass transition">Spaces</a>
+        <a href="#menu-book" data-spy="menu-book" class="hover:text-brass transition">Menu Book</a>
+        <a href="#chai-bar" data-spy="chai-bar" class="hover:text-brass transition">Chai Bar</a>
       </nav>
 
       <!-- Right Controls: Compact on Mobile, Full on Desktop -->
@@ -735,7 +746,18 @@
         </a>
       </div>
     </div>
-  </header>
+      <!-- Phone & tablet section nav: swipeable chips -->
+    <nav aria-label="Sections" class="chip-row lg:hidden">
+      <div id="chipNav" class="chip-nav max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-12 font-mono">
+        <a href="#hero" data-spy="hero" class="nav-chip">Thaal</a>
+        <a href="#dastarkhwan" data-spy="dastarkhwan" class="nav-chip">Dastarkhwan</a>
+        <a href="#manifesto" data-spy="manifesto" class="nav-chip">Heritage</a>
+        <a href="#spaces" data-spy="spaces" class="nav-chip">Spaces</a>
+        <a href="#menu-book" data-spy="menu-book" class="nav-chip">Menu Book</a>
+        <a href="#chai-bar" data-spy="chai-bar" class="nav-chip">Chai Bar</a>
+      </div>
+    </nav>
+</header>
 
   <!-- ============================================================
        SECTION 2: HERO ROTATING BRASS THAAL (ZERO MOBILE OVERLAP)
@@ -3095,6 +3117,43 @@
       });
     })();
   </script>
+
+<script>
+  // Section nav: tap always scrolls (even to the current #hash) and the section in view is highlighted
+  (function () {
+    const links = [...document.querySelectorAll('[data-spy]')];
+    const strip = document.getElementById('chipNav');
+    const sections = [...new Set(links.map(a => a.dataset.spy))].map(id => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return;
+    const smooth = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    links.forEach(a => a.addEventListener('click', e => {
+      const target = document.getElementById(a.dataset.spy);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: smooth(), block: 'start' });
+      history.replaceState(null, '', '#' + a.dataset.spy);
+    }));
+    if (!('IntersectionObserver' in window)) return;
+    let current = '';
+    function setActive(id) {
+      if (id === current) return;
+      current = id;
+      links.forEach(a => {
+        const on = a.dataset.spy === id;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      const chip = strip && strip.querySelector(`[data-spy="${id}"]`);
+      if (chip && strip.offsetParent !== null) {
+        strip.scrollTo({ left: chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2, behavior: smooth() });
+      }
+    }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(sec => obs.observe(sec));
+  })();
+</script>
 
 <style id="nx-sample-ribbon-style">
   .nx-sample-ribbon{position:fixed;left:12px;bottom:12px;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:7px 10px 7px 14px;border-radius:999px;background:#111;color:#fff;font:600 12.5px/1.2 Inter,system-ui,sans-serif;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.35)}
