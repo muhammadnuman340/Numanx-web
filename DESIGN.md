@@ -68,7 +68,7 @@ Still true from v1:
 - Content width is 1180px (`--nx-max`) plus `--nx-gutter`.
 - Bands alternate between white and `.section--panel` (`--soft`, no borders).
 - Use **one** `.section--dark` band per page. On this site it holds the Guarantee.
-- Every CTA band and the final CTA sit on a **yellow board** (`.board`, 28px radius, dotted texture).
+- Every CTA band and the final CTA sit on a **yellow board** (`.board`, 28px radius, flat yellow, no texture).
 
 ---
 
@@ -103,7 +103,7 @@ Still true from v1:
 - `.price`: Archivo 900 with tabular numbers.
 - `.ticks`: a row of green Lucide checks with muted bold text, for short true claims.
 - `.icon-dot`: the logo tile. A black plate with a yellow icon. `.icon-dot--yellow` is the reverse.
-- Hero: the live phone sits on a yellow dotted board, with two white floating badges (`.float`). The badges are decoration only and say only true things.
+- Hero: the live phone sits on a flat yellow board, with two white floating badges (`.float`). The badges are decoration only and say only true things.
 - How it works: numbered black circles. A curved line draws through them on wide screens and a vertical line joins them on phones.
 
 ### Header, bars, footer

@@ -119,7 +119,7 @@ const initialLive = liveDemos?.[0];
   .hero__btns { margin-bottom: var(--nx-space-3); }
   .hero__ticks { margin-top: var(--nx-space-4); }
   .hero__visual { display: grid; justify-items: center; gap: var(--nx-space-3); min-width: 0; }
-  /* Yellow dotted signboard behind the phone (from the original sales page) */
+  /* Flat yellow signboard behind the phone */
   .hero__board {
     position: relative; width: 100%; isolation: isolate;
     display: grid; justify-items: center;
@@ -127,9 +127,7 @@ const initialLive = liveDemos?.[0];
   }
   .hero__board::before {
     content: ''; position: absolute; inset: 0; border-radius: var(--r-board); z-index: -1;
-    background:
-      radial-gradient(circle, rgba(17, 17, 17, 0.13) 1.3px, transparent 1.6px) 0 0 / 18px 18px,
-      linear-gradient(150deg, #ffd447 0%, #ffbf00 100%);
+    background: var(--sign);
   }
   .hero__board :global(.phone__frame) { box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.45), inset 0 0 0 1.5px #3a3a3a; }
   .hero__pop {
