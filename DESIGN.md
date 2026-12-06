@@ -1,9 +1,10 @@
-# NumanX Design System
+# NumanX Design System: Ivory + Obsidian
 
-The visual rules for every NumanX Studio site. The code version lives in two files you can copy into any project:
+The visual rules for every NumanX Studio site. The code version lives in three files you can copy into any project:
 
-- `src/styles/tokens.css`: colours, type, spacing, radius and motion, as CSS variables (`--nx-*`).
-- `src/styles/global.css`: reset, base type, buttons, cards, badges, forms and utilities, built only from those tokens.
+- `src/styles/tokens.css`: colours, type, spacing, radius, depth and motion as CSS variables (`--nx-*`), plus the `.section--ink` scope.
+- `src/styles/fonts.css`: self-hosted Fraunces, Inter and the Urdu subset of Noto Nastaliq.
+- `src/styles/global.css`: reset, base type, buttons, cards, badges, forms, motion hooks and utilities, built only from those tokens.
 
 If a rule here and the code disagree, fix the code.
 
@@ -11,35 +12,66 @@ If a rule here and the code disagree, fix the code.
 
 ## 1. Principles
 
-1. **Editorial, not template.** Strong type, lots of white space, clear hierarchy. It should read like a well-set magazine page, not a SaaS landing kit.
-2. **Flat and honest.** No gradients, glows, glassmorphism, neon, blobs, 3D or stock "rocket" art. Every element is a flat surface with a 1px line.
-3. **Yellow is a fill, never a text colour.** It marks the one thing to press or notice.
-4. **Phone first, slow internet first.** Every decision is checked at 375px on a slow connection.
-5. **Bilingual by design.** Urdu sits next to English as an equal, with its own font, direction and line height.
-6. **Only true things.** No fake reviews, stars, counters, client logos or urgency. Empty proof components stay hidden until real data exists.
+1. **Editorial, not template.** A serif display face, warm ivory pages, generous space and hairline rules. It should read like a well-made printed brochure, the same quality as the Signature demos (ANGARA, SAFA) it sells.
+2. **Three dark stages, the rest ivory.** Obsidian is used only for: the header + hero (with the trust row), the sample showcase, and the footer. Everything else is ivory. Dark stays special because it is rare.
+3. **Yellow means "press this".** `#ffc414` appears only on the primary CTA ("Get your FREE demo website", "Free demo", "Choose Business") and the N logo mark. Nowhere else: no yellow badges, icons, tabs, bands or highlights.
+4. **Hairlines, not boxes.** Group content with 1px rules, space and numerals. No cards inside cards. Most lists are ledgers: rows split by hairlines.
+5. **Depth on media only.** Shadows are for the phone mockup and the showcase screenshots. Cards and panels stay flat.
+6. **Phone first, slow internet first.** Every decision is checked at 375px. The heavy motion runs on wide screens only.
+7. **Bilingual by design.** Urdu sits next to English as an equal, with its own font, direction and line height.
+8. **Only true things.** No fake reviews, stars, counters, client logos or urgency. Empty proof components stay hidden until real data exists. Sample designs always say "Sample design".
 
 ---
 
 ## 2. Colour
 
-| Token | Hex | Use | Contrast on white |
+### Ivory (default)
+
+| Token | Hex | Use | Contrast |
 |---|---|---|---|
-| `--nx-page` | `#ffffff` | Page background | n/a |
-| `--nx-panel` | `#fafaf8` | Panels, alternate sections, table headers | n/a |
-| `--nx-line` | `#ececea` | All 1px borders and dividers | decorative |
-| `--nx-text` | `#111111` | Body text and headings | 18.9 : 1 |
-| `--nx-muted` | `#5c5c5c` | Secondary text | 6.7 : 1 (AA) |
-| `--nx-gold-text` | `#7a5a00` | Accent text: eyebrows, small highlights | 6.4 : 1 (AA) |
-| `--nx-yellow` | `#ffc414` | **Fills only**: primary buttons, badges, highlight bars, footer band | n/a |
-| `--nx-on-yellow` | `#111111` | The only text colour allowed on yellow | 11.8 : 1 on yellow |
+| `--nx-page` | `#faf7f1` | Warm ivory page | n/a |
+| `--nx-panel` | `#f3eee4` | Alternate sections, table headers | n/a |
+| `--nx-raised` | `#fffdf9` | Forms, tables and package cards sitting on ivory | n/a |
+| `--nx-line` | `#e4ddd0` | Decorative 1px hairlines | decorative |
+| `--nx-text` | `#16120e` | Body and headings; also the "ink rule" above lists | 17.4 : 1 ivory · 16.1 : 1 panel |
+| `--nx-muted` | `#5e564c` | Secondary text | 6.8 : 1 ivory · 6.2 : 1 panel |
+| `--nx-gold-text` | `#7a5a00` | Accent text, numerals, icons, `.mark` underline | 6.0 : 1 ivory · 5.5 : 1 panel |
+
+### Obsidian (the three stages)
+
+| Token | Hex | Use | Contrast |
+|---|---|---|---|
+| `--nx-ink-bg` | `#0f0c0a` | Stage background | n/a |
+| `--nx-ink-panel` | `#1a1613` | Raised surfaces on ink | n/a |
+| `--nx-ink-line` | ivory at 14% | Hairlines on ink | decorative |
+| `--nx-ink-text` | `#f4eee4` | Text on ink | 16.9 : 1 ink · 15.6 : 1 panel |
+| `--nx-ink-muted` | `#b4a898` | Secondary text on ink | 8.4 : 1 ink · 7.7 : 1 panel |
+| `--nx-brass` | `#d4a359` | Accent text, numerals, rings and hairlines on ink | 8.5 : 1 ink · 7.9 : 1 panel |
+
+### Brand and functional
+
+| Token | Hex | Use | Contrast |
+|---|---|---|---|
+| `--nx-yellow` | `#ffc414` | **Fill only:** primary CTA + logo mark | n/a |
+| `--nx-on-yellow` | `#16120e` | The only text colour on yellow | 11.7 : 1 |
 | `--nx-danger` | `#a32020` | Form errors | 7.5 : 1 |
+| form border | `#8f8576` | Inputs, selects, radio pills (WCAG 1.4.11) | 3.4 : 1 ivory · 3.6 : 1 raised |
+| `.btn--secondary` border | text at 52% | Outline buttons | 3.7 : 1 ivory · 5.1 : 1 ink |
+
+All pairs were measured with the WCAG formula, including text over the hero spotlight and the Business card glow (lowest: muted on the spotlight, 6.9 : 1).
+
+### The `.section--ink` rule
+
+Put `.section--ink` on a section (or a single card) to make it an obsidian stage. It remaps `--nx-page`, `--nx-panel`, `--nx-raised`, `--nx-line`, `--nx-text`, `--nx-muted`, `--nx-gold-text`, `--nx-border` and `--nx-focus` to the obsidian values, so every component inside (buttons, eyebrows, badges, Urdu lines, outline buttons) renders correctly on dark with **no per-component dark CSS**.
+
+- It is used on: `Header`, `Hero`, `TrustStrip`, `Samples`, `Footer`, `StickyBar`, and the Business package card.
+- `--nx-border` must be redeclared inside the scope (it is: on `:root` it resolves to the ivory hairline).
+- The phone screen inside a dark hero resets the tokens back to light, because it shows a light website.
 
 ### Hard rules
 
-- **Never put yellow text on white.** It fails contrast (about 1.6 : 1). For accent text, use `--nx-gold-text`.
-- Text on yellow is always `#111`. Never white.
-- No purple, no blue-to-purple, no extra brand colours. The palette is black, white, warm greys and one yellow.
-- Form control borders use `#8a8a86`, which passes the 3 : 1 non-text contrast rule. `--nx-line` is for decorative dividers only.
+- Never put yellow text on ivory (about 1.5 : 1). Accent text is `--nx-gold-text` on ivory and `--nx-brass` on ink.
+- No purple, no blue, no extra brand colours. The palette is ivory, ink, warm greys, brass and one yellow.
 
 ---
 
@@ -47,48 +79,51 @@ If a rule here and the code disagree, fix the code.
 
 | Role | Font | Weights | Token |
 |---|---|---|---|
-| Headings, big numbers, logo | **Archivo** | 700, 800, 900 | `--nx-font-display` |
-| Body, UI, buttons | **Inter** | 400, 600 | `--nx-font-body` |
+| Headings, numerals, prices, logo, FAQ questions | **Fraunces** | 500, 600 | `--nx-font-display` |
+| Body, UI, buttons, eyebrows | **Inter** | 400, 600 | `--nx-font-body` |
 | Urdu | **Noto Nastaliq Urdu** | 400 | `--nx-font-urdu` |
 
-All fonts are self-hosted through `@fontsource` (no Google Fonts requests). Archivo and Inter load the Latin subset only. Only the heaviest heading weight (Archivo 900) is preloaded.
+Fraunces was chosen from five serifs tested on the real pages (Fraunces, Playfair Display, Cormorant Garamond, Instrument Serif, Newsreader). It was the most legible at phone sizes, has crisp lining numerals for prices, is the lightest file (about 18KB per weight), and stays distinct from the demos' own Playfair and Cormorant.
+
+All fonts are self-hosted through `@fontsource` (no Google Fonts requests), Latin subset only. Fraunces 500 (the H1 weight) is preloaded.
 
 ### Scale
 
-The scale is fluid, using `clamp()`, from 375px to 1280px:
+Fluid with `clamp()`, from 375px to 1280px:
 
 | Token | Mobile → Desktop | Use |
 |---|---|---|
-| `--nx-step-5` | 40 → 74px | H1 |
-| `--nx-step-4` | 34 → 58px | H2 |
-| `--nx-step-3` | 27 → 40px | Big statements, footer line |
-| `--nx-step-2` | 22 → 28px | H3, card titles, CTA band |
+| `--nx-step-5` | 40 → 74px | Big numerals (problem, steps, care price) |
+| `--nx-step-4` | 34 → 58px | H2, package prices |
+| `--nx-step-3` | 27 → 40px | CTA band line, showcase titles, footer line |
+| `--nx-step-2` | 22 → 28px | H3, list titles, FAQ questions |
 | `--nx-step-1` | 18 → 21px | Lede paragraphs |
 | `--nx-step-0` | 16 → 17px | Body |
-| `--nx-step--1` | 13 → 14px | Small print, eyebrows |
+| `--nx-step--1` | 13 → 14px | Small print |
 
-- Headings: tight tracking (`-0.02em` to `-0.035em`) and `text-wrap: balance`.
-- Body line height is 1.6, with a reading measure of about 40rem.
-- Eyebrows: small uppercase Inter 600 in `--nx-gold-text`, with a short yellow bar before them.
+- Hero H1: `clamp(2.6rem, …, 3.9rem)`, max 19ch. Long business-page headlines (over 44 characters) drop to `3.3rem` max, 21ch.
+- Headings are weight 500 (H3/H4 600), line height about 1.02–1.06, tracking `-0.015em` to `-0.03em`, `text-wrap: balance`.
+- Prices and numerals: `font-variant-numeric: lining-nums tabular-nums`.
+- Eyebrows: Inter 600, 0.74rem, uppercase, `0.14em` tracking, gold-text (brass on ink), with a 2rem × 1px rule before them.
+- `.mark`: a fine gold-text underline (0.055em, offset 0.13em) under one word per heading. On headings it draws in once from the left.
 
 ### Urdu
 
-- Always mark Urdu text with `lang="ur" dir="rtl"`. The global CSS then applies the Nastaliq font automatically.
-- Line height must be **2.0 or more** (`--nx-urdu-leading: 2.1`). Nastaliq has tall ascenders and deep descenders, and anything tighter clips them.
-- Urdu runs about **12% bigger** than the Latin text next to it (`--nx-urdu-scale: 1.12`).
-- Weight is always 400. The browser would otherwise fake a bold, which looks broken in Nastaliq.
-- No letter-spacing. Spacing breaks the joins between letters.
-- Use Urdu for feelings and trust: headlines, promises, FAQ. Use English for technical words. Every key section gets both.
+- Always mark Urdu text with `lang="ur" dir="rtl"`. The global CSS applies the Nastaliq font automatically.
+- Line height **2.0 or more** (`--nx-urdu-leading: 2.1`).
+- Urdu runs about **12% bigger** than the Latin next to it (`--nx-urdu-scale: 1.12`). Inside a large serif line (FAQ questions) it is set at 0.75em so it stays in proportion.
+- Weight is always 400, and no letter-spacing.
 
 ---
 
 ## 4. Spacing and layout
 
 - 4px base: `--nx-space-1` (4px) up to `--nx-space-9` (96px).
-- Sections use `--nx-section-y`, which is 64px on phones and 120px on desktop.
+- Sections use `--nx-section-y`: 52px on phones up to 120px on desktop.
 - Content width is `--nx-max` (72rem / 1152px) plus `--nx-gutter` on each side.
-- Grids are 1 column on phones, then 2, 3 or 4 columns from 640, 768 and 1024px.
-- Alternate sections with `.section--panel` (`#fafaf8` plus top and bottom lines) for rhythm. Don't use colour blocks.
+- Section headings are up to 54rem wide; ledes up to 40rem.
+- Alternate ivory sections with `.section--panel` for rhythm.
+- **Ink rule:** a list or ledger starts with a 1px `--nx-text` rule; rows below use `--nx-line`.
 
 ---
 
@@ -98,88 +133,104 @@ The scale is fluid, using `clamp()`, from 375px to 1280px:
 
 | Variant | Look | Use |
 |---|---|---|
-| `.btn--primary` | Yellow fill, `#111` text | The main action: "Get your FREE demo website" |
-| `.btn--secondary` | `#111` 2px outline, transparent | The backup action: "Chat on WhatsApp" |
-| `.btn--dark` | `#111` fill, white text | WhatsApp in the sticky bar and floating button |
+| `.btn--primary` | Yellow fill, ink text, soft yellow glow on hover | The main action only |
+| `.btn--secondary` | 1px outline (text at 52%), fills with text colour on hover | WhatsApp and every backup action, on ivory or ink |
+| `.btn--dark` | Text-colour fill | Rare; avoid on stages |
 
-- Minimum height 52px (44px for `.btn--sm`). Pill radius.
-- **Hover:** primary goes to `#f0b400`; secondary fills black with white text.
-- **Active:** a 1px press-down (only when motion is allowed) and a darker fill.
-- **Focus:** a 3px `#111` outline with a 6px yellow halo, visible on any background.
+- Minimum height 52px (44px for `.btn--sm`). Pill radius. 1px borders.
+- **Focus:** a 3px outline in `--nx-focus` (ink on ivory, ivory on stages) with a 6px yellow halo.
 - At most one primary button per view, apart from the mobile sticky bar.
 
-### Cards (`.card`)
+### Cards and panels
 
-- Flat. 16px radius, 1px `#ececea` border, white or `#fafaf8` background.
-- **No shadows**, gradients or glows.
-- Linked cards turn their border `#111` on hover and lift 2px.
+- `.card`: 14px radius, 1px hairline, no shadow. Linked cards turn their border ink on hover.
+- Most former card grids are now ledgers (Problem, Solution, BusinessGrid, CarePlan, About facts and products, feature lists on business pages).
+- **Guarantee:** one raised panel with three hairline-divided columns. Never cards inside it.
+- **Packages:** Starter and Signature are raised ivory cards; **Business is the ink card** (`.section--ink`) with the yellow CTA. The picked state is a 1px ink (or brass on Business) ring and a 6px lift, not a colour fill.
+
+### Showcase (`Samples.astro`)
+
+- An obsidian stage. Each sample is an editorial row: framed screenshot (7 parts) and text (5 parts), alternating sides from 960px, stacked on phones. Chosen from five layouts tested (featured + grid, bento, zig-zag, swipe row, gallery wall): the zig-zag gives every demo an equal, large, readable preview.
+- Screenshots are real captures at 800w and 1600w (`scripts/capture-thumbs.mjs`). `sizes` tells phones the image is 60vw, so even 3x phones load the light 800px file.
+- No fake browser chrome. Each row carries "Sample design" plus category and tier, and a `01 / 05` numeral.
 
 ### Badges (`.badge`)
 
-- A yellow pill with `#111` bold text, for "Most popular".
-- `.badge--outline` is a white pill with a line, for "Sample design".
-
-### Highlight bar (`.mark`)
-
-- A yellow bar behind the lower part of a word. The text stays `#111`.
-- Use it once per heading at most.
+- A small outlined label: uppercase 0.68rem, `0.12em` tracking, in gold-text (brass on ink). `.badge--outline` uses the muted colour and hairline.
 
 ### Icons
 
-- **Lucide only**, rendered at build time as inline SVG with stroke width 1.75. Icons are registered in `src/lib/icons.ts`, so no unregistered icon can creep in.
-- Inside `.icon-dot` (a 44px square with a 12px radius and a panel background) when an icon introduces a card.
-- **No emojis anywhere.**
-- Lucide has no brand icons, so WhatsApp uses the `MessageCircle` chat bubble, always with the word "WhatsApp" next to it.
+- **Lucide only**, inline SVG, registered in `src/lib/icons.ts`.
+- `.icon-dot` no longer draws a box: the icon stands alone in gold-text (brass on ink), stroke 1.6.
+- Circles with a 1px gold-text border mark the guarantee shield, the referral gift and the thank-you check.
+- **No emojis anywhere.** WhatsApp uses the `MessageCircle` bubble, always with the word "WhatsApp".
 
-### Footer
+### Header, footer, sticky bar
 
-- A solid yellow band (`--nx-yellow`) with `#111` text and links.
-- On yellow, focus rings use a white halo instead.
+- **Header:** obsidian at 92% with a 12px blur, the yellow N, ivory nav with an underline sweep, ivory-outline Urdu toggle, yellow "Free demo". A 2px brass scroll-progress line.
+- **Footer:** obsidian, the yellow N, a serif closing line, brass column labels, ivory links with an underline sweep.
+- **Sticky bar (phones):** obsidian with blur; yellow "Free demo" plus an ivory-outline WhatsApp button.
+- **Floating WhatsApp (desktop):** an ink pill with a brass hairline border.
 
 ### Forms
 
-- Labels sit above fields and are always visible, never just placeholder text.
-- Inputs are at least 52px tall with a 16px font, so iOS doesn't zoom on focus.
-- Radio choices are pill-shaped and turn yellow when selected.
-- Errors show a `--nx-danger` border, using `:user-invalid`.
+- Labels above fields, always visible. Inputs at least 52px tall, 16px font.
+- Fields sit on `--nx-raised` with the `#8f8576` border.
+- Radio pills turn ink with ivory text when selected.
 
 ---
 
 ## 6. Motion
 
-- Native CSS transitions and CSS Scroll-Driven Animations only. No animation libraries.
-- Durations: `--nx-dur` (`160ms`) for hover/icon nudges, `--nx-dur-md` (`280ms`) for `<details>` FAQ expansion and tab swaps, `--nx-dur-lg` (`460ms`) for the hero `.mark` yellow highlight sweep. Easing: `cubic-bezier(0.2, 0, 0, 1)`.
-- Compositor-friendly properties (`opacity`, `transform` / `translate`, `rotate`) plus native `::details-content` `block-size` with `interpolate-size: allow-keywords`.
-- Scroll progress bar (`animation-timeline: scroll(root block)`) and below-the-fold `.reveal` entries (`animation-timeline: view()`, `animation-range: entry 0% entry 26%`) are strictly gated by `@supports` and `@media (prefers-reduced-motion: no-preference)` as progressive enhancements — never hiding hero content or trapping elements at `opacity: 0`.
-- Everything sits inside `@media (prefers-reduced-motion: no-preference)` so users who prefer reduced motion get immediate static states.
+Vanilla CSS and about 3KB of JS (`src/scripts/motion.ts`, `src/scripts/embers.ts`). Several patterns are adapted from the **numanx-design motion kit** (`muhammadnuman340/Numanx-design-`: `motion.js`, `motion-ultra.js`, `page-transitions.css`).
+
+| Effect | Where | Rules |
+|---|---|---|
+| Kinetic headline (words rise into place) | Hero H1 | 768px and up only; phones paint the H1 at once for fast LCP |
+| Staggered fade-up | Hero copy and phone | 768px and up only |
+| Hero embers (brass motes) | Behind the phone | 960px+, mouse devices, no Save-Data, more than 2 CPU cores; starts when idle; stops off-screen and in hidden tabs |
+| Magnetic CTA | Hero primary button | Mouse only, at most 8px |
+| Mask reveal | Showcase screenshots | Inset frame opens once in view; static under reduced motion |
+| Tilt + light sheen | Showcase screenshots | Mouse only, at most 5° |
+| Drawn rules | How it works steps | CSS scroll-driven (`view()`), gold line draws across each step |
+| `.mark` draw | Heading underlines | Once, 900ms |
+| Underline sweep | Nav, footer, breadcrumbs | `.sweep` |
+| Page transitions | Every page | `@view-transition { navigation: auto }`, header stays put |
+
+- Easing: `--nx-ease` `cubic-bezier(0.2, 0, 0, 1)` for UI, `--nx-ease-out` `cubic-bezier(0.22, 1, 0.36, 1)` for entrances.
+- Only `transform`, `translate`, `scale`, `opacity`, `clip-path` and `background-size` animate.
+- Everything sits behind `prefers-reduced-motion: no-preference`. With reduced motion, all content is visible and static at once, and view transitions are off.
 
 ---
 
 ## 7. Imagery
 
-- Prefer drawn-in-CSS mockups, like the phone in `PhoneMockup.astro`, over screenshots. They weigh about 1KB.
-- Real photos use `astro:assets` `<Image>`: AVIF or WebP, explicit `width` and `height`, `loading="lazy"`, and real alt text.
+- Real screenshots of the sample demos (with "Sample design" labels), the CSS phone mockup, and the founder's photo.
+- The founder portrait is shown in monochrome with a touch of contrast and warms up on hover, so a casual photo reads as intentional.
+- Real photos use `astro:assets` `<Image>`: WebP, explicit size, lazy, real alt text.
 - No stock photos of handshakes, rockets, laptops or people pointing at screens.
-- Any made-up design must carry a "Sample design" badge.
+- Open Graph images (`npm run og`) use the same obsidian design.
 
 ---
 
 ## 8. Accessibility checklist
 
-- WCAG AA contrast for all text. Pairs are listed in section 2.
-- Visible focus on everything. Never remove the outline without replacing it.
+- WCAG AA contrast for all text, and 3 : 1 for control borders and focus rings, on both ivory and obsidian (section 2).
+- Visible focus on everything; the ring flips to ivory on stages.
 - Touch targets of 44px or more.
-- One `<h1>` per page, and headings in order.
+- One `<h1>` per page, headings in order. The kinetic H1 stays real text.
 - A skip link is the first focusable element.
 - Every form field has a `<label>`.
 - Urdu blocks carry `lang="ur"` so screen readers switch voice.
 - Links that open WhatsApp say so to screen readers: "(opens WhatsApp)".
+- Decorative canvases, numerals and screenshots are `aria-hidden`.
 
 ---
 
 ## 9. Reusing on another NumanX site
 
-1. Copy `tokens.css`, `global.css` and `fonts.css`.
-2. Install the fonts: `npm i @fontsource/archivo @fontsource/inter @fontsource/noto-nastaliq-urdu @lucide/astro`.
+1. Copy `tokens.css`, `fonts.css` and `global.css`.
+2. Install the fonts: `npm i @fontsource/fraunces @fontsource/inter @lucide/astro` (plus the Urdu subset file).
 3. Import the three CSS files, in that order, in the base layout.
-4. Keep the rules in this file: yellow as a fill only, flat cards, Urdu at line height 2.0+, and no emojis.
+4. Use `.section--ink` for at most three dark stages per page.
+5. Keep the rules in this file: yellow only on the primary CTA and logo, hairlines instead of boxes, shadows on media only, Urdu at line height 2.0+, and no emojis.

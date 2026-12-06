@@ -132,19 +132,20 @@ const rows: { label: string; v: (boolean | string)[] }[] = [
   .price-hero__ur { font-size: var(--nx-step-1); }
   .price-legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--nx-space-3) var(--nx-space-6); margin-top: var(--nx-space-5); font-size: var(--nx-step--1); color: var(--nx-muted); }
   .price-legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .cmp { overflow-x: auto; border: var(--nx-border); border-radius: var(--nx-radius); background: var(--nx-page); }
+  .cmp { overflow-x: auto; border: var(--nx-border); border-radius: var(--nx-radius); background: var(--nx-raised); }
   .cmp table { min-width: 640px; }
   .addons table { min-width: 520px; }
   .cmp th, .cmp td { padding: var(--nx-space-3) var(--nx-space-4); text-align: left; border-bottom: var(--nx-border); vertical-align: middle; }
   .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
-  .cmp thead th { background: var(--nx-panel); font-family: var(--nx-font-display); font-weight: 800; font-size: var(--nx-step-1); vertical-align: bottom; }
-  .cmp thead th.cmp__pop { background: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .cmp thead th { background: var(--nx-panel); font-family: var(--nx-font-display); font-weight: 500; font-size: var(--nx-step-2); letter-spacing: -0.01em; vertical-align: bottom; }
+  .cmp thead th.cmp__pop { background: var(--nx-ink-bg); color: var(--nx-ink-text); }
+  .cmp thead th.cmp__pop .cmp__price { color: var(--nx-brass); }
   .cmp__price { display: block; font-family: var(--nx-font-body); font-weight: 600; font-size: var(--nx-step--1); }
   .cmp thead th:not(.cmp__pop) .cmp__price { color: var(--nx-muted); }
   .cmp tbody th { font-weight: 500; }
-  .cmp td.cmp__popcol { background: #fffdf5; }
-  .cmp td :global(svg[aria-label='Included']) { color: var(--nx-success); }
-  .cmp td :global(svg[aria-label='Not included']) { color: #767672; }
+  .cmp td.cmp__popcol { background: color-mix(in srgb, var(--nx-panel) 60%, transparent); }
+  .cmp td :global(svg[aria-label='Included']) { color: var(--nx-gold-text); }
+  .cmp td :global(svg[aria-label='Not included']) { color: #857b6d; }
   .addons__note { display: block; font-weight: 400; }
   .pay-note { margin-top: var(--nx-space-4); }
 </style>
