@@ -74,6 +74,7 @@ const kineticH1 = h1
                     data-headline={d.headline}
                     data-tagline={d.tagline}
                     data-bg={d.theme.bg}
+                    data-fg={d.theme.fg}
                     data-track={`hero-demo-tab-${d.id}`}
                   >
                     {d.tab}
@@ -141,27 +142,42 @@ const kineticH1 = h1
   }
   .hero__visual::before { width: min(560px, 150vw); aspect-ratio: 1; border: 1px solid rgba(212, 163, 89, 0.22); }
   .hero__visual::after { width: min(420px, 112vw); aspect-ratio: 1; border: 1px solid rgba(212, 163, 89, 0.12); }
+  /* Brass halo behind the phone and a soft floor shadow under it */
+  .hero__visual :global(.phone) { position: relative; }
+  .hero__visual :global(.phone)::before {
+    content: ''; position: absolute; inset: 6% -28% 14%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(212, 163, 89, 0.3), rgba(212, 163, 89, 0.07) 55%, transparent);
+    filter: blur(10px);
+  }
+  .hero__visual :global(.phone)::after {
+    content: ''; position: absolute; bottom: -14px; left: 50%; width: 80%; height: 30px; translate: -50% 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent);
+    filter: blur(5px);
+  }
 
-  /* ---- Demo switcher: a quiet segmented control ---- */
-  .hero__switcher { display: grid; justify-items: center; gap: var(--nx-space-1); }
-  .hero__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--nx-space-2); }
+  /* ---- Demo switcher: one segmented control, all five samples in one row at every width ---- */
+  .hero__switcher { display: grid; justify-items: center; gap: var(--nx-space-1); width: 100%; }
+  .hero__tabs {
+    display: flex; gap: 0; padding: 4px; width: 100%; max-width: 22.5rem;
+    border: 1px solid rgba(244, 238, 228, 0.2); border-radius: var(--nx-radius-pill); background: rgba(15, 12, 10, 0.6);
+  }
   .hero__tab {
+    flex: 1 1 0; min-width: 0;
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: var(--nx-tap); padding: 0 0.95rem;
-    border-radius: var(--nx-radius-pill);
-    border: 1px solid rgba(244, 238, 228, 0.24);
-    background: rgba(15, 12, 10, 0.55);
+    min-height: var(--nx-tap); padding: 0 2px;
+    border: 0; border-radius: var(--nx-radius-pill);
+    background: transparent;
     color: var(--nx-muted);
-    font-size: var(--nx-step--1); font-weight: 600; letter-spacing: 0.01em;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0; white-space: nowrap;
     cursor: pointer;
   }
-  .hero__tab:hover { border-color: var(--nx-text); color: var(--nx-text); }
-  .hero__tab[aria-selected='true'] { background: var(--nx-text); border-color: var(--nx-text); color: var(--nx-page); }
-  /* Wide enough: one segmented control instead of loose pills */
+  .hero__tab:hover { color: var(--nx-text); }
+  .hero__tab[aria-selected='true'] { background: var(--nx-text); color: var(--nx-page); }
+  @media (max-width: 359px) { .hero__tab { font-size: 0.7rem; } }
+  /* Wide enough: tabs size to their names */
   @media (min-width: 560px) {
-    .hero__tabs { flex-wrap: nowrap; gap: 2px; padding: 4px; border: 1px solid rgba(244, 238, 228, 0.2); border-radius: var(--nx-radius-pill); background: rgba(15, 12, 10, 0.6); }
-    .hero__tab { border-color: transparent; background: transparent; padding: 0 0.85rem; min-height: 40px; }
-    .hero__tab:hover { border-color: transparent; }
+    .hero__tabs { width: auto; max-width: none; gap: 2px; }
+    .hero__tab { flex: 0 0 auto; padding: 0 0.85rem; min-height: 40px; font-size: var(--nx-step--1); letter-spacing: 0.01em; }
   }
   .hero__demo-links { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; }
   .hero__demo-links a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: var(--nx-tap); font-weight: 600; color: var(--nx-muted); }

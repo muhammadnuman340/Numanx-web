@@ -1,6 +1,9 @@
 ---
 // A phone drawn in CSS showing either a lightweight static sample (business pages without live demo)
 // or a crisp WebP facade -> click-to-run scaled 375px <iframe> (home + Restaurants/Clinics/Real Estate).
+// Chosen from 15 variants: titanium edge + side buttons, Dynamic Island, a real status bar, an
+// uncropped 375px-wide preview (same width as the live iframe), and a small pill call to action
+// so the demo itself stays visible.
 import Icon from './Icon.astro';
 import type { LiveDemo } from '../data/liveDemos';
 
@@ -13,6 +16,7 @@ interface Props {
   liveDemo?: LiveDemo;
 }
 const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo } = Astro.props;
+const thumb2x = (src: string) => src.replace(/\.webp$/, '@2x.webp');
 ---
 <figure
   class:list={['phone', `phone--${size}`, liveDemo && 'phone--live']}
@@ -26,12 +30,22 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
         data-phone-screen
         style={`--p-bg:${liveDemo.theme.bg};--p-fg:${liveDemo.theme.fg};--p-accent:${liveDemo.theme.accent};--p-muted:${liveDemo.theme.muted};--p-panel:${liveDemo.theme.panel};`}
       >
+        <div class="phone__status" aria-hidden="true">
+          <span>9:41</span>
+          <span class="phone__sys">
+            <svg viewBox="0 0 18 12" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+            <svg viewBox="0 0 16 12" width="14" height="11"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5ZM3.8 7.2 2.3 5.7a8 8 0 0 1 11.4 0l-1.5 1.5a5.9 5.9 0 0 0-8.4 0ZM.7 4.1-.8 2.6a12.4 12.4 0 0 1 17.6 0l-1.5 1.5a10.3 10.3 0 0 0-14.6 0Z" /></svg>
+            <span class="phone__batt"><i></i></span>
+          </span>
+        </div>
         <div class="pl__facade" data-phone-facade>
           <img
             src={liveDemo.thumb}
+            srcset={`${liveDemo.thumb} 375w, ${thumb2x(liveDemo.thumb)} 750w`}
+            sizes="270px"
             alt={`Preview of ${liveDemo.name}`}
-            width="390"
-            height="608"
+            width="375"
+            height="812"
             decoding="async"
             fetchpriority="low"
             class="pl__thumb"
@@ -39,8 +53,6 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
           />
           <div class="pl__scrim">
             <span class="pl__badge">Sample · <span data-pl-tab>{liveDemo.tab}</span></span>
-            <span class="pl__title" data-pl-headline>{liveDemo.headline}</span>
-            <span class="pl__tag" data-pl-tagline>{liveDemo.tagline}</span>
             <button
               type="button"
               class="btn btn--primary btn--sm pl__run"
@@ -62,6 +74,14 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
       </div>
     ) : (
       <div class="phone__screen" aria-hidden="true">
+        <div class="phone__status" aria-hidden="true">
+          <span>9:41</span>
+          <span class="phone__sys">
+            <svg viewBox="0 0 18 12" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+            <svg viewBox="0 0 16 12" width="14" height="11"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5ZM3.8 7.2 2.3 5.7a8 8 0 0 1 11.4 0l-1.5 1.5a5.9 5.9 0 0 0-8.4 0ZM.7 4.1-.8 2.6a12.4 12.4 0 0 1 17.6 0l-1.5 1.5a10.3 10.3 0 0 0-14.6 0Z" /></svg>
+            <span class="phone__batt"><i></i></span>
+          </span>
+        </div>
         <div class="ps__bar">
           <span class="ps__logo">{label.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
           <span class="ps__name">{label}</span>
@@ -85,26 +105,56 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
 
 <style>
   .phone { margin: 0; display: grid; justify-items: center; gap: var(--nx-space-3); }
+  /* Titanium edge (gradient border) around a black bezel, with side buttons */
   .phone__frame {
+    --_ti: linear-gradient(140deg, #8b847a 0%, #3a3530 18%, #1d1a17 40%, #6f685e 52%, #24201c 66%, #4b453e 84%, #9a9287 100%);
     position: relative;
     width: 270px; aspect-ratio: 9 / 18.5;
-    background: #000; border-radius: 40px; padding: 10px;
-    box-shadow: var(--nx-shadow-media), 0 0 0 1px rgba(244, 238, 228, 0.12), inset 0 0 0 1px rgba(244, 238, 228, 0.06);
+    padding: 8px; border: 3px solid transparent; border-radius: 46px;
+    background: linear-gradient(#050505, #050505) padding-box, var(--_ti) border-box;
+    box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.85), 0 30px 50px -30px rgba(0, 0, 0, 0.6);
   }
+  .phone__frame::before, .phone__frame::after {
+    content: ''; position: absolute; width: 3px; border-radius: 2px; pointer-events: none;
+  }
+  /* volume up + down on the left (one element with a gap), power on the right */
+  .phone__frame::before { left: -6px; top: 20%; height: 15%; background: linear-gradient(180deg, #6f685e 0 42%, transparent 42% 58%, #6f685e 58% 100%); }
+  .phone__frame::after { right: -6px; top: 26%; height: 11%; background: var(--_ti); }
   .phone--live .phone__frame { width: min(290px, calc(100vw - 2.5rem)); aspect-ratio: 9 / 17.8; }
-  .phone--sm .phone__frame { width: 200px; border-radius: 30px; padding: 7px; }
-  .phone__notch { position: absolute; top: 18px; left: 50%; translate: -50% 0; width: 70px; height: 18px; background: #000; border-radius: 10px; z-index: 4; pointer-events: none; }
-  .phone--sm .phone__notch { top: 12px; width: 52px; height: 13px; }
+  .phone--sm .phone__frame { width: 200px; border-width: 2px; border-radius: 34px; padding: 5px; }
+  .phone--sm .phone__frame::before { left: -4px; width: 2px; }
+  .phone--sm .phone__frame::after { right: -4px; width: 2px; }
+  /* Dynamic Island, sitting in the status bar */
+  .phone__notch { position: absolute; top: 19px; left: 50%; translate: -50% 0; width: 84px; height: 24px; background: #000; border-radius: 14px; z-index: 4; pointer-events: none; }
+  .phone--sm .phone__notch { top: 13px; width: 60px; height: 17px; border-radius: 10px; }
+
+  /* Status bar in the screen's own colours */
+  .phone__status {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+    height: 34px; padding: 4px 22px 0 26px;
+    background: var(--_sb-bg, #fff); color: var(--_sb-fg, #111);
+    font: 600 12px/1 var(--nx-font-body); letter-spacing: 0.01em;
+  }
+  .phone__screen--live .phone__status { --_sb-bg: var(--p-bg); --_sb-fg: var(--p-fg); }
+  .phone__sys { display: inline-flex; align-items: center; gap: 5px; }
+  .phone__sys svg { fill: currentColor; }
+  .phone__batt { position: relative; width: 23px; height: 11px; padding: 1px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 3.5px; }
+  .phone__batt::after { content: ''; position: absolute; right: -3px; top: 3px; width: 1.5px; height: 4px; border-radius: 0 1px 1px 0; background: color-mix(in srgb, currentColor 45%, transparent); }
+  .phone__batt i { display: block; width: 78%; height: 100%; border-radius: 2px; background: currentColor; }
+  .phone--sm .phone__status { height: 25px; padding: 3px 15px 0 18px; font-size: 9px; }
+  .phone--sm .phone__sys { gap: 3px; }
+  .phone--sm .phone__sys svg { width: 11px; height: 8px; }
+  .phone--sm .phone__batt { width: 17px; height: 8px; }
   .phone__screen {
     /* The screen is a light website even when the phone sits on an ink stage */
     --nx-page: #ffffff; --nx-panel: #faf7f1; --nx-line: #e4ddd0; --nx-text: #16120e;
     --nx-muted: #5e564c; --nx-gold-text: #7a5a00; --nx-border: 1px solid #e4ddd0;
     color-scheme: light;
     position: relative;
-    height: 100%; background: #fff; border-radius: 31px; overflow: hidden;
+    height: 100%; background: #fff; border-radius: 35px; overflow: hidden;
     display: flex; flex-direction: column; font-size: 11px; line-height: 1.35; color: #111;
   }
-  .phone--sm .phone__screen { border-radius: 24px; font-size: 8.5px; }
+  .phone--sm .phone__screen { border-radius: 27px; font-size: 8.5px; }
 
   /* ---- Live WebP facade + iframe stage ---- */
   .phone__screen--live { background: var(--p-bg); color: #fff; }
@@ -112,33 +162,36 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
     .pl__facade { transition: opacity 140ms var(--nx-ease); }
     .pl__facade.is-swapping { opacity: 0.25; }
   }
-  .pl__facade { position: relative; height: 100%; width: 100%; overflow: hidden; background: var(--p-bg); }
+  .pl__facade { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; background: var(--p-bg); }
   .pl__thumb {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
     object-fit: cover; object-position: top center;
   }
+  /* A light scrim and a pill: the demo stays visible behind the call to action */
   .pl__scrim {
     position: absolute; inset: auto 0 0 0;
-    display: grid; gap: 6px; padding: 36px 14px 16px;
-    background: linear-gradient(180deg, rgba(17, 17, 17, 0) 0%, rgba(17, 17, 17, 0.88) 38%, rgba(17, 17, 17, 0.97) 100%);
+    display: grid; gap: 9px; padding: 70px 18px 18px;
+    background: linear-gradient(180deg, rgba(10, 8, 6, 0) 0%, rgba(10, 8, 6, 0.62) 50%, rgba(10, 8, 6, 0.86) 100%);
     color: #fff; text-align: center; justify-items: center;
   }
   .pl__badge {
-    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
-    padding: 3px 9px; border-radius: 99px;
-    background: rgba(255, 255, 255, 0.14); color: #fff;
+    font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em;
+    padding: 4px 10px; border-radius: 99px;
+    background: rgba(15, 12, 10, 0.55); border: 1px solid rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.88);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   }
-  .pl__title { font-family: var(--nx-font-display); font-weight: 600; font-size: 19px; line-height: 1.1; color: #fff; }
-  .pl__tag { font-size: 11px; color: #e2e2df; line-height: 1.35; }
-  .pl__run { width: 100%; font-size: 13px; min-height: 44px; margin-top: 4px; }
-  .pl__hint { font-size: 10.5px; color: #d6d6d2; }
+  .pl__run {
+    min-height: 44px; padding-inline: 22px; font-size: 13px;
+    box-shadow: 0 0 0 6px rgba(255, 196, 20, 0.16), 0 12px 30px -10px rgba(0, 0, 0, 0.8);
+  }
+  .pl__hint { font-size: 10px; color: rgba(255, 255, 255, 0.7); }
 
-  .pl__stage { display: flex; flex-direction: column; height: 100%; background: var(--p-bg); }
+  .pl__stage { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--p-bg); }
   .pl__stage[hidden], .pl__facade[hidden] { display: none; }
   .pl__livebar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 34px 12px 6px;
+    padding: 7px 12px;
     background: #111; color: #fff; font-size: 10.5px; font-weight: 700;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     flex-shrink: 0;
@@ -162,8 +215,8 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
   }
 
   /* ---- Static business-page wireframe ---- */
-  .ps__bar { display: flex; align-items: center; gap: 6px; padding: 40px 14px 10px; border-bottom: 1px solid var(--nx-line); }
-  .phone--sm .ps__bar { padding: 28px 10px 7px; }
+  .ps__bar { display: flex; align-items: center; gap: 6px; padding: 8px 14px 10px; border-bottom: 1px solid var(--nx-line); }
+  .phone--sm .ps__bar { padding: 5px 10px 7px; }
   .ps__logo { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--nx-yellow); font-weight: 800; font-size: 0.85em; }
   .ps__name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ps__hero { display: grid; gap: 4px; padding: 14px; background: var(--nx-panel); }

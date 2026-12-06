@@ -155,6 +155,14 @@ Fluid with `clamp()`, from 375px to 1280px:
 - Screenshots are real captures at 800w and 1600w (`scripts/capture-thumbs.mjs`). `sizes` tells phones the image is 60vw, so even 3x phones load the light 800px file.
 - No fake browser chrome. Each row carries "Sample design" plus category and tier, and a `01 / 05` numeral.
 
+### Hero phone (`PhoneMockup.astro`)
+
+- Chosen from 15 variants (frames: black slab, titanium, brass, ivory ceramic, frameless; calls to action: full overlay, compact sheet, glass card, floating pill, outside button; staging: flat, 3D tilt, second phone behind, brass halo).
+- **Winner:** titanium edge (gradient border) around a black bezel, side buttons, Dynamic Island in a real status bar (time, signal, wifi, battery in the demo's own colours), a brass halo and floor shadow, and a small pill "Run live demo" with the "Sample · NAME" label above it. The demo's own headline is no longer repeated over it.
+- The preview is captured at the live iframe's width (375 × 812, plus @2x) with `node scripts/capture-thumbs.mjs --phone`, so it is never cropped and matches the live demo exactly.
+- Brass is kept off the frame (it fought the yellow button) and the phone stays flat (a tilt skewed the demo text, which is what sells).
+- The five sample tabs are one segmented control in a single row at every width (68px each at 390, 54px at 320).
+
 ### Badges (`.badge`)
 
 - A small outlined label: uppercase 0.68rem, `0.12em` tracking, in gold-text (brass on ink). `.badge--outline` uses the muted colour and hairline.
