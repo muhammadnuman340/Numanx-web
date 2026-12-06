@@ -43,13 +43,6 @@ const trail = [
   waMessage={msg}
   type={b.slug}
 >
-  <nav aria-label="Breadcrumb" class="container crumbs">
-    <ol>
-      <li><a href="/">Home</a></li>
-      <li aria-current="page">{b.name} websites</li>
-    </ol>
-  </nav>
-
   <Hero
     eyebrow={`For ${b.examples.toLowerCase()}`}
     h1={b.h1}
@@ -59,7 +52,14 @@ const trail = [
     type={b.slug}
     sample={b.sample}
     liveDemos={pageDemos.length ? pageDemos : undefined}
-  />
+  >
+    <nav slot="crumbs" aria-label="Breadcrumb" class="container crumbs">
+      <ol>
+        <li><a href="/" class="sweep">Home</a></li>
+        <li aria-current="page">{b.name} websites</li>
+      </ol>
+    </nav>
+  </Hero>
   <TrustStrip />
 
   <section class="section" aria-labelledby="pain-title">
@@ -133,16 +133,20 @@ const trail = [
 </Base>
 
 <style>
-  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: var(--nx-space-4); font-size: var(--nx-step--1); color: var(--nx-muted); }
-  .crumbs li + li::before { content: '/'; margin-right: 0.5rem; color: var(--nx-line); }
-  .crumbs a { display: inline-flex; align-items: center; min-height: var(--nx-tap); color: var(--nx-muted); }
+  /* Breadcrumbs sit inside the dark hero (Hero's crumbs slot) */
+  .crumbs { margin-bottom: clamp(1.5rem, 0.75rem + 3vw, 3.5rem); }
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: var(--nx-step--1); color: var(--nx-muted); letter-spacing: 0.01em; }
+  .crumbs li + li::before { content: '/'; margin-right: 0.5rem; color: var(--nx-brass); opacity: 0.6; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: var(--nx-tap); color: var(--nx-muted); background-position: 0 calc(100% - 0.7rem); padding-bottom: 0; }
+  .crumbs a:hover { color: var(--nx-text); }
   .crumbs li { display: inline-flex; align-items: center; }
-  .pain { max-width: 52rem; }
+  .pain > * { max-width: 52rem; }
   .pain h2 { font-size: var(--nx-step-4); }
   .pain__ur { font-size: var(--nx-step-1); }
-  .feats { list-style: none; }
-  .feats__item { display: grid; grid-template-columns: auto 1fr; gap: var(--nx-space-4); align-items: start; }
-  .feats__item h3 { font-size: var(--nx-step-1); margin-bottom: 0; }
+  .feats { list-style: none; gap: 0 var(--nx-space-7); border-top: 1px solid var(--nx-text); }
+  /* Hairline rows instead of boxed cards */
+  .feats__item.card { display: grid; grid-template-columns: auto 1fr; gap: var(--nx-space-4); align-items: start; background: transparent; border: 0; border-bottom: var(--nx-border); border-radius: 0; padding: var(--nx-space-5) 0; }
+  .feats__item h3 { font-size: var(--nx-step-2); font-weight: 500; margin-bottom: 0.15rem; }
   .feats__ur { margin: 0 0 var(--nx-space-1); }
   .feats__item p:last-child { margin: 0; }
   .feats__also { margin-top: var(--nx-space-5); }

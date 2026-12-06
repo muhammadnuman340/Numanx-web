@@ -13,7 +13,7 @@ const links = [
   { href: '/#faq', label: 'FAQ' },
 ];
 ---
-<header class="site-header">
+<header class="site-header section--ink">
   <div class="container site-header__inner">
     <a href="/" class="logo">
       <span class="logo__mark" aria-hidden="true">N</span>
@@ -22,7 +22,7 @@ const links = [
     <nav aria-label="Main" class="site-nav">
       <ul>
         {links.map((l) => (
-          <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
+          <li><a href={l.href} class="sweep" aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -47,7 +47,9 @@ const links = [
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(255, 255, 255, 0.97);
+    background: rgba(15, 12, 10, 0.92);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    backdrop-filter: saturate(140%) blur(12px);
     border-bottom: var(--nx-border);
   }
   .site-header__inner { display: flex; align-items: center; gap: var(--nx-space-2); min-height: 64px; }
@@ -55,30 +57,32 @@ const links = [
   .logo__mark {
     display: grid; place-items: center; width: 2rem; height: 2rem;
     background: var(--nx-yellow); color: var(--nx-on-yellow);
-    border-radius: 9px;
-    font-family: var(--nx-font-display); font-weight: 900; font-size: 1.1rem;
+    border-radius: 7px;
+    font-family: var(--nx-font-display); font-weight: 600; font-size: 1.15rem; line-height: 1;
   }
-  .logo__text { font-family: var(--nx-font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: -0.02em; }
-  .logo__text span { font-weight: 700; color: var(--nx-muted); }
+  .logo__text { font-family: var(--nx-font-display); font-weight: 600; font-size: 1.08rem; letter-spacing: -0.01em; }
+  .logo__text span { font-weight: 500; color: var(--nx-muted); }
   .site-nav { margin-left: auto; display: none; }
   .site-nav ul { display: flex; gap: var(--nx-space-1); list-style: none; }
   .site-nav a {
-    display: inline-flex; align-items: center; min-height: var(--nx-tap); padding-inline: 0.8rem;
-    text-decoration: none; font-weight: 500; font-size: 0.95rem; color: var(--nx-muted); border-radius: 8px;
+    display: inline-flex; align-items: center; min-height: var(--nx-tap); margin-inline: 0.8rem; padding-bottom: 0;
+    font-weight: 500; font-size: 0.93rem; color: var(--nx-muted);
+    background-position: 0 calc(100% - 0.7rem);
   }
   .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--nx-text); }
+  .site-nav a[aria-current='page'] { background-size: 100% 1px; }
   .site-header__actions { margin-left: auto; display: inline-flex; align-items: center; gap: var(--nx-space-2); flex-shrink: 0; }
   .lang-toggle {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: var(--nx-tap); padding: 0 0.7rem;
     border-radius: var(--nx-radius-pill);
-    border: 1px solid #8a8a86;
-    background: var(--nx-panel);
+    border: 1px solid rgba(244, 238, 228, 0.3);
+    background: transparent;
     color: var(--nx-text);
     font-size: 0.8rem; font-weight: 600; line-height: 1;
     cursor: pointer; white-space: nowrap;
   }
-  .lang-toggle:hover { border-color: var(--nx-text); background: var(--nx-page); }
+  .lang-toggle:hover { border-color: var(--nx-text); }
   .lang-toggle__add { display: inline-flex; align-items: center; gap: 0.25rem; }
   .lang-toggle__on { display: none; align-items: center; gap: 0.2rem; }
   .lang-toggle__plus { opacity: 0.7; font-weight: 400; }
@@ -100,8 +104,8 @@ const links = [
         display: block;
         position: absolute;
         inset: auto 0 -1px 0;
-        height: 3px;
-        background: var(--nx-yellow);
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--nx-brass) 30%, var(--nx-brass));
         transform-origin: 0 50%;
         pointer-events: none;
         animation: nx-scroll-progress auto linear;
@@ -110,9 +114,13 @@ const links = [
     }
   }
 
+  /* The CTA is a DemoButton (its own style scope), so reach it with :global() */
   @media (max-width: 420px) {
     .logo__text span { display: none; }
-    .site-header__cta { padding-inline: 0.75rem; }
+    .site-header__actions :global(.site-header__cta) { padding-inline: 0.75rem; }
+  }
+  @media (max-width: 359px) {
+    .site-header__actions :global(.site-header__cta svg) { display: none; }
   }
   @media (min-width: 880px) {
     .site-header__inner { gap: var(--nx-space-5); }

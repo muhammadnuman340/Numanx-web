@@ -1,5 +1,5 @@
 ---
-// Solid yellow footer band. Text on yellow is always #111.
+// Obsidian footer: ivory text, brass column labels, the yellow N mark.
 import Icon from './Icon.astro';
 import { site } from '../data/site';
 import { businesses } from '../data/businesses';
@@ -11,10 +11,11 @@ interface Props {
 const { message } = Astro.props;
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer">
+<footer class="site-footer section--ink">
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
+        <span class="site-footer__mark" aria-hidden="true">N</span>
         <p class="site-footer__big">Your Quetta business, online.</p>
         <p lang="ur" dir="rtl" class="site-footer__ur">آپ کا کاروبار، آن لائن۔</p>
         <p class="site-footer__by">Websites by {site.person}, {site.brand}. Based in Quetta, Balochistan.</p>
@@ -23,17 +24,17 @@ const year = new Date().getFullYear();
       <nav aria-label="Business types" class="site-footer__col">
         <h2 class="site-footer__h">Websites for</h2>
         <ul>
-          {businesses.map((b) => <li><a href={`/${b.slug}`}>{b.name}</a></li>)}
+          {businesses.map((b) => <li><a href={`/${b.slug}`} class="sweep">{b.name}</a></li>)}
         </ul>
       </nav>
 
       <nav aria-label="Footer" class="site-footer__col">
         <h2 class="site-footer__h">Get started</h2>
         <ul>
-          <li><a href="/demo" data-track="demo-footer">Free demo</a></li>
-          <li><a href="/pricing">Pricing</a></li>
-          <li><a href="/#faq">FAQ</a></li>
-          <li><a href="/#about">About Numan</a></li>
+          <li><a class="sweep" href="/demo" data-track="demo-footer">Free demo</a></li>
+          <li><a class="sweep" href="/pricing">Pricing</a></li>
+          <li><a class="sweep" href="/#faq">FAQ</a></li>
+          <li><a class="sweep" href="/#about">About Numan</a></li>
         </ul>
       </nav>
 
@@ -41,12 +42,12 @@ const year = new Date().getFullYear();
         <h2 class="site-footer__h">Contact</h2>
         <ul>
           <li>
-            <a href={waLink({ message, position: 'footer' })} target="_blank" rel="noopener" data-track="wa-footer">
+            <a href={waLink({ message, position: 'footer' })} target="_blank" rel="noopener" data-track="wa-footer" class="sweep">
               <Icon name="whatsapp" size={18} /> WhatsApp {site.whatsappDisplay}
             </a>
           </li>
-          <li><a href={site.social.facebook} target="_blank" rel="noopener"><Icon name="at" size={18} /> Facebook {site.social.handle}</a></li>
-          <li><a href={site.social.instagram} target="_blank" rel="noopener"><Icon name="at" size={18} /> Instagram {site.social.handle}</a></li>
+          <li><a href={site.social.facebook} target="_blank" rel="noopener" class="sweep"><Icon name="at" size={18} /> Facebook {site.social.handle}</a></li>
+          <li><a href={site.social.instagram} target="_blank" rel="noopener" class="sweep"><Icon name="at" size={18} /> Instagram {site.social.handle}</a></li>
         </ul>
       </div>
     </div>
@@ -59,22 +60,31 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer {
-    background: var(--nx-yellow);
-    color: var(--nx-on-yellow);
-    padding-block: var(--nx-space-8) var(--nx-space-6);
+    position: relative;
+    background:
+      radial-gradient(60% 120% at 0% 0%, rgba(212, 163, 89, 0.07), transparent 60%),
+      var(--nx-page);
+    border-top: var(--nx-border);
+    padding-block: var(--nx-space-9) var(--nx-space-6);
   }
   /* extra space so the mobile sticky bar never covers the footer */
-  @media (max-width: 767px) { .site-footer { padding-bottom: calc(var(--nx-space-6) + 84px); } }
-  .site-footer a { color: var(--nx-on-yellow); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--nx-tap); }
-  .site-footer a:hover { text-decoration: underline; }
-  .site-footer :focus-visible { outline-color: #111; box-shadow: 0 0 0 6px #fff; }
-  .site-footer__top { display: grid; gap: var(--nx-space-6); }
+  @media (max-width: 767px) { .site-footer { padding-top: var(--nx-space-8); padding-bottom: calc(var(--nx-space-6) + 84px); } }
+  .site-footer a { color: var(--nx-text); display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--nx-tap); background-position: 0 calc(100% - 0.6rem); padding-bottom: 0; }
+  .site-footer a:hover { color: var(--nx-brass); }
+  .site-footer a :global(svg) { color: var(--nx-brass); }
+  .site-footer :focus-visible { outline-color: var(--nx-ink-text); box-shadow: 0 0 0 6px rgba(212, 163, 89, 0.45); }
+  .site-footer__top { display: grid; gap: var(--nx-space-7) var(--nx-space-6); }
   @media (min-width: 768px) { .site-footer__top { grid-template-columns: 1.6fr 1fr 1fr 1.3fr; } }
-  .site-footer__big { font-family: var(--nx-font-display); font-weight: 900; font-size: var(--nx-step-3); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: var(--nx-space-2); }
-  .site-footer__ur { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-4); }
-  .site-footer__by { font-size: var(--nx-step--1); max-width: 22rem; }
-  .site-footer__h { font-family: var(--nx-font-body); font-size: var(--nx-step--1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--nx-space-2); }
+  .site-footer__mark {
+    display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: var(--nx-space-5);
+    background: var(--nx-yellow); color: var(--nx-on-yellow); border-radius: 8px;
+    font-family: var(--nx-font-display); font-weight: 600; font-size: 1.3rem; line-height: 1;
+  }
+  .site-footer__big { font-family: var(--nx-font-display); font-weight: 500; font-size: var(--nx-step-3); line-height: 1.05; letter-spacing: -0.025em; margin-bottom: var(--nx-space-2); max-width: 14ch; text-wrap: balance; }
+  .site-footer__ur { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-4); color: var(--nx-muted); }
+  .site-footer__by { font-size: var(--nx-step--1); max-width: 22rem; color: var(--nx-muted); }
+  .site-footer__h { font-family: var(--nx-font-body); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.17em; color: var(--nx-brass); margin-bottom: var(--nx-space-3); }
   .site-footer ul { list-style: none; }
-  .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--nx-space-2) var(--nx-space-5); margin-top: var(--nx-space-7); padding-top: var(--nx-space-5); border-top: 1px solid rgba(17, 17, 17, 0.25); font-size: var(--nx-step--1); }
+  .site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--nx-space-2) var(--nx-space-5); margin-top: var(--nx-space-8); padding-top: var(--nx-space-5); border-top: var(--nx-border); font-size: var(--nx-step--1); color: var(--nx-muted); }
   .site-footer__bottom p { margin: 0; }
 </style>

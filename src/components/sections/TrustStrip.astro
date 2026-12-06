@@ -30,7 +30,7 @@ const items: { icon: IconName; en: string; sub: string; ur: string }[] = [
   },
 ];
 ---
-<section class="trust" aria-label="Why people trust NumanX Studio">
+<section class="trust section--ink" aria-label="Why people trust NumanX Studio">
   <ul class="container trust__list">
     {items.map((i) => (
       <li>
@@ -44,7 +44,8 @@ const items: { icon: IconName; en: string; sub: string; ur: string }[] = [
 </section>
 
 <style>
-  .trust { border-block: var(--nx-border); background: var(--nx-panel); }
+  /* The hero's dark base row: same obsidian, one hairline above */
+  .trust { border-top: var(--nx-border); background: var(--nx-page); }
   .trust__list { list-style: none; display: grid; gap: 0; }
   .trust__list li {
     display: grid;
@@ -55,8 +56,8 @@ const items: { icon: IconName; en: string; sub: string; ur: string }[] = [
     padding: var(--nx-space-4) 0;
   }
   .trust__list li + li { border-top: var(--nx-border); }
-  .trust__list :global(svg) { grid-row: span 3; color: var(--nx-gold-text); margin-top: 0.15rem; }
-  .trust__en { font-weight: 700; line-height: 1.3; }
+  .trust__list :global(svg) { grid-row: span 3; color: var(--nx-gold-text); margin-top: 0.15rem; stroke-width: 1.6; }
+  .trust__en { font-weight: 600; line-height: 1.3; letter-spacing: 0.005em; }
   .trust__sub { line-height: 1.4; }
   .trust__ur { font-size: 1em; color: var(--nx-muted); line-height: var(--nx-urdu-leading); }
   @media (min-width: 600px) and (max-width: 1023px) {

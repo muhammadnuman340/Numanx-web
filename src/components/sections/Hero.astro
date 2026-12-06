@@ -18,19 +18,29 @@ interface Props {
 }
 const { h1, ur, lede, message, type, eyebrow = 'Websites for Quetta businesses', sample, liveDemos } = Astro.props;
 const initialLive = liveDemos?.[0];
+
+// Kinetic headline: wrap each word (and the whole .mark span) so it can rise
+// into place on wide screens. Text stays real text; phones get no animation.
+const longH1 = h1.replace(/<[^>]+>/g, '').length > 44; // business-page headlines run long
+let wordIndex = 0;
+const kineticH1 = h1
+  .match(/<span class="mark">[^<]*<\/span>|[^\s<]+|\s+/g)!
+  .map((t) => (/^\s+$/.test(t) ? ' ' : `<span class="kw" style="--i:${wordIndex++}"><span class="kw__i">${t}</span></span>`))
+  .join('');
 ---
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero section--ink" aria-labelledby="hero-title" data-hero>
+  <slot name="crumbs" />
   <div class="container hero__inner">
     <div class="hero__copy">
-      <p class="eyebrow">{eyebrow}</p>
-      <h1 id="hero-title" set:html={h1} />
-      <p class="hero__ur" lang="ur" dir="rtl">{ur}</p>
-      <p class="lede">{lede}</p>
-      <div class="btn-row hero__btns">
-        <DemoButton position="hero" type={type} showUrdu />
+      <p class="eyebrow hero__in" style="--d:0">{eyebrow}</p>
+      <h1 id="hero-title" class:list={['kinetic', longH1 && 'hero__h1--long']} set:html={kineticH1} />
+      <p class="hero__ur hero__in" style="--d:3" lang="ur" dir="rtl">{ur}</p>
+      <p class="lede hero__in" style="--d:4">{lede}</p>
+      <div class="btn-row hero__btns hero__in" style="--d:5">
+        <DemoButton position="hero" type={type} showUrdu class="magnetic" />
         <WhatsAppButton message={message} position="hero" />
       </div>
-      <p class="hero__note small muted">Free demo in {site.demoHours} hours. You pay only if you like it.</p>
+      <p class="hero__note small muted hero__in" style="--d:6">Free demo in {site.demoHours} hours. You pay only if you like it.</p>
     </div>
 
     <div
@@ -92,38 +102,85 @@ const initialLive = liveDemos?.[0];
     import '../../scripts/hero-phone';
   </script>
 )}
+<script>
+  import '../../scripts/embers';
+</script>
 
 <style>
-  .hero { padding-block: clamp(2rem, 1.25rem + 4vw, 4.75rem) clamp(2rem, 1.5rem + 3vw, 4rem); }
-  .hero__inner { display: grid; gap: var(--nx-space-6); align-items: center; }
+  /* ---- Obsidian stage: warm spotlight behind the phone ---- */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem) clamp(2.75rem, 1.5rem + 4vw, 5rem);
+    background:
+      radial-gradient(55% 75% at 76% 45%, rgba(212, 163, 89, 0.13), transparent 70%),
+      radial-gradient(40% 60% at 8% 0%, rgba(244, 238, 228, 0.04), transparent 70%),
+      var(--nx-page);
+  }
+  .hero:has(> :global(.crumbs)) { padding-top: var(--nx-space-2); }
+  .hero :global(canvas[data-embers]) { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .hero__inner { display: grid; gap: var(--nx-space-7); align-items: center; }
   .hero__copy { min-width: 0; }
   @media (min-width: 960px) { .hero__inner { grid-template-columns: 1.3fr 1fr; gap: var(--nx-space-7); } }
-  .hero h1 { margin-bottom: var(--nx-space-3); max-width: 16ch; }
+  .hero h1 { margin-bottom: var(--nx-space-4); max-width: 19ch; font-size: clamp(2.6rem, 1.75rem + 2.6vw, 3.9rem); }
+  .hero h1.hero__h1--long { max-width: 21ch; font-size: clamp(2.3rem, 1.7rem + 2vw, 3.3rem); }
+  /* Each word is its own span: keep it whole so "4–8" never splits at the dash */
+  .kinetic :global(.kw) { white-space: nowrap; }
   .hero__ur { font-size: var(--nx-step-2); margin-bottom: var(--nx-space-4); color: var(--nx-text); }
-  .hero .lede { margin-bottom: var(--nx-space-5); }
+  .hero .lede { margin-bottom: var(--nx-space-6); }
   .hero__btns { margin-bottom: var(--nx-space-3); }
   .hero__note { margin: 0; }
-  .hero__visual { display: grid; justify-items: center; gap: var(--nx-space-3); }
+
+  /* ---- Phone on a quiet stage: two brass hairline rings ---- */
+  .hero__visual { position: relative; display: grid; justify-items: center; gap: var(--nx-space-4); }
+  .hero__visual > :global(*) { position: relative; z-index: 1; }
+  .hero__visual::before, .hero__visual::after {
+    content: ''; position: absolute; z-index: 0; left: 50%; top: 44%;
+    border-radius: 50%; translate: -50% -50%; pointer-events: none;
+  }
+  .hero__visual::before { width: min(560px, 150vw); aspect-ratio: 1; border: 1px solid rgba(212, 163, 89, 0.22); }
+  .hero__visual::after { width: min(420px, 112vw); aspect-ratio: 1; border: 1px solid rgba(212, 163, 89, 0.12); }
+
+  /* ---- Demo switcher: a quiet segmented control ---- */
   .hero__switcher { display: grid; justify-items: center; gap: var(--nx-space-1); }
   .hero__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--nx-space-2); }
   .hero__tab {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: var(--nx-tap); padding: 0 0.85rem;
+    min-height: var(--nx-tap); padding: 0 0.95rem;
     border-radius: var(--nx-radius-pill);
-    border: 1px solid #8a8a86;
-    background: var(--nx-page);
-    color: var(--nx-text);
-    font-size: var(--nx-step--1); font-weight: 600;
+    border: 1px solid rgba(244, 238, 228, 0.24);
+    background: rgba(15, 12, 10, 0.55);
+    color: var(--nx-muted);
+    font-size: var(--nx-step--1); font-weight: 600; letter-spacing: 0.01em;
     cursor: pointer;
   }
-  .hero__tab:hover { border-color: var(--nx-text); }
-  .hero__tab[aria-selected='true'] { background: var(--nx-yellow); border-color: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .hero__tab:hover { border-color: var(--nx-text); color: var(--nx-text); }
+  .hero__tab[aria-selected='true'] { background: var(--nx-text); border-color: var(--nx-text); color: var(--nx-page); }
+  /* Wide enough: one segmented control instead of loose pills */
+  @media (min-width: 560px) {
+    .hero__tabs { flex-wrap: nowrap; gap: 2px; padding: 4px; border: 1px solid rgba(244, 238, 228, 0.2); border-radius: var(--nx-radius-pill); background: rgba(15, 12, 10, 0.6); }
+    .hero__tab { border-color: transparent; background: transparent; padding: 0 0.85rem; min-height: 40px; }
+    .hero__tab:hover { border-color: transparent; }
+  }
   .hero__demo-links { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; }
   .hero__demo-links a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: var(--nx-tap); font-weight: 600; color: var(--nx-muted); }
   .hero__demo-links a:hover { color: var(--nx-text); }
   @media (prefers-reduced-motion: no-preference) {
-    .hero__tab { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease); }
+    .hero__tab { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease), color var(--nx-dur) var(--nx-ease); }
   }
+
+  /* ---- Entrance (wide screens only; phones paint everything at once for fast LCP) ----
+     Kinetic headline adapted from numanx-design motion-ultra (.kinetic). */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    @keyframes nx-rise { from { transform: translateY(108%); } }
+    @keyframes nx-fade-up { from { opacity: 0; transform: translateY(14px); } }
+    .kinetic :global(.kw) { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.32em; margin-bottom: -0.32em; }
+    .kinetic :global(.kw__i) { display: inline-block; animation: nx-rise 820ms var(--nx-ease-out) both; animation-delay: calc(80ms + var(--i, 0) * 55ms); }
+    .hero__in { animation: nx-fade-up 700ms var(--nx-ease-out) both; animation-delay: calc(var(--d, 0) * 90ms + 120ms); }
+    .hero__visual { animation: nx-fade-up 1000ms var(--nx-ease-out) 260ms both; }
+  }
+
   /* Static wireframes on business pages stay hidden on narrow phones; live runnable phone shows everywhere */
   @media (max-width: 599px) { .hero__visual:not(.hero__visual--live) { display: none; } }
 </style>
