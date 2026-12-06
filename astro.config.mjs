@@ -11,6 +11,9 @@ export default defineConfig({
     inlineStylesheets: 'always', // one fewer request on slow mobile connections
   },
   compressHTML: true,
+  // Internal links start loading on hover or focus; the demo button also on sight (see DemoButton).
+  // Astro skips prefetching for Save-Data and 2G connections.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/thank-you') && !page.includes('/404'),

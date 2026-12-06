@@ -113,6 +113,7 @@ Fluid with `clamp()`, from 375px to 1280px:
 - Line height **2.0 or more** (`--nx-urdu-leading: 2.1`).
 - Urdu runs about **12% bigger** than the Latin next to it (`--nx-urdu-scale: 1.12`). Inside a large serif line (FAQ questions) it is set at 0.75em so it stays in proportion.
 - Weight is always 400, and no letter-spacing.
+- **Font loading:** the full Urdu font (~99KB) downloads only when Urdu text is shown. In English mode the only Urdu on screen is the toggle's "اردو", which uses `NX Urdu Label`: a 1.4KB subset of just those letters, inlined in the CSS (the CSP allows `data:` fonts for this). Keep the toggle on that font; putting the full Urdu stack there would bring the 99KB file back on every first visit. Both files come from `scripts/subset-urdu.py`.
 
 ---
 
@@ -150,7 +151,7 @@ Fluid with `clamp()`, from 375px to 1280px:
 
 ### Showcase (`Samples.astro`)
 
-- An obsidian stage. Each sample is an editorial row: framed screenshot (7 parts) and text (5 parts), alternating sides from 960px, stacked on phones. Chosen from five layouts tested (featured + grid, bento, zig-zag, swipe row, gallery wall): the zig-zag gives every demo an equal, large, readable preview.
+- An obsidian stage. Each sample is an editorial row: framed screenshot (7 parts) and text (5 parts), alternating sides from 960px (even rows swap the column widths too, so every screenshot stays the same size), stacked on phones. Chosen from five layouts tested (featured + grid, bento, zig-zag, swipe row, gallery wall): the zig-zag gives every demo an equal, large, readable preview.
 - Screenshots are real captures at 800w and 1600w (`scripts/capture-thumbs.mjs`). `sizes` tells phones the image is 60vw, so even 3x phones load the light 800px file.
 - No fake browser chrome. Each row carries "Sample design" plus category and tier, and a `01 / 05` numeral.
 
@@ -170,13 +171,16 @@ Fluid with `clamp()`, from 375px to 1280px:
 - **Header:** obsidian at 92% with a 12px blur, the yellow N, ivory nav with an underline sweep, ivory-outline Urdu toggle, yellow "Free demo". A 2px brass scroll-progress line.
 - **Footer:** obsidian, the yellow N, a serif closing line, brass column labels, ivory links with an underline sweep.
 - **Sticky bar (phones):** obsidian with blur; yellow "Free demo" plus an ivory-outline WhatsApp button.
-- **Floating WhatsApp (desktop):** an ink pill with a brass hairline border.
+- **Floating WhatsApp (desktop):** an ink pill with a brass hairline border. On pages with a hero it stays tucked away until the hero scrolls past (the hero has its own WhatsApp button), so it never covers the demo tabs.
+- **Icons:** `favicon.svg` and `apple-touch-icon.png` are the header mark (yellow square, Fraunces 600 N), built by `node scripts/make-icons.mjs`.
 
 ### Forms
 
 - Labels above fields, always visible. Inputs at least 52px tall, 16px font.
 - Fields sit on `--nx-raised` with the `#8f8576` border.
 - Radio pills turn ink with ivory text when selected.
+- Dropdowns use `appearance: none` with an ink chevron, so they match the text inputs (native arrows return in forced-colours mode).
+- Text selection is a brass tint (35%) with the text keeping its own colour on every surface.
 
 ---
 
@@ -224,6 +228,11 @@ Vanilla CSS and about 3KB of JS (`src/scripts/motion.ts`, `src/scripts/embers.ts
 - Urdu blocks carry `lang="ur"` so screen readers switch voice.
 - Links that open WhatsApp say so to screen readers: "(opens WhatsApp)".
 - Decorative canvases, numerals and screenshots are `aria-hidden`.
+- In-page links (`/#faq`, `/#how`) land exactly: mid-page sections render lazily with `content-visibility`, so `Base.astro` adds `nx-cv-off` (render everything) on any `#` link click or when a page opens with a hash.
+
+### Speed
+
+- Internal links prefetch on hover or focus, and the demo button prefetches `/demo` as soon as it is on screen (`astro.config.mjs`, `DemoButton.astro`). Astro skips prefetching on Save-Data and 2G.
 
 ---
 

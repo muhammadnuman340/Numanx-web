@@ -33,6 +33,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 p { margin: 0 0 var(--nx-space-4); }
+p, li, .lede { text-wrap: pretty; } /* no one-word last lines; ignored where unsupported */
+
+/* Brand selection: a brass tint only. With no colour set, text keeps its own colour on every
+   surface (ink on ivory 14:1, ivory on obsidian 8.6:1, white over the demo photos). */
+::selection { background: rgba(212, 163, 89, 0.35); }
 ul, ol { margin: 0; padding: 0; }
 table { border-collapse: collapse; width: 100%; }
 
@@ -226,6 +231,16 @@ a.card:hover { border-color: var(--nx-text); }
   font-size: 1rem; /* 16px stops iOS zoom on focus */
 }
 .textarea { min-height: 7rem; resize: vertical; }
+.select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316120e' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.1rem;
+  cursor: pointer;
+}
+@media (forced-colors: active) { .select { appearance: auto; background-image: none; padding-right: 1rem; } }
 .input:hover, .select:hover, .textarea:hover { border-color: var(--nx-muted); }
 .input:focus-visible, .select:focus-visible, .textarea:focus-visible { border-color: var(--nx-text); border-radius: var(--nx-radius-sm); }
 .input:user-invalid, .select:user-invalid { border-color: var(--nx-danger); }
@@ -334,8 +349,9 @@ html[data-lang='en'] [lang='ur']:not([data-keep-ur]) { display: none !important;
 }
 .sweep:hover, .sweep:focus-visible { background-size: 100% 1px; text-decoration: none; }
 
-/* Defer off-screen Nastaliq Urdu shaping on mid-page sections (excludes #demo and footer so no overlap occurs) */
-#businesses, #samples, #how, #packages, #care, #about, #referral, #faq {
+/* Defer off-screen Nastaliq Urdu shaping on mid-page sections (excludes #demo and footer so no overlap occurs).
+   Switched off (nx-cv-off, set in Base.astro) the moment someone follows a #link, so the jump lands exactly. */
+html:not(.nx-cv-off) :is(#businesses, #samples, #how, #packages, #care, #about, #referral, #faq) {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }

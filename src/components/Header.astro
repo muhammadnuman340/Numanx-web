@@ -86,7 +86,8 @@ const links = [
   .lang-toggle__add { display: inline-flex; align-items: center; gap: 0.25rem; }
   .lang-toggle__on { display: none; align-items: center; gap: 0.2rem; }
   .lang-toggle__plus { opacity: 0.7; font-weight: 400; }
-  .lang-toggle [lang='ur'] { font-size: 1.05em; line-height: 2; }
+  /* Tiny label-only font: the full Urdu font must not even be a fallback here (see fonts.css) */
+  .lang-toggle [lang='ur'] { font-family: 'NX Urdu Label', serif; font-size: 1.05em; line-height: 2; }
   :global(html:not([data-lang='en'])) .lang-toggle { background: var(--nx-text); color: var(--nx-page); border-color: var(--nx-text); }
   :global(html:not([data-lang='en'])) .lang-toggle__add { display: none; }
   :global(html:not([data-lang='en'])) .lang-toggle__on { display: inline-flex; }

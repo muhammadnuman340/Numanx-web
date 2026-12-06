@@ -3,7 +3,9 @@
    Urdu: Noto Nastaliq Urdu 400, cut down to the Urdu alphabet by
    scripts/subset-urdu.py (156KB -> ~99KB). Its unicode-range means browsers
    download it only when Urdu text is on the page, and font-display: swap keeps
-   text visible while it loads. */
+   text visible while it loads.
+   NX Urdu Label (~1.4KB) holds only the letters of "اردو" for the language toggle,
+   the one piece of Urdu shown in English mode, so first visits skip the full font. */
 
 @import '@fontsource/fraunces/latin-500.css';
 @import '@fontsource/fraunces/latin-600.css';
@@ -18,4 +20,12 @@
   font-display: swap;
   src: url('../assets/fonts/noto-nastaliq-urdu-urdu-400.woff2') format('woff2');
   unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'NX Urdu Label';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/noto-nastaliq-urdu-label.woff2') format('woff2');
 }

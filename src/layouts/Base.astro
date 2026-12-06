@@ -52,6 +52,7 @@ const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
 
     <meta name="theme-color" content="#0f0c0a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href={fraunces500} as="font" type="font/woff2" crossorigin />
 
@@ -73,6 +74,10 @@ const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
 
     <script is:inline>
       document.documentElement.classList.add('nx-js');
+      // Mid-page sections render lazily (content-visibility), so their real heights are unknown
+      // until seen and a jump to #faq would stop short. Render them all before any anchor jump.
+      if (location.hash) document.documentElement.classList.add('nx-cv-off');
+      addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[href*="#"]')) document.documentElement.classList.add('nx-cv-off'); }, true);
       try { if (localStorage.getItem('nx_lang') === 'bi') delete document.documentElement.dataset.lang; } catch {}
     </script>
 

@@ -10,7 +10,12 @@ is always included, so normal copy edits never need a re-run):
     python -m pip install fonttools brotli
     python scripts/subset-urdu.py
 
-Output: src/assets/fonts/noto-nastaliq-urdu-urdu-400.woff2
+Outputs:
+  src/assets/fonts/noto-nastaliq-urdu-urdu-400.woff2   the Urdu alphabet (~99KB), loaded
+      only when the visitor turns Urdu on
+  src/assets/fonts/noto-nastaliq-urdu-label.woff2      just the four letters of "اردو" for
+      the language toggle, which is the only Urdu shown in English mode, so first visits
+      no longer download the full font
 """
 
 from pathlib import Path
@@ -19,6 +24,8 @@ from fontTools import subset
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "node_modules/@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-400-normal.woff2"
 OUT = ROOT / "src/assets/fonts/noto-nastaliq-urdu-urdu-400.woff2"
+LABEL_OUT = ROOT / "src/assets/fonts/noto-nastaliq-urdu-label.woff2"
+LABEL = "اردو" + "\u200c\u200d"  # the toggle label, plus joiners
 
 # Urdu alphabet (incl. letters Urdu borrows from Arabic/Persian), diacritics,
 # Urdu and Arabic punctuation, Urdu/Arabic-Indic digits, joiners.
@@ -50,12 +57,17 @@ options.notdef_outline = True
 options.hinting = False
 options.desubroutinize = True
 
-font = subset.load_font(str(SRC), options)
-sub = subset.Subsetter(options)
-sub.populate(unicodes=unicodes)
-sub.subset(font)
-OUT.parent.mkdir(parents=True, exist_ok=True)
-subset.save_font(font, str(OUT), options)
 
-print(f"{len(unicodes)} code points ({len(used)} found in dist/)")
-print(f"{SRC.stat().st_size:,} bytes -> {OUT.stat().st_size:,} bytes")
+def make(codepoints, out):
+    font = subset.load_font(str(SRC), options)
+    sub = subset.Subsetter(options)
+    sub.populate(unicodes=codepoints)
+    sub.subset(font)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    subset.save_font(font, str(out), options)
+    print(f"{out.name}: {len(codepoints)} code points, {SRC.stat().st_size:,} bytes -> {out.stat().st_size:,} bytes")
+
+
+print(f"{len(used)} Arabic-script characters found in dist/")
+make(unicodes, OUT)
+make(sorted(ord(c) for c in LABEL), LABEL_OUT)

@@ -111,6 +111,8 @@ const srcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp
   .live-sample { display: grid; gap: var(--nx-space-6); align-items: center; }
   @media (min-width: 960px) {
     .live-sample { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 1rem + 4vw, 5rem); }
+    /* Even rows mirror the layout but keep the screenshot in the wide column */
+    .live-sample:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
     .live-sample:nth-child(even) .live-sample__preview { order: 2; }
   }
 

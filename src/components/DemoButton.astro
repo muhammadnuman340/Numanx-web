@@ -18,6 +18,7 @@ const href = type ? `/demo?type=${type}` : '/demo';
   href={href}
   class:list={['btn', 'btn--primary', 'demo-btn', size === 'sm' && 'btn--sm', block && 'btn--block', showUrdu && 'demo-btn--bi', className]}
   data-track={`demo-${position}`}
+  data-astro-prefetch="viewport"
 >
   <span class="demo-btn__text">
     <span>{label}</span>
