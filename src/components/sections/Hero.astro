@@ -53,7 +53,7 @@ const initialLive = liveDemos?.[0];
             {/* Floating signboard badges: decoration only, true claims */}
             <p class="hero__pop hero__pop--1 float" aria-hidden="true">
               <i class="hero__pop-i hero__pop-i--wa"><Icon name="whatsapp" size={18} /></i>
-              <span><b>WhatsApp booking</b><span>One tap from Google</span></span>
+              <span><b>WhatsApp button</b><span>On every screen</span></span>
             </p>
             <p class="hero__pop hero__pop--2 float float--late" aria-hidden="true">
               <i class="hero__pop-i"><Icon name="clock" size={18} /></i>
@@ -96,7 +96,7 @@ const initialLive = liveDemos?.[0];
           </div>
         </>
       ) : (
-        sample && <PhoneMockup {...sample} />
+        sample && <div class="hero__board"><PhoneMockup {...sample} /></div>
       )}
     </div>
   </div>
@@ -146,7 +146,8 @@ const initialLive = liveDemos?.[0];
   .hero__pop-i { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 10px; background: #fff4cc; color: var(--ink); flex: none; }
   .hero__pop-i--wa { background: var(--wa); color: #fff; }
   .hero__pop--1 { left: 0; bottom: 18%; }
-  .hero__pop--2 { right: 0; top: 12%; }
+  .hero__pop--2 { right: 0; top: 16%; }
+  @media (min-width: 960px) { .hero__pop--1 { left: -3%; } .hero__pop--2 { right: -3%; } }
   @media (max-width: 479px) { .hero__pop { display: none; } }
   .hero__switcher { display: grid; justify-items: center; gap: var(--nx-space-1); }
   .hero__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--nx-space-2); }
