@@ -35,15 +35,19 @@ const {
 </aside>
 
 <style>
+  /* Calm editorial band: one hairline in ink above, a warm hairline below */
   .cta-band { padding-block: var(--nx-space-6); }
   .cta-band__inner {
-    display: grid; gap: var(--nx-space-5); align-items: center;
-    padding-block: var(--nx-space-6);
-    border-top: 3px solid var(--nx-text);
-    border-bottom: var(--nx-border);
+    position: relative;
+    display: grid; gap: var(--nx-space-5) var(--nx-space-7); align-items: center;
+    padding-block: var(--nx-space-7);
   }
+  /* Rules sit on the content edge, not the container's padding edge */
+  .cta-band__inner::before, .cta-band__inner::after { content: ''; position: absolute; left: var(--nx-gutter); right: var(--nx-gutter); height: 1px; }
+  .cta-band__inner::before { top: 0; background: var(--nx-text); }
+  .cta-band__inner::after { bottom: 0; background: var(--nx-line); }
   @media (min-width: 900px) { .cta-band__inner { grid-template-columns: 1fr auto; } }
-  .cta-band__obj { font-size: var(--nx-step--1); font-weight: 600; color: var(--nx-gold-text); margin-bottom: var(--nx-space-2); }
-  .cta-band__title { font-family: var(--nx-font-display); font-weight: 800; font-size: var(--nx-step-2); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: var(--nx-space-1); }
+  .cta-band__obj { font-size: var(--nx-step--1); font-weight: 500; color: var(--nx-gold-text); margin-bottom: var(--nx-space-3); max-width: 44rem; }
+  .cta-band__title { font-family: var(--nx-font-display); font-weight: 500; font-size: var(--nx-step-3); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: var(--nx-space-2); text-wrap: balance; max-width: 26ch; }
   .cta-band__ur { margin: 0; color: var(--nx-muted); }
 </style>

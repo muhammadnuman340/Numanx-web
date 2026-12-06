@@ -15,7 +15,7 @@ const steps = [
     <ol class="steps">
       {steps.map((s, i) => (
         <li class="steps__item reveal">
-          <span class="steps__n" aria-hidden="true">{i + 1}</span>
+          <span class="steps__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3><span class="sr-only">Step {i + 1}: </span>{s.title}</h3>
           <p class="steps__ur" lang="ur" dir="rtl">{s.ur}</p>
           <p class="muted">{s.text}</p>
@@ -26,16 +26,24 @@ const steps = [
 </section>
 
 <style>
-  .steps { list-style: none; display: grid; gap: var(--nx-space-5); counter-reset: s; }
+  .steps { list-style: none; display: grid; gap: var(--nx-space-7) var(--nx-space-6); counter-reset: s; }
   @media (min-width: 768px) { .steps { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, 1fr); } }
-  .steps__item { position: relative; padding-top: var(--nx-space-5); border-top: 3px solid var(--nx-text); }
-  .steps__n {
-    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: var(--nx-space-4);
-    background: var(--nx-yellow); color: var(--nx-on-yellow); border-radius: 50%;
-    font-family: var(--nx-font-display); font-weight: 900; font-size: 1.25rem;
+  .steps__item { position: relative; padding-top: var(--nx-space-5); border-top: 1px solid var(--nx-line); }
+  /* Gold rule that draws across each step as it scrolls in (path-steps idea from the numanx-design kit) */
+  .steps__item::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--nx-text); transform-origin: 0 50%; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @keyframes nx-draw { from { transform: scaleX(0); } }
+      .steps__item::before { background: var(--nx-gold-text); animation: nx-draw linear both; animation-timeline: view(); animation-range: entry 40% cover 38%; }
+    }
   }
-  .steps__item h3 { font-size: var(--nx-step-1); margin-bottom: 0; }
+  .steps__n {
+    display: block; margin-bottom: var(--nx-space-4);
+    font-family: var(--nx-font-display); font-weight: 500; font-size: var(--nx-step-5); line-height: 0.9;
+    letter-spacing: -0.04em; color: var(--nx-gold-text); font-variant-numeric: lining-nums;
+  }
+  .steps__item h3 { font-size: var(--nx-step-2); font-weight: 500; margin-bottom: 0.15rem; }
   .steps__ur { margin: 0 0 var(--nx-space-2); }
   .steps__item p:last-child { margin: 0; }
 </style>

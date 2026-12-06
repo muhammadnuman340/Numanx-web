@@ -51,11 +51,12 @@ const icons: IconName[] = ['server', 'edit', 'backup', 'refresh'];
   .care { display: grid; gap: var(--nx-space-7); }
   @media (min-width: 960px) { .care { grid-template-columns: 1fr 1fr; align-items: start; } }
   .care__price { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-bottom: var(--nx-space-1); }
-  .care__amount { font-family: var(--nx-font-display); font-weight: 900; font-size: var(--nx-step-4); line-height: 1; letter-spacing: -0.03em; }
+  .care__amount { font-family: var(--nx-font-display); font-weight: 500; font-size: var(--nx-step-5); line-height: 1; letter-spacing: -0.035em; font-variant-numeric: lining-nums tabular-nums; }
   .care__unit { font-weight: 600; color: var(--nx-muted); }
-  .care__list { list-style: none; display: grid; gap: var(--nx-space-3); }
+  /* A 2x2 hairline list instead of four mini cards */
+  .care__list { list-style: none; display: grid; gap: 0 var(--nx-space-6); border-top: 1px solid var(--nx-text); }
   @media (min-width: 600px) { .care__list { grid-template-columns: 1fr 1fr; } }
-  .care__list li { display: grid; gap: var(--nx-space-3); align-content: start; }
-  .care__list h3 { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-1); }
+  .care__list li.card { display: grid; gap: var(--nx-space-3); align-content: start; background: transparent; border: 0; border-bottom: var(--nx-border); border-radius: 0; padding: var(--nx-space-5) 0; }
+  .care__list h3 { font-size: var(--nx-step-2); font-weight: 500; margin-bottom: var(--nx-space-1); }
   .care__list p { margin: 0; font-size: var(--nx-step--1); }
 </style>

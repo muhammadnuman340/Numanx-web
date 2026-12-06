@@ -87,17 +87,23 @@ const accountability: { icon: IconName; label: string; value: string }[] = [
 <style>
   .about { display: grid; gap: var(--nx-space-7); align-items: start; }
   @media (min-width: 900px) { .about { grid-template-columns: minmax(16rem, 0.8fr) 1.6fr; } }
+  /* Editorial portrait: monochrome with a touch of contrast, warms up on hover */
   .about__img {
-    display: block; width: 100%; max-width: 22rem; aspect-ratio: 6 / 7; height: auto;
+    display: block; width: 100%; max-width: 22rem; aspect-ratio: 4 / 5; height: auto;
     object-fit: cover; object-position: center 20%;
-    background: var(--nx-panel); border: var(--nx-border); border-radius: var(--nx-radius);
+    background: var(--nx-panel); border-radius: 6px;
+    filter: grayscale(1) contrast(1.06);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .about__img { transition: filter 700ms var(--nx-ease); }
+    .about__img:hover { filter: grayscale(0.1) contrast(1.02); }
   }
   .about__ur { font-size: 1.05em; }
   .about__facts {
     list-style: none;
     display: grid;
-    gap: var(--nx-space-3);
-    margin-top: var(--nx-space-5);
+    gap: 0 var(--nx-space-6);
+    margin-top: var(--nx-space-6);
   }
   @media (min-width: 540px) { .about__facts { grid-template-columns: repeat(2, 1fr); } }
   .about__fact {
@@ -105,19 +111,20 @@ const accountability: { icon: IconName; label: string; value: string }[] = [
     grid-template-columns: auto 1fr;
     gap: 0.65rem;
     align-items: start;
-    padding: 0.8rem 1rem;
-    background: var(--nx-panel);
-    border: var(--nx-border);
-    border-radius: var(--nx-radius-sm);
+    padding: 0.9rem 0;
+    border-top: var(--nx-border);
   }
   .about__fact :global(svg) { color: var(--nx-gold-text); margin-top: 0.15rem; }
   .about__fact div { display: grid; gap: 0.1rem; }
   .about__fact strong { font-size: var(--nx-step--1); line-height: 1.3; }
-  .about__h { font-size: var(--nx-step-1); margin-top: var(--nx-space-6); }
-  .about__proof { list-style: none; display: grid; gap: var(--nx-space-3); }
+  .about__h { font-size: var(--nx-step-2); font-weight: 500; margin-top: var(--nx-space-7); }
+  .about__proof { list-style: none; display: grid; gap: 0 var(--nx-space-5); }
   @media (min-width: 640px) { .about__proof { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .about__proof { grid-template-columns: repeat(3, 1fr); } }
-  .about__link { display: grid !important; gap: 0.35rem; height: 100%; align-content: start; }
+  /* Ledger rows: an ink rule above each product, no box */
+  .about__link.card { display: grid !important; gap: 0.35rem; height: 100%; align-content: start; background: transparent; border: 0; border-top: 1px solid var(--nx-text); border-radius: 0; padding: var(--nx-space-4) 0 var(--nx-space-5); }
+  a.about__link.card:hover { transform: none; }
+  a.about__link:hover strong { color: var(--nx-gold-text); }
   .about__link-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
   .about__link strong { display: inline-flex; align-items: center; gap: 0.35rem; }
   .about__pill { padding: 0.15rem 0.55rem; font-size: 0.72rem; line-height: 1.35; }

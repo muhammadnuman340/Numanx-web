@@ -46,16 +46,17 @@ const rows = [
 </section>
 
 <style>
-  .fbw { overflow-x: auto; border: var(--nx-border); border-radius: var(--nx-radius); }
+  .fbw { overflow-x: auto; border: var(--nx-border); border-radius: var(--nx-radius); background: var(--nx-raised); }
   .fbw table { min-width: 560px; }
-  .fbw th, .fbw td { padding: var(--nx-space-4); text-align: left; vertical-align: top; border-bottom: var(--nx-border); }
+  .fbw th, .fbw td { padding: var(--nx-space-4) var(--nx-space-5); text-align: left; vertical-align: top; border-bottom: var(--nx-border); }
   .fbw tr:last-child th, .fbw tr:last-child td { border-bottom: 0; }
-  .fbw thead th { background: var(--nx-panel); font-size: var(--nx-step--1); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  .fbw thead th { background: var(--nx-panel); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; color: var(--nx-muted); }
   .fbw tbody th { font-weight: 600; width: 40%; }
   .fbw td { color: var(--nx-muted); }
-  .fbw td.fbw__win { color: var(--nx-text); font-weight: 600; }
-  .fbw thead .fbw__win { background: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .fbw td.fbw__win { color: var(--nx-text); font-weight: 600; background: color-mix(in srgb, var(--nx-panel) 55%, transparent); }
+  /* The winning column is the ink one */
+  .fbw thead .fbw__win { background: var(--nx-ink-bg); color: var(--nx-ink-text); }
   .fbw__cell { display: inline-flex; gap: 0.5rem; align-items: flex-start; }
   .fbw__cell :global(svg) { margin-top: 0.2em; }
-  .fbw td.fbw__win :global(svg) { color: var(--nx-success); }
+  .fbw td.fbw__win :global(svg) { color: var(--nx-gold-text); }
 </style>

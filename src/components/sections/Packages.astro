@@ -52,7 +52,7 @@ const choices = [
 
     <ul class="pk">
       {packages.map((p) => (
-        <li class:list={['card', 'pk__card', 'reveal', p.popular && 'pk__card--pop']} data-pkg-card={p.id}>
+        <li class:list={['card', 'pk__card', 'reveal', p.popular && 'pk__card--pop section--ink']} data-pkg-card={p.id}>
           {p.popular && <span class="badge pk__badge">Most popular</span>}
           <h3 class="pk__name">{p.name} <span lang="ur" dir="rtl" class="pk__ur">{p.nameUr}</span></h3>
           <p class="pk__for muted">{p.forWho}</p>
@@ -107,32 +107,38 @@ const choices = [
   .pk-finder__btn {
     display: inline-flex; align-items: center; min-height: var(--nx-tap); padding: 0 0.95rem;
     border-radius: var(--nx-radius-pill);
-    border: 1px solid #8a8a86; background: var(--nx-page); color: var(--nx-text);
+    border: 1px solid #b3a794; background: transparent; color: var(--nx-text);
     font-size: var(--nx-step--1); font-weight: 600; cursor: pointer;
   }
   .pk-finder__btn:hover { border-color: var(--nx-text); }
-  .pk-finder__btn[aria-pressed='true'] { background: var(--nx-yellow); border-color: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .pk-finder__btn[aria-pressed='true'] { background: var(--nx-text); border-color: var(--nx-text); color: var(--nx-page); }
 
   .pk { list-style: none; display: grid; gap: var(--nx-space-4); align-items: stretch; }
   @media (min-width: 900px) { .pk { grid-template-columns: repeat(3, 1fr); } }
-  .pk__card { position: relative; display: flex; flex-direction: column; }
-  .pk__card--pop { border: 2px solid var(--nx-text); }
-  .pk__card--picked { border: 2px solid var(--nx-text); box-shadow: inset 0 5px 0 0 var(--nx-yellow); }
-  @media (prefers-reduced-motion: no-preference) {
-    .pk-finder__btn { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease); }
-    .pk__card { transition: border-color var(--nx-dur) var(--nx-ease), translate var(--nx-dur) var(--nx-ease); }
-    .pk__card--picked { translate: 0 -4px; }
+  .pk__card { position: relative; display: flex; flex-direction: column; border-radius: 18px; background: var(--nx-raised); }
+  /* Business is the ink card: the focal point, with the one yellow CTA (tokens from .section--ink) */
+  .pk__card--pop {
+    background: radial-gradient(90% 60% at 50% 0%, rgba(212, 163, 89, 0.12), transparent 70%), var(--nx-ink-bg);
+    border-color: var(--nx-ink-bg);
+    box-shadow: 0 30px 60px -36px rgba(15, 12, 10, 0.55);
   }
-  .pk__badge { position: absolute; top: -0.85rem; left: clamp(1.25rem, 1rem + 1vw, 2rem); }
-  .pk__name { font-size: var(--nx-step-2); margin-bottom: var(--nx-space-1); display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+  .pk__card--picked { border-color: var(--nx-text); box-shadow: 0 0 0 1px var(--nx-text); }
+  .pk__card--pop.pk__card--picked { border-color: var(--nx-brass); box-shadow: 0 0 0 1px var(--nx-brass), 0 30px 60px -36px rgba(15, 12, 10, 0.55); }
+  @media (prefers-reduced-motion: no-preference) {
+    .pk-finder__btn { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease), color var(--nx-dur) var(--nx-ease); }
+    .pk__card { transition: border-color var(--nx-dur) var(--nx-ease), box-shadow var(--nx-dur-md) var(--nx-ease), translate var(--nx-dur-md) var(--nx-ease-out); }
+    .pk__card--picked { translate: 0 -6px; }
+  }
+  .pk__badge { position: absolute; top: -0.8rem; left: clamp(1.25rem, 1rem + 1vw, 2rem); background: var(--nx-ink-bg); color: var(--nx-brass); border-color: rgba(212, 163, 89, 0.6); }
+  .pk__name { font-size: var(--nx-step-3); font-weight: 500; margin-bottom: var(--nx-space-1); display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
   .pk__ur { font-size: 0.78em; color: var(--nx-muted); line-height: var(--nx-urdu-leading); }
   .pk__for { font-size: var(--nx-step--1); min-height: 2.6em; }
   .pk__price { display: flex; flex-direction: column; gap: 0.15rem; padding-block: var(--nx-space-4); border-block: var(--nx-border); margin-bottom: var(--nx-space-4); }
-  .pk__amount { font-family: var(--nx-font-display); font-weight: 900; font-size: var(--nx-step-3); line-height: 1.1; letter-spacing: -0.02em; }
+  .pk__amount { font-family: var(--nx-font-display); font-weight: 500; font-size: var(--nx-step-4); line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; }
   .pk__unit { font-size: var(--nx-step--1); color: var(--nx-muted); font-weight: 600; }
   .pk__list { list-style: none; display: grid; gap: var(--nx-space-2); margin-bottom: var(--nx-space-5); }
   .pk__list li { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; }
-  .pk__list :global(svg) { margin-top: 0.2em; color: var(--nx-success); }
+  .pk__list :global(svg) { margin-top: 0.2em; color: var(--nx-gold-text); }
   .pk__ctas { margin-top: auto; display: grid; gap: var(--nx-space-1); justify-items: center; }
   .pk__demo { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-size: var(--nx-step--1); font-weight: 600; }
   .pk__notes { margin-top: var(--nx-space-5); max-width: 48rem; }

@@ -22,9 +22,10 @@ import { pageMessages } from '../../lib/whatsapp';
 </section>
 
 <style>
-  .ref { display: grid; gap: var(--nx-space-5); align-items: center; padding-block: var(--nx-space-5); border-block: var(--nx-border); }
+  .ref { display: grid; gap: var(--nx-space-5); align-items: center; padding-block: var(--nx-space-6); border-top: 1px solid var(--nx-text); border-bottom: var(--nx-border); }
   @media (min-width: 900px) { .ref { grid-template-columns: auto 1fr auto; gap: var(--nx-space-6); } }
-  .ref__icon { width: 4rem; height: 4rem; border-radius: 16px; }
+  .ref__icon { width: 4rem; height: 4rem; border-radius: 50%; border: 1px solid var(--nx-gold-text); place-items: center; }
+  .ref__icon :global(svg) { stroke-width: 1.4; }
   .ref h2 { font-size: var(--nx-step-3); margin-bottom: var(--nx-space-1); }
   .ref__ur { margin-bottom: var(--nx-space-2); }
   .ref__copy p:last-child { margin: 0; max-width: 38rem; }
