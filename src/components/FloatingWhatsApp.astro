@@ -36,9 +36,28 @@ const { message } = Astro.props;
   .float-wa :global(svg) { color: var(--nx-brass); }
   .float-wa:hover { background: var(--nx-ink-bg); border-color: var(--nx-brass); }
   .float-wa:focus-visible { outline-color: var(--nx-ink-bg); }
+  /* The hero has its own WhatsApp button, so the pill stays tucked away while the hero is on
+     screen and never covers the demo tabs. JS only (nx-js is set in <head>): without JS, or
+     without :has(), the pill always shows. */
+  :global(html.nx-js:has([data-hero])) .float-wa:not(.is-out) { opacity: 0; visibility: hidden; translate: 0 12px; }
   @media (prefers-reduced-motion: no-preference) {
-    .float-wa { transition: background-color var(--nx-dur) var(--nx-ease), transform var(--nx-dur) var(--nx-ease); }
+    .float-wa {
+      transition: background-color var(--nx-dur) var(--nx-ease), transform var(--nx-dur) var(--nx-ease),
+        opacity 260ms var(--nx-ease-out), translate 260ms var(--nx-ease-out), visibility 260ms;
+    }
     .float-wa:hover { transform: translateY(-2px); }
   }
   @media (min-width: 768px) { .float-wa { display: inline-flex; } }
 </style>
+
+<script>
+  const fw = document.querySelector<HTMLElement>('.float-wa');
+  const hero = document.querySelector('[data-hero]');
+  if (fw && hero) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => fw.classList.toggle('is-out', !e.isIntersecting)).observe(hero);
+    } else {
+      fw.classList.add('is-out');
+    }
+  }
+</script>

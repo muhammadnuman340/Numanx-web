@@ -72,6 +72,7 @@ const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
     <meta name="twitter:image" content={ogUrl} />
 
     <script is:inline>
+      document.documentElement.classList.add('nx-js');
       try { if (localStorage.getItem('nx_lang') === 'bi') delete document.documentElement.dataset.lang; } catch {}
     </script>
 
