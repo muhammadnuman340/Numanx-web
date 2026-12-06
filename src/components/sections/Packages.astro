@@ -52,12 +52,12 @@ const choices = [
 
     <ul class="pk">
       {packages.map((p) => (
-        <li class:list={['card', 'pk__card', 'reveal', p.popular && 'pk__card--pop']} data-pkg-card={p.id}>
+        <li class:list={['card', 'pk__card', 'reveal', p.popular && 'card--top pk__card--pop']} data-pkg-card={p.id}>
           {p.popular && <span class="badge pk__badge">Most popular</span>}
           <h3 class="pk__name">{p.name} <span lang="ur" dir="rtl" class="pk__ur">{p.nameUr}</span></h3>
           <p class="pk__for muted">{p.forWho}</p>
           <p class="pk__price">
-            <span class="pk__amount">{formatPrice(p.price)}</span>
+            <span class="pk__amount price">{formatPrice(p.price)}</span>
             <span class="pk__unit">
               {p.billing !== 'quote' ? `PKR · ${billingLabel[p.billing]} · ${p.delivery}` : `${billingLabel[p.billing]} · ${p.delivery}`}
             </span>
@@ -68,7 +68,7 @@ const choices = [
           <div class="pk__ctas">
             <a
               href={waLink({ message: msg(p.name), position: `package-${p.id}` })}
-              class:list={['btn', 'btn--block', p.popular ? 'btn--primary' : 'btn--secondary']}
+              class:list={['btn', 'btn--block', p.popular ? 'btn--wa' : 'btn--ghost']}
               target="_blank"
               rel="noopener"
               data-track={`package-${p.id}`}
@@ -107,17 +107,16 @@ const choices = [
   .pk-finder__btn {
     display: inline-flex; align-items: center; min-height: var(--nx-tap); padding: 0 0.95rem;
     border-radius: var(--nx-radius-pill);
-    border: 1px solid #8a8a86; background: var(--nx-page); color: var(--nx-text);
+    border: 1.5px solid #8a8a86; background: var(--bg); color: var(--ink);
     font-size: var(--nx-step--1); font-weight: 600; cursor: pointer;
   }
   .pk-finder__btn:hover { border-color: var(--nx-text); }
-  .pk-finder__btn[aria-pressed='true'] { background: var(--nx-yellow); border-color: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .pk-finder__btn[aria-pressed='true'] { background: var(--sign); border-color: var(--ink); color: var(--signInk); }
 
   .pk { list-style: none; display: grid; gap: var(--nx-space-4); align-items: stretch; }
   @media (min-width: 900px) { .pk { grid-template-columns: repeat(3, 1fr); } }
   .pk__card { position: relative; display: flex; flex-direction: column; }
-  .pk__card--pop { border: 2px solid var(--nx-text); }
-  .pk__card--picked { border: 2px solid var(--nx-text); box-shadow: inset 0 5px 0 0 var(--nx-yellow); }
+  .pk__card--picked { border-color: var(--ink); box-shadow: var(--shadow-sign); }
   @media (prefers-reduced-motion: no-preference) {
     .pk-finder__btn { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease); }
     .pk__card { transition: border-color var(--nx-dur) var(--nx-ease), translate var(--nx-dur) var(--nx-ease); }
@@ -128,7 +127,7 @@ const choices = [
   .pk__ur { font-size: 0.78em; color: var(--nx-muted); line-height: var(--nx-urdu-leading); }
   .pk__for { font-size: var(--nx-step--1); min-height: 2.6em; }
   .pk__price { display: flex; flex-direction: column; gap: 0.15rem; padding-block: var(--nx-space-4); border-block: var(--nx-border); margin-bottom: var(--nx-space-4); }
-  .pk__amount { font-family: var(--nx-font-display); font-weight: 900; font-size: var(--nx-step-3); line-height: 1.1; letter-spacing: -0.02em; }
+  .pk__amount { line-height: 1.1; }
   .pk__unit { font-size: var(--nx-step--1); color: var(--nx-muted); font-weight: 600; }
   .pk__list { list-style: none; display: grid; gap: var(--nx-space-2); margin-bottom: var(--nx-space-5); }
   .pk__list li { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; }

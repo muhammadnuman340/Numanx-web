@@ -13,9 +13,9 @@ interface Props {
 const { page, message, type, title = 'Get your FREE demo website' } = Astro.props;
 ---
 <section class="section final" id="demo" aria-labelledby="final-title">
-  <div class="container final__inner">
+  <div class="container"><div class="board final__inner">
     <div>
-      <p class="eyebrow">Free, no obligation</p>
+      <p class="eyebrow final__tag">Free, no obligation</p>
       <h2 id="final-title">{title}</h2>
       <p class="final__ur" lang="ur" dir="rtl">مفت ڈیمو ویب سائٹ حاصل کریں</p>
       <p class="lede">Answer four quick questions. You get a demo of your own website on WhatsApp within {site.demoHours} hours.</p>
@@ -24,20 +24,26 @@ const { page, message, type, title = 'Get your FREE demo website' } = Astro.prop
         <li><Icon name="check" size={18} /> Pay only if you approve the demo</li>
         <li><Icon name="check" size={18} /> Talk to me directly, in Urdu or English</li>
       </ul>
-      <p class="small muted">Prefer to just talk?</p>
+      <p class="small final__alt">Prefer to just talk?</p>
       <WhatsAppButton message={message} position="final" />
     </div>
     <DemoForm page={page} type={type} idPrefix="final" />
-  </div>
+  </div></div>
 </section>
 
 <style>
-  .final { border-top: var(--nx-border); }
-  .final__inner { display: grid; gap: var(--nx-space-7); align-items: start; }
+  .final__inner {
+    display: grid; gap: var(--nx-space-7); align-items: start;
+    background:
+      radial-gradient(circle, rgba(17, 17, 17, 0.1) 1.2px, transparent 1.5px) 0 0 / 18px 18px,
+      var(--sign);
+  }
+  .final__tag { background: var(--ink); color: var(--sign); }
+  .final__alt { font-weight: 600; margin-bottom: var(--nx-space-2); }
   @media (min-width: 960px) { .final__inner { grid-template-columns: 1fr 1fr; } }
   .final h2 { margin-bottom: var(--nx-space-2); }
   .final__ur { font-size: var(--nx-step-2); }
   .final__list { list-style: none; display: grid; gap: var(--nx-space-2); margin-bottom: var(--nx-space-6); }
   .final__list li { display: flex; gap: 0.6rem; align-items: center; font-weight: 500; }
-  .final__list :global(svg) { color: var(--nx-success); }
+  .final__list :global(svg) { color: var(--ink); }
 </style>

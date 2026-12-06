@@ -16,7 +16,7 @@ const { message, type, hideDemo = false } = Astro.props;
       Free demo
     </a>
   )}
-  <a href={waLink({ message, position: 'sticky' })} class="btn btn--dark sticky-bar__wa" target="_blank" rel="noopener" data-track="wa-sticky">
+  <a href={waLink({ message, position: 'sticky' })} class="btn btn--wa sticky-bar__wa" target="_blank" rel="noopener" data-track="wa-sticky">
     <Icon name="whatsapp" /> WhatsApp<span class="sr-only"> (opens WhatsApp)</span>
   </a>
 </div>
@@ -26,8 +26,11 @@ const { message, type, hideDemo = false } = Astro.props;
     position: fixed; inset: auto 0 0 0; z-index: 50;
     display: flex; gap: var(--nx-space-2);
     padding: 0.6rem var(--nx-gutter) calc(0.6rem + env(safe-area-inset-bottom));
-    background: var(--nx-page);
-    border-top: var(--nx-border);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -10px 24px -18px rgba(0, 0, 0, 0.35);
   }
   .sticky-bar .btn { flex: 1; min-height: 50px; padding-inline: 0.75rem; }
   @media (min-width: 768px) { .sticky-bar { display: none; } }

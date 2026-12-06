@@ -1,185 +1,156 @@
-# NumanX Design System
+# NumanX Design System: Signboard (v2)
 
-The visual rules for every NumanX Studio site. The code version lives in two files you can copy into any project:
+The visual rules for this site. The source of truth is the design repo **[muhammadnuman340/Numanx-design-](https://github.com/muhammadnuman340/Numanx-design-)**. This site uses its default **Signboard** theme, rebuilt on Astro:
 
-- `src/styles/tokens.css`: colours, type, spacing, radius and motion, as CSS variables (`--nx-*`).
-- `src/styles/global.css`: reset, base type, buttons, cards, badges, forms and utilities, built only from those tokens.
+- `src/styles/tokens.css`: the design repo's tokens (`--sign`, `--ink`, `--wa`, …) plus the older `--nx-*` names, which now point at them.
+- `src/styles/global.css`: reset, type, buttons, cards, signboard components and motion, built only from those tokens.
 
-If a rule here and the code disagree, fix the code.
+If a rule here and the code disagree, fix the code. If the design repo changes, update both.
 
 ---
 
-## 1. Principles
+## 1. Idea
 
-1. **Editorial, not template.** Strong type, lots of white space, clear hierarchy. It should read like a well-set magazine page, not a SaaS landing kit.
-2. **Flat and honest.** No gradients, glows, glassmorphism, neon, blobs, 3D or stock "rocket" art. Every element is a flat surface with a 1px line.
-3. **Yellow is a fill, never a text colour.** It marks the one thing to press or notice.
-4. **Phone first, slow internet first.** Every decision is checked at 375px on a slow connection.
-5. **Bilingual by design.** Urdu sits next to English as an equal, with its own font, direction and line height.
-6. **Only true things.** No fake reviews, stars, counters, client logos or urgency. Empty proof components stay hidden until real data exists.
+- **Idea:** a bright bazaar signboard. Yellow board, black lettering, the offer painted large.
+- **Voice:** a confident local shop offer. Plain words, no hype.
+- **Colour rule:** signboard yellow ground, black ink, WhatsApp green only on the action.
+
+Still true from v1:
+
+1. **Phone first, slow internet first.** Check everything at 375px.
+2. **Bilingual by design.** Urdu sits next to English as an equal.
+3. **Only true things.** No fake reviews, stars, counters, client logos or urgency. Empty proof components stay hidden until real data exists.
+4. **No emojis.** Icons are Lucide only.
 
 ---
 
 ## 2. Colour
 
-| Token | Hex | Use | Contrast on white |
-|---|---|---|---|
-| `--nx-page` | `#ffffff` | Page background | n/a |
-| `--nx-panel` | `#fafaf8` | Panels, alternate sections, table headers | n/a |
-| `--nx-line` | `#ececea` | All 1px borders and dividers | decorative |
-| `--nx-text` | `#111111` | Body text and headings | 18.9 : 1 |
-| `--nx-muted` | `#5c5c5c` | Secondary text | 6.7 : 1 (AA) |
-| `--nx-gold-text` | `#7a5a00` | Accent text: eyebrows, small highlights | 6.4 : 1 (AA) |
-| `--nx-yellow` | `#ffc414` | **Fills only**: primary buttons, badges, highlight bars, footer band | n/a |
-| `--nx-on-yellow` | `#111111` | The only text colour allowed on yellow | 11.8 : 1 on yellow |
-| `--nx-danger` | `#a32020` | Form errors | 7.5 : 1 |
+| Token | Hex | Use |
+|---|---|---|
+| `--sign` | `#ffc414` | Yellow boards, tags, offset shadow, footer. **Fill only** |
+| `--signD` | `#e6a800` | Hover on yellow |
+| `--signInk` | `#111111` | The only text colour on yellow (11.8 : 1) |
+| `--ink` | `#111111` | Text, strong borders, the black demo button (18.9 : 1) |
+| `--muted` | `#5c5c5c` | Secondary text (6.7 : 1) |
+| `--line` | `#ececea` | Card borders, hairlines (decorative) |
+| `--soft` | `#fafaf8` | Alternate bands |
+| `--wa` / `--waD` | `#157a3f` / `#106233` | **WhatsApp actions only**. White label 5.4 : 1 |
+| `--red` | `#e5372b` | Focus ring |
+| `--deep` / `--onDeep` | `#111` / `#fff` | The one dark band per page |
 
 ### Hard rules
 
-- **Never put yellow text on white.** It fails contrast (about 1.6 : 1). For accent text, use `--nx-gold-text`.
-- Text on yellow is always `#111`. Never white.
-- No purple, no blue-to-purple, no extra brand colours. The palette is black, white, warm greys and one yellow.
-- Form control borders use `#8a8a86`, which passes the 3 : 1 non-text contrast rule. `--nx-line` is for decorative dividers only.
+- **Never yellow text on white** (1.6 : 1). Yellow is a plate behind black text.
+- **Green means WhatsApp.** Never use `--wa` for anything that does not open WhatsApp.
+- On yellow, focus rings are black with a white halo, because red on yellow is only 2.7 : 1.
+- Form control borders use `#8a8a86` (3 : 1 non-text contrast).
 
 ---
 
 ## 3. Typography
 
-| Role | Font | Weights | Token |
-|---|---|---|---|
-| Headings, big numbers, logo | **Archivo** | 700, 800, 900 | `--nx-font-display` |
-| Body, UI, buttons | **Inter** | 400, 600 | `--nx-font-body` |
-| Urdu | **Noto Nastaliq Urdu** | 400 | `--nx-font-urdu` |
-
-All fonts are self-hosted through `@fontsource` (no Google Fonts requests). Archivo and Inter load the Latin subset only. Only the heaviest heading weight (Archivo 900) is preloaded.
-
-### Scale
-
-The scale is fluid, using `clamp()`, from 375px to 1280px:
-
-| Token | Mobile → Desktop | Use |
+| Role | Font | Weights |
 |---|---|---|
-| `--nx-step-5` | 40 → 74px | H1 |
-| `--nx-step-4` | 34 → 58px | H2 |
-| `--nx-step-3` | 27 → 40px | Big statements, footer line |
-| `--nx-step-2` | 22 → 28px | H3, card titles, CTA band |
-| `--nx-step-1` | 18 → 21px | Lede paragraphs |
-| `--nx-step-0` | 16 → 17px | Body |
-| `--nx-step--1` | 13 → 14px | Small print, eyebrows |
+| Display, headings, buttons, prices | **Archivo** | 700, 800, 900 |
+| Body, UI | **Inter** | 400, 600 |
+| Urdu | **Noto Nastaliq Urdu** | 400 |
 
-- Headings: tight tracking (`-0.02em` to `-0.035em`) and `text-wrap: balance`.
-- Body line height is 1.6, with a reading measure of about 40rem.
-- Eyebrows: small uppercase Inter 600 in `--nx-gold-text`, with a short yellow bar before them.
-
-### Urdu
-
-- Always mark Urdu text with `lang="ur" dir="rtl"`. The global CSS then applies the Nastaliq font automatically.
-- Line height must be **2.0 or more** (`--nx-urdu-leading: 2.1`). Nastaliq has tall ascenders and deep descenders, and anything tighter clips them.
-- Urdu runs about **12% bigger** than the Latin text next to it (`--nx-urdu-scale: 1.12`).
-- Weight is always 400. The browser would otherwise fake a bold, which looks broken in Nastaliq.
-- No letter-spacing. Spacing breaks the joins between letters.
-- Use Urdu for feelings and trust: headlines, promises, FAQ. Use English for technical words. Every key section gets both.
+- Fonts are self-hosted via `@fontsource`. There are no Google Fonts requests. The design repo links Google Fonts; this site deliberately does not.
+- Headings use line height 1.05, tracking `-0.02em` to `-0.035em`, and `text-wrap: balance`.
+- `.poster` (`--fs-poster`, 48 to 128px) is for at most one signboard-size line per page.
+- **Urdu:** use `lang="ur" dir="rtl"`. Line height 2.0 or more, about 12% larger than the Latin next to it, weight 400 only (the design repo's 600 would be a faked bold), and no letter-spacing.
 
 ---
 
-## 4. Spacing and layout
+## 4. Layout
 
-- 4px base: `--nx-space-1` (4px) up to `--nx-space-9` (96px).
-- Sections use `--nx-section-y`, which is 64px on phones and 120px on desktop.
-- Content width is `--nx-max` (72rem / 1152px) plus `--nx-gutter` on each side.
-- Grids are 1 column on phones, then 2, 3 or 4 columns from 640, 768 and 1024px.
-- Alternate sections with `.section--panel` (`#fafaf8` plus top and bottom lines) for rhythm. Don't use colour blocks.
+- Content width is 1180px (`--nx-max`) plus `--nx-gutter`.
+- Bands alternate between white and `.section--panel` (`--soft`, no borders).
+- Use **one** `.section--dark` band per page. On this site it holds the Guarantee.
+- Every CTA band and the final CTA sit on a **yellow board** (`.board`, 28px radius, dotted texture).
 
 ---
 
 ## 5. Components
 
-### Buttons (`.btn`)
+### Buttons (`.btn`, 12px radius, Archivo 700, at least 52px tall)
 
-| Variant | Look | Use |
+| Class | Look | Use |
 |---|---|---|
-| `.btn--primary` | Yellow fill, `#111` text | The main action: "Get your FREE demo website" |
-| `.btn--secondary` | `#111` 2px outline, transparent | The backup action: "Chat on WhatsApp" |
-| `.btn--dark` | `#111` fill, white text | WhatsApp in the sticky bar and floating button |
+| `.btn--primary` / `.btn--ink` | Black fill, white text | "Get your FREE demo website". The main action that is not WhatsApp |
+| `.btn--wa` | Green fill, white text | Every WhatsApp action. `WhatsAppButton.astro` renders this by default |
+| `.btn--ghost` / `.btn--secondary` | Outline in the current text colour | Quiet actions: non-featured packages, "Open live sample", 404 |
 
-- Minimum height 52px (44px for `.btn--sm`). Pill radius.
-- **Hover:** primary goes to `#f0b400`; secondary fills black with white text.
-- **Active:** a 1px press-down (only when motion is allowed) and a darker fill.
-- **Focus:** a 3px `#111` outline with a 6px yellow halo, visible on any background.
-- At most one primary button per view, apart from the mobile sticky bar.
+- Hover lifts the button 2px (mouse only). Pressing scales it to 0.98.
+- `.magnetic` on the hero demo button drifts up to 6px toward the cursor. It is mouse only and off with reduced motion.
 
-### Cards (`.card`)
+### Cards
 
-- Flat. 16px radius, 1px `#ececea` border, white or `#fafaf8` background.
-- **No shadows**, gradients or glows.
-- Linked cards turn their border `#111` on hover and lift 2px.
+- `.card`: 2px `--line` border, 18px radius, no shadow.
+- `.card--top`: black border plus `--shadow-sign` (8px yellow offset). Use at most one per group, for the featured package.
+- Linked cards lift 4px and turn their border black on hover.
 
-### Badges (`.badge`)
+### Labels
 
-- A yellow pill with `#111` bold text, for "Most popular".
-- `.badge--outline` is a white pill with a line, for "Sample design".
+- `.eyebrow` and `.badge`: a yellow plate with black Archivo 800 text and a 6px radius.
+- `.badge--outline`: a white pill with a black line, for "Sample design".
+- `.pill` / `.pill--on`: small grey or yellow chips.
 
-### Highlight bar (`.mark`)
+### Signboard pieces
 
-- A yellow bar behind the lower part of a word. The text stays `#111`.
-- Use it once per heading at most.
+- `.board`: the yellow panel. Text inside is always `--signInk`.
+- `.price`: Archivo 900 with tabular numbers.
+- `.ticks`: a row of green Lucide checks with muted bold text, for short true claims.
+- `.icon-dot`: the logo tile. A black plate with a yellow icon. `.icon-dot--yellow` is the reverse.
+- Hero: the live phone sits on a yellow dotted board, with two white floating badges (`.float`). The badges are decoration only and say only true things.
+- How it works: numbered black circles. A curved line draws through them on wide screens and a vertical line joins them on phones.
 
-### Icons
+### Header, bars, footer
 
-- **Lucide only**, rendered at build time as inline SVG with stroke width 1.75. Icons are registered in `src/lib/icons.ts`, so no unregistered icon can creep in.
-- Inside `.icon-dot` (a 44px square with a 12px radius and a panel background) when an icon introduces a card.
-- **No emojis anywhere.**
-- Lucide has no brand icons, so WhatsApp uses the `MessageCircle` chat bubble, always with the word "WhatsApp" next to it.
-
-### Footer
-
-- A solid yellow band (`--nx-yellow`) with `#111` text and links.
-- On yellow, focus rings use a white halo instead.
+- Header: sticky white glass (`blur(12px)`), black "N" logo tile with a yellow letter, and a yellow scroll-progress line.
+- Phones: a bottom bar with "Free demo" (black) and "WhatsApp" (green). Desktop: a floating green WhatsApp button.
+- Footer: a solid yellow band with black text.
 
 ### Forms
 
-- Labels sit above fields and are always visible, never just placeholder text.
-- Inputs are at least 52px tall with a 16px font, so iOS doesn't zoom on focus.
-- Radio choices are pill-shaped and turn yellow when selected.
-- Errors show a `--nx-danger` border, using `:user-invalid`.
+- The form is a white card with a black border and `--shadow-float`. On the final CTA it sits on the yellow board.
+- Labels sit above fields. Inputs are at least 52px tall with a 16px font. The chosen radio pill turns yellow with a black border.
+- Submit is `.btn--wa`, because it opens WhatsApp.
 
 ---
 
 ## 6. Motion
 
-- Native CSS transitions and CSS Scroll-Driven Animations only. No animation libraries.
-- Durations: `--nx-dur` (`160ms`) for hover/icon nudges, `--nx-dur-md` (`280ms`) for `<details>` FAQ expansion and tab swaps, `--nx-dur-lg` (`460ms`) for the hero `.mark` yellow highlight sweep. Easing: `cubic-bezier(0.2, 0, 0, 1)`.
-- Compositor-friendly properties (`opacity`, `transform` / `translate`, `rotate`) plus native `::details-content` `block-size` with `interpolate-size: allow-keywords`.
-- Scroll progress bar (`animation-timeline: scroll(root block)`) and below-the-fold `.reveal` entries (`animation-timeline: view()`, `animation-range: entry 0% entry 26%`) are strictly gated by `@supports` and `@media (prefers-reduced-motion: no-preference)` as progressive enhancements — never hiding hero content or trapping elements at `opacity: 0`.
-- Everything sits inside `@media (prefers-reduced-motion: no-preference)` so users who prefer reduced motion get immediate static states.
+- Easing `cubic-bezier(.22, 1, .36, 1)`. Buttons take 160ms, the FAQ 280ms, and the hero highlight sweep 460ms.
+- Patterns in use:
+  - `.reveal`: CSS scroll-driven fade-up, 768px and wider.
+  - Path-draw line in How it works: CSS `view()` timeline.
+  - `.float`: badge bob.
+  - `.magnetic`: hero CTA. This is the only JS (`src/scripts/motion.ts`, under 300 bytes).
+- Everything sits inside `prefers-reduced-motion: no-preference`. Nothing hides content before motion runs, and nothing delays a CTA.
+- The rest of the design repo's motion layer (tabs, before/after, drawers, Ultra pack, page transitions) is for client sites, not this one.
 
 ---
 
 ## 7. Imagery
 
-- Prefer drawn-in-CSS mockups, like the phone in `PhoneMockup.astro`, over screenshots. They weigh about 1KB.
-- Real photos use `astro:assets` `<Image>`: AVIF or WebP, explicit `width` and `height`, `loading="lazy"`, and real alt text.
-- No stock photos of handshakes, rockets, laptops or people pointing at screens.
-- Any made-up design must carry a "Sample design" badge.
+- Prefer CSS-drawn mockups and the live demo phone over screenshots.
+- Real photos go through `astro:assets` (AVIF/WebP, explicit size, lazy, real alt text).
+- Any made-up design carries a "Sample design" badge.
 
 ---
 
 ## 8. Accessibility checklist
 
-- WCAG AA contrast for all text. Pairs are listed in section 2.
-- Visible focus on everything. Never remove the outline without replacing it.
-- Touch targets of 44px or more.
-- One `<h1>` per page, and headings in order.
-- A skip link is the first focusable element.
-- Every form field has a `<label>`.
-- Urdu blocks carry `lang="ur"` so screen readers switch voice.
-- Links that open WhatsApp say so to screen readers: "(opens WhatsApp)".
+- WCAG AA contrast. The pairs are listed in section 2.
+- Visible focus everywhere: a 3px red ring, or black with a white halo on yellow.
+- Touch targets of 44px or more. One `<h1>` per page. A skip link comes first.
+- Every field has a `<label>`. Urdu carries `lang="ur"`.
+- WhatsApp links say "(opens WhatsApp)" to screen readers.
 
 ---
 
-## 9. Reusing on another NumanX site
+## 9. Not used on this site
 
-1. Copy `tokens.css`, `global.css` and `fonts.css`.
-2. Install the fonts: `npm i @fontsource/archivo @fontsource/inter @fontsource/noto-nastaliq-urdu @lucide/astro`.
-3. Import the three CSS files, in that order, in the base layout.
-4. Keep the rules in this file: yellow as a fill only, flat cards, Urdu at line height 2.0+, and no emojis.
+The design repo also has `themes.css` (Luxe, Clinic, Café, Heritage, Fresh, Blush), `motion-ultra.*`, `page-transitions.css`, `sections.css` and the 49 site recipes in `builder.html`. Those are for building **client** demo sites, such as the ones in `public/demos/`, not the NumanX sales site.

@@ -47,26 +47,29 @@ const links = [
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(255, 255, 255, 0.97);
-    border-bottom: var(--nx-border);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--line);
   }
   .site-header__inner { display: flex; align-items: center; gap: var(--nx-space-2); min-height: 64px; }
   .logo { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; min-height: var(--nx-tap); flex-shrink: 0; }
   .logo__mark {
     display: grid; place-items: center; width: 2rem; height: 2rem;
-    background: var(--nx-yellow); color: var(--nx-on-yellow);
+    background: var(--ink); color: var(--sign);
     border-radius: 9px;
     font-family: var(--nx-font-display); font-weight: 900; font-size: 1.1rem;
   }
-  .logo__text { font-family: var(--nx-font-display); font-weight: 800; font-size: 1.02rem; letter-spacing: -0.02em; }
+  .logo__text { font-family: var(--nx-font-display); font-weight: 900; font-size: 1.02rem; letter-spacing: -0.02em; }
   .logo__text span { font-weight: 700; color: var(--nx-muted); }
   .site-nav { margin-left: auto; display: none; }
   .site-nav ul { display: flex; gap: var(--nx-space-1); list-style: none; }
   .site-nav a {
     display: inline-flex; align-items: center; min-height: var(--nx-tap); padding-inline: 0.8rem;
-    text-decoration: none; font-weight: 500; font-size: 0.95rem; color: var(--nx-muted); border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--ink); border-radius: 8px;
+    text-underline-offset: 0.35em; text-decoration-thickness: 2px;
   }
-  .site-nav a:hover, .site-nav a[aria-current='page'] { color: var(--nx-text); }
+  .site-nav a:hover, .site-nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--sign); }
   .site-header__actions { margin-left: auto; display: inline-flex; align-items: center; gap: var(--nx-space-2); flex-shrink: 0; }
   .lang-toggle {
     display: inline-flex; align-items: center; justify-content: center;

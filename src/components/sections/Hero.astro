@@ -27,10 +27,14 @@ const initialLive = liveDemos?.[0];
       <p class="hero__ur" lang="ur" dir="rtl">{ur}</p>
       <p class="lede">{lede}</p>
       <div class="btn-row hero__btns">
-        <DemoButton position="hero" type={type} showUrdu />
+        <DemoButton position="hero" type={type} showUrdu class="magnetic" />
         <WhatsAppButton message={message} position="hero" />
       </div>
-      <p class="hero__note small muted">Free demo in {site.demoHours} hours. You pay only if you like it.</p>
+      <ul class="ticks hero__ticks">
+        <li><Icon name="check" size={18} /> Free demo in {site.demoHours} hours</li>
+        <li><Icon name="check" size={18} /> Pay only if you like it</li>
+        <li><Icon name="check" size={18} /> Urdu &amp; English</li>
+      </ul>
     </div>
 
     <div
@@ -44,7 +48,18 @@ const initialLive = liveDemos?.[0];
     >
       {initialLive ? (
         <>
-          <PhoneMockup liveDemo={initialLive} />
+          <div class="hero__board">
+            <PhoneMockup liveDemo={initialLive} />
+            {/* Floating signboard badges: decoration only, true claims */}
+            <p class="hero__pop hero__pop--1 float" aria-hidden="true">
+              <i class="hero__pop-i hero__pop-i--wa"><Icon name="whatsapp" size={18} /></i>
+              <span><b>WhatsApp booking</b><span>One tap from Google</span></span>
+            </p>
+            <p class="hero__pop hero__pop--2 float float--late" aria-hidden="true">
+              <i class="hero__pop-i"><Icon name="clock" size={18} /></i>
+              <span><b>Demo in {site.demoHours}h</b><span>Before you pay</span></span>
+            </p>
+          </div>
           <div class="hero__switcher">
             {liveDemos!.length > 1 && (
               <div class="hero__tabs" role="tablist" aria-label="Try a live sample inside the phone">
@@ -102,22 +117,51 @@ const initialLive = liveDemos?.[0];
   .hero__ur { font-size: var(--nx-step-2); margin-bottom: var(--nx-space-4); color: var(--nx-text); }
   .hero .lede { margin-bottom: var(--nx-space-5); }
   .hero__btns { margin-bottom: var(--nx-space-3); }
-  .hero__note { margin: 0; }
-  .hero__visual { display: grid; justify-items: center; gap: var(--nx-space-3); }
+  .hero__ticks { margin-top: var(--nx-space-4); }
+  .hero__visual { display: grid; justify-items: center; gap: var(--nx-space-3); min-width: 0; }
+  /* Yellow dotted signboard behind the phone (from the original sales page) */
+  .hero__board {
+    position: relative; width: 100%; isolation: isolate;
+    display: grid; justify-items: center;
+    padding: clamp(1.25rem, 1rem + 2vw, 2.25rem) 0;
+  }
+  .hero__board::before {
+    content: ''; position: absolute; inset: 9% 0 2% 0; border-radius: 36px; z-index: -1;
+    background:
+      radial-gradient(circle, rgba(17, 17, 17, 0.13) 1.3px, transparent 1.6px) 0 0 / 18px 18px,
+      linear-gradient(150deg, #ffd447 0%, #ffbf00 100%);
+  }
+  .hero__board :global(.phone__frame) { box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.45), inset 0 0 0 1.5px #3a3a3a; }
+  .hero__pop {
+    position: absolute; z-index: 5; margin: 0;
+    display: flex; align-items: center; gap: 0.6rem;
+    background: #fff; color: var(--ink);
+    border-radius: 14px; padding: 0.55rem 0.85rem 0.55rem 0.55rem;
+    box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    font-size: 0.8rem; line-height: 1.3; white-space: nowrap;
+    pointer-events: none;
+  }
+  .hero__pop b { display: block; font: 700 0.85rem var(--nx-font-display); }
+  .hero__pop span span { color: var(--muted); font-size: 0.75rem; }
+  .hero__pop-i { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 10px; background: #fff4cc; color: var(--ink); flex: none; }
+  .hero__pop-i--wa { background: var(--wa); color: #fff; }
+  .hero__pop--1 { left: 0; bottom: 18%; }
+  .hero__pop--2 { right: 0; top: 12%; }
+  @media (max-width: 479px) { .hero__pop { display: none; } }
   .hero__switcher { display: grid; justify-items: center; gap: var(--nx-space-1); }
   .hero__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--nx-space-2); }
   .hero__tab {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: var(--nx-tap); padding: 0 0.85rem;
     border-radius: var(--nx-radius-pill);
-    border: 1px solid #8a8a86;
-    background: var(--nx-page);
-    color: var(--nx-text);
-    font-size: var(--nx-step--1); font-weight: 600;
+    border: 1.5px solid #8a8a86;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: var(--nx-step--1); font-weight: 700;
     cursor: pointer;
   }
   .hero__tab:hover { border-color: var(--nx-text); }
-  .hero__tab[aria-selected='true'] { background: var(--nx-yellow); border-color: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .hero__tab[aria-selected='true'] { background: var(--ink); border-color: var(--ink); color: var(--sign); }
   .hero__demo-links { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; }
   .hero__demo-links a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: var(--nx-tap); font-weight: 600; color: var(--nx-muted); }
   .hero__demo-links a:hover { color: var(--nx-text); }

@@ -126,7 +126,8 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
   }
   .pl__title { font-family: var(--nx-font-display); font-weight: 900; font-size: 18px; line-height: 1.1; color: #fff; }
   .pl__tag { font-size: 11px; color: #e2e2df; line-height: 1.35; }
-  .pl__run { width: 100%; font-size: 13px; min-height: 44px; margin-top: 4px; }
+  .pl__run { width: 100%; font-size: 13px; min-height: 44px; margin-top: 4px; --_bg: var(--sign); --_fg: var(--signInk); --_bd: var(--sign); }
+  .pl__run:hover { --_bg: var(--signD); --_bd: var(--signD); }
   .pl__hint { font-size: 10.5px; color: #d6d6d2; }
 
   .pl__stage { display: flex; flex-direction: column; height: 100%; background: var(--p-bg); }
@@ -163,10 +164,10 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
   .ps__name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ps__hero { display: grid; gap: 4px; padding: 14px; background: var(--nx-panel); }
   .phone--sm .ps__hero { padding: 10px; }
-  .ps__kicker { font-size: 0.8em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--nx-gold-text); }
+  .ps__kicker { justify-self: start; font-size: 0.8em; font-weight: 800; padding: 1px 6px; border-radius: 4px; background: var(--sign); color: var(--signInk); }
   .ps__title { font-family: var(--nx-font-display); font-weight: 900; font-size: 1.9em; line-height: 1; letter-spacing: -0.03em; }
   .ps__tag { color: var(--nx-muted); }
-  .ps__btn { justify-self: start; margin-top: 6px; padding: 6px 12px; border-radius: 99px; background: var(--nx-yellow); font-weight: 700; }
+  .ps__btn { justify-self: start; margin-top: 6px; padding: 6px 12px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 700; }
   .ps__img {
     height: 70px; margin: 12px 14px 4px; border-radius: 10px;
     background: repeating-linear-gradient(135deg, #f1f1ee 0 8px, #fafaf8 8px 16px);
@@ -178,6 +179,6 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
   .ps__list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--nx-line); font-weight: 500; }
   .phone--sm .ps__list li { padding: 5px 0; }
   .ps__chev { color: var(--nx-muted); }
-  .ps__wa { margin: auto 14px 16px; padding: 8px; text-align: center; border-radius: 99px; background: #111; color: #fff; font-weight: 600; }
+  .ps__wa { margin: auto 14px 16px; padding: 8px; text-align: center; border-radius: 8px; background: var(--wa); color: #fff; font-weight: 700; }
   .phone--sm .ps__wa { margin: auto 10px 10px; padding: 5px; }
 </style>

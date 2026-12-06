@@ -25,12 +25,13 @@ const { message } = Astro.props;
     position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 50;
     display: none; align-items: center; gap: 0.6rem;
     min-height: 56px; padding: 0 1.3rem 0 1.1rem;
-    background: var(--nx-text); color: var(--nx-page);
-    border-radius: var(--nx-radius-pill);
-    font-weight: 600; text-decoration: none;
-    border: 2px solid var(--nx-text);
+    background: var(--wa); color: #fff;
+    border-radius: var(--r-btn);
+    font-family: var(--nx-font-display); font-weight: 700; text-decoration: none;
+    border: 2px solid var(--wa);
+    box-shadow: var(--shadow-float);
   }
-  .float-wa:hover { background: #2a2a2a; }
+  .float-wa:hover { background: var(--waD); border-color: var(--waD); }
   @media (prefers-reduced-motion: no-preference) {
     .float-wa { transition: background-color var(--nx-dur) var(--nx-ease), transform var(--nx-dur) var(--nx-ease); }
     .float-wa:hover { transform: translateY(-2px); }

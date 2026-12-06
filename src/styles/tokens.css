@@ -1,30 +1,60 @@
 /* =========================================================================
-   NumanX Design Tokens — v1
-   Shared by every NumanX Studio site. Copy this file as-is.
+   NumanX Design Tokens: v2 "Signboard"
+   Source of truth: github.com/muhammadnuman340/Numanx-design- (css/tokens.css).
+   Idea: a bright bazaar signboard. Yellow board, black lettering, the offer
+   painted large. WhatsApp green only on the action.
    Rules: see DESIGN.md. Yellow is a FILL colour only. Never yellow text on white.
    ========================================================================= */
 
 :root {
+  color-scheme: light;
+
+  /* ---- Signboard tokens (same names as the design repo) ---- */
+  --sign: #ffc414;           /* brand ground, tags, offset shadow */
+  --signD: #e6a800;          /* deeper yellow: borders and hover on yellow */
+  --signInk: #111111;        /* the only text colour on yellow (11.8:1) */
+  --bg: #ffffff;
+  --ink: #111111;            /* text, strong borders (18.9:1) */
+  --muted: #5c5c5c;          /* secondary text (6.7:1) */
+  --line: #ececea;           /* hairlines, card borders */
+  --soft: #fafaf8;           /* alternate bands */
+  --wa: #157a3f;             /* WhatsApp action only (white label 5.4:1) */
+  --waD: #106233;            /* WhatsApp hover */
+  --red: #e5372b;            /* focus ring */
+  --surface: #ffffff;        /* cards, forms, bars sitting on a band */
+  --deep: var(--ink);        /* dark band */
+  --onDeep: #ffffff;
+
+  --r-sm: 6px;
+  --r-btn: 12px;
+  --r-card: 18px;
+  --r-panel: 22px;
+  --r-board: 28px;
+  --shadow-sign: 8px 8px 0 var(--sign);
+  --shadow-float: 0 18px 36px -20px rgba(0, 0, 0, 0.35);
+  --fs-poster: clamp(48px, 9vw, 128px);
+  --track-tight: -0.035em;
+
   /* ---- Colour: surfaces ---- */
-  --nx-page: #ffffff;        /* page background */
-  --nx-panel: #fafaf8;       /* panels, alternating sections, table headers */
-  --nx-line: #ececea;        /* 1px borders and dividers */
+  --nx-page: var(--bg);        /* page background */
+  --nx-panel: var(--soft);       /* panels, alternating sections, table headers */
+  --nx-line: var(--line);        /* 1px borders and dividers */
 
   /* ---- Colour: text ---- */
-  --nx-text: #111111;        /* body + headings (18.9:1 on white) */
-  --nx-muted: #5c5c5c;       /* secondary text (6.7:1 on white, AA) */
+  --nx-text: var(--ink);        /* body + headings (18.9:1 on white) */
+  --nx-muted: var(--muted);       /* secondary text (6.7:1 on white, AA) */
   --nx-gold-text: #7a5a00;   /* accent text on white (6.4:1, AA) */
 
   /* ---- Colour: brand fill ---- */
-  --nx-yellow: #ffc414;      /* FILLS ONLY: buttons, badges, highlight bars, footer band */
-  --nx-yellow-hover: #f0b400;
+  --nx-yellow: var(--sign);      /* FILLS ONLY: buttons, badges, highlight bars, footer band */
+  --nx-yellow-hover: var(--signD);
   --nx-yellow-active: #e0a800;
-  --nx-on-yellow: #111111;   /* the only text colour allowed on yellow (11.8:1) */
+  --nx-on-yellow: var(--signInk);   /* the only text colour allowed on yellow (11.8:1) */
 
   /* ---- Colour: functional ---- */
-  --nx-focus: #111111;       /* focus ring */
-  --nx-focus-halo: #ffc414;  /* outer halo so the ring shows on dark AND light */
-  --nx-success: #1f6b3a;     /* used sparingly, e.g. check icons (6.5:1) */
+  --nx-focus: var(--red);    /* focus ring: signboard red */
+  --nx-focus-halo: transparent; /* no halo: red ring + offset shows on light, yellow and dark */
+  --nx-success: var(--wa);   /* check icons (5.4:1) */
   --nx-danger: #a32020;      /* form errors (7.5:1) */
 
   /* ---- Typography ---- */
@@ -64,19 +94,19 @@
   --nx-section-y: clamp(2.75rem, 2rem + 3vw, 5rem);
 
   /* ---- Shape ---- */
-  --nx-radius: 16px;         /* cards, panels, inputs' container */
+  --nx-radius: var(--r-card); /* cards, panels */
   --nx-radius-sm: 10px;      /* inputs, small badges */
-  --nx-radius-pill: 999px;   /* buttons */
+  --nx-radius-pill: 999px;   /* chips, toggles, badges */
   --nx-border: 1px solid var(--nx-line);
 
   /* ---- Layout ---- */
-  --nx-max: 72rem;           /* 1152px content width */
+  --nx-max: 73.75rem;        /* 1180px content width */
   --nx-max-text: 40rem;      /* comfortable reading measure */
   --nx-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
   --nx-tap: 44px;            /* minimum touch target */
 
   /* ---- Motion ---- */
-  --nx-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nx-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --nx-dur: 160ms;
   --nx-dur-md: 280ms;
   --nx-dur-lg: 460ms;

@@ -51,7 +51,7 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
     <textarea id={id('extra')} name="extra" class="textarea" maxlength="500" placeholder="e.g. I want my menu online and a WhatsApp order button."></textarea>
   </div>
 
-  <button type="submit" class="btn btn--primary btn--block" data-track={`demo-submit-${page}`}>
+  <button type="submit" class="btn btn--wa btn--block" data-track={`demo-submit-${page}`}>
     <Icon name="send" /> Send on WhatsApp
   </button>
   <p class="small demo-form__trust">
@@ -64,7 +64,7 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
 </form>
 
 <style>
-  .demo-form { display: grid; gap: var(--nx-space-5); }
+  .demo-form { display: grid; gap: var(--nx-space-5); border-color: var(--ink); box-shadow: var(--shadow-float); }
   .lbl-ur { font-weight: 400; color: var(--nx-muted); margin-inline-start: 0.4rem; font-size: 1.05em; line-height: var(--nx-urdu-leading); }
   .demo-form__trust {
     margin: -0.5rem 0 0;
@@ -76,7 +76,7 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
     color: var(--nx-text);
     text-align: center;
   }
-  .demo-form__trust :global(svg) { color: var(--nx-gold-text); flex-shrink: 0; }
+  .demo-form__trust :global(svg) { color: var(--wa); flex-shrink: 0; }
   .demo-form__note { margin: -0.75rem 0 0; text-align: center; }
 </style>
 

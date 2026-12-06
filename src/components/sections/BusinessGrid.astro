@@ -38,7 +38,7 @@ import { businesses } from '../../data/businesses';
   .biz__go { margin-top: auto; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; font-size: var(--nx-step--1); text-decoration: underline; text-underline-offset: 0.25em; }
   @media (prefers-reduced-motion: no-preference) {
     .biz__card .icon-dot { transition: background-color var(--nx-dur) var(--nx-ease); }
-    .biz__card:hover .icon-dot { background: var(--nx-yellow); }
+    .biz__card:hover .icon-dot { background: var(--sign); color: var(--signInk); }
     .biz__go :global(svg) { transition: translate var(--nx-dur) var(--nx-ease); }
     .biz__card:hover .biz__go :global(svg) { translate: 4px 0; }
   }

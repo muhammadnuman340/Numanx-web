@@ -25,7 +25,7 @@ const steps = [
   },
 ];
 ---
-<section class:list={['section', compact ? 'guarantee-wrap--compact' : 'section--panel']} aria-labelledby="guarantee-title">
+<section class:list={['section', 'section--dark', compact && 'guarantee-wrap--compact']} aria-labelledby="guarantee-title">
   <div class="container">
     <div class="guarantee reveal">
       <div class="guarantee__head">
@@ -50,35 +50,34 @@ const steps = [
 </section>
 
 <style>
-  .guarantee-wrap--compact { padding-top: 0; padding-bottom: var(--nx-section-y); }
+  .guarantee-wrap--compact { padding-block: clamp(2.25rem, 1.75rem + 2vw, 3.5rem); }
   .guarantee {
     display: grid; gap: var(--nx-space-6);
-    padding: clamp(1.25rem, 1rem + 2.5vw, 2.75rem);
-    background: var(--nx-page); border: 2px solid var(--nx-text); border-radius: var(--nx-radius);
   }
   .guarantee__head { display: grid; gap: var(--nx-space-4); align-items: start; }
   @media (min-width: 700px) { .guarantee__head { grid-template-columns: auto 1fr; align-items: center; } }
   .guarantee__icon { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--nx-yellow); color: var(--nx-on-yellow); }
-  .guarantee h2 { font-size: var(--nx-step-3); margin-bottom: var(--nx-space-2); }
-  .guarantee__ur { font-size: var(--nx-step-1); margin: 0; }
+  .guarantee h2 { font-size: var(--nx-step-4); margin-bottom: var(--nx-space-2); color: #fff; }
+  .guarantee__ur { font-size: var(--nx-step-1); margin: 0; color: var(--sign); }
   .guarantee__steps { list-style: none; display: grid; gap: var(--nx-space-4); }
   @media (min-width: 768px) { .guarantee__steps { grid-template-columns: repeat(3, 1fr); } }
   .guarantee__step {
     display: grid;
     gap: 0.4rem;
     align-content: start;
-    padding: var(--nx-space-4);
-    background: var(--nx-panel);
-    border: var(--nx-border);
-    border-radius: var(--nx-radius-sm);
+    padding: var(--nx-space-5);
+    background: #1c1c1c;
+    border: 2px solid #2e2e2e;
+    border-radius: var(--r-card);
   }
   .guarantee__num {
     font-family: var(--nx-font-display);
     font-weight: 800;
-    font-size: var(--nx-step--1);
-    letter-spacing: 0.06em;
-    color: var(--nx-gold-text);
+    font-size: var(--nx-step-2);
+    letter-spacing: -0.02em;
+    color: var(--sign);
   }
   .guarantee__step h3 { font-size: var(--nx-step-1); margin: 0; }
   .guarantee__step p { margin: 0; }
+  .guarantee__step h3 { color: #fff; }
 </style>

@@ -1,5 +1,7 @@
 ---
-// Backup CTA: "Chat on WhatsApp". Pre-filled message names the page and the button.
+// "Chat on WhatsApp". Pre-filled message names the page and the button.
+// Signboard rule: WhatsApp green only on WhatsApp actions, so every variant renders green
+// except 'ghost' (outline in the current text colour) for quiet spots.
 import Icon from './Icon.astro';
 import { waLink } from '../lib/whatsapp';
 
@@ -7,17 +9,18 @@ interface Props {
   message: string;
   position: string; // hero, sticky, float, cta-2, package-business ...
   label?: string;
-  variant?: 'secondary' | 'primary' | 'dark';
+  variant?: 'wa' | 'ghost' | 'secondary' | 'primary' | 'dark';
   size?: 'sm' | 'md';
   block?: boolean;
   class?: string;
 }
-const { message, position, label = 'Chat on WhatsApp', variant = 'secondary', size = 'md', block = false, class: className } = Astro.props;
+const { message, position, label = 'Chat on WhatsApp', variant = 'wa', size = 'md', block = false, class: className } = Astro.props;
 const href = waLink({ message, position });
+const cls = variant === 'ghost' ? 'btn--ghost' : 'btn--wa';
 ---
 <a
   href={href}
-  class:list={['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', block && 'btn--block', className]}
+  class:list={['btn', cls, size === 'sm' && 'btn--sm', block && 'btn--block', className]}
   target="_blank"
   rel="noopener"
   data-track={`wa-${position}`}

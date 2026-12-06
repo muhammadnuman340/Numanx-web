@@ -12,30 +12,76 @@ const steps = [
 <section class="section section--panel" id="how" aria-labelledby="how-title">
   <div class="container">
     <SectionHeading id="how-title" eyebrow="How it works" title="Four simple steps. No risk." ur="چار آسان قدم۔ کوئی خطرہ نہیں۔" />
-    <ol class="steps">
-      {steps.map((s, i) => (
-        <li class="steps__item reveal">
-          <span class="steps__n" aria-hidden="true">{i + 1}</span>
-          <h3><span class="sr-only">Step {i + 1}: </span>{s.title}</h3>
-          <p class="steps__ur" lang="ur" dir="rtl">{s.ur}</p>
-          <p class="muted">{s.text}</p>
-        </li>
-      ))}
-    </ol>
+    <div class="path">
+      {/* Path-draw line (design repo .path-steps): drawn by scroll on wide screens, static otherwise */}
+      <svg class="path__line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M125,60 C250,0 250,0 375,60 S500,120 625,60 S750,0 875,60" />
+      </svg>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="steps__item reveal">
+            <span class="steps__n" aria-hidden="true">{i + 1}</span>
+            <h3><span class="sr-only">Step {i + 1}: </span>{s.title}</h3>
+            <p class="steps__ur" lang="ur" dir="rtl">{s.ur}</p>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>
 
 <style>
-  .steps { list-style: none; display: grid; gap: var(--nx-space-5); counter-reset: s; }
-  @media (min-width: 768px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, 1fr); } }
-  .steps__item { position: relative; padding-top: var(--nx-space-5); border-top: 3px solid var(--nx-text); }
+  .path { position: relative; }
+  .path__line { display: none; }
+  .steps { list-style: none; display: grid; gap: var(--nx-space-4); position: relative; }
+  @media (min-width: 768px) and (max-width: 1099px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  .steps__item {
+    position: relative;
+    display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: var(--nx-space-4); align-content: start;
+    padding: var(--nx-space-5);
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: var(--r-card);
+  }
+  .steps__item > :not(.steps__n) { grid-column: 2; }
   .steps__n {
-    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: var(--nx-space-4);
-    background: var(--nx-yellow); color: var(--nx-on-yellow); border-radius: 50%;
-    font-family: var(--nx-font-display); font-weight: 900; font-size: 1.25rem;
+    grid-row: span 3;
+    display: grid; place-items: center; width: 3.25rem; height: 3.25rem;
+    background: var(--ink); color: var(--sign); border-radius: 50%;
+    font-family: var(--nx-font-display); font-weight: 900; font-size: 1.375rem;
   }
   .steps__item h3 { font-size: var(--nx-step-1); margin-bottom: 0; }
   .steps__ur { margin: 0 0 var(--nx-space-2); }
   .steps__item p:last-child { margin: 0; }
+
+  /* Phones: a vertical line joins the numbered circles */
+  @media (max-width: 767px) {
+    .steps::before {
+      content: ''; position: absolute; left: calc(var(--nx-space-5) + 1.625rem - 1.5px); top: 2rem; bottom: 2rem;
+      width: 3px; background: var(--ink); border-radius: 2px;
+    }
+    .steps__item { background: transparent; border: 0; padding: 0 0 var(--nx-space-2); padding-left: var(--nx-space-5); }
+    .steps__n { position: relative; z-index: 1; box-shadow: 0 0 0 6px var(--soft); }
+  }
+
+  /* Wide screens: four in a row, numbers on top, curved line through them */
+  @media (min-width: 1100px) {
+    .path { padding-top: 6.5rem; }
+    .path__line {
+      display: block; position: absolute; inset: 0 0 auto 0; width: 100%; height: 120px;
+      overflow: visible;
+    }
+    .path__line path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
+    .steps { grid-template-columns: repeat(4, 1fr); gap: var(--nx-space-5); }
+    .steps__item { grid-template-columns: 1fr; text-align: left; }
+    .steps__item > :not(.steps__n) { grid-column: 1; }
+    .steps__n { position: absolute; top: calc(-6.5rem + 60px - 1.625rem); left: 50%; translate: -50% 0; box-shadow: 0 0 0 6px var(--soft); }
+  }
+  @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @keyframes path-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      .path__line path { animation: path-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+    }
+  }
 </style>
