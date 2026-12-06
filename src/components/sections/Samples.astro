@@ -19,8 +19,12 @@ const showLive = matchingLive.length > 0;
 // On the home page, show every clickable live interactive demo; on business pages
 // without live demos yet, show the PhoneMockup card.
 const mockupList = showLive ? [] : (only ?? []);
+const pad = (n: number) => String(n).padStart(2, '0');
+// 2x previews for wide screens. Phones are told the image is 60vw wide, so even a 3x
+// phone picks the 800px file: sharp enough, and much lighter on mobile data.
+const srcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp')} 1600w`;
 ---
-<section class="section" id="samples" aria-labelledby="samples-title">
+<section class="section section--ink" id="samples" aria-labelledby="samples-title">
   <div class="container">
     <SectionHeading
       id="samples-title"
@@ -32,16 +36,26 @@ const mockupList = showLive ? [] : (only ?? []);
 
     {showLive && (
       <ul class="live-samples">
-        {matchingLive.map((d) => (
-          <li class="card live-sample reveal">
-            <div class="live-sample__bar" aria-hidden="true">
-              <span class="live-sample__dots"><i></i><i></i><i></i></span>
-              <span class="live-sample__addr">{d.id}.numanxstudio.com</span>
-            </div>
-            <a href={d.href} target="_blank" rel="noopener" class="live-sample__preview" tabindex="-1" aria-hidden="true">
-              <img src={d.wideThumb} alt="" width="800" height="500" loading="lazy" decoding="async" />
+        {matchingLive.map((d, i) => (
+          <li class="live-sample">
+            <a href={d.href} target="_blank" rel="noopener" class="live-sample__preview" tabindex="-1" aria-hidden="true" data-tilt>
+              <span class="live-sample__frame" data-mask>
+                <img
+                  src={d.wideThumb}
+                  srcset={srcset(d.wideThumb)}
+                  sizes="(min-width: 960px) 680px, 60vw"
+                  alt=""
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
             </a>
-            <div class="live-sample__body">
+            <div class="live-sample__body reveal">
+              {matchingLive.length > 1 && (
+                <p class="live-sample__idx" aria-hidden="true">{pad(i + 1)}<span> / {pad(matchingLive.length)}</span></p>
+              )}
               <div class="live-sample__top">
                 <span class="badge badge--outline">Sample design</span>
                 <span class="small muted">{d.category} · {d.tier}</span>
@@ -91,44 +105,60 @@ const mockupList = showLive ? [] : (only ?? []);
 </section>
 
 <style>
-  .live-samples { list-style: none; display: grid; gap: var(--nx-space-4); grid-template-columns: 1fr; }
-  @media (min-width: 768px) {
-    .live-samples { grid-template-columns: repeat(2, 1fr); }
-    /* An odd last card sits centred on its own row instead of hugging the left */
-    .live-sample:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--nx-space-4)) / 2); }
+  /* ---- The obsidian showcase: editorial case-study rows, alternating sides ---- */
+  #samples { background: radial-gradient(70% 50% at 50% 0%, rgba(212, 163, 89, 0.06), transparent 70%), var(--nx-page); }
+  .live-samples { list-style: none; display: grid; gap: clamp(3.5rem, 2rem + 5vw, 7rem); }
+  .live-sample { display: grid; gap: var(--nx-space-6); align-items: center; }
+  @media (min-width: 960px) {
+    .live-sample { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 1rem + 4vw, 5rem); }
+    .live-sample:nth-child(even) .live-sample__preview { order: 2; }
   }
-  .live-sample { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
-  .live-sample:hover { border-color: var(--nx-text); }
-  @media (prefers-reduced-motion: no-preference) {
-    .live-sample { transition: border-color var(--nx-dur) var(--nx-ease), translate var(--nx-dur) var(--nx-ease); }
-    .live-sample:hover { translate: 0 -2px; }
-  }
-  .live-sample__bar {
-    display: flex; align-items: center; gap: var(--nx-space-3);
-    padding: 0.65rem clamp(1.25rem, 1rem + 1vw, 2rem);
-    background: var(--nx-panel);
-    border-bottom: var(--nx-border);
-  }
-  .live-sample__dots { display: inline-flex; gap: 5px; }
-  .live-sample__dots i { display: block; width: 8px; height: 8px; border-radius: 50%; border: 1px solid #8a8a86; }
-  .live-sample__addr { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: var(--nx-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .live-sample__preview { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: var(--nx-border); background: var(--nx-panel); }
-  .live-sample__preview img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-  .live-sample__body { display: flex; flex-direction: column; gap: var(--nx-space-2); flex: 1; padding: clamp(1.25rem, 1rem + 1vw, 2rem); }
-  .live-sample__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--nx-space-2); margin-bottom: var(--nx-space-1); }
-  .live-sample h3 { font-size: var(--nx-step-2); margin: 0; }
-  .live-sample__ur { margin: 0; color: var(--nx-text); }
-  .live-sample__body > p.muted { margin: 0 0 var(--nx-space-3); }
-  .live-sample__actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-space-3); }
-  .live-sample__demo { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-weight: 600; }
 
+  /* Framed screenshot: the one place (with the phone) that carries a shadow */
+  .live-sample__preview { display: block; position: relative; border-radius: 14px; transform-style: preserve-3d; }
+  .live-sample__frame {
+    display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px;
+    background: var(--nx-ink-panel);
+    box-shadow: var(--nx-shadow-media), 0 0 0 1px var(--nx-ink-line);
+  }
+  .live-sample__frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  /* Light sheen that follows the cursor (set by the tilt script) */
+  .live-sample__preview::after {
+    content: ''; position: absolute; inset: 0; border-radius: 14px; pointer-events: none; opacity: 0;
+    background: radial-gradient(40% 55% at var(--gx, 50%) var(--gy, 30%), rgba(255, 244, 220, 0.14), transparent 70%);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .live-sample__preview {
+      transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 700ms var(--nx-ease-out);
+    }
+    .live-sample__preview::after { transition: opacity 500ms var(--nx-ease); }
+    .live-sample:hover .live-sample__preview::after { opacity: 1; }
+  }
+
+  .live-sample__body { display: flex; flex-direction: column; gap: var(--nx-space-2); min-width: 0; }
+  .live-sample__idx {
+    margin: 0 0 var(--nx-space-3);
+    font-family: var(--nx-font-display); font-weight: 500; font-size: var(--nx-step-3); line-height: 1;
+    letter-spacing: -0.02em; color: var(--nx-brass); font-variant-numeric: lining-nums tabular-nums;
+  }
+  .live-sample__idx span { font-size: 0.45em; color: var(--nx-muted); letter-spacing: 0.04em; vertical-align: 0.5em; margin-left: 0.2em; }
+  .live-sample__top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-space-2) var(--nx-space-3); margin-bottom: var(--nx-space-2); }
+  .live-sample h3 { font-size: var(--nx-step-3); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 var(--nx-space-1); }
+  .live-sample__ur { margin: 0; color: var(--nx-text); }
+  .live-sample__body > p.muted { margin: var(--nx-space-2) 0 var(--nx-space-4); max-width: 34rem; }
+  .live-sample__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-space-3) var(--nx-space-5); }
+  .live-sample__demo { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-weight: 600; color: var(--nx-text); }
+  .live-sample__demo:hover { color: var(--nx-brass); }
+
+  /* Business pages without a live demo yet: framed phone sample */
   .samples { list-style: none; display: grid; gap: var(--nx-space-4); grid-template-columns: 1fr; }
   @media (min-width: 640px) { .samples { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .samples { grid-template-columns: repeat(4, 1fr); } }
   .samples--one { grid-template-columns: 1fr !important; max-width: 40rem; }
-  .samples__item { display: grid; gap: var(--nx-space-4); justify-items: center; text-align: center; }
-  .samples--one .samples__item { grid-template-columns: auto 1fr; text-align: left; justify-items: start; align-items: center; }
+  .samples__item { display: grid; gap: var(--nx-space-5); justify-items: center; text-align: center; }
+  .samples--one .samples__item { grid-template-columns: auto 1fr; text-align: left; justify-items: start; align-items: center; gap: var(--nx-space-6); }
   @media (max-width: 520px) { .samples--one .samples__item { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
-  .samples__meta h3 { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-1); }
+  .samples__meta h3 { font-size: var(--nx-step-2); font-weight: 500; margin-bottom: var(--nx-space-2); }
   .samples__meta a { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-weight: 600; }
 </style>
