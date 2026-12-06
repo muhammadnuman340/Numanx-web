@@ -112,7 +112,7 @@ const initialLive = liveDemos?.[0];
   .hero { padding-block: clamp(2rem, 1.25rem + 4vw, 4.75rem) clamp(2rem, 1.5rem + 3vw, 4rem); }
   .hero__inner { display: grid; gap: var(--nx-space-6); align-items: center; }
   .hero__copy { min-width: 0; }
-  @media (min-width: 960px) { .hero__inner { grid-template-columns: 1.3fr 1fr; gap: var(--nx-space-7); } }
+  @media (min-width: 960px) { .hero__inner { grid-template-columns: 1.15fr 1fr; gap: var(--nx-space-7); align-items: start; } }
   .hero h1 { margin-bottom: var(--nx-space-3); max-width: 16ch; }
   .hero__ur { font-size: var(--nx-step-2); margin-bottom: var(--nx-space-4); color: var(--nx-text); }
   .hero .lede { margin-bottom: var(--nx-space-5); }
@@ -123,10 +123,10 @@ const initialLive = liveDemos?.[0];
   .hero__board {
     position: relative; width: 100%; isolation: isolate;
     display: grid; justify-items: center;
-    padding: clamp(1.25rem, 1rem + 2vw, 2.25rem) 0;
+    padding: clamp(1.25rem, 1rem + 2vw, 2.25rem);
   }
   .hero__board::before {
-    content: ''; position: absolute; inset: 9% 0 2% 0; border-radius: 36px; z-index: -1;
+    content: ''; position: absolute; inset: 0; border-radius: var(--r-board); z-index: -1;
     background:
       radial-gradient(circle, rgba(17, 17, 17, 0.13) 1.3px, transparent 1.6px) 0 0 / 18px 18px,
       linear-gradient(150deg, #ffd447 0%, #ffbf00 100%);
@@ -139,15 +139,17 @@ const initialLive = liveDemos?.[0];
     border-radius: 14px; padding: 0.55rem 0.85rem 0.55rem 0.55rem;
     box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.04);
     font-size: 0.8rem; line-height: 1.3; white-space: nowrap;
+    width: 10.75rem; box-sizing: border-box;
     pointer-events: none;
   }
   .hero__pop b { display: block; font: 700 0.85rem var(--nx-font-display); }
   .hero__pop span span { color: var(--muted); font-size: 0.75rem; }
   .hero__pop-i { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 10px; background: #fff4cc; color: var(--ink); flex: none; }
   .hero__pop-i--wa { background: var(--wa); color: #fff; }
-  .hero__pop--1 { left: 0; bottom: 18%; }
-  .hero__pop--2 { right: 0; top: 16%; }
-  @media (min-width: 960px) { .hero__pop--1 { left: -3%; } .hero__pop--2 { right: -3%; } }
+  /* Badges hang off the board's side edges, mirrored: left low, right high */
+  .hero__pop--1 { left: 0.5rem; bottom: 16%; }
+  .hero__pop--2 { right: 0.5rem; top: 16%; }
+  @media (min-width: 960px) { .hero__pop--1 { left: -1.75rem; } .hero__pop--2 { right: -1.75rem; } }
   @media (max-width: 479px) { .hero__pop { display: none; } }
   .hero__switcher { display: grid; justify-items: center; gap: var(--nx-space-1); }
   .hero__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--nx-space-2); }
