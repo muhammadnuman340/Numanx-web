@@ -1,34 +1,44 @@
 /* =========================================================================
-   NumanX Design Tokens — v1
+   NumanX Design Tokens — v2 "Ivory + Obsidian"
    Shared by every NumanX Studio site. Copy this file as-is.
-   Rules: see DESIGN.md. Yellow is a FILL colour only. Never yellow text on white.
+   Rules: see DESIGN.md. Yellow is a FILL colour only, and only on the primary
+   CTA and the logo mark. Dark "stages" use the .section--ink scope below.
    ========================================================================= */
 
 :root {
   /* ---- Colour: surfaces ---- */
-  --nx-page: #ffffff;        /* page background */
-  --nx-panel: #fafaf8;       /* panels, alternating sections, table headers */
-  --nx-line: #ececea;        /* 1px borders and dividers */
+  --nx-page: #faf7f1;        /* warm ivory page */
+  --nx-panel: #f3eee4;       /* panels, alternating sections, table headers */
+  --nx-line: #e4ddd0;        /* warm 1px hairlines and dividers */
+  --nx-raised: #fffdf9;      /* forms and inputs that sit on ivory */
 
   /* ---- Colour: text ---- */
-  --nx-text: #111111;        /* body + headings (18.9:1 on white) */
-  --nx-muted: #5c5c5c;       /* secondary text (6.7:1 on white, AA) */
-  --nx-gold-text: #7a5a00;   /* accent text on white (6.4:1, AA) */
+  --nx-text: #16120e;        /* body + headings (17.4:1 on ivory, 16.1:1 on panel) */
+  --nx-muted: #5e564c;       /* secondary text (6.8:1 on ivory, 6.2:1 on panel) */
+  --nx-gold-text: #7a5a00;   /* accent text (6.0:1 on ivory, 5.5:1 on panel) */
 
   /* ---- Colour: brand fill ---- */
-  --nx-yellow: #ffc414;      /* FILLS ONLY: buttons, badges, highlight bars, footer band */
+  --nx-yellow: #ffc414;      /* FILLS ONLY: primary CTA + logo mark. Nowhere else. */
   --nx-yellow-hover: #f0b400;
   --nx-yellow-active: #e0a800;
-  --nx-on-yellow: #111111;   /* the only text colour allowed on yellow (11.8:1) */
+  --nx-on-yellow: #16120e;   /* the only text colour allowed on yellow (11.7:1) */
+
+  /* ---- Colour: obsidian stages (header + hero, showcase, footer) ---- */
+  --nx-ink-bg: #0f0c0a;
+  --nx-ink-panel: #1a1613;
+  --nx-ink-line: rgba(244, 238, 228, 0.14);
+  --nx-ink-text: #f4eee4;    /* 16.9:1 on ink, 15.6:1 on ink panel */
+  --nx-ink-muted: #b4a898;   /* 8.4:1 on ink, 7.7:1 on ink panel */
+  --nx-brass: #d4a359;       /* accent text + hairlines on ink (8.5:1 on ink, 7.9:1 on ink panel) */
 
   /* ---- Colour: functional ---- */
-  --nx-focus: #111111;       /* focus ring */
+  --nx-focus: #16120e;       /* focus ring */
   --nx-focus-halo: #ffc414;  /* outer halo so the ring shows on dark AND light */
   --nx-success: #1f6b3a;     /* used sparingly, e.g. check icons (6.5:1) */
   --nx-danger: #a32020;      /* form errors (7.5:1) */
 
   /* ---- Typography ---- */
-  --nx-font-display: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --nx-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --nx-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --nx-font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
 
@@ -44,12 +54,12 @@
   --nx-urdu-scale: 1.12;     /* Urdu runs ~12% larger than the Latin next to it */
   --nx-urdu-leading: 2.1;    /* Nastaliq needs tall lines: never below 2.0 */
 
-  --nx-leading-tight: 1.05;
+  --nx-leading-tight: 1.02;
   --nx-leading-snug: 1.25;
   --nx-leading-body: 1.6;
 
-  --nx-weight-display: 800;
-  --nx-weight-display-heavy: 900;
+  --nx-weight-display: 500;
+  --nx-weight-display-heavy: 600;
 
   /* ---- Spacing (4px base) ---- */
   --nx-space-1: 0.25rem;
@@ -61,13 +71,16 @@
   --nx-space-7: 3rem;
   --nx-space-8: 4rem;
   --nx-space-9: 6rem;
-  --nx-section-y: clamp(2.75rem, 2rem + 3vw, 5rem);
+  --nx-section-y: clamp(3.25rem, 2rem + 4.5vw, 7.5rem);
 
   /* ---- Shape ---- */
-  --nx-radius: 16px;         /* cards, panels, inputs' container */
+  --nx-radius: 14px;         /* cards, panels, inputs' container */
   --nx-radius-sm: 10px;      /* inputs, small badges */
   --nx-radius-pill: 999px;   /* buttons */
   --nx-border: 1px solid var(--nx-line);
+
+  /* ---- Depth: media only (phone, showcase screenshots). Cards stay flat. ---- */
+  --nx-shadow-media: 0 40px 80px -30px rgba(0, 0, 0, 0.7), 0 18px 36px -18px rgba(0, 0, 0, 0.55);
 
   /* ---- Layout ---- */
   --nx-max: 72rem;           /* 1152px content width */
@@ -77,7 +90,29 @@
 
   /* ---- Motion ---- */
   --nx-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nx-ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* entrances (from numanx-design motion kit) */
   --nx-dur: 160ms;
   --nx-dur-md: 280ms;
   --nx-dur-lg: 460ms;
+}
+
+/* =========================================================================
+   Obsidian stage scope. Any element with .section--ink (or the shared shells
+   listed here) remaps the surface/text tokens, so buttons, eyebrows, cards and
+   Urdu lines inside it render correctly on dark with no per-component CSS.
+   --nx-border must be redeclared here: on :root it resolves to the ivory line.
+   ========================================================================= */
+.section--ink {
+  --nx-page: var(--nx-ink-bg);
+  --nx-panel: var(--nx-ink-panel);
+  --nx-raised: var(--nx-ink-panel);
+  --nx-line: var(--nx-ink-line);
+  --nx-text: var(--nx-ink-text);
+  --nx-muted: var(--nx-ink-muted);
+  --nx-gold-text: var(--nx-brass);
+  --nx-border: 1px solid var(--nx-ink-line);
+  --nx-focus: var(--nx-ink-text);
+  background: var(--nx-page);
+  color: var(--nx-text);
+  color-scheme: dark;
 }

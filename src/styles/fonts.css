@@ -1,12 +1,12 @@
-/* Self-hosted fonts via @fontsource. Latin subsets only for Archivo + Inter.
+/* Self-hosted fonts via @fontsource. Latin subsets only for Fraunces + Inter.
+   Fraunces 500/600 (display serif, ~18KB each) replaced Archivo 700/800/900.
    Urdu: Noto Nastaliq Urdu 400, cut down to the Urdu alphabet by
    scripts/subset-urdu.py (156KB -> ~99KB). Its unicode-range means browsers
    download it only when Urdu text is on the page, and font-display: swap keeps
    text visible while it loads. */
 
-@import '@fontsource/archivo/latin-700.css';
-@import '@fontsource/archivo/latin-800.css';
-@import '@fontsource/archivo/latin-900.css';
+@import '@fontsource/fraunces/latin-500.css';
+@import '@fontsource/fraunces/latin-600.css';
 
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-600.css';

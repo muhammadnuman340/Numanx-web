@@ -2,7 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/fonts.css';
 import '../styles/global.css';
-import archivo900 from '@fontsource/archivo/files/archivo-latin-900-normal.woff2?url';
+import fraunces500 from '@fontsource/fraunces/files/fraunces-latin-500-normal.woff2?url';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -50,10 +50,10 @@ const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
     <link rel="alternate" hreflang="x-default" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
 
-    <meta name="theme-color" content="#ffc414" />
+    <meta name="theme-color" content="#0f0c0a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preload" href={archivo900} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fraunces500} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.brand} />
@@ -91,6 +91,7 @@ const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
       import '../scripts/wa';
       import '../scripts/track';
       import '../scripts/lang';
+      import '../scripts/motion';
     </script>
     {showAnalytics && (
       <script
