@@ -3,6 +3,7 @@
 import Icon from '../Icon.astro';
 
 interface Props {
+  /** Plain ivory instead of a panel, to sit straight under the packages (the same-colour rule in global.css closes the gap). */
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
@@ -25,7 +26,7 @@ const steps = [
   },
 ];
 ---
-<section class:list={['section', compact ? 'guarantee-wrap--compact' : 'section--panel']} aria-labelledby="guarantee-title">
+<section class:list={['section', !compact && 'section--panel']} aria-labelledby="guarantee-title">
   <div class="container">
     <div class="guarantee reveal">
       <div class="guarantee__head">
@@ -50,7 +51,6 @@ const steps = [
 </section>
 
 <style>
-  .guarantee-wrap--compact { padding-top: 0; padding-bottom: var(--nx-section-y); }
   /* One panel, no cards inside it: the three promises are hairline-divided columns */
   .guarantee {
     display: grid; gap: var(--nx-space-7);

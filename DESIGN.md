@@ -99,12 +99,13 @@ Fluid with `clamp()`, from 375px to 1280px:
 | `--nx-step-2` | 22 → 28px | H3, list titles, FAQ questions |
 | `--nx-step-1` | 18 → 21px | Lede paragraphs |
 | `--nx-step-0` | 16 → 17px | Body |
-| `--nx-step--1` | 13 → 14px | Small print |
+| `--nx-step--1` | 14 → 14.4px | Small print (never under 14px) |
 
 - Hero H1: `clamp(2.6rem, …, 3.9rem)`, max 19ch. Long business-page headlines (over 44 characters) drop to `3.3rem` max, 21ch.
 - Headings are weight 500 (H3/H4 600), line height about 1.02–1.06, tracking `-0.015em` to `-0.03em`, `text-wrap: balance`.
 - Prices and numerals: `font-variant-numeric: lining-nums tabular-nums`.
-- Eyebrows: Inter 600, 0.74rem, uppercase, `0.14em` tracking, gold-text (brass on ink), with a 2rem × 1px rule before them.
+- Eyebrows: Inter 600, 0.78rem (12.5px), uppercase, `0.13em` tracking, gold-text (brass on ink), with a 2rem × 1px rule before them.
+- **Smallest text:** nothing a visitor reads is under 11px. Uppercase labels: badges 11.5px, footer and table-header labels 12px, eyebrows 12.5px; the hero phone's badge and hint 11px. Only the miniature screens inside the mock phones (`aria-hidden`) go smaller.
 - `.mark`: a fine gold-text underline (0.055em, offset 0.13em) under one word per heading. On headings it draws in once from the left.
 
 ### Urdu
@@ -124,6 +125,9 @@ Fluid with `clamp()`, from 375px to 1280px:
 - Content width is `--nx-max` (72rem / 1152px) plus `--nx-gutter` on each side.
 - Section headings are up to 54rem wide; ledes up to 40rem.
 - Alternate ivory sections with `.section--panel` for rhythm.
+- **Same colour in a row:** when two ivory sections (or two panel sections) meet, the second drops its top padding, so there is one section's worth of space between them, not two (`global.css`). Next to a CTA band, a plain section keeps half its padding on that side. Each section starts with its own rule, heading or box, so no extra line is added.
+- **Tables on phones:** under 640px (720px for the 3-package comparison) a table restacks instead of scrolling sideways: each row's label on its own line, the answers in columns under a header that stays in view below the site header. The `<table>` keeps explicit `role` attributes so it is still read as a table.
+- **Tap targets:** at least 44px. Short text links ("FAQ", "Home") use `.tap-wide`, an invisible 44px hit area that doesn't move the text.
 - **Ink rule:** a list or ledger starts with a 1px `--nx-text` rule; rows below use `--nx-line`.
 
 ---
@@ -165,7 +169,7 @@ Fluid with `clamp()`, from 375px to 1280px:
 
 ### Badges (`.badge`)
 
-- A small outlined label: uppercase 0.68rem, `0.12em` tracking, in gold-text (brass on ink). `.badge--outline` uses the muted colour and hairline.
+- A small outlined label: uppercase 0.72rem (11.5px), `0.1em` tracking, in gold-text (brass on ink). `.badge--outline` uses the muted colour and hairline.
 
 ### Icons
 
@@ -178,8 +182,8 @@ Fluid with `clamp()`, from 375px to 1280px:
 
 - **Header:** obsidian at 92% with a 12px blur, the yellow N, ivory nav with an underline sweep, ivory-outline Urdu toggle, yellow "Free demo". A 2px brass scroll-progress line.
 - **Footer:** obsidian, the yellow N, a serif closing line, brass column labels, ivory links with an underline sweep.
-- **Sticky bar (phones):** obsidian with blur; yellow "Free demo" plus an ivory-outline WhatsApp button.
-- **Floating WhatsApp (desktop):** an ink pill with a brass hairline border. On pages with a hero it stays tucked away until the hero scrolls past (the hero has its own WhatsApp button), so it never covers the demo tabs.
+- **Sticky bar (phones):** obsidian with blur; yellow "Free demo" plus an ivory-outline WhatsApp button. On pages with a hero it stays hidden until the hero's own two buttons (`[data-hero-cta]`) scroll off screen, and hides again when they come back. Under 768px `html` has `scroll-padding-bottom` equal to the bar, so focused and scrolled-to items never end up behind it. Its height is reserved from the first paint (no layout shift on slow connections).
+- **Floating WhatsApp (768px and up):** a 56px round ink button with a brass hairline border; the "Chat on WhatsApp" label slides out on hover or keyboard focus. From 1360px it is centred in the empty margin beside the content column (48px from 1272px, where the margin is narrower), so it never covers content. On pages with a hero it stays tucked away until the hero scrolls past (the hero has its own WhatsApp button), so it never covers the demo tabs.
 - **Icons:** `favicon.svg` and `apple-touch-icon.png` are the header mark (yellow square, Fraunces 600 N), built by `node scripts/make-icons.mjs`.
 
 ### Forms

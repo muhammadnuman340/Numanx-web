@@ -12,6 +12,11 @@ html {
   text-size-adjust: 100%;
   scroll-padding-top: 5rem;
 }
+/* Phones: the quick-contact bar covers the bottom ~70px, so the browser keeps focused and
+   scrolled-to items above it (WCAG 2.4.11, focus not obscured). */
+@media (max-width: 767px) {
+  html { scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -84,15 +89,30 @@ h1 [lang='ur'], h2 [lang='ur'], h3 [lang='ur'],
 .section--panel { background: var(--nx-panel); border-block: var(--nx-border); }
 /* Dark stages: tokens come from .section--ink in tokens.css */
 .section--ink.section--panel { border-color: var(--nx-ink-line); }
+/* Two sections of the same colour in a row get one section's worth of space between them, not
+   two (it left empty bands of ~200px on desktop and ~110px on phones). The second one starts
+   with its own rule, heading or box, so no extra line is needed. Specificity (0,1,1) is just above
+   .section and below a component's own scoped rules, so e.g. the small "other businesses" strip
+   keeps its spacing. Astro inlines small component scripts right after their section, so each
+   rule also steps over one <script>. */
+:where(.section:not(.section--panel, .section--ink)) + section.section:where(:not(.section--panel, .section--ink)),
+:where(.section:not(.section--panel, .section--ink)) + script + section.section:where(:not(.section--panel, .section--ink)) { padding-top: 0; }
+:where(.section--panel:not(.section--ink)):has(+ section.section--panel:not(.section--ink), + script + section.section--panel:not(.section--ink)) { border-bottom: 0; }
+:where(.section--panel:not(.section--ink)) + section.section--panel:where(:not(.section--ink)),
+:where(.section--panel:not(.section--ink)) + script + section.section--panel:where(:not(.section--ink)) { padding-top: 0; border-top: 0; }
+/* The CTA band sits between hairlines; next to a plain section it needs only half the usual
+   space on that side. */
+:where(.section:not(.section--panel, .section--ink)):has(+ .cta-band) { padding-bottom: calc(var(--nx-section-y) * 0.5); }
+.cta-band + :where(.section:not(.section--panel, .section--ink)) { padding-top: calc(var(--nx-section-y) * 0.5); }
 .measure { max-width: var(--nx-max-text); }
 .stack > * + * { margin-top: var(--nx-space-4); }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: var(--nx-space-2);
   font-family: var(--nx-font-body);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--nx-gold-text);
   margin-bottom: var(--nx-space-4);
@@ -202,9 +222,9 @@ a.card:hover { border-color: var(--nx-text); }
   background: transparent;
   color: var(--nx-gold-text);
   border: 1px solid currentColor;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: 1.4;
 }
@@ -348,6 +368,10 @@ html[data-lang='en'] [lang='ur']:not([data-keep-ur]) { display: none !important;
   .sweep { transition: background-size var(--nx-dur-md) var(--nx-ease-out), color var(--nx-dur) var(--nx-ease); }
 }
 .sweep:hover, .sweep:focus-visible { background-size: 100% 1px; text-decoration: none; }
+/* Short text links ("FAQ", "Home") still get a 44px-wide tap area: an invisible hit box centred
+   on the link, so the text and its underline don't move. */
+.tap-wide { position: relative; }
+.tap-wide::after { content: ''; position: absolute; inset-block: 0; left: 50%; width: max(100%, var(--nx-tap)); translate: -50% 0; }
 
 /* Defer off-screen Nastaliq Urdu shaping on mid-page sections (excludes #demo and footer so no overlap occurs).
    Switched off (nx-cv-off, set in Base.astro) the moment someone follows a #link, so the jump lands exactly. */

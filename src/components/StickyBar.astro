@@ -30,7 +30,30 @@ const { message, type, hideDemo = false } = Astro.props;
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-top: var(--nx-border);
+    /* Full height from the first paint: on slow connections the browser can paint before the
+       buttons have arrived, and a bar that then grows from 20 to 70px counts as a layout shift. */
+    min-height: calc(50px + 1.2rem + 1px + env(safe-area-inset-bottom));
   }
   .sticky-bar .btn { flex: 1; min-height: 50px; padding-inline: 0.75rem; }
+  /* The hero already shows the same two buttons, so the bar stays out of the way until they
+     scroll off screen (and comes back if they return). JS only (nx-js is set in <head>):
+     without JS, or without :has(), the bar always shows. visibility: hidden keeps it out of the
+     tab order while tucked away. */
+  :global(html.nx-js:has([data-hero-cta])) .sticky-bar:not(.is-out) { visibility: hidden; opacity: 0; translate: 0 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sticky-bar { transition: opacity 240ms var(--nx-ease-out), translate 240ms var(--nx-ease-out), visibility 240ms; }
+  }
   @media (min-width: 768px) { .sticky-bar { display: none; } }
 </style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.sticky-bar');
+  const cta = document.querySelector('[data-hero-cta]');
+  if (bar && cta) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => bar.classList.toggle('is-out', !e.isIntersecting)).observe(cta);
+    } else {
+      bar.classList.add('is-out');
+    }
+  }
+</script>

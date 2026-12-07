@@ -176,8 +176,8 @@ const thumb2x = (src: string) => src.replace(/\.webp$/, '@2x.webp');
     color: #fff; text-align: center; justify-items: center;
   }
   .pl__badge {
-    font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em;
-    padding: 4px 10px; border-radius: 99px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+    padding: 4px 11px; border-radius: 99px;
     background: rgba(15, 12, 10, 0.55); border: 1px solid rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.88);
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   }
@@ -185,14 +185,14 @@ const thumb2x = (src: string) => src.replace(/\.webp$/, '@2x.webp');
     min-height: 44px; padding-inline: 22px; font-size: 13px;
     box-shadow: 0 0 0 6px rgba(255, 196, 20, 0.16), 0 12px 30px -10px rgba(0, 0, 0, 0.8);
   }
-  .pl__hint { font-size: 10px; color: rgba(255, 255, 255, 0.7); }
+  .pl__hint { font-size: 11px; color: rgba(255, 255, 255, 0.78); }
 
   .pl__stage { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--p-bg); }
   .pl__stage[hidden], .pl__facade[hidden] { display: none; }
   .pl__livebar {
     display: flex; align-items: center; justify-content: space-between;
     padding: 7px 12px;
-    background: #111; color: #fff; font-size: 10.5px; font-weight: 700;
+    background: #111; color: #fff; font-size: 11px; font-weight: 700;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     flex-shrink: 0;
   }
@@ -200,7 +200,7 @@ const thumb2x = (src: string) => src.replace(/\.webp$/, '@2x.webp');
   .pl__status i { width: 7px; height: 7px; border-radius: 50%; background: var(--nx-brass); display: inline-block; box-shadow: 0 0 0 3px rgba(212, 163, 89, 0.22); }
   .pl__stop {
     background: transparent; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff;
-    border-radius: 99px; padding: 3px 9px; font-size: 10px; font-weight: 600; cursor: pointer;
+    border-radius: 99px; min-height: 26px; padding: 3px 12px; font-size: 11px; font-weight: 600; cursor: pointer;
   }
   .pl__stop:hover { background: #f4eee4; color: #0f0c0a; border-color: #f4eee4; }
   .pl__viewport { position: relative; flex: 1; overflow: hidden; background: var(--p-bg); }

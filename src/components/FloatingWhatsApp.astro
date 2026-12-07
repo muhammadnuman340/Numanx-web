@@ -1,5 +1,5 @@
 ---
-// Desktop only: round WhatsApp button, bottom right. Hidden below 768px (sticky bar takes over).
+// Tablet and desktop: round WhatsApp button, bottom right. Hidden below 768px (sticky bar takes over).
 import Icon from './Icon.astro';
 import { waLink } from '../lib/whatsapp';
 
@@ -21,10 +21,13 @@ const { message } = Astro.props;
 </a>
 
 <style>
+  /* A 56px round button. It used to be a 226px pill that covered the right edge of the content
+     (FAQ arrows, form fields, cards). The label slides out on hover or keyboard focus; the link's
+     accessible name is its aria-label either way. */
   .float-wa {
-    position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 50;
-    display: none; align-items: center; gap: 0.6rem;
-    min-height: 56px; padding: 0 1.3rem 0 1.1rem;
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50;
+    display: none; align-items: center;
+    min-width: 56px; min-height: 56px; padding: 0 16px;
     background: rgba(15, 12, 10, 0.92); color: var(--nx-ink-text);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
@@ -33,21 +36,36 @@ const { message } = Astro.props;
     border: 1px solid rgba(212, 163, 89, 0.5);
     box-shadow: 0 18px 40px -18px rgba(15, 12, 10, 0.6);
   }
-  .float-wa :global(svg) { color: var(--nx-brass); }
-  .float-wa:hover { background: var(--nx-ink-bg); border-color: var(--nx-brass); }
+  .float-wa :global(svg) { color: var(--nx-brass); flex: none; }
+  .float-wa__label { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; }
+  .float-wa:hover, .float-wa:focus-visible { background: var(--nx-ink-bg); border-color: var(--nx-brass); }
+  .float-wa:hover .float-wa__label,
+  .float-wa:focus-visible .float-wa__label { max-width: 12rem; opacity: 1; margin-left: 0.6rem; }
+  .float-wa:active { scale: 0.97; }
   .float-wa:focus-visible { outline-color: var(--nx-ink-bg); }
-  /* The hero has its own WhatsApp button, so the pill stays tucked away while the hero is on
+  /* The hero has its own WhatsApp button, so the button stays tucked away while the hero is on
      screen and never covers the demo tabs. JS only (nx-js is set in <head>): without JS, or
-     without :has(), the pill always shows. */
+     without :has(), it always shows. */
   :global(html.nx-js:has([data-hero])) .float-wa:not(.is-out) { opacity: 0; visibility: hidden; translate: 0 12px; }
   @media (prefers-reduced-motion: no-preference) {
     .float-wa {
-      transition: background-color var(--nx-dur) var(--nx-ease), transform var(--nx-dur) var(--nx-ease),
+      transition: background-color var(--nx-dur) var(--nx-ease), transform var(--nx-dur) var(--nx-ease), scale 120ms var(--nx-ease),
         opacity 260ms var(--nx-ease-out), translate 260ms var(--nx-ease-out), visibility 260ms;
     }
+    .float-wa__label { transition: max-width 280ms var(--nx-ease-out), opacity 200ms var(--nx-ease-out), margin-left 280ms var(--nx-ease-out); }
     .float-wa:hover { transform: translateY(-2px); }
   }
   @media (min-width: 768px) { .float-wa { display: inline-flex; } }
+  /* Wide screens: centre it in the empty margin beside the 1152px content column, so it never
+     sits on top of content. % (not vw) is the viewport without its scrollbar, so a Windows
+     scrollbar can't push it into the content. 1272-1359px: the margin is only 60-100px, so the
+     button is 48px (still a full tap target). From 1360px: the full 56px. */
+  @media (min-width: 1272px) {
+    .float-wa { min-width: 48px; min-height: 48px; padding: 0 12px; right: max(4px, calc((100% - var(--nx-max)) / 4 - 24px)); bottom: 1.5rem; }
+  }
+  @media (min-width: 1360px) {
+    .float-wa { min-width: 56px; min-height: 56px; padding: 0 16px; right: clamp(1.5rem, calc((100% - var(--nx-max)) / 4 - 28px), 4rem); bottom: 2rem; }
+  }
 </style>
 
 <script>

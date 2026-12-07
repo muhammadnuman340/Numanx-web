@@ -43,7 +43,7 @@
   --nx-font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
 
   /* Fluid type scale (mobile → desktop) */
-  --nx-step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --nx-step--1: clamp(0.875rem, 0.84rem + 0.1vw, 0.9rem); /* never under 14px */
   --nx-step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   --nx-step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
   --nx-step-2: clamp(1.35rem, 1.2rem + 0.75vw, 1.75rem);

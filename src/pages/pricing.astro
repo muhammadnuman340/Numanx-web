@@ -57,25 +57,25 @@ const rows: { label: string; v: (boolean | string)[] }[] = [
     <div class="container">
       <SectionHeading id="compare-title" eyebrow="Compare" title="What’s in each package" ur="ہر پیکج میں کیا شامل ہے" />
       <div class="cmp" role="region" aria-labelledby="compare-title" tabindex="0">
-        <table>
+        <table role="table">
           <caption class="sr-only">Package comparison</caption>
-          <thead>
-            <tr>
-              <th scope="col">Feature</th>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Feature</th>
               {packages.map((p) => (
-                <th scope="col" class:list={[p.popular && 'cmp__pop']}>
+                <th scope="col" role="columnheader" class:list={[p.popular && 'cmp__pop']}>
                   {p.name}
                   <span class="cmp__price">{formatPrice(p.price)}{p.billing !== 'quote' && ` PKR · ${billingLabel[p.billing]}`}</span>
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {rows.map((r) => (
-              <tr>
-                <th scope="row">{r.label}</th>
+              <tr role="row">
+                <th scope="row" role="rowheader">{r.label}</th>
                 {r.v.map((v, i) => (
-                  <td class:list={[packages[i]?.popular && 'cmp__popcol']}>
+                  <td role="cell" class:list={[packages[i]?.popular && 'cmp__popcol']}>
                     {v === true && <><Icon name="check" size={18} label="Included" /></>}
                     {v === false && <><Icon name="minus" size={18} label="Not included" /></>}
                     {typeof v === 'string' && v}
@@ -97,21 +97,21 @@ const rows: { label: string; v: (boolean | string)[] }[] = [
     <div class="container">
       <SectionHeading id="addons-title" eyebrow="Add-ons" title="Extras, if you need them" ur="اضافی سروسز" />
       <div class="cmp addons" role="region" aria-labelledby="addons-title" tabindex="0">
-        <table>
+        <table role="table">
           <caption class="sr-only">Add-ons and their prices</caption>
-          <thead><tr><th scope="col">Add-on</th><th scope="col">Price (PKR)</th><th scope="col">How often</th></tr></thead>
-          <tbody>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Add-on</th><th scope="col" role="columnheader">Price (PKR)</th><th scope="col" role="columnheader">How often</th></tr></thead>
+          <tbody role="rowgroup">
             {addOns.map((a) => (
-              <tr>
-                <th scope="row">{a.name}{a.note && <span class="small muted addons__note">{a.note}</span>}</th>
-                <td>{formatPrice(a.price)}</td>
-                <td><span class="badge badge--outline">{billingLabel[a.billing]}</span></td>
+              <tr role="row">
+                <th scope="row" role="rowheader">{a.name}{a.note && <span class="small muted addons__note">{a.note}</span>}</th>
+                <td role="cell" class="addons__price">{formatPrice(a.price)}</td>
+                <td role="cell" class="addons__often"><span class="badge badge--outline">{billingLabel[a.billing]}</span></td>
               </tr>
             ))}
-            <tr>
-              <th scope="row">{carePlan.name}<span class="small muted addons__note">Hosting, edits, backups, updates.</span></th>
-              <td>{formatPrice(carePlan.price)}</td>
-              <td><span class="badge badge--outline">{billingLabel.monthly}</span></td>
+            <tr role="row">
+              <th scope="row" role="rowheader">{carePlan.name}<span class="small muted addons__note">Hosting, edits, backups, updates.</span></th>
+              <td role="cell" class="addons__price">{formatPrice(carePlan.price)}</td>
+              <td role="cell" class="addons__often"><span class="badge badge--outline">{billingLabel.monthly}</span></td>
             </tr>
           </tbody>
         </table>
@@ -127,7 +127,6 @@ const rows: { label: string; v: (boolean | string)[] }[] = [
 </Base>
 
 <style>
-  .price-hero { padding-bottom: 0; }
   .price-hero h1 { font-size: var(--nx-step-4); max-width: 18ch; margin-bottom: var(--nx-space-2); }
   .price-hero__ur { font-size: var(--nx-step-1); }
   .price-legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--nx-space-3) var(--nx-space-6); margin-top: var(--nx-space-5); font-size: var(--nx-step--1); color: var(--nx-muted); }
@@ -147,5 +146,38 @@ const rows: { label: string; v: (boolean | string)[] }[] = [
   .cmp td :global(svg[aria-label='Included']) { color: var(--nx-gold-text); }
   .cmp td :global(svg[aria-label='Not included']) { color: #857b6d; }
   .addons__note { display: block; font-weight: 400; }
+
+  /* Phones and small tablets: no sideways scrolling (the tables used to hide two packages and cut the prices).
+     Comparison: the package names stay in view as a sticky header; each feature is a line of its own
+     with the three answers in columns under it. Add-ons: name and note on the left, price and
+     "how often" stacked on the right. Explicit roles keep both read as tables after the display change.
+     overflow: clip keeps the rounded corners without a scroll box, so the sticky header works.
+     Up to 719px: below that the container is narrower than the 640px the comparison needs. */
+  @media (max-width: 719px) {
+    .cmp { overflow: clip; }
+    .cmp table, .addons table { min-width: 0; }
+    .cmp table, .cmp thead, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; }
+    .cmp tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cmp thead { position: sticky; top: 64px; z-index: 1; }
+    .cmp thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; border: 0; }
+    .cmp thead th { padding: var(--nx-space-3); font-size: var(--nx-step-0); }
+    .cmp__price { font-size: 0.75rem; line-height: 1.35; margin-top: 2px; }
+    .cmp tbody th { grid-column: 1 / -1; border-bottom: 0; padding: var(--nx-space-4) var(--nx-space-3) var(--nx-space-1); }
+    .cmp td { padding: var(--nx-space-1) var(--nx-space-3) var(--nx-space-4); font-size: var(--nx-step--1); line-height: 1.4; }
+    .cmp tbody tr:last-child td { border-bottom: 0; }
+
+    .addons tr { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; }
+    .addons thead th:first-child { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; padding: var(--nx-space-3) var(--nx-space-4); }
+    .addons thead { position: static; }
+    .addons thead tr { border-bottom: var(--nx-border); background: var(--nx-panel); }
+    .addons thead th { font-size: var(--nx-step-0); padding: var(--nx-space-3) var(--nx-space-4); }
+    .addons thead th:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; border: 0; }
+    .addons thead th:nth-child(2) { text-align: right; }
+    .addons tbody tr:not(:last-child) { border-bottom: var(--nx-border); }
+    .addons tbody th, .addons tbody td { border-bottom: 0; }
+    .addons tbody th { grid-column: 1; grid-row: 1 / span 2; padding: var(--nx-space-4); }
+    .addons td.addons__price { grid-column: 2; grid-row: 1; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; padding: var(--nx-space-4) var(--nx-space-4) var(--nx-space-2) 0; white-space: nowrap; }
+    .addons td.addons__often { grid-column: 2; grid-row: 2; text-align: right; padding: 0 var(--nx-space-4) var(--nx-space-4) 0; align-self: start; }
+  }
   .pay-note { margin-top: var(--nx-space-4); }
 </style>
