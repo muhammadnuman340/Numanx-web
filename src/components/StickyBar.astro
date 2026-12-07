@@ -1,5 +1,7 @@
 ---
-// Mobile only: bar stuck to the bottom with the two actions. Hidden at 768px and up.
+// Phones, tablets and small laptops (under 1272px): bar stuck to the bottom with the two actions.
+// From 1272px the round FloatingWhatsApp button takes over: only there is there an empty margin
+// beside the content for it to sit in.
 import Icon from './Icon.astro';
 import { waLink } from '../lib/whatsapp';
 
@@ -43,7 +45,13 @@ const { message, type, hideDemo = false } = Astro.props;
   @media (prefers-reduced-motion: no-preference) {
     .sticky-bar { transition: opacity 240ms var(--nx-ease-out), translate 240ms var(--nx-ease-out), visibility 240ms; }
   }
-  @media (min-width: 768px) { .sticky-bar { display: none; } }
+  /* Tablets and small laptops: the two buttons keep a comfortable width, centred, instead of
+     stretching across the screen */
+  @media (min-width: 768px) {
+    .sticky-bar { justify-content: center; }
+    .sticky-bar .btn { flex: 0 1 15rem; }
+  }
+  @media (min-width: 1272px) { .sticky-bar { display: none; } }
 </style>
 
 <script>

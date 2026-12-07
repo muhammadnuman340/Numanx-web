@@ -17,10 +17,13 @@ interface Props {
   accent?: string;
   /** The business type's icon (businesses.ts icon), used as the sample site's logo */
   icon?: IconName;
+  /** Which screen of the static sample: its home page, or the same site with its menu open
+      (the showcase card uses the menu, so a business page never shows one screen twice) */
+  screen?: 'home' | 'menu';
   size?: 'lg' | 'sm';
   liveDemo?: LiveDemo;
 }
-const { label = '', tagline = '', sections = [], cta = '', accent = '#2f4a5f', icon = 'store', size = 'lg', liveDemo } = Astro.props;
+const { label = '', tagline = '', sections = [], cta = '', accent = '#2f4a5f', icon = 'store', screen = 'home', size = 'lg', liveDemo } = Astro.props;
 const thumb2x = (src: string) => src.replace(/\.webp$/, '@2x.webp');
 
 // Each section row of the static sample gets the icon its name suggests (display only, no new copy).
@@ -90,7 +93,7 @@ const rowIcon = (s: string): IconName => {
         </div>
       </div>
     ) : (
-      <div class="phone__screen ps" aria-hidden="true" style={`--a:${accent};`}>
+      <div class:list={['phone__screen ps', screen === 'menu' && 'ps--menu']} aria-hidden="true" style={`--a:${accent};`}>
         <div class="ps__top">
           <div class="phone__status">
             <span>9:41</span>
@@ -103,22 +106,39 @@ const rowIcon = (s: string): IconName => {
           <div class="ps__bar">
             <span class="ps__logo"><Icon name={icon} size={14} /></span>
             <span class="ps__name">{label}</span>
-            <span class="ps__menu"></span>
+            <span class={screen === 'menu' ? 'ps__close' : 'ps__menu'}></span>
           </div>
-          <div class="ps__hero">
-            <span class="ps__mark"><Icon name={icon} size={96} /></span>
-            <span class="ps__kicker">Quetta</span>
-            <span class="ps__title">{label}</span>
-            <span class="ps__tag">{tagline}</span>
-            <span class="ps__btn">{cta}</span>
-          </div>
+          {screen === 'home' && (
+            <div class="ps__hero">
+              <span class="ps__mark"><Icon name={icon} size={96} /></span>
+              <span class="ps__kicker">Quetta</span>
+              <span class="ps__title">{label}</span>
+              <span class="ps__tag">{tagline}</span>
+              <span class="ps__btn">{cta}</span>
+            </div>
+          )}
         </div>
-        <ul class="ps__grid">
-          {sections.map((s) => (
-            <li><span class="ps__ico"><Icon name={rowIcon(s)} size={14} /></span><span>{s}</span></li>
-          ))}
-        </ul>
-        <div class="ps__map"><span class="ps__pin"><Icon name="map-pin" size={14} /></span><span class="ps__place">Quetta</span></div>
+        {screen === 'home' ? (
+          <>
+            <ul class="ps__grid">
+              {sections.map((s) => (
+                <li><span class="ps__ico"><Icon name={rowIcon(s)} size={14} /></span><span>{s}</span></li>
+              ))}
+            </ul>
+            <div class="ps__map"><span class="ps__pin"><Icon name="map-pin" size={14} /></span><span class="ps__place">Quetta</span></div>
+          </>
+        ) : (
+          <>
+            <span class="ps__mark ps__mark--menu"><Icon name={icon} size={96} /></span>
+            <div class="ps__intro"><span class="ps__kicker">Quetta</span><span class="ps__tag">{tagline}</span></div>
+            <ul class="ps__nav">
+              {sections.map((s) => (
+                <li><span class="ps__ico"><Icon name={rowIcon(s)} size={14} /></span><span class="ps__nav-t">{s}</span><Icon name="arrow-right" size={14} class="ps__go" /></li>
+              ))}
+            </ul>
+            <span class="ps__btn ps__btn--wide">{cta}</span>
+          </>
+        )}
         <div class="ps__wa"><Icon name="whatsapp" size={14} /> WhatsApp</div>
       </div>
     )}
@@ -346,6 +366,29 @@ const rowIcon = (s: string): IconName => {
     background: #187a44; color: #fff; font-weight: 700;
   }
   .ps__wa :global(svg) { width: 1.25em; height: 1.25em; }
+  /* The menu screen (showcase card): the same site with its menu open, on its deep brand colour */
+  .ps--menu { position: relative; isolation: isolate; background: var(--a-deep); color: #fff; }
+  .ps--menu .ps__top { border-radius: 0; padding-bottom: 0; background: transparent; }
+  .ps__close { position: relative; width: 1.25em; height: 1.25em; flex-shrink: 0; opacity: 0.9; }
+  .ps__close::before, .ps__close::after {
+    content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 1.5px; margin-top: -0.75px;
+    background: currentColor; border-radius: 1px; rotate: 45deg;
+  }
+  .ps__close::after { rotate: -45deg; }
+  .ps__mark--menu { z-index: -1; top: auto; bottom: 3.2em; right: -2.4em; opacity: 0.08; }
+  .ps__mark--menu :global(svg) { width: 14em; height: 14em; }
+  .ps__intro { display: grid; gap: 0.2em; padding: 1.1em 1.2em 0; }
+  .ps--menu .ps__tag { color: rgba(255, 255, 255, 0.78); }
+  .ps__nav { list-style: none; margin: 0.9em 1.2em 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .ps__nav li {
+    display: flex; align-items: center; gap: 0.75em;
+    padding: 0.8em 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .ps__nav .ps__ico { background: rgba(255, 255, 255, 0.13); color: #fff; flex-shrink: 0; }
+  .ps__nav-t { flex: 1; min-width: 0; font-family: var(--nx-font-display); font-weight: 500; font-size: 1.4em; line-height: 1.1; letter-spacing: -0.01em; }
+  .ps__nav :global(.ps__go) { width: 1.15em; height: 1.15em; flex-shrink: 0; opacity: 0.6; }
+  .ps__btn--wide { display: block; margin: 1.2em 1.2em 0; text-align: center; }
+  .ps--menu .ps__wa { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); } /* stays distinct on a green brand */
   /* Under the hero text on phones: a little smaller, everything inside scales with it */
   @media (max-width: 599px) {
     .phone--lg.phone:not(.phone--live) .phone__frame { width: 240px; }

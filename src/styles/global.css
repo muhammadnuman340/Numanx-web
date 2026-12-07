@@ -12,9 +12,9 @@ html {
   text-size-adjust: 100%;
   scroll-padding-top: 5rem;
 }
-/* Phones: the quick-contact bar covers the bottom ~70px, so the browser keeps focused and
+/* Under 1272px the quick-contact bar covers the bottom ~70px, so the browser keeps focused and
    scrolled-to items above it (WCAG 2.4.11, focus not obscured). */
-@media (max-width: 767px) {
+@media (max-width: 1271px) {
   html { scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -1,5 +1,6 @@
 ---
-// Tablet and desktop: round WhatsApp button, bottom right. Hidden below 768px (sticky bar takes over).
+// Wide screens (1272px and up): round WhatsApp button in the empty margin, bottom right.
+// Below 1272px there is no margin, so anything floating would cover content: the sticky bar takes over.
 import Icon from './Icon.astro';
 import { waLink } from '../lib/whatsapp';
 
@@ -55,13 +56,12 @@ const { message } = Astro.props;
     .float-wa__label { transition: max-width 280ms var(--nx-ease-out), opacity 200ms var(--nx-ease-out), margin-left 280ms var(--nx-ease-out); }
     .float-wa:hover { transform: translateY(-2px); }
   }
-  @media (min-width: 768px) { .float-wa { display: inline-flex; } }
   /* Wide screens: centre it in the empty margin beside the 1152px content column, so it never
      sits on top of content. % (not vw) is the viewport without its scrollbar, so a Windows
      scrollbar can't push it into the content. 1272-1359px: the margin is only 60-100px, so the
      button is 48px (still a full tap target). From 1360px: the full 56px. */
   @media (min-width: 1272px) {
-    .float-wa { min-width: 48px; min-height: 48px; padding: 0 12px; right: max(4px, calc((100% - var(--nx-max)) / 4 - 24px)); bottom: 1.5rem; }
+    .float-wa { display: inline-flex; min-width: 48px; min-height: 48px; padding: 0 12px; right: max(4px, calc((100% - var(--nx-max)) / 4 - 24px)); bottom: 1.5rem; }
   }
   @media (min-width: 1360px) {
     .float-wa { min-width: 56px; min-height: 56px; padding: 0 16px; right: clamp(1.5rem, calc((100% - var(--nx-max)) / 4 - 28px), 4rem); bottom: 2rem; }

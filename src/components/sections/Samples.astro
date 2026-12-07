@@ -20,8 +20,9 @@ const showLive = matchingLive.length > 0;
 // without live demos yet, show the PhoneMockup card.
 const mockupList = showLive ? [] : (only ?? []);
 const pad = (n: number) => String(n).padStart(2, '0');
-// 2x previews for wide screens. Phones are told the image is 60vw wide, so even a 3x
-// phone picks the 800px file: sharp enough, and much lighter on mobile data.
+// 2x previews for wide screens. 768-959px: the screenshot fills the column (about 92vw).
+// Phones (only pages with a single live sample; the swipe row uses phone captures) are told
+// 60vw, so even a 3x phone picks the 800px file: sharp enough, and much lighter on mobile data.
 const srcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp')} 1600w`;
 // Under 768px the showcase is a swipe row of phone-shaped previews (the hero phone's 375/750 captures).
 const phoneSrcset = (src: string) => `${src} 375w, ${src.replace(/\.webp$/, '@2x.webp')} 750w`;
@@ -48,7 +49,7 @@ const rail = showLive && matchingLive.length > 1;
                   <img
                     src={d.wideThumb}
                     srcset={srcset(d.wideThumb)}
-                    sizes="(min-width: 960px) 680px, 60vw"
+                    sizes="(min-width: 960px) 680px, (min-width: 768px) 92vw, 60vw"
                     alt=""
                     width="800"
                     height="500"
@@ -103,7 +104,7 @@ const rail = showLive && matchingLive.length > 1;
       <ul class:list={['samples', mockupList.length === 1 && 'samples--one']}>
         {mockupList.map((b) => (
           <li class="card card--panel samples__item reveal">
-            <PhoneMockup {...b.sample} icon={b.icon} size="sm" />
+            <PhoneMockup {...b.sample} icon={b.icon} size="sm" screen="menu" />
             <div class="samples__meta">
               <h3>{b.sample.label}</h3>
               <p class="small muted">Sample design for {b.name.toLowerCase()}: {b.sample.sections.join(', ')}.</p>

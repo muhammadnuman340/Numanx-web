@@ -67,8 +67,9 @@ const year = new Date().getFullYear();
     border-top: var(--nx-border);
     padding-block: var(--nx-space-9) var(--nx-space-6);
   }
-  /* extra space so the mobile sticky bar never covers the footer */
-  @media (max-width: 767px) { .site-footer { padding-top: var(--nx-space-8); padding-bottom: calc(var(--nx-space-6) + 84px); } }
+  /* extra space so the sticky bar (under 1272px) never covers the footer */
+  @media (max-width: 767px) { .site-footer { padding-top: var(--nx-space-8); } }
+  @media (max-width: 1271px) { .site-footer { padding-bottom: calc(var(--nx-space-6) + 84px); } }
   .site-footer a { color: var(--nx-text); display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--nx-tap); background-position: 0 calc(100% - 0.6rem); padding-bottom: 0; }
   .site-footer a:hover { color: var(--nx-brass); }
   .site-footer a :global(svg) { color: var(--nx-brass); }
