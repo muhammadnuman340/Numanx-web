@@ -59,4 +59,9 @@ const icons: IconName[] = ['server', 'edit', 'backup', 'refresh'];
   .care__list li.card { display: grid; gap: var(--nx-space-3); align-content: start; background: transparent; border: 0; border-bottom: var(--nx-border); border-radius: 0; padding: var(--nx-space-5) 0; }
   .care__list h3 { font-size: var(--nx-step-2); font-weight: 500; margin-bottom: var(--nx-space-1); }
   .care__list p { margin: 0; font-size: var(--nx-step--1); }
+  /* Phones: icon beside the text, not above it (a 2x2 grid would set the long "Edits" text
+     13 lines tall beside a 3-line neighbour) */
+  @media (max-width: 599px) {
+    .care__list li.card { grid-template-columns: auto 1fr; gap: var(--nx-space-4); padding: var(--nx-space-4) 0; }
+  }
 </style>

@@ -94,10 +94,12 @@ const accountability: { icon: IconName; label: string; value: string }[] = [
     background: var(--nx-panel); border-radius: var(--nx-radius-sm);
     filter: grayscale(1) contrast(1.06);
   }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .about__img { transition: filter 700ms var(--nx-ease); }
-    .about__img:hover { filter: grayscale(0.1) contrast(1.02); }
-  }
+  /* Phones: a 4:3 crop (about 260px tall), not a whole screen of portrait */
+  @media (max-width: 599px) { .about__img { max-width: none; aspect-ratio: 4 / 3; object-position: center 22%; } }
+  /* Touch screens cannot hover, so the photo warms up once it is mostly on screen (script below) */
+  .about__img.is-colour { filter: grayscale(0.1) contrast(1.02); }
+  @media (prefers-reduced-motion: no-preference) { .about__img { transition: filter 700ms var(--nx-ease); } }
+  @media (hover: hover) { .about__img:hover { filter: grayscale(0.1) contrast(1.02); } }
   .about__ur { font-size: 1.05em; }
   .about__facts {
     list-style: none;
@@ -134,3 +136,19 @@ const accountability: { icon: IconName; label: string; value: string }[] = [
   .about__link strong { display: inline-flex; align-items: center; gap: 0.35rem; }
   .about__pill { padding: 0.15rem 0.55rem; }
 </style>
+
+<script>
+  const photo = document.querySelector<HTMLElement>('.about__img');
+  if (photo && matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          photo.classList.add('is-colour');
+          io.disconnect();
+        }
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(photo);
+  }
+</script>

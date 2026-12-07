@@ -23,7 +23,8 @@ export interface Business {
   intro: string;
   pain: { title: string; text: string; ur: string };
   features: Feature[];
-  sample: { label: string; tagline: string; sections: string[]; cta: string };
+  /** accent: the sample site's own brand colour in the mock phone (display only, white text sits on it). */
+  sample: { label: string; tagline: string; sections: string[]; cta: string; accent: string };
   waMessage: string;
 }
 
@@ -60,6 +61,7 @@ export const businesses: Business[] = [
       tagline: 'Karahi · BBQ · Family hall',
       sections: ['Menu', 'Deals', 'Order on WhatsApp', 'Location'],
       cta: 'Order now',
+      accent: '#a93a1c',
     },
     waMessage: 'Hi Numan, I saw your Restaurants page. I want a free demo for my restaurant.',
   },
@@ -95,6 +97,7 @@ export const businesses: Business[] = [
       tagline: 'General physician · Lab tests',
       sections: ['Doctors', 'Timings', 'Book appointment', 'Location'],
       cta: 'Book appointment',
+      accent: '#0b6b80',
     },
     waMessage: 'Hi Numan, I saw your Clinics page. I want a free demo for my clinic.',
   },
@@ -130,6 +133,7 @@ export const businesses: Business[] = [
       tagline: 'Playgroup to Matric',
       sections: ['Admissions', 'Fee structure', 'Notices', 'Gallery'],
       cta: 'Apply for admission',
+      accent: '#1d4f91',
     },
     waMessage: 'Hi Numan, I saw your Schools page. I want a free demo for my school.',
   },
@@ -165,6 +169,7 @@ export const businesses: Business[] = [
       tagline: 'Almonds · Pine nuts · Dried apricots',
       sections: ['Products', 'Gift boxes', 'Order on WhatsApp', 'Delivery'],
       cta: 'Order on WhatsApp',
+      accent: '#8a5414',
     },
     waMessage: 'Hi Numan, I saw your Shops page. I want a free demo for my shop.',
   },
@@ -200,6 +205,7 @@ export const businesses: Business[] = [
       tagline: 'Plots · Houses · Commercial',
       sections: ['Listings', 'By area', 'Ask on WhatsApp', 'About us'],
       cta: 'Ask about this property',
+      accent: '#2f4a5f',
     },
     waMessage: 'Hi Numan, I saw your Real Estate page. I want a free demo for my property business.',
   },
@@ -235,6 +241,7 @@ export const businesses: Business[] = [
       tagline: 'Hair · Makeup · Bridal',
       sections: ['Services', 'Price list', 'Book on WhatsApp', 'Gallery'],
       cta: 'Book your slot',
+      accent: '#a8385f',
     },
     waMessage: 'Hi Numan, I saw your Salons page. I want a free demo for my salon.',
   },
@@ -270,6 +277,7 @@ export const businesses: Business[] = [
       tagline: 'Medicines · Surgical · Baby care',
       sections: ['Order on WhatsApp', 'Timings', 'Delivery areas', 'Location'],
       cta: 'Send prescription',
+      accent: '#17703f',
     },
     waMessage: 'Hi Numan, I saw your Pharmacies page. I want a free demo for my pharmacy.',
   },
@@ -305,6 +313,7 @@ export const businesses: Business[] = [
       tagline: 'Matric · FSc · MDCAT prep',
       sections: ['Courses', 'Batch timings', 'Register', 'Teachers'],
       cta: 'Register now',
+      accent: '#0d6b63',
     },
     waMessage: 'Hi Numan, I saw your Academies page. I want a free demo for my academy.',
   },

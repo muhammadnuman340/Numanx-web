@@ -75,6 +75,11 @@ const year = new Date().getFullYear();
   .site-footer :focus-visible { outline-color: var(--nx-ink-text); box-shadow: 0 0 0 6px rgba(212, 163, 89, 0.45); }
   .site-footer__top { display: grid; gap: var(--nx-space-7) var(--nx-space-6); }
   @media (min-width: 768px) { .site-footer__top { grid-template-columns: 1.6fr 1fr 1fr 1.3fr; } }
+  /* Phones: the two short link lists side by side; brand and contact keep the full width */
+  @media (max-width: 767px) {
+    .site-footer__top { grid-template-columns: 1fr 1fr; }
+    .site-footer__brand, .site-footer__top > :last-child { grid-column: 1 / -1; }
+  }
   .site-footer__mark {
     display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: var(--nx-space-5);
     background: var(--nx-yellow); color: var(--nx-on-yellow); border-radius: 8px;

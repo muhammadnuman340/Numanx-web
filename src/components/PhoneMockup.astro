@@ -6,17 +6,34 @@
 // so the demo itself stays visible.
 import Icon from './Icon.astro';
 import type { LiveDemo } from '../data/liveDemos';
+import type { IconName } from '../lib/icons';
 
 interface Props {
   label?: string;
   tagline?: string;
   sections?: string[];
   cta?: string;
+  /** The sample site's brand colour (businesses.ts sample.accent) */
+  accent?: string;
+  /** The business type's icon (businesses.ts icon), used as the sample site's logo */
+  icon?: IconName;
   size?: 'lg' | 'sm';
   liveDemo?: LiveDemo;
 }
-const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo } = Astro.props;
+const { label = '', tagline = '', sections = [], cta = '', accent = '#2f4a5f', icon = 'store', size = 'lg', liveDemo } = Astro.props;
 const thumb2x = (src: string) => src.replace(/\.webp$/, '@2x.webp');
+
+// Each section row of the static sample gets the icon its name suggests (display only, no new copy).
+const rowIcon = (s: string): IconName => {
+  const t = s.toLowerCase();
+  const map: [RegExp, IconName][] = [
+    [/whatsapp/, 'whatsapp'], [/timing|hours/, 'clock'], [/deliver/, 'truck'], [/location|area/, 'map-pin'],
+    [/gallery/, 'image'], [/price|fee/, 'wallet'], [/admission|register/, 'form'], [/notice/, 'megaphone'],
+    [/course/, 'book'], [/teacher|doctor/, 'users'], [/product/, 'shopping-bag'], [/gift/, 'gift'],
+    [/service|menu/, 'menu-list'], [/listing/, 'home'], [/appointment/, 'calendar'], [/deal/, 'coins'], [/about/, 'user'],
+  ];
+  return map.find(([re]) => re.test(t))?.[1] ?? 'arrow-right';
+};
 ---
 <figure
   class:list={['phone', `phone--${size}`, liveDemo && 'phone--live']}
@@ -73,30 +90,36 @@ const thumb2x = (src: string) => src.replace(/\.webp$/, '@2x.webp');
         </div>
       </div>
     ) : (
-      <div class="phone__screen" aria-hidden="true">
-        <div class="phone__status" aria-hidden="true">
-          <span>9:41</span>
-          <span class="phone__sys">
-            <svg viewBox="0 0 18 12" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
-            <svg viewBox="0 0 16 12" width="14" height="11"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5ZM3.8 7.2 2.3 5.7a8 8 0 0 1 11.4 0l-1.5 1.5a5.9 5.9 0 0 0-8.4 0ZM.7 4.1-.8 2.6a12.4 12.4 0 0 1 17.6 0l-1.5 1.5a10.3 10.3 0 0 0-14.6 0Z" /></svg>
-            <span class="phone__batt"><i></i></span>
-          </span>
+      <div class="phone__screen ps" aria-hidden="true" style={`--a:${accent};`}>
+        <div class="ps__top">
+          <div class="phone__status">
+            <span>9:41</span>
+            <span class="phone__sys">
+              <svg viewBox="0 0 18 12" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+              <svg viewBox="0 0 16 12" width="14" height="11"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5ZM3.8 7.2 2.3 5.7a8 8 0 0 1 11.4 0l-1.5 1.5a5.9 5.9 0 0 0-8.4 0ZM.7 4.1-.8 2.6a12.4 12.4 0 0 1 17.6 0l-1.5 1.5a10.3 10.3 0 0 0-14.6 0Z" /></svg>
+              <span class="phone__batt"><i></i></span>
+            </span>
+          </div>
+          <div class="ps__bar">
+            <span class="ps__logo"><Icon name={icon} size={14} /></span>
+            <span class="ps__name">{label}</span>
+            <span class="ps__menu"></span>
+          </div>
+          <div class="ps__hero">
+            <span class="ps__mark"><Icon name={icon} size={96} /></span>
+            <span class="ps__kicker">Quetta</span>
+            <span class="ps__title">{label}</span>
+            <span class="ps__tag">{tagline}</span>
+            <span class="ps__btn">{cta}</span>
+          </div>
         </div>
-        <div class="ps__bar">
-          <span class="ps__logo">{label.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
-          <span class="ps__name">{label}</span>
-        </div>
-        <div class="ps__hero">
-          <span class="ps__kicker">Quetta</span>
-          <span class="ps__title">{label}</span>
-          <span class="ps__tag">{tagline}</span>
-          <span class="ps__btn">{cta}</span>
-        </div>
-        <div class="ps__img"></div>
-        <ul class="ps__list">
-          {sections.map((s) => <li><span>{s}</span><span class="ps__chev">›</span></li>)}
+        <ul class="ps__grid">
+          {sections.map((s) => (
+            <li><span class="ps__ico"><Icon name={rowIcon(s)} size={14} /></span><span>{s}</span></li>
+          ))}
         </ul>
-        <div class="ps__wa">WhatsApp</div>
+        <div class="ps__map"><span class="ps__pin"><Icon name="map-pin" size={14} /></span><span class="ps__place">Quetta</span></div>
+        <div class="ps__wa"><Icon name="whatsapp" size={14} /> WhatsApp</div>
       </div>
     )}
   </div>
@@ -153,6 +176,7 @@ const thumb2x = (src: string) => src.replace(/\.webp$/, '@2x.webp');
     position: relative;
     height: 100%; background: #fff; border-radius: 35px; overflow: hidden;
     display: flex; flex-direction: column; font-size: 11px; line-height: 1.35; color: #111;
+    text-align: start; /* never inherit a centred card's alignment */
   }
   .phone--sm .phone__screen { border-radius: 27px; font-size: 8.5px; }
 
@@ -214,28 +238,119 @@ const thumb2x = (src: string) => src.replace(/\.webp$/, '@2x.webp');
     background: #fff;
   }
 
-  /* ---- Static business-page wireframe ---- */
-  .ps__bar { display: flex; align-items: center; gap: 6px; padding: 8px 14px 10px; border-bottom: 1px solid var(--nx-line); }
-  .phone--sm .ps__bar { padding: 5px 10px 7px; }
-  .ps__logo { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--nx-yellow); font-weight: 800; font-size: 0.85em; }
-  .ps__name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ps__hero { display: grid; gap: 4px; padding: 14px; background: var(--nx-panel); }
-  .phone--sm .ps__hero { padding: 10px; }
-  .ps__kicker { font-size: 0.8em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--nx-gold-text); }
-  .ps__title { font-family: var(--nx-font-display); font-weight: 600; font-size: 1.9em; line-height: 1; letter-spacing: -0.02em; }
-  .ps__tag { color: var(--nx-muted); }
-  .ps__btn { justify-self: start; margin-top: 6px; padding: 6px 12px; border-radius: 99px; background: var(--nx-yellow); font-weight: 700; }
-  .ps__img {
-    height: 70px; margin: 12px 14px 4px; border-radius: 10px;
-    background: repeating-linear-gradient(135deg, #f1f1ee 0 8px, #fafaf8 8px 16px);
-    border: 1px solid var(--nx-line);
+  /* ---- Static business-page sample: a finished mini-site in the business's own colour ----
+     Every size inside is in em, so the small showcase phone (8.5px) and the phone-width hero
+     (10px) scale from one set of rules. */
+  .ps {
+    --a-deep: color-mix(in oklab, var(--a) 62%, #000);
+    --a-soft: color-mix(in oklab, var(--a) 9%, #fff);
+    --a-line: color-mix(in oklab, var(--a) 16%, #fff);
+    background: #fff;
   }
-  .phone--sm .ps__img { height: 46px; margin: 8px 10px 2px; }
-  .ps__list { list-style: none; padding: 4px 14px; margin: 0; }
-  .phone--sm .ps__list { padding: 2px 10px; }
-  .ps__list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--nx-line); font-weight: 500; }
-  .phone--sm .ps__list li { padding: 5px 0; }
-  .ps__chev { color: var(--nx-muted); }
-  .ps__wa { margin: auto 14px 16px; padding: 8px; text-align: center; border-radius: 99px; background: #111; color: #fff; font-weight: 600; }
-  .phone--sm .ps__wa { margin: auto 10px 10px; padding: 5px; }
+  .ps .phone__status { --_sb-bg: transparent; --_sb-fg: #fff; }
+  .ps__top {
+    flex-shrink: 0; color: #fff;
+    background: var(--a-deep);
+    border-radius: 0 0 1.6em 1.6em;
+    padding-bottom: 0.9em;
+  }
+  .ps__bar { display: flex; align-items: center; gap: 0.6em; padding: 0.35em 1.2em 0.8em; }
+  .ps__logo {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 2.2em; height: 2.2em; border-radius: 0.65em;
+    background: #fff; color: var(--a);
+  }
+  .ps__logo :global(svg) { width: 1.3em; height: 1.3em; stroke-width: 2; }
+  .ps__name { flex: 1; min-width: 0; font-weight: 700; letter-spacing: 0.005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps__menu {
+    width: 1.3em; height: 0.95em; flex-shrink: 0; opacity: 0.85;
+    background:
+      linear-gradient(currentColor 0 0) top / 100% 1.5px no-repeat,
+      linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat,
+      linear-gradient(currentColor 0 0) bottom / 70% 1.5px no-repeat;
+    background-position: 100% 0, 100% 50%, 100% 100%;
+  }
+  /* The hero: a soft "photo" made of light, the type's icon as an embossed mark, text on a scrim */
+  .ps__hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: grid; align-content: end; justify-items: start; gap: 0.35em;
+    min-height: 15.5em; margin: 0 0.9em; padding: 1.2em;
+    border-radius: 1.25em;
+    background:
+      linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.42) 100%),
+      radial-gradient(85% 70% at 88% 6%, color-mix(in oklab, var(--a) 45%, #fff) 0%, transparent 62%),
+      radial-gradient(70% 60% at 6% 96%, color-mix(in oklab, var(--a) 55%, #000) 0%, transparent 70%),
+      radial-gradient(40% 30% at 30% 26%, rgba(255, 255, 255, 0.16) 0%, transparent 70%),
+      linear-gradient(155deg, color-mix(in oklab, var(--a) 88%, #fff) 0%, var(--a) 45%, var(--a-deep) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+  .ps__mark {
+    position: absolute; z-index: -1; top: -0.6em; right: -1.2em;
+    color: #fff; opacity: 0.2; rotate: -10deg;
+  }
+  .ps__mark :global(svg) { width: 9.5em; height: 9.5em; stroke-width: 1.1; }
+  .ps__kicker { font-size: 0.78em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.82); }
+  .ps__title { font-family: var(--nx-font-display); font-weight: 600; font-size: 2.15em; line-height: 0.98; letter-spacing: -0.025em; text-wrap: balance; }
+  .ps__tag { color: rgba(255, 255, 255, 0.86); }
+  .ps__btn {
+    margin-top: 0.55em; padding: 0.6em 1.1em; border-radius: 99px;
+    background: #fff; color: var(--a-deep); font-weight: 700;
+    box-shadow: 0 0.5em 1.2em -0.5em rgba(0, 0, 0, 0.5);
+  }
+  /* The site's sections as a 2x2 grid of tiles */
+  .ps__grid {
+    list-style: none; margin: 0; padding: 1.1em 0.9em 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.55em;
+  }
+  .ps__grid li {
+    display: grid; gap: 0.5em; align-content: start;
+    padding: 0.8em 0.85em 0.85em;
+    border-radius: 0.95em; background: var(--a-soft); border: 1px solid var(--a-line);
+    font-weight: 600; line-height: 1.2; color: #16120e;
+  }
+  .ps__ico {
+    display: grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 0.6em;
+    background: var(--a); color: #fff;
+  }
+  .ps__ico :global(svg) { width: 1.2em; height: 1.2em; stroke-width: 2; }
+  /* Location card: a quiet street map with the pin, as every sample site has Maps */
+  .ps__map {
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+    flex: 0 1 6.6em; min-height: 3.4em; margin: 0.55em 0.9em 0.6em; padding: 0.6em;
+    border-radius: 0.95em; border: 1px solid #e7e3da;
+    background:
+      linear-gradient(28deg, transparent 46%, #fff 46% 50.5%, transparent 50.5%),
+      linear-gradient(118deg, transparent 58%, #fff 58% 61%, transparent 61%),
+      linear-gradient(0deg, transparent 31%, #fff 31% 34%, transparent 34%),
+      radial-gradient(30% 45% at 82% 78%, #dfe8d6 0 98%, transparent 100%),
+      repeating-linear-gradient(90deg, transparent 0 2.6em, rgba(255, 255, 255, 0.75) 2.6em 2.75em),
+      #efece5;
+  }
+  .ps__pin {
+    position: absolute; left: 50%; top: 42%; translate: -50% -50%;
+    display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%;
+    background: var(--a); color: #fff;
+    box-shadow: 0 0 0 0.45em color-mix(in oklab, var(--a) 22%, transparent), 0 0.4em 0.8em -0.3em rgba(0, 0, 0, 0.45);
+  }
+  .ps__pin :global(svg) { width: 1.25em; height: 1.25em; stroke-width: 2; }
+  .ps__place {
+    position: relative; padding: 0.3em 0.7em; border-radius: 99px;
+    background: #fff; color: #16120e; font-weight: 600; font-size: 0.92em;
+    box-shadow: 0 0.2em 0.6em -0.2em rgba(0, 0, 0, 0.25);
+  }
+  .ps__wa {
+    display: flex; align-items: center; justify-content: center; gap: 0.45em;
+    margin: auto 0.9em 1.1em; padding: 0.75em; border-radius: 99px;
+    background: #187a44; color: #fff; font-weight: 700;
+  }
+  .ps__wa :global(svg) { width: 1.25em; height: 1.25em; }
+  /* Under the hero text on phones: a little smaller, everything inside scales with it */
+  @media (max-width: 599px) {
+    .phone--lg.phone:not(.phone--live) .phone__frame { width: 240px; }
+    .phone--lg.phone:not(.phone--live) .phone__screen { font-size: 9.8px; }
+    .phone--lg.phone:not(.phone--live) .phone__notch { width: 72px; height: 22px; top: 18px; }
+    .phone--lg.phone:not(.phone--live) .phone__status { padding-inline: 22px 16px; }
+  }
 </style>

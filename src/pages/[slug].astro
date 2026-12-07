@@ -50,7 +50,7 @@ const trail = [
     lede={b.intro}
     message={msg}
     type={b.slug}
-    sample={b.sample}
+    sample={{ ...b.sample, icon: b.icon }}
     liveDemos={pageDemos.length ? pageDemos : undefined}
   >
     <nav slot="crumbs" aria-label="Breadcrumb" class="container crumbs">

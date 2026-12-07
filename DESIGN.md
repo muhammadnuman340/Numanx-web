@@ -142,6 +142,7 @@ Every repeat of a role looks identical: one size, one line height, one tracking 
 - **Same colour in a row:** when two ivory sections (or two panel sections) meet, the second drops its top padding, so there is one section's worth of space between them, not two (`global.css`). Next to a CTA band, a plain section keeps half its padding on that side. Each section starts with its own rule, heading or box, so no extra line is added.
 - **Tables on phones:** under 640px (720px for the 3-package comparison) a table restacks instead of scrolling sideways: each row's label on its own line, the answers in columns under a header that stays in view below the site header. The `<table>` keeps explicit `role` attributes so it is still read as a table.
 - **Tap targets:** at least 44px. Short text links ("FAQ", "Home") use `.tap-wide`, an invisible 44px hit area that doesn't move the text.
+- **Shorter phone pages (no content cut):** on phones the care plan rows put the icon beside the text instead of above it (a 2x2 grid was tried on paper and rejected: the long "Edits" text would stand 13 lines tall beside a 3-line neighbour); the footer's "Websites for" and "Get started" lists sit side by side; the founder photo is 4:3. With the showcase swipe row, the home page went from 23,038px to 19,905px on a 390px phone. Tablet and desktop heights are unchanged.
 - **Ink rule:** a list or ledger starts with a 1px `--nx-text` rule; rows below use `--nx-line`.
 
 ---
@@ -173,8 +174,9 @@ Every repeat of a role looks identical: one size, one line height, one tracking 
 
 ### Showcase (`Samples.astro`)
 
-- An obsidian stage. Each sample is an editorial row: framed screenshot (7 parts) and text (5 parts), alternating sides from 960px (even rows swap the column widths too, so every screenshot stays the same size), stacked on phones. Chosen from five layouts tested (featured + grid, bento, zig-zag, swipe row, gallery wall): the zig-zag gives every demo an equal, large, readable preview.
-- Screenshots are real captures at 800w and 1600w (`scripts/capture-thumbs.mjs`). `sizes` tells phones the image is 60vw, so even 3x phones load the light 800px file.
+- An obsidian stage. Each sample is an editorial row: framed screenshot (7 parts) and text (5 parts), alternating sides from 960px (even rows swap the column widths too, so every screenshot stays the same size), stacked from 768 to 959px. Chosen from five layouts tested (featured + grid, bento, zig-zag, swipe row, gallery wall): the zig-zag gives every demo an equal, large, readable preview.
+- **Phones (under 768px): a swipe row.** A tiny desktop screenshot can't be read at 349px, so each sample becomes a card with the phone-shaped capture (the hero phone's 375/750 files, top 4:5 crop through a `<picture>` source), its number and "Sample design" on one row, category, name, a 2-line summary and the two links at the card's foot. Cards are 84% wide so the next one peeks in. It is CSS scroll-snap, so it scrolls and snaps without JavaScript; `src/scripts/samples-rail.ts` only runs the bars and the "1 / 5" counter (hidden until the script runs, so it is never wrong) and, on keyboard focus, brings the whole card to the snap edge (otherwise snap pulls a focused link back off screen). The home showcase went from 3,575px to 1,125px tall on a phone.
+- Wide screenshots are real captures at 800w and 1600w (`scripts/capture-thumbs.mjs`). `sizes` says 60vw below 960px; phones now get the phone captures instead, so that hint only matters from 768 to 959px.
 - No fake browser chrome. Each row carries "Sample design" plus category and tier, and a `01 / 05` numeral.
 
 ### Hero phone (`PhoneMockup.astro`)
@@ -184,6 +186,7 @@ Every repeat of a role looks identical: one size, one line height, one tracking 
 - The preview is captured at the live iframe's width (375 × 812, plus @2x) with `node scripts/capture-thumbs.mjs --phone`, so it is never cropped and matches the live demo exactly.
 - Brass is kept off the frame (it fought the yellow button) and the phone stays flat (a tilt skewed the demo text, which is what sells).
 - The five sample tabs are one segmented control in a single row at every width (68px each at 390, 54px at 320).
+- **Business pages without a live demo** (Schools, Academies, Salons, Shops, Pharmacies) show a designed mini-site, not a wireframe: the sample site's own colour (`sample.accent` in `businesses.ts`, one deep tone per type that carries white text), the type's icon as the logo and as an embossed mark in a hero made of soft light (no photo, no stripes), the four sections from `businesses.ts` as a 2x2 tile grid with icons picked from each section's name, a Maps card and a WhatsApp bar. Nothing on it is invented: every word comes from the business data. Every size inside is in `em`, so one set of rules draws the hero phone (11px), the phone-width hero (240px wide, 9.8px) and the showcase card phone (8.5px). It now shows under the hero text on phones too.
 
 ### Badges (`.badge`)
 
@@ -240,7 +243,7 @@ Vanilla CSS and about 3KB of JS (`src/scripts/motion.ts`, `src/scripts/embers.ts
 ## 7. Imagery
 
 - Real screenshots of the sample demos (with "Sample design" labels), the CSS phone mockup, and the founder's photo.
-- The founder portrait is shown in monochrome with a touch of contrast and warms up on hover, so a casual photo reads as intentional.
+- The founder portrait is shown in monochrome with a touch of contrast and warms up on hover, so a casual photo reads as intentional. Touch screens can't hover, so there it warms up once the photo is 60% on screen. On phones it is a 4:3 crop (about 260px tall) instead of a full screen of portrait.
 - Real photos use `astro:assets` `<Image>`: WebP, explicit size, lazy, real alt text.
 - No stock photos of handshakes, rockets, laptops or people pointing at screens.
 - Open Graph images (`npm run og`) use the same obsidian design.

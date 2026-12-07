@@ -5,6 +5,8 @@ import PhoneMockup from '../PhoneMockup.astro';
 import Icon from '../Icon.astro';
 import { site } from '../../data/site';
 import type { LiveDemo } from '../../data/liveDemos';
+import type { Business } from '../../data/businesses';
+import type { IconName } from '../../lib/icons';
 
 interface Props {
   h1: string; // may contain <span class="mark">
@@ -13,7 +15,7 @@ interface Props {
   message: string;
   type?: string;
   eyebrow?: string;
-  sample?: { label: string; tagline: string; sections: string[]; cta: string };
+  sample?: Business['sample'] & { icon?: IconName };
   liveDemos?: LiveDemo[];
 }
 const { h1, ur, lede, message, type, eyebrow = 'Websites for Quetta businesses', sample, liveDemos } = Astro.props;
@@ -197,6 +199,4 @@ const kineticH1 = h1
     .hero__visual { animation: nx-fade-up 1000ms var(--nx-ease-out) 260ms both; }
   }
 
-  /* Static wireframes on business pages stay hidden on narrow phones; live runnable phone shows everywhere */
-  @media (max-width: 599px) { .hero__visual:not(.hero__visual--live) { display: none; } }
 </style>

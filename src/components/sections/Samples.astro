@@ -23,6 +23,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
 // 2x previews for wide screens. Phones are told the image is 60vw wide, so even a 3x
 // phone picks the 800px file: sharp enough, and much lighter on mobile data.
 const srcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp')} 1600w`;
+// Under 768px the showcase is a swipe row of phone-shaped previews (the hero phone's 375/750 captures).
+const phoneSrcset = (src: string) => `${src} 375w, ${src.replace(/\.webp$/, '@2x.webp')} 750w`;
+const rail = showLive && matchingLive.length > 1;
 ---
 <section class="section section--ink" id="samples" aria-labelledby="samples-title">
   <div class="container">
@@ -35,21 +38,24 @@ const srcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp
     />
 
     {showLive && (
-      <ul class="live-samples">
+      <ul class:list={['live-samples', rail && 'live-samples--rail']} data-rail={rail ? '' : undefined}>
         {matchingLive.map((d, i) => (
           <li class="live-sample">
             <a href={d.href} target="_blank" rel="noopener" class="live-sample__preview" tabindex="-1" aria-hidden="true" data-tilt>
               <span class="live-sample__frame" data-mask>
-                <img
-                  src={d.wideThumb}
-                  srcset={srcset(d.wideThumb)}
-                  sizes="(min-width: 960px) 680px, 60vw"
-                  alt=""
-                  width="800"
-                  height="500"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <picture>
+                  {rail && <source media="(max-width: 767px)" srcset={phoneSrcset(d.thumb)} sizes="80vw" width="375" height="812" />}
+                  <img
+                    src={d.wideThumb}
+                    srcset={srcset(d.wideThumb)}
+                    sizes="(min-width: 960px) 680px, 60vw"
+                    alt=""
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </span>
             </a>
             <div class="live-sample__body reveal">
@@ -86,12 +92,18 @@ const srcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp
         ))}
       </ul>
     )}
+    {rail && (
+      <div class="live-rail" data-rail-meta hidden aria-hidden="true">
+        <span class="live-rail__bars">{matchingLive.map((_, i) => <i class:list={[i === 0 && 'is-on']} />)}</span>
+        <span class="live-rail__count"><b data-rail-current>1</b> / {matchingLive.length}</span>
+      </div>
+    )}
 
     {mockupList.length > 0 && (
       <ul class:list={['samples', mockupList.length === 1 && 'samples--one']}>
         {mockupList.map((b) => (
           <li class="card card--panel samples__item reveal">
-            <PhoneMockup {...b.sample} size="sm" />
+            <PhoneMockup {...b.sample} icon={b.icon} size="sm" />
             <div class="samples__meta">
               <h3>{b.sample.label}</h3>
               <p class="small muted">Sample design for {b.name.toLowerCase()}: {b.sample.sections.join(', ')}.</p>
@@ -103,6 +115,11 @@ const srcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp
     )}
   </div>
 </section>
+{rail && (
+  <script>
+    import '../../scripts/samples-rail';
+  </script>
+)}
 
 <style>
   /* ---- The obsidian showcase: editorial case-study rows, alternating sides ---- */
@@ -123,6 +140,7 @@ const srcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp
     background: var(--nx-ink-panel);
     box-shadow: var(--nx-shadow-media), 0 0 0 1px var(--nx-ink-line);
   }
+  .live-sample__frame picture { display: contents; }
   .live-sample__frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   /* Light sheen that follows the cursor (set by the tilt script) */
   .live-sample__preview::after {
@@ -159,6 +177,55 @@ const srcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp
   .live-sample__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-space-3) var(--nx-space-5); }
   .live-sample__demo { display: inline-flex; align-items: center; min-height: var(--nx-tap); font-weight: 600; color: var(--nx-text); }
   .live-sample__demo:hover { color: var(--nx-brass); }
+
+  /* ---- Phones: a swipe row of phone-shaped cards; the next card peeks in from the edge.
+     Pure CSS scroll-snap, so it scrolls without JavaScript; the script only runs the counter. ---- */
+  .live-rail { display: none; }
+  @media (max-width: 767px) {
+    .live-samples--rail {
+      display: flex; gap: var(--nx-space-3);
+      overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory; scroll-padding-inline: var(--nx-gutter);
+      margin-inline: calc(-1 * var(--nx-gutter));
+      padding: 2px var(--nx-gutter) var(--nx-space-3);
+      scrollbar-width: thin; scrollbar-color: var(--nx-line-strong) transparent;
+    }
+    .live-samples--rail .live-sample {
+      flex: 0 0 min(84%, 21rem); scroll-snap-align: start;
+      display: flex; flex-direction: column; gap: 0; align-items: stretch;
+      overflow: hidden;
+      background: var(--nx-panel); border: var(--nx-border); border-radius: var(--nx-radius);
+    }
+    .live-samples--rail .live-sample__preview,
+    .live-samples--rail .live-sample__preview::after { border-radius: 0; }
+    .live-samples--rail .live-sample__frame { aspect-ratio: 4 / 5; border-radius: 0; box-shadow: none; border-bottom: var(--nx-border); }
+    /* Number and "Sample design" share the first row; the links always sit at the card's foot */
+    .live-samples--rail .live-sample__body {
+      flex: 1; padding: var(--nx-space-4) var(--nx-space-4) var(--nx-space-1);
+      display: grid; grid-template-columns: 1fr auto; grid-template-rows: repeat(5, auto) 1fr;
+      align-items: center; gap: var(--nx-space-1) var(--nx-space-3);
+    }
+    .live-samples--rail .live-sample__body > * { grid-column: 1 / -1; }
+    .live-samples--rail .live-sample__top { display: contents; }
+    .live-samples--rail .live-sample__idx { grid-column: 1; grid-row: 1; margin: 0; font-size: var(--nx-display-s); }
+    .live-samples--rail .live-sample__top .badge { grid-column: 2; grid-row: 1; }
+    .live-samples--rail .live-sample__top > .small { grid-column: 1 / -1; margin-top: var(--nx-space-1); }
+    .live-samples--rail .live-sample h3 { margin: 0; font-size: var(--nx-display-s); line-height: var(--nx-lh-display-s); letter-spacing: var(--nx-ls-display-s); }
+    .live-samples--rail .live-sample__body > p.muted {
+      margin: 0 0 var(--nx-space-2);
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+    }
+    .live-samples--rail .live-sample__actions { grid-row: 6; align-self: end; gap: 0 var(--nx-space-4); }
+    .live-rail:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: var(--nx-space-4); margin-top: var(--nx-space-3); }
+    .live-rail__bars { display: flex; gap: 6px; }
+    .live-rail__bars i { width: 18px; height: 3px; border-radius: 2px; background: var(--nx-line-strong); }
+    .live-rail__bars i.is-on { width: 34px; background: var(--nx-brass); }
+    .live-rail__count { font-size: var(--nx-step--1); color: var(--nx-muted); font-variant-numeric: tabular-nums; }
+    .live-rail__count b { color: var(--nx-text); font-weight: 600; }
+    @media (prefers-reduced-motion: no-preference) {
+      .live-rail__bars i { transition: width var(--nx-dur-md) var(--nx-ease-out), background-color var(--nx-dur-md) var(--nx-ease); }
+    }
+  }
 
   /* Business pages without a live demo yet: framed phone sample */
   .samples { list-style: none; display: grid; gap: var(--nx-space-4); grid-template-columns: 1fr; }
