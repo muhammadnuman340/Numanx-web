@@ -242,6 +242,15 @@ Vanilla CSS and about 3KB of JS (`src/scripts/motion.ts`, `src/scripts/embers.ts
 
 - Internal links prefetch on hover or focus, and the demo button prefetches `/demo` as soon as it is on screen (`astro.config.mjs`, `DemoButton.astro`). Astro skips prefetching on Save-Data and 2G.
 
+### Live demos (`public/demos/*.html`)
+
+The five demos load nothing from other sites, and their security policy in `public/_headers` allows nothing else. Each demo stays one self-contained HTML file. Re-run the matching step after editing a demo:
+
+- **CSS (ANGARA, ZAFRAAN, SAFA):** Tailwind is compiled into each page's `<style id="tw-build">` (no Tailwind CDN script). After adding or changing Tailwind classes, run `npm run demo-css`. Theme colours and fonts are in `scripts/demo-tailwind/<demo>.config.cjs`. The block sits at the end of `<head>`, after the page's own styles, the same order the CDN used, so the cascade is unchanged.
+- **Fonts:** self-hosted in `public/demos/fonts/` (Latin files only, `font-display: swap`), declared in each page's `<style id="demo-fonts">`. The Urdu font is a subset. If a demo's Urdu text gains a new character, run `python scripts/subset-urdu.py`.
+- **Photos:** each photo has smaller copies (`-240`, `-480`, `-800`, `-960`, `-1200`.webp), and every `<img>` has a `srcset` and a `sizes` that matches its real width on screen, so a phone downloads a phone-sized file. After adding or replacing a photo, run `node scripts/demo-images.mjs`. Images built in JavaScript use `srcsetFor('img/…')`. The hero `<picture>` photos are kept full size on purpose.
+- **Headers:** Cloudflare adds the `/demos/*` headers to the site-wide `/*` ones, so a demo gets both security policies. That is why the `/*` rule uses `frame-ancestors 'self'`. With `'none'`, the hero phone could not show any demo.
+
 ---
 
 ## 9. Reusing on another NumanX site
