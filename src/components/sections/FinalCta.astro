@@ -33,7 +33,7 @@ const { page, message, type, title = 'Get your FREE demo website' } = Astro.prop
 
 <style>
   .final { border-top: var(--nx-border); }
-  .final__inner { display: grid; gap: var(--nx-space-7); align-items: start; }
+  .final__inner { display: grid; gap: var(--nx-space-7) var(--nx-col-gap); align-items: start; }
   @media (min-width: 960px) { .final__inner { grid-template-columns: 1fr 1fr; } }
   .final h2 { margin-bottom: var(--nx-space-2); }
   .final__ur { font-size: var(--nx-step-2); }

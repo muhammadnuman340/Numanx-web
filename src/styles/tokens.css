@@ -10,6 +10,7 @@
   --nx-page: #faf7f1;        /* warm ivory page */
   --nx-panel: #f3eee4;       /* panels, alternating sections, table headers */
   --nx-line: #e4ddd0;        /* warm 1px hairlines and dividers */
+  --nx-line-strong: #b3a794; /* outlines of small round controls: FAQ arrows, finder chips, card arrows */
   --nx-raised: #fffdf9;      /* forms and inputs that sit on ivory */
 
   /* ---- Colour: text ---- */
@@ -51,6 +52,22 @@
   --nx-step-4: clamp(2.1rem, 1.6rem + 2.6vw, 3.6rem);
   --nx-step-5: clamp(2.5rem, 1.8rem + 3.6vw, 4.6rem);
 
+  /* Type roles: every repeat of a role has the same size, line height and tracking.
+     xl = hero H1 · l = H2, page H1, big prices and numerals · m = CTA lines, package names,
+     showcase titles, small H2 · s = H3, FAQ questions, list titles, table heads. */
+  --nx-display-xl: clamp(2.6rem, 1.75rem + 2.6vw, 3.9rem);
+  --nx-display-l: var(--nx-step-4);
+  --nx-display-m: var(--nx-step-3);
+  --nx-display-s: var(--nx-step-2);
+  --nx-lh-display-xl: 1.02; --nx-ls-display-xl: -0.03em;
+  --nx-lh-display-l: 1.05;  --nx-ls-display-l: -0.025em;
+  --nx-lh-display-m: 1.08;  --nx-ls-display-m: -0.02em;
+  --nx-lh-display-s: 1.2;   --nx-ls-display-s: -0.01em;
+  --nx-lh-numeral: 1;       /* numerals ("01", "2,500") never outsize the H2 they sit under */
+  /* Uppercase Inter 600 labels: eyebrows, footer column labels, table header labels; badges are -s. */
+  --nx-label: 0.78rem;   --nx-ls-label: 0.12em;
+  --nx-label-s: 0.72rem; --nx-ls-label-s: 0.1em;
+
   --nx-urdu-scale: 1.12;     /* Urdu runs ~12% larger than the Latin next to it */
   --nx-urdu-leading: 2.1;    /* Nastaliq needs tall lines: never below 2.0 */
 
@@ -72,10 +89,14 @@
   --nx-space-8: 4rem;
   --nx-space-9: 6rem;
   --nx-section-y: clamp(3.25rem, 2rem + 4.5vw, 7.5rem);
+  /* One column gutter for every multi-column section, so columns line up down the page
+     (the 4-up steps' middle line sits exactly on every half-split section's line). */
+  --nx-col-gap: var(--nx-space-7);
 
   /* ---- Shape ---- */
-  --nx-radius: 14px;         /* cards, panels, inputs' container */
-  --nx-radius-sm: 10px;      /* inputs, small badges */
+  --nx-radius-lg: 20px;      /* featured surfaces: package cards, demo form, guarantee */
+  --nx-radius: 14px;         /* cards, panels, tables, screenshots */
+  --nx-radius-sm: 10px;      /* inputs, small badges, photos */
   --nx-radius-pill: 999px;   /* buttons */
   --nx-border: 1px solid var(--nx-line);
 
@@ -107,6 +128,7 @@
   --nx-panel: var(--nx-ink-panel);
   --nx-raised: var(--nx-ink-panel);
   --nx-line: var(--nx-ink-line);
+  --nx-line-strong: color-mix(in srgb, var(--nx-ink-text) 34%, transparent);
   --nx-text: var(--nx-ink-text);
   --nx-muted: var(--nx-ink-muted);
   --nx-gold-text: var(--nx-brass);

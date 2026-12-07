@@ -93,18 +93,32 @@ Fluid with `clamp()`, from 375px to 1280px:
 
 | Token | Mobile → Desktop | Use |
 |---|---|---|
-| `--nx-step-5` | 40 → 74px | Big numerals (problem, steps, care price) |
-| `--nx-step-4` | 34 → 58px | H2, package prices |
-| `--nx-step-3` | 27 → 40px | CTA band line, showcase titles, footer line |
-| `--nx-step-2` | 22 → 28px | H3, list titles, FAQ questions |
+| `--nx-step-5` | 40 → 74px | (spare; nothing uses it now) |
+| `--nx-step-4` | 34 → 58px | `display-l` |
+| `--nx-step-3` | 27 → 40px | `display-m` |
+| `--nx-step-2` | 22 → 28px | `display-s` |
 | `--nx-step-1` | 18 → 21px | Lede paragraphs |
 | `--nx-step-0` | 16 → 17px | Body |
 | `--nx-step--1` | 14 → 14.4px | Small print (never under 14px) |
 
-- Hero H1: `clamp(2.6rem, …, 3.9rem)`, max 19ch. Long business-page headlines (over 44 characters) drop to `3.3rem` max, 21ch.
-- Headings are weight 500 (H3/H4 600), line height about 1.02–1.06, tracking `-0.015em` to `-0.03em`, `text-wrap: balance`.
+### Type roles
+
+Every repeat of a role looks identical: one size, one line height, one tracking (`--nx-display-*`, `--nx-lh-display-*`, `--nx-ls-display-*` in `tokens.css`). Use the role, never a raw step plus a hand-picked line height.
+
+| Role | Size | Line height / tracking | Used for |
+|---|---|---|---|
+| `display-xl` | 42 → 62px | 1.02 / -0.03em | Hero H1 (long business headlines drop to 3.3rem max, 21ch) |
+| `display-l` | 34 → 58px | 1.05 / -0.025em | H2, page H1s, package prices |
+| `display-m` | 27 → 40px | 1.08 / -0.02em | CTA band line, package names, showcase titles, footer line, guarantee and referral headings |
+| `display-s` | 22 → 28px | 1.2 / -0.01em | H3, FAQ questions, business names, table heads |
+| numerals | `display-l` or `display-m` | 1 / role tracking | "01"–"04", "2,500": capped at the H2 size so the heading always leads |
+| `label` | 12.5px | Inter 600 caps, 0.12em | Eyebrows, footer column labels, table header labels |
+| `label-s` | 11.5px | Inter 600 caps, 0.1em | Badges |
+| body | `step-1` / `step-0` / `step--1` | 1.6 | Lede / body / small print |
+
+- Headings are weight 500 (H3/H4 600) with `text-wrap: balance`.
 - Prices and numerals: `font-variant-numeric: lining-nums tabular-nums`.
-- Eyebrows: Inter 600, 0.78rem (12.5px), uppercase, `0.13em` tracking, gold-text (brass on ink), with a 2rem × 1px rule before them.
+- Eyebrows: the `label` role in gold-text (brass on ink), with a 2rem × 1px rule before them.
 - **Smallest text:** nothing a visitor reads is under 11px. Uppercase labels: badges 11.5px, footer and table-header labels 12px, eyebrows 12.5px; the hero phone's badge and hint 11px. Only the miniature screens inside the mock phones (`aria-hidden`) go smaller.
 - `.mark`: a fine gold-text underline (0.055em, offset 0.13em) under one word per heading. On headings it draws in once from the left.
 
@@ -148,7 +162,11 @@ Fluid with `clamp()`, from 375px to 1280px:
 
 ### Cards and panels
 
-- `.card`: 14px radius, 1px hairline, no shadow. Linked cards turn their border ink on hover.
+- **Radius scale:** `--nx-radius-lg` 20px for featured surfaces (package cards, demo form, guarantee), `--nx-radius` 14px for cards, tables and screenshots, `--nx-radius-sm` 10px for inputs, badges and photos, pills for buttons and chips. Nothing else.
+- `.card`: `--nx-radius`, 1px hairline, no shadow. Linked cards turn their border ink and lift 2px on hover, and press to 98.5% on tap.
+- **Every control has all its states:** hover (only on devices that hover), keyboard focus ring, and press. Outlined controls (finder chips, Urdu toggle, demo tabs, radio pills, FAQ arrows) take a soft text-colour tint on hover and press to 97%. The showcase screenshot lifts 3px and zooms 2% on hover, and its "Open live sample" arrow nudges with it. "Things I've built" rows are ledgers, so they don't lift: the rule turns gold and the arrow nudges out. Small round controls are outlined in `--nx-line-strong`.
+- **Columns line up:** every multi-column section uses `--nx-col-gap` (48px), so the 4-up steps' middle line sits exactly on every half-split section's line.
+- **Button pairs on small phones** (under 480px) are both full width, so they look deliberate and sit under the thumb.
 - Most former card grids are now ledgers (Problem, Solution, BusinessGrid, CarePlan, About facts and products, feature lists on business pages).
 - **Guarantee:** one raised panel with three hairline-divided columns. Never cards inside it.
 - **Packages:** Starter and Signature are raised ivory cards; **Business is the ink card** (`.section--ink`) with the yellow CTA. The picked state is a 1px ink (or brass on Business) ring and a 6px lift, not a colour fill.

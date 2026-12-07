@@ -29,7 +29,7 @@ import { businesses } from '../../data/businesses';
 
 <style>
   /* A ledger, not eight boxes: serif name, examples, an arrow, hairline rows */
-  .grid.biz { list-style: none; gap: 0 var(--nx-space-7); border-top: 1px solid var(--nx-text); }
+  .grid.biz { list-style: none; gap: 0 var(--nx-col-gap); border-top: 1px solid var(--nx-text); }
   @media (min-width: 640px) { .grid.biz { grid-template-columns: repeat(2, 1fr); } }
   .biz li { display: flex; }
   .biz__card.card {
@@ -39,13 +39,13 @@ import { businesses } from '../../data/businesses';
   }
   a.biz__card.card:hover { transform: none; border-color: var(--nx-line); }
   .biz__card .icon-dot { grid-row: 1 / span 3; align-self: start; padding-top: 0.35rem; }
-  .biz__name { grid-column: 2; font-family: var(--nx-font-display); font-weight: 500; font-size: var(--nx-step-2); letter-spacing: -0.015em; line-height: 1.2; }
+  .biz__name { grid-column: 2; font-family: var(--nx-font-display); font-weight: 500; font-size: var(--nx-display-s); line-height: var(--nx-lh-display-s); letter-spacing: var(--nx-ls-display-s); }
   .biz__ur { grid-column: 2; color: var(--nx-muted); line-height: var(--nx-urdu-leading); justify-self: start; }
   .biz__ex { grid-column: 2; margin: 0; }
   .biz__go {
     grid-column: 3; grid-row: 1 / span 3;
     display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
-    border: 1px solid #b3a794; border-radius: 50%;
+    border: 1px solid var(--nx-line-strong); border-radius: 50%;
   }
   .biz__card:hover .biz__name { color: var(--nx-gold-text); }
   .biz__card:hover .biz__go { background: var(--nx-text); color: var(--nx-page); border-color: var(--nx-text); }

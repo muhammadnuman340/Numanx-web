@@ -124,7 +124,7 @@ const kineticH1 = h1
   .hero__inner { display: grid; gap: var(--nx-space-7); align-items: center; }
   .hero__copy { min-width: 0; }
   @media (min-width: 960px) { .hero__inner { grid-template-columns: 1.3fr 1fr; gap: var(--nx-space-7); } }
-  .hero h1 { margin-bottom: var(--nx-space-4); max-width: 19ch; font-size: clamp(2.6rem, 1.75rem + 2.6vw, 3.9rem); }
+  .hero h1 { margin-bottom: var(--nx-space-4); max-width: 19ch; font-size: var(--nx-display-xl); line-height: var(--nx-lh-display-xl); letter-spacing: var(--nx-ls-display-xl); }
   .hero h1.hero__h1--long { max-width: 21ch; font-size: clamp(2.3rem, 1.7rem + 2vw, 3.3rem); }
   /* Each word is its own span: keep it whole so "4–8" never splits at the dash */
   .kinetic :global(.kw) { white-space: nowrap; }
@@ -171,7 +171,7 @@ const kineticH1 = h1
     font-size: 0.78rem; font-weight: 600; letter-spacing: 0; white-space: nowrap;
     cursor: pointer;
   }
-  .hero__tab:hover { color: var(--nx-text); }
+  @media (hover: hover) { .hero__tab:hover { color: var(--nx-text); background: color-mix(in srgb, var(--nx-text) 8%, transparent); } }
   .hero__tab[aria-selected='true'] { background: var(--nx-text); color: var(--nx-page); }
   @media (max-width: 359px) { .hero__tab { font-size: 0.7rem; } }
   /* Wide enough: tabs size to their names */

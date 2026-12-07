@@ -117,16 +117,16 @@ const srcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp
   }
 
   /* Framed screenshot: the one place (with the phone) that carries a shadow */
-  .live-sample__preview { display: block; position: relative; border-radius: 14px; transform-style: preserve-3d; }
+  .live-sample__preview { display: block; position: relative; border-radius: var(--nx-radius); transform-style: preserve-3d; }
   .live-sample__frame {
-    display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px;
+    display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--nx-radius);
     background: var(--nx-ink-panel);
     box-shadow: var(--nx-shadow-media), 0 0 0 1px var(--nx-ink-line);
   }
   .live-sample__frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   /* Light sheen that follows the cursor (set by the tilt script) */
   .live-sample__preview::after {
-    content: ''; position: absolute; inset: 0; border-radius: 14px; pointer-events: none; opacity: 0;
+    content: ''; position: absolute; inset: 0; border-radius: var(--nx-radius); pointer-events: none; opacity: 0;
     background: radial-gradient(40% 55% at var(--gx, 50%) var(--gy, 30%), rgba(255, 244, 220, 0.14), transparent 70%);
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -136,17 +136,24 @@ const srcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp
     }
     .live-sample__preview::after { transition: opacity 500ms var(--nx-ease); }
     .live-sample:hover .live-sample__preview::after { opacity: 1; }
+    /* The screenshot is a big link: it lifts and zooms a touch, and its "Open live sample" arrow
+       nudges with it (and the other way round), so the two read as one action. */
+    .live-sample__preview { transition: transform 700ms var(--nx-ease-out), translate 260ms var(--nx-ease-out); }
+    .live-sample__frame img { transition: scale 700ms var(--nx-ease-out); }
+    .live-sample:has(.live-sample__preview:hover, .live-sample__actions .btn:hover) .live-sample__preview { translate: 0 -3px; }
+    .live-sample:has(.live-sample__preview:hover, .live-sample__actions .btn:hover) .live-sample__frame img { scale: 1.02; }
+    .live-sample:has(.live-sample__preview:hover) .live-sample__actions .btn :global(svg) { translate: 3px 0; }
   }
 
   .live-sample__body { display: flex; flex-direction: column; gap: var(--nx-space-2); min-width: 0; }
   .live-sample__idx {
     margin: 0 0 var(--nx-space-3);
-    font-family: var(--nx-font-display); font-weight: 500; font-size: var(--nx-step-3); line-height: 1;
-    letter-spacing: -0.02em; color: var(--nx-brass); font-variant-numeric: lining-nums tabular-nums;
+    font-family: var(--nx-font-display); font-weight: 500; font-size: var(--nx-display-m); line-height: var(--nx-lh-numeral);
+    letter-spacing: var(--nx-ls-display-m); color: var(--nx-brass); font-variant-numeric: lining-nums tabular-nums;
   }
   .live-sample__idx span { font-size: 0.45em; color: var(--nx-muted); letter-spacing: 0.04em; vertical-align: 0.5em; margin-left: 0.2em; }
   .live-sample__top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-space-2) var(--nx-space-3); margin-bottom: var(--nx-space-2); }
-  .live-sample h3 { font-size: var(--nx-step-3); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 var(--nx-space-1); }
+  .live-sample h3 { font-size: var(--nx-display-m); line-height: var(--nx-lh-display-m); letter-spacing: var(--nx-ls-display-m); font-weight: 500; margin: 0 0 var(--nx-space-1); }
   .live-sample__ur { margin: 0; color: var(--nx-text); }
   .live-sample__body > p.muted { margin: var(--nx-space-2) 0 var(--nx-space-4); max-width: 34rem; }
   .live-sample__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-space-3) var(--nx-space-5); }

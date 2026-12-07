@@ -50,7 +50,7 @@ const rows = [
   .fbw table { min-width: 560px; }
   .fbw th, .fbw td { padding: var(--nx-space-4) var(--nx-space-5); text-align: left; vertical-align: top; border-bottom: var(--nx-border); }
   .fbw tr:last-child th, .fbw tr:last-child td { border-bottom: 0; }
-  .fbw thead th { background: var(--nx-panel); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; color: var(--nx-muted); }
+  .fbw thead th { background: var(--nx-panel); font-size: var(--nx-label); text-transform: uppercase; letter-spacing: var(--nx-ls-label); font-weight: 600; color: var(--nx-muted); }
   .fbw tbody th { font-weight: 600; width: 40%; }
   .fbw td { color: var(--nx-muted); }
   .fbw td.fbw__win { color: var(--nx-text); font-weight: 600; background: color-mix(in srgb, var(--nx-panel) 55%, transparent); }
@@ -71,7 +71,7 @@ const rows = [
     .fbw tr { display: grid; grid-template-columns: 1fr 1fr; }
     .fbw thead { position: sticky; top: 64px; z-index: 1; }
     .fbw thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; border: 0; }
-    .fbw thead th { padding: 0.7rem var(--nx-space-4); font-size: 0.75rem; letter-spacing: 0.1em; }
+    .fbw thead th { padding: 0.7rem var(--nx-space-4); }
     .fbw tbody th { grid-column: 1 / -1; width: auto; border-bottom: 0; padding: var(--nx-space-4) var(--nx-space-4) var(--nx-space-2); }
     .fbw td { padding: var(--nx-space-2) var(--nx-space-4) var(--nx-space-4); font-size: var(--nx-step--1); }
     .fbw tbody tr:last-child td { border-bottom: 0; }

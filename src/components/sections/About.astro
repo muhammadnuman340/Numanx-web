@@ -85,13 +85,13 @@ const accountability: { icon: IconName; label: string; value: string }[] = [
 </section>
 
 <style>
-  .about { display: grid; gap: var(--nx-space-7); align-items: start; }
+  .about { display: grid; gap: var(--nx-space-7) var(--nx-col-gap); align-items: start; }
   @media (min-width: 900px) { .about { grid-template-columns: minmax(16rem, 0.8fr) 1.6fr; } }
   /* Editorial portrait: monochrome with a touch of contrast, warms up on hover */
   .about__img {
     display: block; width: 100%; max-width: 22rem; aspect-ratio: 4 / 5; height: auto;
     object-fit: cover; object-position: center 20%;
-    background: var(--nx-panel); border-radius: 6px;
+    background: var(--nx-panel); border-radius: var(--nx-radius-sm);
     filter: grayscale(1) contrast(1.06);
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -123,9 +123,14 @@ const accountability: { icon: IconName; label: string; value: string }[] = [
   @media (min-width: 1024px) { .about__proof { grid-template-columns: repeat(3, 1fr); } }
   /* Ledger rows: an ink rule above each product, no box */
   .about__link.card { display: grid !important; gap: 0.35rem; height: 100%; align-content: start; background: transparent; border: 0; border-top: 1px solid var(--nx-text); border-radius: 0; padding: var(--nx-space-4) 0 var(--nx-space-5); }
-  a.about__link.card:hover { transform: none; }
+  a.about__link.card:hover { transform: none; border-top-color: var(--nx-gold-text); }
   a.about__link:hover strong { color: var(--nx-gold-text); }
+  @media (prefers-reduced-motion: no-preference) {
+    a.about__link.card { transition: border-color var(--nx-dur) var(--nx-ease); }
+    .about__link strong :global(svg) { transition: translate var(--nx-dur) var(--nx-ease); }
+    a.about__link:hover strong :global(svg) { translate: 2px -2px; }
+  }
   .about__link-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
   .about__link strong { display: inline-flex; align-items: center; gap: 0.35rem; }
-  .about__pill { padding: 0.15rem 0.55rem; font-size: 0.72rem; line-height: 1.35; }
+  .about__pill { padding: 0.15rem 0.55rem; }
 </style>

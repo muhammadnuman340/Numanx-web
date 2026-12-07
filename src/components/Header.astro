@@ -82,7 +82,7 @@ const links = [
     font-size: 0.8rem; font-weight: 600; line-height: 1;
     cursor: pointer; white-space: nowrap;
   }
-  .lang-toggle:hover { border-color: var(--nx-text); }
+  @media (hover: hover) { .lang-toggle:hover { border-color: var(--nx-text); background: color-mix(in srgb, var(--nx-text) 12%, transparent); } }
   .lang-toggle__add { display: inline-flex; align-items: center; gap: 0.25rem; }
   .lang-toggle__on { display: none; align-items: center; gap: 0.2rem; }
   .lang-toggle__plus { opacity: 0.7; font-weight: 400; }

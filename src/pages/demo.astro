@@ -39,7 +39,7 @@ const msg = pageMessages.demo;
 
 <style>
   .demo { padding-top: clamp(2rem, 1rem + 4vw, 4.5rem); }
-  .demo__inner { display: grid; gap: var(--nx-space-7); align-items: start; }
+  .demo__inner { display: grid; gap: var(--nx-space-7) var(--nx-col-gap); align-items: start; }
   @media (min-width: 960px) { .demo__inner { grid-template-columns: 1fr 1fr; } }
   .demo h1 { font-size: var(--nx-step-4); margin-bottom: var(--nx-space-2); }
   .demo__ur { font-size: var(--nx-step-2); }

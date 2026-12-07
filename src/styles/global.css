@@ -56,9 +56,8 @@ h1, h2, h3, h4 {
   font-optical-sizing: auto;
   font-variant-numeric: lining-nums;
 }
-h1 { font-size: var(--nx-step-5); line-height: var(--nx-leading-tight); letter-spacing: -0.03em; }
-h2 { font-size: var(--nx-step-4); line-height: 1.06; letter-spacing: -0.022em; }
-h3 { font-size: var(--nx-step-2); font-weight: var(--nx-weight-display-heavy); letter-spacing: -0.01em; }
+h1, h2 { font-size: var(--nx-display-l); line-height: var(--nx-lh-display-l); letter-spacing: var(--nx-ls-display-l); }
+h3 { font-size: var(--nx-display-s); line-height: var(--nx-lh-display-s); letter-spacing: var(--nx-ls-display-s); font-weight: var(--nx-weight-display-heavy); }
 h4 { font-size: var(--nx-step-1); font-weight: var(--nx-weight-display-heavy); }
 
 /* ---- Urdu ---- */
@@ -110,9 +109,9 @@ h1 [lang='ur'], h2 [lang='ur'], h3 [lang='ur'],
 .eyebrow {
   display: inline-flex; align-items: center; gap: var(--nx-space-2);
   font-family: var(--nx-font-body);
-  font-size: 0.78rem;
+  font-size: var(--nx-label);
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: var(--nx-ls-label);
   text-transform: uppercase;
   color: var(--nx-gold-text);
   margin-bottom: var(--nx-space-4);
@@ -195,6 +194,8 @@ h1 [lang='ur'], h2 [lang='ur'], h3 [lang='ur'],
 .btn--sm { min-height: var(--nx-tap); padding: 0.5rem 1rem; font-size: var(--nx-step--1); }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--nx-space-3); align-items: center; }
+/* Small phones: stacked buttons share one width (they were 300 and 222px) and are easy to reach. */
+@media (max-width: 479px) { .btn-row > .btn { flex: 1 1 100%; } }
 
 /* Urdu sub-label inside buttons */
 .btn [lang='ur'] { font-size: 0.95em; line-height: 2; font-weight: 400; }
@@ -213,6 +214,11 @@ a.card { display: block; text-decoration: none; }
   a.card:hover { transform: translateY(-2px); }
 }
 a.card:hover { border-color: var(--nx-text); }
+/* Press: every tappable surface gives the same small feedback (buttons have their own in .btn) */
+@media (prefers-reduced-motion: no-preference) {
+  a.card:active { transform: scale(0.985); }
+  .pk-finder__btn:active, .hero__tab:active, .choice:active, .lang-toggle:active { scale: 0.97; }
+}
 
 /* ---- Badges ---- */
 .badge {
@@ -222,9 +228,9 @@ a.card:hover { border-color: var(--nx-text); }
   background: transparent;
   color: var(--nx-gold-text);
   border: 1px solid currentColor;
-  font-size: 0.72rem;
+  font-size: var(--nx-label-s);
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--nx-ls-label-s);
   text-transform: uppercase;
   line-height: 1.4;
 }
@@ -278,7 +284,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .choice { transition: background-color var(--nx-dur) var(--nx-ease), color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease); }
 }
-@media (hover: hover) { .choice:hover { border-color: var(--nx-text); } }
+@media (hover: hover) { .choice:hover { border-color: var(--nx-text); background: color-mix(in srgb, var(--nx-text) 5%, transparent); } }
 .choice:has(input:checked) { background: var(--nx-text); border-color: var(--nx-text); color: var(--nx-page); }
 .choice input { width: 1.1rem; height: 1.1rem; accent-color: var(--nx-brass); margin: 0; }
 .choice:has(input:focus-visible) { outline: 3px solid var(--nx-focus); outline-offset: 3px; }
