@@ -16,8 +16,17 @@ function init(root: HTMLElement) {
   const fullLink = root.querySelector<HTMLAnchorElement>('[data-phone-full]');
   const wantLink = root.querySelector<HTMLAnchorElement>('[data-phone-want]');
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-demo-tab]'));
+  const tabBar = root.querySelector<HTMLElement>('.hero__tab-bar');
 
   if (!screen || !facade || !stage || !viewport) return;
+
+  const syncBar = (tab: HTMLButtonElement | null) => {
+    if (!tabBar || !tab) return;
+    tabBar.style.setProperty('--tx', `${tab.offsetLeft}px`);
+    tabBar.style.setProperty('--ty', `${tab.offsetTop + tab.offsetHeight + 3}px`);
+    tabBar.style.setProperty('--tw', `${tab.offsetWidth}px`);
+    tabBar.classList.add('is-ready');
+  };
 
   const thumbEl = facade.querySelector<HTMLImageElement>('[data-pl-thumb]');
   const tabEl = facade.querySelector<HTMLElement>('[data-pl-tab]');
@@ -95,32 +104,57 @@ function init(root: HTMLElement) {
 
   runBtn?.addEventListener('click', mountLive);
   stopBtn?.addEventListener('click', stopLive);
-  window.addEventListener('resize', () => { if (running) syncScale(); }, { passive: true });
+  window.addEventListener('resize', () => {
+    if (running) syncScale();
+    syncBar(active);
+  }, { passive: true });
+
+  syncBar(active);
 
   let timer: number | undefined;
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      if (tab === active) {
-        if (!running) mountLive();
-        return;
+  const selectTab = (tab: HTMLButtonElement) => {
+    if (tab === active) {
+      if (!running) mountLive();
+      return;
+    }
+    active = tab;
+    tabs.forEach((b) => {
+      const on = b === tab;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    syncBar(tab);
+    if (running) {
+      applyFacade();
+      mountLive();
+      return;
+    }
+    if (reduced()) {
+      applyFacade();
+      return;
+    }
+    window.clearTimeout(timer);
+    facade.classList.add('is-swapping');
+    timer = window.setTimeout(() => {
+      applyFacade();
+      facade.classList.remove('is-swapping');
+    }, 130);
+  };
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabs.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        const target = tabs[nextIdx];
+        selectTab(target);
+        target.focus();
       }
-      active = tab;
-      tabs.forEach((b) => b.setAttribute('aria-selected', String(b === tab)));
-      if (running) {
-        applyFacade();
-        mountLive();
-        return;
-      }
-      if (reduced()) {
-        applyFacade();
-        return;
-      }
-      window.clearTimeout(timer);
-      facade.classList.add('is-swapping');
-      timer = window.setTimeout(() => {
-        applyFacade();
-        facade.classList.remove('is-swapping');
-      }, 130);
     });
   });
 }

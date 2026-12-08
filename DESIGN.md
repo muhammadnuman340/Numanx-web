@@ -109,7 +109,7 @@ Still true from v1:
 ### Header, bars, footer
 
 - Header: sticky white glass (`blur(12px)`), black "N" logo tile with a yellow letter, and a yellow scroll-progress line.
-- Phones: a bottom bar with "Free demo" (black) and "WhatsApp" (green). Desktop: a floating green WhatsApp button.
+- Phones & tablets (`0–1271px`): a 3-button bottom bar with "Call" (white/ink), "WhatsApp" (green), and "Free demo" (black). Wide desktop (`>=1272px`): a floating green WhatsApp button that appears only after scrolling past the hero fold.
 - Footer: a solid yellow band with black text.
 
 ### Forms
@@ -127,9 +127,10 @@ Still true from v1:
   - `.reveal`: CSS scroll-driven fade-up, 768px and wider.
   - Path-draw line in How it works: CSS `view()` timeline.
   - `.float`: badge bob.
-  - `.magnetic`: hero CTA. This is the only JS (`src/scripts/motion.ts`, under 300 bytes).
+  - `.magnetic`: hero CTA (`src/scripts/motion.ts`, under 300 bytes).
+  - `@view-transition`, `.sweep`, `.mask`, and `.hero__tab-bar`: zero-JS view transitions, link underline sweeps, masked image reveals, and hero tab slider.
 - Everything sits inside `prefers-reduced-motion: no-preference`. Nothing hides content before motion runs, and nothing delays a CTA.
-- The rest of the design repo's motion layer (tabs, before/after, drawers, Ultra pack, page transitions) is for client sites, not this one.
+- The heavier client patterns (`themes.css`, `motion-ultra.*` T3 effects, `sections.css` drawers/lightbox) are for client sites, not this one.
 
 ---
 
@@ -151,6 +152,14 @@ Still true from v1:
 
 ---
 
+### Live demos (`public/demos/*.html`)
+
+The five live demos self-host their CSS, fonts (`public/demos/fonts/`), and responsive images (`public/demos/img/`) with strict CSP headers in `public/_headers`. After editing a demo:
+- **Tailwind CSS (ANGARA, ZAFRAAN, SAFA):** run `npm run demo-css` (`scripts/build-demo-css.mjs`, configs in `scripts/demo-tailwind/`).
+- **Responsive photos:** run `npm run demo-images` (`scripts/demo-images.mjs`) to regenerate `240–1200px` WebP variants.
+
+---
+
 ## 9. Not used on this site
 
-The design repo also has `themes.css` (Luxe, Clinic, Café, Heritage, Fresh, Blush), `motion-ultra.*`, `page-transitions.css`, `sections.css` and the 49 site recipes in `builder.html`. Those are for building **client** demo sites, such as the ones in `public/demos/`, not the NumanX sales site.
+The design repo also has `themes.css` (Luxe, Clinic, Café, Heritage, Fresh, Blush), `motion-ultra.*` Tier 3 effects, `sections.css` galleries/drawers, and the 49 site recipes in `builder.html`. Those are for building **client** demo sites, not the NumanX sales site.

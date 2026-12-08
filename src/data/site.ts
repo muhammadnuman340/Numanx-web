@@ -8,9 +8,12 @@ export const site = {
   region: 'Balochistan',
   country: 'PK',
 
-  // WhatsApp number in international format, digits only (wa.me format)
+  // WhatsApp & direct phone in international format
   whatsapp: '923368983061',
   whatsappDisplay: '+92 336 8983061',
+  telHref: 'tel:+923368983061',
+  vcardHref: '/numanx-studio.vcf',
+  replySla: '15–60 min (9 AM–11 PM PKT)',
 
   social: {
     handle: '@numanxstudio',
@@ -53,7 +56,11 @@ export const areas = [
   'Samungli Road',
   'Cantt',
   'Brewery Road',
-  'Other',
+  'Other (Quetta)',
+  'Karachi / Lahore / Islamabad',
+  'Other Pakistan',
+  'UAE / Saudi / Gulf',
+  'UK / Europe / US / Other',
 ] as const;
 
 /** True when a value is still an unfilled [PLACEHOLDER]. */

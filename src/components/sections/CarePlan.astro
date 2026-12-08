@@ -3,7 +3,7 @@
 import SectionHeading from '../SectionHeading.astro';
 import Icon from '../Icon.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
-import { carePlan, formatPrice } from '../../data/packages';
+import { carePlan, carePrepaid, formatPrice } from '../../data/packages';
 import type { IconName } from '../../lib/icons';
 
 interface Props {
@@ -27,6 +27,17 @@ const icons: IconName[] = ['server', 'edit', 'backup', 'refresh'];
         <span class="care__unit">PKR · per month</span>
       </div>
       <p class="small muted">Monthly, separate from the one-time website price. Stop any time.</p>
+      <ul class="care__prepaid" aria-label="Prepaid care plan bundles">
+        {carePrepaid.map((b) => (
+          <li class="care__bundle">
+            <span class="care__bundle-top">
+              <strong>{b.label}</strong>
+              <span class="care__bundle-price">{b.price} PKR</span>
+            </span>
+            <span class="small muted">{b.note}</span>
+          </li>
+        ))}
+      </ul>
       <WhatsAppButton
         message={`Hi Numan, I saw your ${context} page. I want to ask about the monthly care plan.`}
         position="care"
@@ -53,6 +64,17 @@ const icons: IconName[] = ['server', 'edit', 'backup', 'refresh'];
   .care__price { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-bottom: var(--nx-space-1); }
   .care__amount { font-family: var(--nx-font-display); font-weight: 900; font-size: var(--nx-step-4); line-height: 1; letter-spacing: -0.03em; }
   .care__unit { font-weight: 600; color: var(--nx-muted); }
+  .care__prepaid { list-style: none; display: grid; gap: var(--nx-space-2); margin-bottom: var(--nx-space-5); }
+  @media (min-width: 520px) { .care__prepaid { grid-template-columns: 1fr 1fr; } }
+  .care__bundle {
+    display: grid; gap: 0.2rem;
+    padding: 0.75rem 0.95rem;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: var(--nx-radius-sm);
+  }
+  .care__bundle-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+  .care__bundle-price { font-family: var(--nx-font-display); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .care__list { list-style: none; display: grid; gap: var(--nx-space-3); }
   @media (min-width: 600px) { .care__list { grid-template-columns: 1fr 1fr; } }
   .care__list li { display: grid; gap: var(--nx-space-3); align-content: start; }

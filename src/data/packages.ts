@@ -86,6 +86,11 @@ export const carePlan = {
   ],
 };
 
+export const carePrepaid = [
+  { label: '6 months', price: '12,500', note: 'Save 2,500 PKR (1 month free)' },
+  { label: '12 months', price: '24,000', note: 'Save 6,000 PKR + includes yearly domain renewal' },
+] as const;
+
 export interface AddOn {
   id: string;
   name: string;
@@ -98,7 +103,7 @@ export const addOns: AddOn[] = [
   { id: 'domain', name: 'Domain name (yourbusiness.com or .pk)', price: '4,500', billing: 'yearly', note: 'Registered in your name. Domain renewal is yearly.' },
   { id: 'logo', name: 'Logo design', price: '3,500', billing: 'one-time' },
   { id: 'banners', name: 'Social media banners (Facebook, Instagram, WhatsApp)', price: '2,500', billing: 'one-time' },
-  { id: 'gbp', name: 'Google Business Profile setup only (no website)', price: '4,000', billing: 'one-time' },
+  { id: 'gbp', name: 'Google Business Profile setup only (no website)', price: '4,000', billing: 'one-time', note: '100% credited toward any website package within 30 days.' },
   { id: 'extra-page', name: 'Adding a new page to an existing site', price: 'Per package', billing: 'quote', note: 'Up to 2 small edits/month are included in the care plan; adding a new page is priced as per your package.' },
 ];
 

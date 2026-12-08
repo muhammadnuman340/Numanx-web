@@ -6,7 +6,7 @@ import { pageMessages, waLink } from '../lib/whatsapp';
 
 const msg = pageMessages.thankYou;
 const steps = [
-  { title: 'I read your message', text: 'I reply on WhatsApp, usually the same day, and ask for anything I need (a few photos, your menu or price list).' },
+  { title: 'I read your message', text: `I reply on WhatsApp within ${site.replySla}, and ask for anything I need (a few photos, your menu or price list).` },
   { title: `Your demo in ${site.demoHours} hours`, text: 'You get a link to a real demo of your website, with your business name and details.' },
   { title: 'You decide', text: 'Like it? We go ahead. Want changes? I make them. Don’t like it? You pay nothing.' },
 ];
@@ -26,16 +26,24 @@ const steps = [
 
       <div class="ty__check card card--panel" id="ty-check">
         <p><strong>Did WhatsApp open and did you press send?</strong> If not, tap the button below. Your answers are already typed.</p>
-        <a
-          href={waLink({ message: msg, position: 'thank-you' })}
-          class="btn btn--wa"
-          id="ty-wa"
-          target="_blank"
-          rel="noopener"
-          data-track="wa-thank-you"
-        >
-          <Icon name="whatsapp" /> Send my details on WhatsApp<span class="sr-only"> (opens WhatsApp)</span>
-        </a>
+        <div class="btn-row">
+          <a
+            href={waLink({ message: msg, position: 'thank-you' })}
+            class="btn btn--wa"
+            id="ty-wa"
+            target="_blank"
+            rel="noopener"
+            data-track="wa-thank-you"
+          >
+            <Icon name="whatsapp" /> Send my details on WhatsApp<span class="sr-only"> (opens WhatsApp)</span>
+          </a>
+          <a href={site.telHref} class="btn btn--secondary" data-track="call-thank-you">
+            <Icon name="phone" /> Call {site.whatsappDisplay}
+          </a>
+          <button type="button" class="btn btn--ghost" id="ty-copy" data-default-msg={msg} data-track="copy-thank-you">
+            <Icon name="clipboard" /> <span>Copy message</span>
+          </button>
+        </div>
       </div>
 
       <h2 class="ty__h">What happens next</h2>
@@ -55,13 +63,29 @@ const steps = [
 <script>
   // Resend the exact demo-form message if the new tab was blocked.
   import { site } from '../data/site';
+  let stored = '';
   try {
-    const last = sessionStorage.getItem('nx_last_demo_msg');
+    stored = sessionStorage.getItem('nx_last_demo_msg') || '';
     const a = document.getElementById('ty-wa') as HTMLAnchorElement | null;
-    if (last && a) a.href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(last)}`;
+    if (stored && a) a.href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(stored)}`;
   } catch {
     /* keep the generic link */
   }
+  const copyBtn = document.getElementById('ty-copy') as HTMLButtonElement | null;
+  const copyLabel = copyBtn?.querySelector('span');
+  copyBtn?.addEventListener('click', async () => {
+    const text = stored || copyBtn.dataset.defaultMsg || '';
+    if (!text || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (copyLabel) {
+        copyLabel.textContent = 'Copied!';
+        window.setTimeout(() => { copyLabel.textContent = 'Copy message'; }, 2000);
+      }
+    } catch {
+      /* clipboard permission denied */
+    }
+  });
   if (new URLSearchParams(location.search).get('blocked')) {
     document.getElementById('ty-check')?.classList.add('ty__check--alert');
   }

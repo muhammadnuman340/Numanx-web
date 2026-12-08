@@ -29,8 +29,13 @@ const msg = pageMessages.demo;
           <li><Icon name="clock" size={20} /> <span>Get your demo in {site.demoHours} hours</span></li>
           <li><Icon name="shield" size={20} /> <span>Pay only if you approve it</span></li>
         </ol>
-        <p class="small muted">Rather just chat?</p>
-        <WhatsAppButton message={msg} position="demo-page" />
+        <p class="small muted">Rather just chat or call?</p>
+        <div class="btn-row demo__alt-btns">
+          <WhatsAppButton message={msg} position="demo-page" />
+          <a href={site.telHref} class="btn btn--secondary" data-track="call-demo-page">
+            <Icon name="phone" size={20} /> Call {site.whatsappDisplay}
+          </a>
+        </div>
       </div>
       <DemoForm page="Demo page" />
     </div>
@@ -46,5 +51,6 @@ const msg = pageMessages.demo;
   .demo__steps { list-style: none; display: grid; gap: var(--nx-space-3); margin: var(--nx-space-5) 0 var(--nx-space-6); counter-reset: d; }
   .demo__steps li { display: flex; gap: 0.75rem; align-items: center; font-weight: 500; }
   .demo__steps :global(svg) { color: var(--wa); }
-  @media (max-width: 959px) { .demo__copy .lede { margin-bottom: 0; } .demo__steps, .demo__copy > .small, .demo__copy > .btn { display: none; } }
+  .demo__alt-btns { margin-top: var(--nx-space-2); }
+  @media (max-width: 959px) { .demo__steps { display: none; } .demo__copy .lede { margin-bottom: var(--nx-space-4); } }
 </style>

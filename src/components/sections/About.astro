@@ -5,30 +5,53 @@ import photo from '../../assets/numan.jpg';
 import SectionHeading from '../SectionHeading.astro';
 import Icon from '../Icon.astro';
 import { site, isPlaceholder } from '../../data/site';
+import { waLink } from '../../lib/whatsapp';
 import type { IconName } from '../../lib/icons';
 
-const accountability: { icon: IconName; label: string; value: string }[] = [
+const accountability: { icon: IconName; label: string; value: string; href?: string; isWa?: boolean; download?: boolean }[] = [
   { icon: 'graduation', label: 'IT Student', value: 'University of Balochistan' },
-  { icon: 'whatsapp', label: 'Direct WhatsApp', value: site.phone },
-  { icon: 'shield', label: 'PKR 0 upfront', value: '50/50 after approval' },
-  { icon: 'key', label: 'Full ownership', value: 'Domain in your name' },
+  {
+    icon: 'whatsapp',
+    label: 'Direct WhatsApp',
+    value: site.whatsappDisplay,
+    href: waLink({ message: 'Hi Numan, I saw your website and want to chat.', position: 'about' }),
+    isWa: true,
+  },
+  {
+    icon: 'phone',
+    label: 'Direct Call & Quetta meetups',
+    value: `${site.whatsappDisplay} · Meet in person in Quetta`,
+    href: site.telHref,
+  },
+  {
+    icon: 'user',
+    label: 'Save contact card',
+    value: '1-tap phone vCard (.vcf) · 50/50 safe payment',
+    href: site.vcardHref,
+    download: true,
+  },
 ];
+
+// Order ToolsHub first so it anchors the asymmetric Bento grid cleanly.
+const orderedProof = [...site.proof].sort((a, b) => Number(b.name.includes('ToolsHub')) - Number(a.name.includes('ToolsHub')));
 ---
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="container about">
-    <Image
-      src={photo}
-      format="webp"
-      quality={82}
-      widths={[480, 960]}
-      sizes="(min-width: 900px) 352px, 100vw"
-      alt="Muhammad Numan, founder of NumanX Studio in Quetta"
-      width={480}
-      height={560}
-      loading="lazy"
-      decoding="async"
-      class="about__img"
-    />
+    <div class="about__media mask">
+      <Image
+        src={photo}
+        format="webp"
+        quality={82}
+        widths={[480, 960]}
+        sizes="(min-width: 900px) 352px, 100vw"
+        alt="Muhammad Numan, founder of NumanX Studio in Quetta"
+        width={480}
+        height={560}
+        loading="lazy"
+        decoding="async"
+        class="about__img"
+      />
+    </div>
     <div>
       <SectionHeading
         id="about-title"
@@ -51,34 +74,68 @@ const accountability: { icon: IconName; label: string; value: string }[] = [
 
       <ul class="about__facts" aria-label="Direct accountability facts">
         {accountability.map((f) => (
-          <li class="about__fact">
-            <Icon name={f.icon} size={18} />
-            <div>
-              <strong>{f.label}</strong>
-              <span class="small muted">{f.value}</span>
-            </div>
+          <li>
+            {f.href ? (
+              <a
+                href={f.href}
+                class="about__fact about__fact--link"
+                target={f.isWa ? '_blank' : undefined}
+                rel={f.isWa ? 'noopener' : undefined}
+                download={f.download ? '' : undefined}
+                data-track={f.isWa ? 'wa-about' : undefined}
+              >
+                <Icon name={f.icon} size={18} />
+                <div>
+                  <strong>{f.label}</strong>
+                  <span class="small muted">
+                    {f.value}{f.isWa && <span class="sr-only"> (opens WhatsApp)</span>}
+                  </span>
+                </div>
+              </a>
+            ) : (
+              <div class="about__fact">
+                <Icon name={f.icon} size={18} />
+                <div>
+                  <strong>{f.label}</strong>
+                  <span class="small muted">{f.value}</span>
+                </div>
+              </div>
+            )}
           </li>
         ))}
       </ul>
 
       <h3 class="about__h">Things I’ve built that you can try right now</h3>
-      <ul class="about__proof">
-        {site.proof.map((p) => (
-          <li>
-            {isPlaceholder(p.url) ? (
-              <span class="card about__link"><strong>{p.name}</strong><span class="small muted">{p.what} <span class="ph">{p.url}</span></span></span>
-            ) : (
-              <a href={p.url} class="card about__link" target="_blank" rel="noopener">
-                <div class="about__link-head">
-                  <strong>{p.name} <Icon name="external" size={16} /></strong>
-                  <span class="badge badge--outline about__pill">Live product</span>
-                </div>
-                <span class="small muted">{p.what}</span>
-                <span class="small gold">{p.url.replace('https://', '')}</span>
-              </a>
-            )}
-          </li>
-        ))}
+      <ul class="about__proof bento">
+        {orderedProof.map((p) => {
+          const isWide = p.name.includes('ToolsHub');
+          return (
+            <li class:list={[isWide && 'bento__wide']}>
+              {isPlaceholder(p.url) ? (
+                <span class="card about__link"><strong>{p.name}</strong><span class="small muted">{p.what} <span class="ph">{p.url}</span></span></span>
+              ) : (
+                <a href={p.url} class="card about__link" target="_blank" rel="noopener">
+                  <div class="about__link-head">
+                    <strong>{p.name} <Icon name="external" size={16} /></strong>
+                    <span class="badge badge--outline about__pill">Live product</span>
+                  </div>
+                  <span class="small muted">{p.what}</span>
+                  <span class="small gold">{p.url.replace('https://', '')}</span>
+                </a>
+              )}
+            </li>
+          );
+        })}
+        <li class="bento__wide">
+          <a href="/#samples" class="card about__link">
+            <div class="about__link-head">
+              <strong>5 Interactive Business Demos <Icon name="arrow-right" size={16} /></strong>
+              <span class="badge badge--outline about__pill">Sample designs</span>
+            </div>
+            <span class="small muted">ANGARA, ZAFRAAN, SAFA, Zarghoon Estates &amp; Sukoon Clinic — test menus, booking forms &amp; calculators live.</span>
+            <span class="small gold">Open samples above</span>
+          </a>
+        </li>
       </ul>
     </div>
   </div>
@@ -87,10 +144,14 @@ const accountability: { icon: IconName; label: string; value: string }[] = [
 <style>
   .about { display: grid; gap: var(--nx-space-7); align-items: start; }
   @media (min-width: 900px) { .about { grid-template-columns: minmax(16rem, 0.8fr) 1.6fr; } }
+  .about__media {
+    width: 100%; max-width: 22rem;
+    border: 2px solid var(--line); border-radius: var(--r-card);
+    background: var(--soft); overflow: hidden;
+  }
   .about__img {
-    display: block; width: 100%; max-width: 22rem; aspect-ratio: 6 / 7; height: auto;
+    display: block; width: 100%; aspect-ratio: 6 / 7; height: auto;
     object-fit: cover; object-position: center 20%;
-    background: var(--soft); border: 2px solid var(--line); border-radius: var(--r-card);
   }
   .about__ur { font-size: 1.05em; }
   .about__facts {
@@ -105,18 +166,20 @@ const accountability: { icon: IconName; label: string; value: string }[] = [
     grid-template-columns: auto 1fr;
     gap: 0.65rem;
     align-items: start;
+    min-height: var(--nx-tap);
+    height: 100%;
     padding: 0.8rem 1rem;
     background: var(--nx-panel);
     border: var(--nx-border);
     border-radius: var(--nx-radius-sm);
+    text-decoration: none;
   }
+  .about__fact--link:hover { border-color: var(--ink); background: var(--surface); }
   .about__fact :global(svg) { color: var(--ink); margin-top: 0.15rem; }
   .about__fact div { display: grid; gap: 0.1rem; }
   .about__fact strong { font-size: var(--nx-step--1); line-height: 1.3; }
   .about__h { font-size: var(--nx-step-1); margin-top: var(--nx-space-6); }
-  .about__proof { list-style: none; display: grid; gap: var(--nx-space-3); }
-  @media (min-width: 640px) { .about__proof { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .about__proof { grid-template-columns: repeat(3, 1fr); } }
+  .about__proof { list-style: none; }
   .about__link { display: grid !important; gap: 0.35rem; height: 100%; align-content: start; }
   .about__link-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
   .about__link strong { display: inline-flex; align-items: center; gap: 0.35rem; }

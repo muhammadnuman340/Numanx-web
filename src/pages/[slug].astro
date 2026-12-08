@@ -51,7 +51,7 @@ const trail = [
   </nav>
 
   <Hero
-    eyebrow={`For ${b.examples.toLowerCase()}`}
+    eyebrow={`For ${b.examples[0].toLowerCase() + b.examples.slice(1)}`}
     h1={b.h1}
     ur={b.h1Ur}
     lede={b.intro}
@@ -135,7 +135,7 @@ const trail = [
 <style>
   .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: var(--nx-space-4); font-size: var(--nx-step--1); color: var(--nx-muted); }
   .crumbs li + li::before { content: '/'; margin-right: 0.5rem; color: var(--nx-line); }
-  .crumbs a { display: inline-flex; align-items: center; min-height: var(--nx-tap); color: var(--nx-muted); }
+  .crumbs a { display: inline-flex; align-items: center; justify-content: center; min-width: var(--nx-tap); min-height: var(--nx-tap); color: var(--nx-muted); }
   .crumbs li { display: inline-flex; align-items: center; }
   .pain { max-width: 52rem; }
   .pain h2 { font-size: var(--nx-step-4); }

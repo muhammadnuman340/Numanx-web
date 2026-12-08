@@ -96,6 +96,32 @@ const rows: { label: string; v: (boolean | string)[] }[] = [
   <section class="section" aria-labelledby="addons-title">
     <div class="container">
       <SectionHeading id="addons-title" eyebrow="Add-ons" title="Extras, if you need them" ur="اضافی سروسز" />
+      <p class="addons__faststart small">
+        <span class="badge">Fast-Start credit</span>
+        <span>Start with <strong>Google Business Profile setup (4,000 PKR)</strong> and get <strong>100% credited</strong> toward any website package within 30 days.</span>
+      </p>
+      <ul class="menu-board addons-mobile" aria-label="Add-ons and their prices">
+        {addOns.map((a) => (
+          <li class="menu-board__item">
+            <div class="menu-board__row">
+              <span>{a.name}</span>
+              <span class="menu-board__dots" aria-hidden="true"></span>
+              <span class="menu-board__price">{formatPrice(a.price)}{a.billing !== 'quote' ? ' PKR' : ''}</span>
+            </div>
+            <span class="small muted">
+              {billingLabel[a.billing]}{a.note ? ` · ${a.note}` : ''}
+            </span>
+          </li>
+        ))}
+        <li class="menu-board__item">
+          <div class="menu-board__row">
+            <span>{carePlan.name}</span>
+            <span class="menu-board__dots" aria-hidden="true"></span>
+            <span class="menu-board__price">{formatPrice(carePlan.price)} PKR</span>
+          </div>
+          <span class="small muted">{billingLabel.monthly} · Hosting, edits, backups, updates.</span>
+        </li>
+      </ul>
       <div class="cmp addons" role="region" aria-labelledby="addons-title" tabindex="0">
         <table>
           <caption class="sr-only">Add-ons and their prices</caption>
@@ -146,5 +172,13 @@ const rows: { label: string; v: (boolean | string)[] }[] = [
   .cmp td :global(svg[aria-label='Included']) { color: var(--nx-success); }
   .cmp td :global(svg[aria-label='Not included']) { color: #767672; }
   .addons__note { display: block; font-weight: 400; }
+  .addons__faststart {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 1rem; margin-bottom: var(--nx-space-4);
+    background: var(--soft); border: 1.5px solid var(--ink); border-radius: var(--nx-radius-sm);
+  }
+  .addons-mobile { margin-bottom: var(--nx-space-4); }
+  @media (max-width: 639px) { .addons { display: none; } }
+  @media (min-width: 640px) { .addons-mobile { display: none; } }
   .pay-note { margin-top: var(--nx-space-4); }
 </style>

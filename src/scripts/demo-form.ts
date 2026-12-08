@@ -20,9 +20,11 @@ function buildMessage(form: HTMLFormElement) {
     '',
     `Business name: ${value(form, 'business')}`,
     `Business type: ${value(form, 'type')}`,
-    `Area of Quetta: ${value(form, 'area')}`,
+    `City / Area: ${value(form, 'area')}`,
     `Have a logo: ${value(form, 'logo') || 'Not sure'}`,
   ];
+  const phone = value(form, 'phone');
+  if (phone) lines.push(`Callback number: ${phone}`);
   const extra = value(form, 'extra');
   if (extra) lines.push(`Anything else: ${extra}`);
   lines.push('', `(Sent from the demo form on ${form.dataset.page || location.pathname})`);

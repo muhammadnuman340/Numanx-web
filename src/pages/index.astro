@@ -57,10 +57,8 @@ const homeFaqs = faqs.slice(0, 8);
   <BusinessGrid />
   <Samples />
   <HowItWorks />
+  <About />
 
-  <Packages context="Home" />
-  <Guarantee compact />
-  <CarePlan context="Home" />
   <CtaBand
     n={2}
     message={msg}
@@ -68,8 +66,10 @@ const homeFaqs = faqs.slice(0, 8);
     title="See it first. Decide later."
     ur="پہلے دیکھیں، پھر فیصلہ کریں۔"
   />
+  <Packages context="Home" />
+  <Guarantee compact />
+  <CarePlan context="Home" />
 
-  <About />
   <Testimonials />
   <Referral />
   <Faq items={homeFaqs} moreHref="/pricing#faq" moreLabel="See all 10 questions & full pricing →" />

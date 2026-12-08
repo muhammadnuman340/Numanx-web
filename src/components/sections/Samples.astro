@@ -32,13 +32,13 @@ const mockupList = showLive ? [] : (only ?? []);
 
     {showLive && (
       <ul class="live-samples">
-        {matchingLive.map((d) => (
+        {matchingLive.map((d, i) => (
           <li class="card live-sample reveal">
             <div class="live-sample__bar" aria-hidden="true">
               <span class="live-sample__dots"><i></i><i></i><i></i></span>
               <span class="live-sample__addr">{d.id}.numanxstudio.com</span>
             </div>
-            <a href={d.href} target="_blank" rel="noopener" class="live-sample__preview" tabindex="-1" aria-hidden="true">
+            <a href={d.href} target="_blank" rel="noopener" class:list={['live-sample__preview', i < 3 && 'mask']} tabindex="-1" aria-hidden="true">
               <img src={d.wideThumb} alt="" width="800" height="500" loading="lazy" decoding="async" />
             </a>
             <div class="live-sample__body">
@@ -102,6 +102,10 @@ const mockupList = showLive ? [] : (only ?? []);
   @media (prefers-reduced-motion: no-preference) {
     .live-sample { transition: border-color var(--nx-dur) var(--nx-ease), translate var(--nx-dur) var(--nx-ease); }
     .live-sample:hover { translate: 0 -2px; }
+    @media (hover: hover) {
+      .live-sample__preview img { transition: transform 600ms var(--nx-ease); }
+      .live-sample:hover .live-sample__preview img { transform: scale(1.03); }
+    }
   }
   .live-sample__bar {
     display: flex; align-items: center; gap: var(--nx-space-3);

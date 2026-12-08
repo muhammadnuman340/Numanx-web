@@ -22,7 +22,7 @@ const links = [
     <nav aria-label="Main" class="site-nav">
       <ul>
         {links.map((l) => (
-          <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
+          <li><a href={l.href} class="sweep" aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -67,9 +67,10 @@ const links = [
   .site-nav a {
     display: inline-flex; align-items: center; min-height: var(--nx-tap); padding-inline: 0.8rem;
     text-decoration: none; font-weight: 600; font-size: 0.95rem; color: var(--ink); border-radius: 8px;
-    text-underline-offset: 0.35em; text-decoration-thickness: 2px;
   }
-  .site-nav a:hover, .site-nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--sign); }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo { view-transition-name: nx-brand; }
+  }
   .site-header__actions { margin-left: auto; display: inline-flex; align-items: center; gap: var(--nx-space-2); flex-shrink: 0; }
   .lang-toggle {
     display: inline-flex; align-items: center; justify-content: center;

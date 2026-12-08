@@ -1,5 +1,6 @@
 ---
-// Desktop only: round WhatsApp button, bottom right. Hidden below 768px (sticky bar takes over).
+// Desktop only (1272px+): floating WhatsApp button, bottom right. Hidden below 1272px (sticky bar takes over)
+// and hidden while the hero/top fold is in view so it never overlaps hero/pricing CTAs.
 import Icon from './Icon.astro';
 import { waLink } from '../lib/whatsapp';
 
@@ -11,6 +12,7 @@ const { message } = Astro.props;
 <a
   href={waLink({ message, position: 'float' })}
   class="float-wa"
+  data-float-wa
   target="_blank"
   rel="noopener"
   data-track="wa-float"
@@ -19,6 +21,31 @@ const { message } = Astro.props;
   <Icon name="whatsapp" size={22} />
   <span class="float-wa__label">Chat on WhatsApp</span>
 </a>
+
+<script>
+  const btn = document.querySelector<HTMLElement>('[data-float-wa]');
+  if (btn) {
+    const hero = document.querySelector<HTMLElement>('.hero');
+    let heroVisible = false;
+    const sync = () => {
+      const show = hero ? !heroVisible : window.scrollY > 420;
+      btn.classList.toggle('is-on', show);
+    };
+    if (hero && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          heroVisible = entries[0]?.isIntersecting ?? false;
+          sync();
+        },
+        { threshold: 0.05 },
+      );
+      io.observe(hero);
+    } else {
+      window.addEventListener('scroll', sync, { passive: true });
+      sync();
+    }
+  }
+</script>
 
 <style>
   .float-wa {
@@ -32,9 +59,22 @@ const { message } = Astro.props;
     box-shadow: var(--shadow-float);
   }
   .float-wa:hover { background: var(--waD); border-color: var(--waD); }
-  @media (prefers-reduced-motion: no-preference) {
-    .float-wa { transition: background-color var(--nx-dur) var(--nx-ease), transform var(--nx-dur) var(--nx-ease); }
-    .float-wa:hover { transform: translateY(-2px); }
+  :global(html.nx-js) .float-wa {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
   }
-  @media (min-width: 768px) { .float-wa { display: inline-flex; } }
+  :global(html.nx-js) .float-wa.is-on {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .float-wa {
+      transition: background-color var(--nx-dur) var(--nx-ease), transform var(--nx-dur) var(--nx-ease), opacity var(--nx-dur) var(--nx-ease);
+    }
+    .float-wa:hover,
+    :global(html.nx-js) .float-wa.is-on:hover { transform: translateY(-2px); }
+  }
+  @media (min-width: 1272px) { .float-wa { display: inline-flex; } }
 </style>

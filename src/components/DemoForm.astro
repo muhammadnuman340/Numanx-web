@@ -31,9 +31,9 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
   </div>
 
   <div class="field">
-    <label for={id('area')}>Area of Quetta <span lang="ur" dir="rtl" class="lbl-ur">علاقہ</span></label>
+    <label for={id('area')}>City / Area <span lang="ur" dir="rtl" class="lbl-ur">شہر / علاقہ</span></label>
     <select id={id('area')} name="area" class="select" required>
-      <option value="" disabled selected>Choose your area</option>
+      <option value="" disabled selected>Choose city or area</option>
       {areas.map((a) => <option value={a}>{a}</option>)}
     </select>
   </div>
@@ -45,6 +45,11 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
       <label class="choice"><input type="radio" name="logo" value="No" /> No</label>
     </div>
   </fieldset>
+
+  <div class="field">
+    <label for={id('phone')}>Phone / WhatsApp (for callback) <span class="hint">(optional)</span></label>
+    <input id={id('phone')} name="phone" class="input" type="tel" autocomplete="tel" maxlength="30" placeholder="e.g. +92 3xx xxxxxxx" />
+  </div>
 
   <div class="field">
     <label for={id('extra')}>Anything else? <span class="hint">(optional)</span></label>

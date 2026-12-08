@@ -9,7 +9,9 @@
     "og": "node scripts/og-image.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "demo-css": "node scripts/build-demo-css.mjs",
+    "demo-images": "node scripts/demo-images.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -19,5 +21,9 @@
     "@lucide/astro": "^1.83.0",
     "astro": "^7.4.13",
     "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

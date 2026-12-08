@@ -42,7 +42,17 @@ const year = new Date().getFullYear();
         <ul>
           <li>
             <a href={waLink({ message, position: 'footer' })} target="_blank" rel="noopener" data-track="wa-footer">
-              <Icon name="whatsapp" size={18} /> WhatsApp {site.whatsappDisplay}
+              <Icon name="whatsapp" size={18} /> WhatsApp {site.whatsappDisplay}<span class="sr-only"> (opens WhatsApp)</span>
+            </a>
+          </li>
+          <li>
+            <a href={site.telHref} data-track="call-footer">
+              <Icon name="phone" size={18} /> Call {site.whatsappDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={site.vcardHref} download data-track="vcard-footer">
+              <Icon name="user" size={18} /> Save contact (.vcf)
             </a>
           </li>
           <li><a href={site.social.facebook} target="_blank" rel="noopener"><Icon name="at" size={18} /> Facebook {site.social.handle}</a></li>
@@ -63,9 +73,9 @@ const year = new Date().getFullYear();
     color: var(--nx-on-yellow);
     padding-block: var(--nx-space-8) var(--nx-space-6);
   }
-  /* extra space so the mobile sticky bar never covers the footer */
-  @media (max-width: 767px) { .site-footer { padding-bottom: calc(var(--nx-space-6) + 84px); } }
-  .site-footer a { color: var(--nx-on-yellow); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--nx-tap); }
+  /* extra space so the bottom sticky bar never covers the footer */
+  @media (max-width: 1271px) { .site-footer { padding-bottom: calc(var(--nx-space-6) + 84px); } }
+  .site-footer a { color: var(--nx-on-yellow); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; min-width: var(--nx-tap); min-height: var(--nx-tap); }
   .site-footer a:hover { text-decoration: underline; }
   .site-footer :focus-visible { outline-color: #111; box-shadow: 0 0 0 6px #fff; }
   .site-footer__top { display: grid; gap: var(--nx-space-6); }

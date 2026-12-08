@@ -112,6 +112,7 @@ const choices = [
   }
   .pk-finder__btn:hover { border-color: var(--nx-text); }
   .pk-finder__btn[aria-pressed='true'] { background: var(--sign); border-color: var(--ink); color: var(--signInk); }
+  .pk-finder__btn[aria-pressed='true']:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 6px #fff; }
 
   .pk { list-style: none; display: grid; gap: var(--nx-space-4); align-items: stretch; }
   @media (min-width: 900px) { .pk { grid-template-columns: repeat(3, 1fr); } }
