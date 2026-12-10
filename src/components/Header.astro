@@ -10,6 +10,7 @@ const links = [
   { href: '/#businesses', label: 'Businesses' },
   { href: '/#how', label: 'How it works' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/global', label: 'Global' },
   { href: '/#faq', label: 'FAQ' },
 ];
 ---
@@ -124,5 +125,55 @@ const links = [
     .logo__text { font-size: 1.1rem; }
     .site-nav { display: block; }
     .site-header__actions { margin-left: 0; gap: var(--nx-space-3); }
+  }
+
+  /* Obsidian page header contrast overrides (for /global) */
+  :global(body.obsidian-page) .site-header {
+    background: rgba(15, 12, 10, 0.9);
+    border-bottom-color: rgba(244, 238, 228, 0.14);
+    color: #f4eee4;
+  }
+  :global(body.obsidian-page) .logo__mark {
+    background: var(--sign);
+    color: #16120e;
+  }
+  :global(body.obsidian-page) .logo__text span {
+    color: #b4a898;
+  }
+  :global(body.obsidian-page) .site-nav a {
+    color: #f4eee4;
+  }
+  :global(body.obsidian-page) .site-nav a:hover,
+  :global(body.obsidian-page) .site-nav a[aria-current='page'] {
+    color: #f4eee4;
+    text-decoration: underline;
+    text-decoration-color: #d4a359;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  :global(body.obsidian-page) .lang-toggle {
+    background: #1a1613;
+    color: #f4eee4;
+    border-color: rgba(244, 238, 228, 0.35);
+  }
+  :global(body.obsidian-page) .lang-toggle:hover {
+    background: #25201c;
+    border-color: #f4eee4;
+  }
+  :global(body.obsidian-page) .site-header :global(.site-header__cta) {
+    --_bg: var(--sign);
+    --_fg: #16120e;
+    --_bd: var(--sign);
+  }
+  :global(body.obsidian-page) .site-header :global(.site-header__cta:hover) {
+    --_bg: var(--signD);
+    --_bd: var(--signD);
+  }
+  :global(body.obsidian-page) .site-header :global(.site-header__cta:focus-visible) {
+    outline-color: #16120e;
+    box-shadow: 0 0 0 6px #fff;
+  }
+  :global(body.obsidian-page) .site-header :focus-visible:not(.site-header__cta) {
+    outline-color: #f4eee4;
   }
 </style>

@@ -26,6 +26,10 @@ export function positionLabel(position: string) {
     referral: 'about referrals',
     about: 'from the About section',
     'thank-you': 'after sending the demo form',
+    global: 'from the Global Studio page',
+    'global-hero': 'from the Global hero',
+    'global-pricing': 'from Global pricing',
+    'global-final': 'from the Global bottom section',
   };
   if (position.startsWith('cta-')) return 'from the middle of the page';
   if (position.startsWith('package-')) return `about the ${position.replace('package-', '')} package`;
@@ -40,5 +44,6 @@ export const pageMessages = {
   demo: 'Hi Numan, I was on your demo form page. I want a free demo for my business.',
   thankYou: 'Hi Numan, I just sent the demo form on your website.',
   referral: 'Hi Numan, I want to refer a business to you.',
+  global: 'Hi Numan, I saw your Global Studio page. I would like a free 24-hour website preview.',
   notFound: 'Hi Numan, I was on your website. I want a free demo for my business.',
 };

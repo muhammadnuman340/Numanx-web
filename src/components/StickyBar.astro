@@ -31,6 +31,7 @@ const { message, type, hideDemo = false } = Astro.props;
     display: flex; gap: 0.45rem;
     padding: 0.55rem 0.65rem calc(0.55rem + env(safe-area-inset-bottom));
     background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
     backdrop-filter: saturate(1.4) blur(12px);
     -webkit-backdrop-filter: saturate(1.4) blur(12px);
     border-top: 1px solid var(--line);
@@ -45,7 +46,7 @@ const { message, type, hideDemo = false } = Astro.props;
     font-size: clamp(0.84rem, 0.78rem + 0.28vw, 0.98rem);
     white-space: nowrap;
   }
-  .sticky-bar__call { flex: 0.78 1 0; --_bg: var(--bg); background: var(--bg); }
+  .sticky-bar__call { flex: 0.78 1 0; --_bg: var(--bg); --_fg: var(--ink); --_bd: var(--ink); background: var(--bg); color: var(--ink); }
   .sticky-bar__call:hover { --_bg: var(--soft); background: var(--soft); }
   .sticky-bar__wa, .sticky-bar__demo { flex: 1.1 1 0; }
   @media (min-width: 768px) and (max-width: 1271px) {

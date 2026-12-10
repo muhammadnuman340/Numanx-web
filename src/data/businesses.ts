@@ -23,7 +23,8 @@ export interface Business {
   intro: string;
   pain: { title: string; text: string; ur: string };
   features: Feature[];
-  sample: { label: string; tagline: string; sections: string[]; cta: string };
+  /** accent: the sample site's own brand colour in the mock phone (display only, white text sits on it). */
+  sample: { label: string; tagline: string; sections: string[]; cta: string; accent: string };
   waMessage: string;
 }
 
@@ -60,6 +61,7 @@ export const businesses: Business[] = [
       tagline: 'Karahi · BBQ · Family hall',
       sections: ['Menu', 'Deals', 'Order on WhatsApp', 'Location'],
       cta: 'Order now',
+      accent: '#a93a1c',
     },
     waMessage: 'Hi Numan, I saw your Restaurants page. I want a free demo for my restaurant.',
   },
@@ -95,6 +97,7 @@ export const businesses: Business[] = [
       tagline: 'General physician · Lab tests',
       sections: ['Doctors', 'Timings', 'Book appointment', 'Location'],
       cta: 'Book appointment',
+      accent: '#0b6b80',
     },
     waMessage: 'Hi Numan, I saw your Clinics page. I want a free demo for my clinic.',
   },
@@ -130,6 +133,7 @@ export const businesses: Business[] = [
       tagline: 'Playgroup to Matric',
       sections: ['Admissions', 'Fee structure', 'Notices', 'Gallery'],
       cta: 'Apply for admission',
+      accent: '#1d4f91',
     },
     waMessage: 'Hi Numan, I saw your Schools page. I want a free demo for my school.',
   },
@@ -165,6 +169,7 @@ export const businesses: Business[] = [
       tagline: 'Almonds · Pine nuts · Dried apricots',
       sections: ['Products', 'Gift boxes', 'Order on WhatsApp', 'Delivery'],
       cta: 'Order on WhatsApp',
+      accent: '#8a5414',
     },
     waMessage: 'Hi Numan, I saw your Shops page. I want a free demo for my shop.',
   },
@@ -200,6 +205,7 @@ export const businesses: Business[] = [
       tagline: 'Plots · Houses · Commercial',
       sections: ['Listings', 'By area', 'Ask on WhatsApp', 'About us'],
       cta: 'Ask about this property',
+      accent: '#2f4a5f',
     },
     waMessage: 'Hi Numan, I saw your Real Estate page. I want a free demo for my property business.',
   },
@@ -235,6 +241,7 @@ export const businesses: Business[] = [
       tagline: 'Hair · Makeup · Bridal',
       sections: ['Services', 'Price list', 'Book on WhatsApp', 'Gallery'],
       cta: 'Book your slot',
+      accent: '#a8385f',
     },
     waMessage: 'Hi Numan, I saw your Salons page. I want a free demo for my salon.',
   },
@@ -270,6 +277,7 @@ export const businesses: Business[] = [
       tagline: 'Medicines · Surgical · Baby care',
       sections: ['Order on WhatsApp', 'Timings', 'Delivery areas', 'Location'],
       cta: 'Send prescription',
+      accent: '#17703f',
     },
     waMessage: 'Hi Numan, I saw your Pharmacies page. I want a free demo for my pharmacy.',
   },
@@ -305,8 +313,117 @@ export const businesses: Business[] = [
       tagline: 'Matric · FSc · MDCAT prep',
       sections: ['Courses', 'Batch timings', 'Register', 'Teachers'],
       cta: 'Register now',
+      accent: '#0d6b63',
     },
     waMessage: 'Hi Numan, I saw your Academies page. I want a free demo for my academy.',
+  },
+  {
+    slug: 'ecommerce',
+    name: 'E-Commerce & COD',
+    nameUr: 'آن لائن اسٹور',
+    noun: 'online store',
+    icon: 'shopping-bag',
+    examples: 'Online brands, clothing, perfumes, gadgets and COD sellers',
+    seo: {
+      title: 'E-Commerce & COD Website Pakistan | WhatsApp Orders | NumanX Studio',
+      description:
+        'Fast Cash-on-Delivery storefront websites with product categories, clear prices and instant WhatsApp checkout. No monthly USD platform fees. Free demo first.',
+    },
+    h1: 'Online store websites with instant COD orders on WhatsApp',
+    h1Ur: 'آپ کا آن لائن اسٹور، مکمل کیش آن ڈیلیوری آرڈرز واٹس ایپ پر',
+    intro:
+      'Skip expensive monthly Shopify bills and messy Instagram DMs. Show your products cleanly and collect complete COD orders straight on WhatsApp.',
+    pain: {
+      title: 'Customers leave Instagram DMs when they cannot see sizes, prices and delivery rules clearly.',
+      text: 'Repeating prices and courier charges in chat loses buyers. A fast product catalogue sends you ready-to-ship orders with name, city and address.',
+      ur: 'انسٹاگرام پر بار بار قیمت اور ڈیلیوری چارجز بتانے میں کسٹمر ٹوٹ جاتے ہیں۔ ویب سائٹ پر ہر پروڈکٹ کی قیمت اور آرڈر کی تفصیل ایک ساتھ ملتی ہے۔',
+    },
+    features: [
+      { icon: 'shopping-bag', title: 'Filterable product catalogue', ur: 'کیٹیگری کے مطابق پروڈکٹس', text: 'Photos, prices, sizes and bundles arranged by category so buyers browse effortlessly on mobile.' },
+      { icon: 'whatsapp', title: 'Pre-filled COD checkout', ur: 'واٹس ایپ پر مکمل آرڈر', text: 'Customers enter name, phone, city and address once — the full COD order lands neatly on your WhatsApp.' },
+      { icon: 'truck', title: 'Delivery & return clarity', ur: 'ڈیلیوری اور واپسی کی پالیسی', text: 'Cash on delivery, nationwide courier timelines, JazzCash or Easypaisa details shown upfront.' },
+      { icon: 'shield', title: 'Zero monthly USD platform fees', ur: 'ماہانہ ڈالر فیس سے آزادی', text: 'Pay once for your storefront and own it outright, without recurring dollar subscriptions.' },
+    ],
+    sample: {
+      label: 'Heritage Store',
+      tagline: 'Apparel · Perfumes · Nationwide COD',
+      sections: ['Collections', 'Best sellers', 'COD order', 'Shipping policy'],
+      cta: 'Order COD',
+      accent: '#1e3a5f',
+    },
+    waMessage: 'Hi Numan, I saw your E-Commerce & COD page. I want a free demo for my online store.',
+  },
+  {
+    slug: 'hotels',
+    name: 'Hotels & Travel',
+    nameUr: 'ہوٹل اور ٹریول',
+    noun: 'hotel or travel agency',
+    icon: 'building',
+    examples: 'Hotels, guest houses, tour operators and Umrah travel agencies',
+    seo: {
+      title: 'Hotel & Travel Website | Direct Bookings on WhatsApp | NumanX Studio',
+      description:
+        'Websites for hotels, guest houses, tour operators and travel agencies. Room photos, package rates and direct WhatsApp booking without heavy commission apps.',
+    },
+    h1: 'Hotel and travel websites with direct WhatsApp bookings',
+    h1Ur: 'ہوٹل اور ٹریول پیکجز کی براہ راست بکنگ، بغیر کمیشن',
+    intro:
+      'Out-of-city guests and travelers check Google before booking a room or tour. Show real room photos, clear package rates and direct booking on WhatsApp.',
+    pain: {
+      title: 'Third-party booking apps take 15–20% commission on every room you sell.',
+      text: 'Without your own website, travelers cannot verify your rooms, amenities or official number, so they book through middlemen or choose a competitor.',
+      ur: 'بکنگ ایپس ہر کمرے پر بھاری کمیشن کاٹتی ہیں۔ اپنی ویب سائٹ سے مسافر براہ راست آپ کے کمرے اور پیکیج دیکھ کر واٹس ایپ پر بکنگ کرتے ہیں۔',
+    },
+    features: [
+      { icon: 'calendar', title: 'Availability & date inquiry', ur: 'تاریخ اور کمرے کی بکنگ', text: 'Guests pick check-in dates, room type or tour package and send a structured request to your WhatsApp.' },
+      { icon: 'image', title: 'Room & destination gallery', ur: 'کمروں اور سفر کی تصاویر', text: 'Show clean photos of rooms, family suites, dining areas or Umrah/Ziarat itineraries.' },
+      { icon: 'wallet', title: 'Transparent package rates', ur: 'واضح ریٹ اور پیکجز', text: 'Nightly room rates, seasonal family packages and what is included, all in one readable table.' },
+      { icon: 'map-pin', title: 'Google Maps & landmarks', ur: 'گوگل میپ اور قریبی مقامات', text: 'One-tap directions to your hotel or office, plus distance from airport, bazaar or main highway.' },
+    ],
+    sample: {
+      label: 'Serene Residency',
+      tagline: 'Family Suites · Tours · Direct Booking',
+      sections: ['Rooms', 'Packages', 'Book dates', 'Location'],
+      cta: 'Check availability',
+      accent: '#6b4423',
+    },
+    waMessage: 'Hi Numan, I saw your Hotels & Travel page. I want a free demo for my hotel or travel business.',
+  },
+  {
+    slug: 'contractors',
+    name: 'Contractors & Solar',
+    nameUr: 'کنٹریکٹرز اور سولر',
+    noun: 'service business',
+    icon: 'wrench',
+    examples: 'Solar installers, AC technicians, builders, plumbers and workshops',
+    seo: {
+      title: 'Contractor & Solar Website | Call & Quote Requests | NumanX Studio',
+      description:
+        'Websites for solar installers, contractors, HVAC technicians and repair workshops. Completed project photos, free quote form and 1-tap call or WhatsApp.',
+    },
+    h1: 'Contractor and solar websites built for calls and site-visit leads',
+    h1Ur: 'سولر، تعمیر اور مرمت کے کام کے لیے براہ راست کال اور کوٹیشن',
+    intro:
+      'One solar installation or renovation project pays for your website many times over. Show completed jobs, service areas and a fast quote request form.',
+    pain: {
+      title: 'Homeowners searching “solar installer near me” call the business they can trust.',
+      text: 'Without photos of real finished projects and a clear service list, high-value customers assume you are too small or call another contractor.',
+      ur: 'لوگ کام دینے سے پہلے آپ کے مکمل شدہ پروجیکٹس اور نمبر دیکھنا چاہتے ہیں۔ ویب سائٹ نہ ہونے سے بڑے آرڈر کسی اور کو مل جاتے ہیں۔',
+    },
+    features: [
+      { icon: 'image', title: 'Completed projects proof', ur: 'مکمل شدہ کام کی تصاویر', text: 'Showcase real solar setups, renovations or workshop jobs with area names so homeowners trust your team.' },
+      { icon: 'form', title: 'Site-visit & quote form', ur: 'سائٹ وزٹ اور ریٹ فارم', text: 'Customers pick service type, area and preferred day; their full inquiry arrives on your WhatsApp.' },
+      { icon: 'clock', title: 'Direct call & urgent response', ur: 'فوری کال اور اوقات', text: 'One-tap Call and WhatsApp buttons on every screen for urgent repair or installation inquiries.' },
+      { icon: 'map-pin', title: 'Service areas & warranty', ur: 'سروس کے علاقے اور گارنٹی', text: 'List the areas you cover, starting estimates and workmanship warranty clearly in Urdu and English.' },
+    ],
+    sample: {
+      label: 'Apex Solar & Build',
+      tagline: 'Hybrid Solar · Civil Work · Maintenance',
+      sections: ['Services', 'Projects', 'Free quote', 'Areas'],
+      cta: 'Request quote',
+      accent: '#165b33',
+    },
+    waMessage: 'Hi Numan, I saw your Contractors & Solar page. I want a free demo for my service business.',
   },
 ];
 

@@ -20,6 +20,8 @@ interface Props {
   waMessage?: string; // pre-filled WhatsApp text for this page's buttons
   type?: string; // business slug: pre-selects the demo form
   hideStickyDemo?: boolean;
+  bodyClass?: string;
+  themeColor?: string;
 }
 const {
   title,
@@ -30,6 +32,8 @@ const {
   waMessage = defaultMessage,
   type,
   hideStickyDemo = false,
+  bodyClass,
+  themeColor = '#ffc414',
 } = Astro.props;
 
 const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
@@ -50,7 +54,7 @@ const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
     <link rel="alternate" hreflang="x-default" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
 
-    <meta name="theme-color" content="#ffc414" />
+    <meta name="theme-color" content={themeColor} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href={archivo900} as="font" type="font/woff2" crossorigin />
@@ -78,7 +82,7 @@ const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
 
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
-  <body>
+  <body class={bodyClass}>
     <a href="#main" class="skip-link">Skip to content</a>
     <Header type={type} />
     <main id="main">

@@ -48,6 +48,7 @@ function init(root: HTMLElement) {
     headline: active?.dataset.headline || '',
     tagline: active?.dataset.tagline || '',
     bg: active?.dataset.bg || '#0B0908',
+    fg: active?.dataset.fg || '',
   });
 
   const syncScale = () => {
@@ -61,7 +62,9 @@ function init(root: HTMLElement) {
   const applyFacade = () => {
     const m = currentMeta();
     screen.style.setProperty('--p-bg', m.bg);
+    if (m.fg) screen.style.setProperty('--p-fg', m.fg);
     if (thumbEl && m.thumb) {
+      thumbEl.srcset = `${m.thumb} 375w, ${m.thumb.replace(/\.webp$/, '@2x.webp')} 750w`;
       thumbEl.src = m.thumb;
       thumbEl.alt = `Preview of ${m.name}`;
     }

@@ -1,0 +1,327 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import FinalCta from '../components/sections/FinalCta.astro';
+import { site } from '../data/site';
+import { professionalService, breadcrumbs } from '../lib/schema';
+
+const waMsg = 'Hi Numan, I used your Counter QR Poster tool. I want a free demo website for my business.';
+---
+<Base
+  title="Free Printable Counter QR Code Poster | NumanX Studio"
+  description="Create and print a sharp A4/A5 counter QR code poster for your restaurant, clinic or shop in seconds. Works 100% in your browser with PNG download and PDF print."
+  ogImage="/og/qr.png"
+  noindex={false}
+  schema={[professionalService(), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Counter QR Poster', path: '/qr' }])]}
+  waMessage={waMsg}
+>
+  <section class="section qr-hero">
+    <div class="container">
+      <p class="eyebrow">Free counter tool</p>
+      <h1>Printable Counter <span class="mark">QR Poster</span></h1>
+      <p class="qr-hero__ur" lang="ur" dir="rtl">اپنی دکان، کلینک یا ریسٹورنٹ کے کاؤنٹر کے لیے مفت کیو آر پوسٹر بنائیں اور پرنٹ کریں۔</p>
+      <p class="lede">
+        Put this at your cash counter, reception desk, or dining table so customers scan and open your menu, booking page, or WhatsApp in one second. Runs 100% offline in your browser.
+      </p>
+    </div>
+  </section>
+
+  <section class="section qr-studio-wrap" data-qr-studio>
+    <div class="container qr-grid">
+      <form class="card qr-controls" data-qr-form novalidate>
+        <div class="qr-controls__head">
+          <h2>Customize your poster</h2>
+          <p class="small muted">Changes update the live poster preview instantly.</p>
+        </div>
+
+        <div class="field">
+          <label for="qr-business">Business name <span lang="ur" dir="rtl" class="lbl-ur">کاروبار کا نام</span></label>
+          <input id="qr-business" name="business" class="input" type="text" maxlength="60" value="NumanX Studio" placeholder="e.g. Zarghoon Cafe or Sukoon Clinic" />
+        </div>
+
+        <div class="field">
+          <label for="qr-headline">Poster headline</label>
+          <input id="qr-headline" name="headline" class="input" type="text" maxlength="80" value="Scan for Menu & WhatsApp Orders" placeholder="e.g. Scan to Book Appointment" />
+        </div>
+
+        <div class="field">
+          <label for="qr-urdu">Urdu subtitle <span class="hint">(optional)</span></label>
+          <input id="qr-urdu" name="urdu" class="input" type="text" dir="rtl" lang="ur" maxlength="90" value="مکمل مینو اور واٹس ایپ آرڈر کے لیے اسکین کریں" />
+        </div>
+
+        <div class="field">
+          <label for="qr-phone">Display phone / WhatsApp <span class="hint">(shown below QR)</span></label>
+          <input id="qr-phone" name="phone" class="input" type="tel" maxlength="24" value={site.whatsappDisplay} placeholder="+92 336 8983061" />
+        </div>
+
+        <div class="field">
+          <div class="qr-url-head">
+            <label for="qr-url">Website or WhatsApp URL</label>
+            <button type="button" id="qr-wa-fill" class="btn btn--secondary btn--sm qr-fill-btn">
+              <Icon name="whatsapp" size={16} /> Use my WhatsApp link
+            </button>
+          </div>
+          <input id="qr-url" name="url" class="input" type="url" maxlength="200" value={site.url} placeholder="https://yourbusiness.com" />
+          <p class="hint">Tip: tap &ldquo;Use my WhatsApp link&rdquo; to turn your phone number into a direct <code>wa.me</code> scan link.</p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Poster colour theme</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="theme" value="yellow" checked /> Signboard Yellow
+            </label>
+            <label class="choice">
+              <input type="radio" name="theme" value="obsidian" /> Obsidian Luxury
+            </label>
+            <label class="choice">
+              <input type="radio" name="theme" value="white" /> Clean White
+            </label>
+          </div>
+        </fieldset>
+
+        <p id="qr-status" class="small qr-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="qr-preview-col">
+        <div class="qr-poster" id="qr-poster-card" data-poster-theme="yellow" aria-label="Printable counter QR poster preview">
+          <div class="qr-poster__inner">
+            <span class="qr-poster__biz" id="qr-prev-biz">NumanX Studio</span>
+            <h2 class="qr-poster__head" id="qr-prev-head">Scan for Menu &amp; WhatsApp Orders</h2>
+            <p class="qr-poster__ur" id="qr-prev-ur" lang="ur" dir="rtl">مکمل مینو اور واٹس ایپ آرڈر کے لیے اسکین کریں</p>
+
+            <div class="qr-poster__code-box">
+              <img id="qr-img" src="" alt="QR code linking to https://web.numanxstudio.com" width="320" height="320" />
+            </div>
+
+            <p class="qr-poster__url" id="qr-prev-url">web.numanxstudio.com</p>
+            <p class="qr-poster__phone" id="qr-prev-phone">Call / WhatsApp: +92 336 8983061</p>
+
+            <div class="qr-poster__foot">
+              <span>Website &amp; QR Poster by NumanX Studio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row qr-actions">
+          <button type="button" id="qr-print" class="btn btn--primary">
+            <Icon name="form" size={20} /> Print / Save PDF
+          </button>
+          <button type="button" id="qr-download" class="btn btn--secondary">
+            <Icon name="image" size={20} /> Download High-Res PNG
+          </button>
+        </div>
+        <p class="small muted qr-note">
+          <Icon name="shield" size={16} />
+          <span>100% browser-based: nothing is uploaded. Downloads as a crisp 1240&times;1754 A4 PNG ready for any print shop.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="qr-cta">
+    <FinalCta
+      page="QR Poster"
+      message={waMsg}
+      title="Need a website behind this QR code?"
+    />
+  </div>
+</Base>
+
+<script>
+  import '../scripts/qr-poster';
+</script>
+
+<style>
+  .qr-hero { padding-bottom: 0; }
+  .qr-hero h1 { font-size: var(--nx-step-4); margin-bottom: var(--nx-space-2); }
+  .qr-hero__ur { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-3); }
+
+  .qr-grid { display: grid; gap: var(--nx-space-6); align-items: start; }
+  @media (min-width: 960px) {
+    .qr-grid { grid-template-columns: 1fr 0.95fr; gap: var(--nx-space-7); }
+  }
+
+  .qr-controls { display: grid; gap: var(--nx-space-4); border-color: var(--ink); }
+  .qr-controls__head h2 { font-size: var(--nx-step-2); margin-bottom: 0.25rem; }
+  .qr-controls__head p { margin: 0; }
+  .lbl-ur { font-weight: 400; color: var(--nx-muted); margin-inline-start: 0.35rem; }
+
+  .qr-url-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .qr-fill-btn { min-height: 44px; padding: 0.35rem 0.85rem; }
+  .qr-status { margin: 0; color: var(--nx-danger); font-weight: 600; min-height: 1.2em; }
+
+  .qr-preview-col { display: grid; gap: var(--nx-space-4); justify-items: stretch; }
+
+  .qr-poster {
+    border-radius: var(--r-board);
+    padding: 1rem;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-float);
+    background: var(--sign);
+    color: var(--signInk);
+  }
+  .qr-poster__inner {
+    border: 3px solid var(--signInk);
+    border-radius: 20px;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem) clamp(1rem, 0.75rem + 1vw, 1.75rem);
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 0.85rem;
+  }
+  .qr-poster__biz {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border-radius: var(--r-sm);
+    background: var(--ink);
+    color: var(--sign);
+    font-family: var(--nx-font-display);
+    font-weight: 800;
+    font-size: var(--nx-step--1);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .qr-poster__head {
+    font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.05rem);
+    line-height: 1.1;
+    margin: 0;
+    color: inherit;
+  }
+  .qr-poster__ur {
+    margin: 0;
+    font-size: var(--nx-step-0);
+    line-height: 2;
+    color: inherit;
+    width: auto;
+  }
+  .qr-poster__code-box {
+    background: #ffffff;
+    border: 3px solid var(--signInk);
+    border-radius: 18px;
+    padding: 0.85rem;
+    width: min(100%, 260px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+  .qr-poster__code-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .qr-poster__url {
+    margin: 0;
+    font-weight: 700;
+    font-size: var(--nx-step--1);
+    overflow-wrap: anywhere;
+    color: inherit;
+  }
+  .qr-poster__phone {
+    margin: -0.4rem 0 0;
+    font-weight: 600;
+    font-size: var(--nx-step--1);
+    color: inherit;
+  }
+  .qr-poster__foot {
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--sign);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  /* Theme: Obsidian Luxury */
+  .qr-poster[data-poster-theme='obsidian'] {
+    background: #0f0c0a;
+    color: #faf7f1;
+    border-color: #d4a359;
+  }
+  .qr-poster[data-poster-theme='obsidian'] .qr-poster__inner {
+    border-color: #d4a359;
+  }
+  .qr-poster[data-poster-theme='obsidian'] .qr-poster__biz {
+    background: #1a1613;
+    color: #faf7f1;
+    border: 1.5px solid #d4a359;
+  }
+  .qr-poster[data-poster-theme='obsidian'] .qr-poster__ur {
+    color: #d4a359;
+  }
+  .qr-poster[data-poster-theme='obsidian'] .qr-poster__code-box {
+    border-color: #d4a359;
+  }
+  .qr-poster[data-poster-theme='obsidian'] .qr-poster__foot {
+    background: #1a1613;
+    color: #b4a898;
+    border: 1px solid #2e261f;
+  }
+
+  /* Theme: Clean White */
+  .qr-poster[data-poster-theme='white'] {
+    background: #ffffff;
+    color: #111111;
+    border-color: #111111;
+  }
+  .qr-poster[data-poster-theme='white'] .qr-poster__inner {
+    border-color: #111111;
+  }
+  .qr-poster[data-poster-theme='white'] .qr-poster__biz {
+    background: #ffc414;
+    color: #111111;
+    border: 1.5px solid #111111;
+  }
+  .qr-poster[data-poster-theme='white'] .qr-poster__foot {
+    background: #fafaf8;
+    color: #5c5c5c;
+    border: 1.5px solid #ececea;
+  }
+
+  .qr-actions { justify-content: stretch; }
+  .qr-actions .btn { flex: 1 1 200px; }
+  .qr-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin: 0;
+  }
+  .qr-note :global(svg) { color: var(--wa); margin-top: 0.15rem; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 12mm; }
+    :global(header),
+    :global(footer),
+    :global(.sticky-bar),
+    :global(.float-wa),
+    :global(.skip-link),
+    .qr-hero,
+    .qr-controls,
+    .qr-actions,
+    .qr-note,
+    .qr-cta {
+      display: none !important;
+    }
+    .qr-studio-wrap { padding: 0 !important; }
+    .qr-grid { display: block !important; }
+    .qr-poster {
+      box-shadow: none !important;
+      width: 100%;
+      max-width: 186mm;
+      margin: 0 auto;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    .qr-poster__code-box { width: 92mm; }
+  }
+</style>

@@ -1,18 +1,50 @@
 ---
 // A phone drawn in CSS showing either a lightweight static sample (business pages without live demo)
 // or a crisp WebP facade -> click-to-run scaled 375px <iframe> (home + Restaurants/Clinics/Real Estate).
+// Titanium edge + side buttons, Dynamic Island, status bar tinted by the active demo,
+// uncropped 375px-wide @2x preview, and a clean Signboard CTA button.
 import Icon from './Icon.astro';
 import type { LiveDemo } from '../data/liveDemos';
+import type { IconName } from '../lib/icons';
 
 interface Props {
   label?: string;
   tagline?: string;
   sections?: string[];
   cta?: string;
+  /** The sample site's brand colour (businesses.ts sample.accent) */
+  accent?: string;
+  /** The business type's icon (businesses.ts icon), used as the sample site's logo */
+  icon?: IconName;
+  /** Which screen of the static sample: its home page, or the same site with its menu open */
+  screen?: 'home' | 'menu';
   size?: 'lg' | 'sm';
   liveDemo?: LiveDemo;
 }
-const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo } = Astro.props;
+const {
+  label = '',
+  tagline = '',
+  sections = [],
+  cta = '',
+  accent = '#2f4a5f',
+  icon = 'store',
+  screen = 'home',
+  size = 'lg',
+  liveDemo,
+} = Astro.props;
+
+const thumb2x = (src: string) => src.replace(/\.webp$/, '@2x.webp');
+
+const rowIcon = (s: string): IconName => {
+  const t = s.toLowerCase();
+  const map: [RegExp, IconName][] = [
+    [/whatsapp/, 'whatsapp'], [/timing|hours/, 'clock'], [/deliver/, 'truck'], [/location|area/, 'map-pin'],
+    [/gallery/, 'image'], [/price|fee/, 'wallet'], [/admission|register/, 'form'], [/notice/, 'megaphone'],
+    [/course/, 'book'], [/teacher|doctor/, 'users'], [/product/, 'shopping-bag'], [/gift/, 'gift'],
+    [/service|menu/, 'menu-list'], [/listing/, 'home'], [/appointment/, 'calendar'], [/deal/, 'coins'], [/about/, 'user'],
+  ];
+  return map.find(([re]) => re.test(t))?.[1] ?? 'arrow-right';
+};
 ---
 <figure
   class:list={['phone', `phone--${size}`, liveDemo && 'phone--live']}
@@ -26,12 +58,22 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
         data-phone-screen
         style={`--p-bg:${liveDemo.theme.bg};--p-fg:${liveDemo.theme.fg};--p-accent:${liveDemo.theme.accent};--p-muted:${liveDemo.theme.muted};--p-panel:${liveDemo.theme.panel};`}
       >
+        <div class="phone__status" aria-hidden="true">
+          <span>9:41</span>
+          <span class="phone__sys">
+            <svg viewBox="0 0 18 12" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+            <svg viewBox="0 0 16 12" width="14" height="11"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5ZM3.8 7.2 2.3 5.7a8 8 0 0 1 11.4 0l-1.5 1.5a5.9 5.9 0 0 0-8.4 0ZM.7 4.1-.8 2.6a12.4 12.4 0 0 1 17.6 0l-1.5 1.5a10.3 10.3 0 0 0-14.6 0Z" /></svg>
+            <span class="phone__batt"><i></i></span>
+          </span>
+        </div>
         <div class="pl__facade" data-phone-facade>
           <img
             src={liveDemo.thumb}
+            srcset={`${liveDemo.thumb} 375w, ${thumb2x(liveDemo.thumb)} 750w`}
+            sizes="270px"
             alt={`Preview of ${liveDemo.name}`}
-            width="390"
-            height="608"
+            width="375"
+            height="812"
             decoding="async"
             fetchpriority="low"
             class="pl__thumb"
@@ -39,8 +81,6 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
           />
           <div class="pl__scrim">
             <span class="pl__badge">Sample · <span data-pl-tab>{liveDemo.tab}</span></span>
-            <span class="pl__title" data-pl-headline>{liveDemo.headline}</span>
-            <span class="pl__tag" data-pl-tagline>{liveDemo.tagline}</span>
             <button
               type="button"
               class="btn btn--primary btn--sm pl__run"
@@ -61,22 +101,53 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
         </div>
       </div>
     ) : (
-      <div class="phone__screen" aria-hidden="true">
-        <div class="ps__bar">
-          <span class="ps__logo">{label.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
-          <span class="ps__name">{label}</span>
+      <div class:list={['phone__screen ps', screen === 'menu' && 'ps--menu']} aria-hidden="true" style={`--a:${accent};`}>
+        <div class="ps__top">
+          <div class="phone__status">
+            <span>9:41</span>
+            <span class="phone__sys">
+              <svg viewBox="0 0 18 12" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5.5" width="3" height="6.5" rx="1" /><rect x="10" y="3" width="3" height="9" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" /></svg>
+              <svg viewBox="0 0 16 12" width="14" height="11"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5ZM3.8 7.2 2.3 5.7a8 8 0 0 1 11.4 0l-1.5 1.5a5.9 5.9 0 0 0-8.4 0ZM.7 4.1-.8 2.6a12.4 12.4 0 0 1 17.6 0l-1.5 1.5a10.3 10.3 0 0 0-14.6 0Z" /></svg>
+              <span class="phone__batt"><i></i></span>
+            </span>
+          </div>
+          <div class="ps__bar">
+            <span class="ps__logo"><Icon name={icon} size={14} /></span>
+            <span class="ps__name">{label}</span>
+            <span class={screen === 'menu' ? 'ps__close' : 'ps__menu'}></span>
+          </div>
+          {screen === 'home' && (
+            <div class="ps__hero">
+              <span class="ps__mark"><Icon name={icon} size={96} /></span>
+              <span class="ps__kicker">Quetta</span>
+              <span class="ps__title">{label}</span>
+              <span class="ps__tag">{tagline}</span>
+              <span class="ps__btn">{cta}</span>
+            </div>
+          )}
         </div>
-        <div class="ps__hero">
-          <span class="ps__kicker">Quetta</span>
-          <span class="ps__title">{label}</span>
-          <span class="ps__tag">{tagline}</span>
-          <span class="ps__btn">{cta}</span>
-        </div>
-        <div class="ps__img"></div>
-        <ul class="ps__list">
-          {sections.map((s) => <li><span>{s}</span><span class="ps__chev">›</span></li>)}
-        </ul>
-        <div class="ps__wa">WhatsApp</div>
+        {screen === 'home' ? (
+          <>
+            <ul class="ps__grid">
+              {sections.map((s) => (
+                <li><span class="ps__ico"><Icon name={rowIcon(s)} size={14} /></span><span>{s}</span></li>
+              ))}
+            </ul>
+            <div class="ps__map"><span class="ps__pin"><Icon name="map-pin" size={14} /></span><span class="ps__place">Quetta</span></div>
+          </>
+        ) : (
+          <>
+            <span class="ps__mark ps__mark--menu"><Icon name={icon} size={96} /></span>
+            <div class="ps__intro"><span class="ps__kicker">Quetta</span><span class="ps__tag">{tagline}</span></div>
+            <ul class="ps__nav">
+              {sections.map((s) => (
+                <li><span class="ps__ico"><Icon name={rowIcon(s)} size={14} /></span><span class="ps__nav-t">{s}</span><Icon name="arrow-right" size={14} class="ps__go" /></li>
+              ))}
+            </ul>
+            <span class="ps__btn ps__btn--wide">{cta}</span>
+          </>
+        )}
+        <div class="ps__wa"><Icon name="whatsapp" size={14} /> WhatsApp</div>
       </div>
     )}
   </div>
@@ -85,21 +156,57 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
 
 <style>
   .phone { margin: 0; display: grid; justify-items: center; gap: var(--nx-space-3); }
+  /* Titanium edge (gradient border) around a black bezel, with side buttons */
   .phone__frame {
+    --_ti: linear-gradient(140deg, #8b847a 0%, #3a3530 18%, #1d1a17 40%, #6f685e 52%, #24201c 66%, #4b453e 84%, #9a9287 100%);
     position: relative;
     width: 270px; aspect-ratio: 9 / 18.5;
-    background: #111; border-radius: 40px; padding: 10px;
+    padding: 8px; border: 3px solid transparent; border-radius: 46px;
+    background: linear-gradient(#050505, #050505) padding-box, var(--_ti) border-box;
+    box-shadow: 0 24px 42px -18px rgba(0, 0, 0, 0.55);
   }
+  .phone__frame::before, .phone__frame::after {
+    content: ''; position: absolute; width: 3px; border-radius: 2px; pointer-events: none;
+  }
+  .phone__frame::before { left: -6px; top: 20%; height: 15%; background: linear-gradient(180deg, #6f685e 0 42%, transparent 42% 58%, #6f685e 58% 100%); }
+  .phone__frame::after { right: -6px; top: 26%; height: 11%; background: var(--_ti); }
   .phone--live .phone__frame { width: min(290px, calc(100vw - 2.5rem)); aspect-ratio: 9 / 17.8; }
-  .phone--sm .phone__frame { width: 200px; border-radius: 30px; padding: 7px; }
-  .phone__notch { position: absolute; top: 18px; left: 50%; translate: -50% 0; width: 70px; height: 18px; background: #111; border-radius: 10px; z-index: 4; pointer-events: none; }
-  .phone--sm .phone__notch { top: 12px; width: 52px; height: 13px; }
-  .phone__screen {
-    position: relative;
-    height: 100%; background: #fff; border-radius: 31px; overflow: hidden;
-    display: flex; flex-direction: column; font-size: 11px; line-height: 1.35; color: #111;
+  .phone--sm .phone__frame { width: 200px; border-width: 2px; border-radius: 34px; padding: 5px; }
+  .phone--sm .phone__frame::before { left: -4px; width: 2px; }
+  .phone--sm .phone__frame::after { right: -4px; width: 2px; }
+
+  /* Dynamic Island sitting in the status bar */
+  .phone__notch { position: absolute; top: 19px; left: 50%; translate: -50% 0; width: 84px; height: 24px; background: #000; border-radius: 14px; z-index: 4; pointer-events: none; }
+  .phone--sm .phone__notch { top: 13px; width: 60px; height: 17px; border-radius: 10px; }
+
+  /* Status bar tinted by the active demo */
+  .phone__status {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+    height: 34px; padding: 4px 22px 0 26px;
+    background: var(--_sb-bg, #fff); color: var(--_sb-fg, #111);
+    font: 600 12px/1 var(--nx-font-body); letter-spacing: 0.01em;
   }
-  .phone--sm .phone__screen { border-radius: 24px; font-size: 8.5px; }
+  .phone__screen--live .phone__status { --_sb-bg: var(--p-bg); --_sb-fg: var(--p-fg); }
+  .phone__sys { display: inline-flex; align-items: center; gap: 5px; }
+  .phone__sys svg { fill: currentColor; }
+  .phone__batt { position: relative; width: 23px; height: 11px; padding: 1px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 3.5px; }
+  .phone__batt::after { content: ''; position: absolute; right: -3px; top: 3px; width: 1.5px; height: 4px; border-radius: 0 1px 1px 0; background: color-mix(in srgb, currentColor 45%, transparent); }
+  .phone__batt i { display: block; width: 78%; height: 100%; border-radius: 2px; background: currentColor; }
+  .phone--sm .phone__status { height: 25px; padding: 3px 15px 0 18px; font-size: 9px; }
+  .phone--sm .phone__sys { gap: 3px; }
+  .phone--sm .phone__sys svg { width: 11px; height: 8px; }
+  .phone--sm .phone__batt { width: 17px; height: 8px; }
+
+  .phone__screen {
+    --nx-page: #ffffff; --nx-panel: #fafaf8; --nx-line: #ececea; --nx-text: #111111;
+    --nx-muted: #5c5c5c; --nx-gold-text: #7a5a00; --nx-border: 1px solid #ececea;
+    color-scheme: light;
+    position: relative;
+    height: 100%; background: #fff; border-radius: 35px; overflow: hidden;
+    display: flex; flex-direction: column; font-size: 11px; line-height: 1.35; color: #111;
+    text-align: start;
+  }
+  .phone--sm .phone__screen { border-radius: 27px; font-size: 8.5px; }
 
   /* ---- Live WebP facade + iframe stage ---- */
   .phone__screen--live { background: var(--p-bg); color: #fff; }
@@ -107,7 +214,7 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
     .pl__facade { transition: opacity 140ms var(--nx-ease); }
     .pl__facade.is-swapping { opacity: 0.25; }
   }
-  .pl__facade { position: relative; height: 100%; width: 100%; overflow: hidden; background: var(--p-bg); }
+  .pl__facade { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; background: var(--p-bg); }
   .pl__thumb {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
@@ -115,38 +222,41 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
   }
   .pl__scrim {
     position: absolute; inset: auto 0 0 0;
-    display: grid; gap: 6px; padding: 36px 14px 16px;
-    background: linear-gradient(180deg, rgba(17, 17, 17, 0) 0%, rgba(17, 17, 17, 0.88) 38%, rgba(17, 17, 17, 0.97) 100%);
+    display: grid; gap: 9px; padding: 64px 16px 16px;
+    background: linear-gradient(180deg, rgba(10, 8, 6, 0) 0%, rgba(10, 8, 6, 0.65) 52%, rgba(10, 8, 6, 0.9) 100%);
     color: #fff; text-align: center; justify-items: center;
   }
   .pl__badge {
-    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
-    padding: 3px 9px; border-radius: 99px;
-    background: rgba(255, 255, 255, 0.14); color: #fff;
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 4px 11px; border-radius: 99px;
+    background: rgba(15, 12, 10, 0.62); border: 1px solid rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   }
-  .pl__title { font-family: var(--nx-font-display); font-weight: 900; font-size: 18px; line-height: 1.1; color: #fff; }
-  .pl__tag { font-size: 11px; color: #e2e2df; line-height: 1.35; }
-  .pl__run { width: 100%; font-size: 13px; min-height: 44px; margin-top: 4px; --_bg: var(--sign); --_fg: var(--signInk); --_bd: var(--sign); }
+  .pl__run {
+    width: 100%; min-height: 44px; padding-inline: 18px; font-size: 13px;
+    --_bg: var(--sign); --_fg: var(--signInk); --_bd: var(--sign);
+    box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.75);
+  }
   .pl__run:hover { --_bg: var(--signD); --_bd: var(--signD); }
   .pl__run:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 6px #fff; }
-  .pl__hint { font-size: 10.5px; color: #d6d6d2; }
+  .pl__hint { font-size: 10.5px; color: rgba(255, 255, 255, 0.82); }
 
-  .pl__stage { display: flex; flex-direction: column; height: 100%; background: var(--p-bg); }
+  .pl__stage { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--p-bg); }
   .pl__stage[hidden], .pl__facade[hidden] { display: none; }
   .pl__livebar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 34px 12px 6px;
-    background: #111; color: #fff; font-size: 10.5px; font-weight: 700;
+    padding: 7px 12px;
+    background: #111; color: #fff; font-size: 11px; font-weight: 700;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     flex-shrink: 0;
   }
   .pl__status { display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.04em; }
-  .pl__status i { width: 7px; height: 7px; border-radius: 50%; background: var(--nx-yellow); display: inline-block; }
+  .pl__status i { width: 7px; height: 7px; border-radius: 50%; background: var(--sign); display: inline-block; }
   .pl__stop {
     background: transparent; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff;
-    border-radius: 99px; padding: 3px 9px; font-size: 10px; font-weight: 600; cursor: pointer;
+    border-radius: 99px; min-height: 26px; padding: 3px 12px; font-size: 11px; font-weight: 600; cursor: pointer;
   }
-  .pl__stop:hover { background: var(--nx-yellow); color: #111; border-color: var(--nx-yellow); }
+  .pl__stop:hover { background: var(--sign); color: var(--signInk); border-color: var(--sign); }
   .pl__viewport { position: relative; flex: 1; overflow: hidden; background: var(--p-bg); }
   .pl__viewport :global(iframe) {
     position: absolute; top: 0; left: 0;
@@ -158,28 +268,137 @@ const { label = '', tagline = '', sections = [], cta = '', size = 'lg', liveDemo
     background: #fff;
   }
 
-  /* ---- Static business-page wireframe ---- */
-  .ps__bar { display: flex; align-items: center; gap: 6px; padding: 40px 14px 10px; border-bottom: 1px solid var(--nx-line); }
-  .phone--sm .ps__bar { padding: 28px 10px 7px; }
-  .ps__logo { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--nx-yellow); font-weight: 800; font-size: 0.85em; }
-  .ps__name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ps__hero { display: grid; gap: 4px; padding: 14px; background: var(--nx-panel); }
-  .phone--sm .ps__hero { padding: 10px; }
-  .ps__kicker { justify-self: start; font-size: 0.8em; font-weight: 800; padding: 1px 6px; border-radius: 4px; background: var(--sign); color: var(--signInk); }
-  .ps__title { font-family: var(--nx-font-display); font-weight: 900; font-size: 1.9em; line-height: 1; letter-spacing: -0.03em; }
-  .ps__tag { color: var(--nx-muted); }
-  .ps__btn { justify-self: start; margin-top: 6px; padding: 6px 12px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 700; }
-  .ps__img {
-    height: 70px; margin: 12px 14px 4px; border-radius: 10px;
-    background: repeating-linear-gradient(135deg, #f1f1ee 0 8px, #fafaf8 8px 16px);
-    border: 1px solid var(--nx-line);
+  /* ---- Static business-page sample: finished mini-site in the business's own colour ---- */
+  .ps {
+    --a-deep: color-mix(in oklab, var(--a) 62%, #000);
+    --a-soft: color-mix(in oklab, var(--a) 9%, #fff);
+    --a-line: color-mix(in oklab, var(--a) 16%, #fff);
+    background: #fff;
   }
-  .phone--sm .ps__img { height: 46px; margin: 8px 10px 2px; }
-  .ps__list { list-style: none; padding: 4px 14px; margin: 0; }
-  .phone--sm .ps__list { padding: 2px 10px; }
-  .ps__list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--nx-line); font-weight: 500; }
-  .phone--sm .ps__list li { padding: 5px 0; }
-  .ps__chev { color: var(--nx-muted); }
-  .ps__wa { margin: auto 14px 16px; padding: 8px; text-align: center; border-radius: 8px; background: var(--wa); color: #fff; font-weight: 700; }
-  .phone--sm .ps__wa { margin: auto 10px 10px; padding: 5px; }
+  .ps .phone__status { --_sb-bg: transparent; --_sb-fg: #fff; }
+  .ps__top {
+    flex-shrink: 0; color: #fff;
+    background: var(--a-deep);
+    border-radius: 0 0 1.6em 1.6em;
+    padding-bottom: 0.9em;
+  }
+  .ps__bar { display: flex; align-items: center; gap: 0.6em; padding: 0.35em 1.2em 0.8em; }
+  .ps__logo {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 2.2em; height: 2.2em; border-radius: 0.65em;
+    background: #fff; color: var(--a);
+  }
+  .ps__logo :global(svg) { width: 1.3em; height: 1.3em; stroke-width: 2; }
+  .ps__name { flex: 1; min-width: 0; font-weight: 700; letter-spacing: 0.005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps__menu {
+    width: 1.3em; height: 0.95em; flex-shrink: 0; opacity: 0.85;
+    background:
+      linear-gradient(currentColor 0 0) top / 100% 1.5px no-repeat,
+      linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat,
+      linear-gradient(currentColor 0 0) bottom / 70% 1.5px no-repeat;
+    background-position: 100% 0, 100% 50%, 100% 100%;
+  }
+  .ps__hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: grid; align-content: end; justify-items: start; gap: 0.35em;
+    min-height: 15.5em; margin: 0 0.9em; padding: 1.2em;
+    border-radius: 1.25em;
+    background:
+      linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.42) 100%),
+      radial-gradient(85% 70% at 88% 6%, color-mix(in oklab, var(--a) 45%, #fff) 0%, transparent 62%),
+      radial-gradient(70% 60% at 6% 96%, color-mix(in oklab, var(--a) 55%, #000) 0%, transparent 70%),
+      radial-gradient(40% 30% at 30% 26%, rgba(255, 255, 255, 0.16) 0%, transparent 70%),
+      linear-gradient(155deg, color-mix(in oklab, var(--a) 88%, #fff) 0%, var(--a) 45%, var(--a-deep) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+  .ps__mark {
+    position: absolute; z-index: -1; top: -0.6em; right: -1.2em;
+    color: #fff; opacity: 0.2; rotate: -10deg;
+  }
+  .ps__mark :global(svg) { width: 10em; height: 10em; stroke-width: 1.25; }
+  .ps__kicker { font-size: 0.85em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.85); }
+  .ps__title { font-family: var(--nx-font-display); font-weight: 800; font-size: 2.05em; line-height: 1; letter-spacing: -0.025em; text-wrap: balance; }
+  .ps__tag { color: rgba(255, 255, 255, 0.88); }
+  .ps__btn {
+    margin-top: 0.55em; padding: 0.6em 1.1em; border-radius: 99px;
+    background: #fff; color: var(--a-deep); font-weight: 700;
+    box-shadow: 0 0.5em 1.2em -0.5em rgba(0, 0, 0, 0.5);
+  }
+  .ps__grid {
+    list-style: none; margin: 0; padding: 1.1em 0.9em 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.55em;
+  }
+  .ps__grid li {
+    display: grid; gap: 0.5em; align-content: start;
+    padding: 0.8em 0.85em 0.85em;
+    border-radius: 0.95em; background: var(--a-soft); border: 1px solid var(--a-line);
+    font-weight: 600; line-height: 1.2; color: #111;
+  }
+  .ps__ico {
+    display: grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 0.6em;
+    background: var(--a); color: #fff;
+  }
+  .ps__ico :global(svg) { width: 1.2em; height: 1.2em; stroke-width: 2; }
+  .ps__map {
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+    flex: 0 1 6.6em; min-height: 3.4em; margin: 0.55em 0.9em 0.6em; padding: 0.6em;
+    border-radius: 0.95em; border: 1px solid #e7e3da;
+    background:
+      linear-gradient(28deg, transparent 46%, #fff 46% 50.5%, transparent 50.5%),
+      linear-gradient(118deg, transparent 58%, #fff 58% 61%, transparent 61%),
+      linear-gradient(0deg, transparent 31%, #fff 31% 34%, transparent 34%),
+      radial-gradient(30% 45% at 82% 78%, #dfe8d6 0 98%, transparent 100%),
+      repeating-linear-gradient(90deg, transparent 0 2.6em, rgba(255, 255, 255, 0.75) 2.6em 2.75em),
+      #efece5;
+  }
+  .ps__pin {
+    position: absolute; left: 50%; top: 42%; translate: -50% -50%;
+    display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%;
+    background: var(--a); color: #fff;
+    box-shadow: 0 0 0 0.45em color-mix(in oklab, var(--a) 22%, transparent), 0 0.4em 0.8em -0.3em rgba(0, 0, 0, 0.45);
+  }
+  .ps__pin :global(svg) { width: 1.25em; height: 1.25em; stroke-width: 2; }
+  .ps__place {
+    position: relative; padding: 0.3em 0.7em; border-radius: 99px;
+    background: #fff; color: #111; font-weight: 600; font-size: 0.92em;
+    box-shadow: 0 0.2em 0.6em -0.2em rgba(0, 0, 0, 0.25);
+  }
+  .ps__wa {
+    display: flex; align-items: center; justify-content: center; gap: 0.45em;
+    margin: auto 0.9em 1.1em; padding: 0.75em; border-radius: 99px;
+    background: var(--wa); color: #fff; font-weight: 700;
+  }
+  .ps__wa :global(svg) { width: 1.25em; height: 1.25em; }
+
+  .ps--menu { position: relative; isolation: isolate; background: var(--a-deep); color: #fff; }
+  .ps--menu .ps__top { border-radius: 0; padding-bottom: 0; background: transparent; }
+  .ps__close { position: relative; width: 1.25em; height: 1.25em; flex-shrink: 0; opacity: 0.9; }
+  .ps__close::before, .ps__close::after {
+    content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 1.5px; margin-top: -0.75px;
+    background: currentColor; border-radius: 1px; rotate: 45deg;
+  }
+  .ps__close::after { rotate: -45deg; }
+  .ps__mark--menu { z-index: -1; top: auto; bottom: 3.2em; right: -2.4em; opacity: 0.08; }
+  .ps__mark--menu :global(svg) { width: 14em; height: 14em; }
+  .ps__intro { display: grid; gap: 0.2em; padding: 1.1em 1.2em 0; }
+  .ps--menu .ps__tag { color: rgba(255, 255, 255, 0.78); }
+  .ps__nav { list-style: none; margin: 0.9em 1.2em 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .ps__nav li {
+    display: flex; align-items: center; gap: 0.75em;
+    padding: 0.8em 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .ps__nav .ps__ico { background: rgba(255, 255, 255, 0.13); color: #fff; flex-shrink: 0; }
+  .ps__nav-t { flex: 1; min-width: 0; font-family: var(--nx-font-display); font-weight: 700; font-size: 1.35em; line-height: 1.1; letter-spacing: -0.01em; }
+  .ps__nav :global(.ps__go) { width: 1.15em; height: 1.15em; flex-shrink: 0; opacity: 0.6; }
+  .ps__btn--wide { display: block; margin: 1.2em 1.2em 0; text-align: center; }
+  .ps--menu .ps__wa { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+
+  @media (max-width: 599px) {
+    .phone--lg.phone:not(.phone--live) .phone__frame { width: 240px; }
+    .phone--lg.phone:not(.phone--live) .phone__screen { font-size: 9.8px; }
+    .phone--lg.phone:not(.phone--live) .phone__notch { width: 72px; height: 22px; top: 18px; }
+    .phone--lg.phone:not(.phone--live) .phone__status { padding-inline: 22px 16px; }
+  }
 </style>

@@ -30,7 +30,7 @@ Almost everything is data. You rarely need to touch a component.
 | What | File |
 |---|---|
 | Phone, socials, delivery days, referral reward, analytics token, proof links | `src/data/site.ts` |
-| Business-type pages (all 8 come from this one file) | `src/data/businesses.ts` |
+| Business-type pages (all 11 come from this one file) | `src/data/businesses.ts` |
 | Packages, care plan, add-ons, prices | `src/data/packages.ts` |
 | FAQ (English + Urdu) | `src/data/faq.ts` |
 | Real testimonials and clients (hidden while empty) | `src/data/testimonials.ts`, `src/data/clients.ts` |
@@ -42,7 +42,9 @@ Almost everything is data. You rarely need to touch a component.
 | Route | Source |
 |---|---|
 | `/` | `src/pages/index.astro` |
-| `/restaurants`, `/clinics`, `/schools`, `/shops`, `/real-estate`, `/salons`, `/pharmacies`, `/academies` | `src/pages/[slug].astro` + `businesses.ts` |
+| `/restaurants`, `/clinics`, `/schools`, `/shops`, `/real-estate`, `/salons`, `/pharmacies`, `/academies`, `/ecommerce`, `/hotels`, `/contractors` | `src/pages/[slug].astro` + `businesses.ts` |
+| `/global` | `src/pages/global.astro` (international Obsidian Studio page in USD/GBP/AED) |
+| `/qr` | `src/pages/qr.astro` (printable Counter QR Code Poster Studio) |
 | `/demo` | `src/pages/demo.astro` (the form builds a WhatsApp message) |
 | `/thank-you` | `src/pages/thank-you.astro` (noindex) |
 | `/pricing` | `src/pages/pricing.astro` |

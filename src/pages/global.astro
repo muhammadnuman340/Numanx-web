@@ -1,0 +1,849 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/numan.jpg';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, isPlaceholder } from '../data/site';
+import { liveDemos } from '../data/liveDemos';
+import { pageMessages, waLink } from '../lib/whatsapp';
+import { globalProfessionalService, breadcrumbs } from '../lib/schema';
+
+const showcase = liveDemos.slice(0, 4);
+const wideSrcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp')} 1600w`;
+
+const packages = [
+  {
+    id: 'launch',
+    name: 'Launch',
+    delivery: '5 days',
+    forWho: 'A high-converting single-page flagship for consultants, clinics, restaurants, or local brands.',
+    prices: { usd: '$299', gbp: '£239', aed: 'AED 1,099' },
+    features: [
+      'Bespoke 1-page mobile-first site (375px-tested)',
+      'Instant WhatsApp & direct booking links',
+      'Google Maps & LocalBusiness SEO schema',
+      'Sub-second static delivery on Cloudflare edge',
+    ],
+  },
+  {
+    id: 'studio',
+    name: 'Studio',
+    popular: true,
+    delivery: '7–10 days',
+    forWho: 'Multi-page growth site built for ranking, bilingual/RTL audiences, and direct bookings.',
+    prices: { usd: '$599', gbp: '£479', aed: 'AED 2,199' },
+    features: [
+      'Up to 5 tailored pages with custom art direction',
+      'Bilingual & RTL-ready support (English + Urdu / Arabic)',
+      'Interactive menu, service, or product catalogue',
+      'Google Business Profile optimization & lead forms',
+    ],
+  },
+  {
+    id: 'signature',
+    name: 'Signature Flagship',
+    delivery: '10–14 days',
+    forWho: 'ANGARA, ZAFRAAN, SAFA & Zarghoon grade interactive brand experiences.',
+    prices: { usd: '$1,199+', gbp: '£949+', aed: 'AED 4,399+' },
+    features: [
+      'Bespoke editorial art direction & scroll choreography',
+      'Interactive quote, menu, or appointment builders',
+      'Downloadable PNG digital passes & custom calculators',
+      'Zero external bloat — 100% self-hosted assets',
+    ],
+  },
+];
+
+const terms = [
+  {
+    num: '01',
+    icon: 'clock' as const,
+    title: 'Free 24-hour live preview',
+    text: 'Test a working preview with your brand name and structure on your phone before paying anything.',
+  },
+  {
+    num: '02',
+    icon: 'shield' as const,
+    title: '50 / 50 milestone billing',
+    text: 'Pay 50% only after preview approval, and 50% at launch via Wise, Payoneer, or Bank Wire.',
+  },
+  {
+    num: '03',
+    icon: 'key' as const,
+    title: '100% client ownership',
+    text: 'Your domain is registered in your name, with full source files and zero agency lock-in.',
+  },
+  {
+    num: '04',
+    icon: 'zap' as const,
+    title: 'Cloudflare global edge',
+    text: 'Static HTML + self-hosted fonts deployed globally for sub-second load times in London, Dubai, or New York.',
+  },
+];
+---
+<Base
+  bodyClass="obsidian-page"
+  themeColor="#0f0c0a"
+  ogImage="/og/global.png"
+  schema={[
+    globalProfessionalService(),
+    breadcrumbs([
+      { name: 'Home', path: '/' },
+      { name: 'Global Studio', path: '/global' },
+    ]),
+  ]}
+  waMessage={pageMessages.global}
+  title="Bespoke Web Design Studio for International Brands | NumanX Studio"
+  description="Ultra-fast static websites in USD, GBP, and AED. 24-hour free interactive preview before you pay. Direct developer access, Wise/Payoneer milestone billing."
+>
+  <section class="g-hero" aria-labelledby="g-hero-title">
+    <div class="container g-hero__inner">
+      <div class="g-hero__copy">
+        <p class="eyebrow g-eyebrow">Global Studio · UAE · UK · US · Worldwide</p>
+        <h1 id="g-hero-title" class="g-h1">
+          Bespoke, ultra-fast websites built for <span class="g-brass-ul">international brands</span>
+        </h1>
+        <p class="g-lede">
+          Sub-second static speed, bilingual &amp; RTL-ready architecture, and zero agency bloat. Work directly with the engineer building your site — and inspect a free live preview in 24 hours before paying a cent.
+        </p>
+        <div class="btn-row g-hero__btns">
+          <a href="#global-packages" class="btn g-btn-yellow" data-track="global-hero-packages">
+            <span>View USD / GBP / AED packages</span>
+            <Icon name="arrow-right" />
+          </a>
+          <a
+            href={waLink({ message: pageMessages.global, position: 'global-hero' })}
+            class="btn btn--wa"
+            target="_blank"
+            rel="noopener"
+            data-track="wa-global-hero"
+          >
+            <Icon name="whatsapp" />
+            <span>Chat on WhatsApp</span>
+            <span class="sr-only"> (opens WhatsApp)</span>
+          </a>
+          <a href={site.telHref} class="btn g-btn-outline" data-track="call-global-hero">
+            <Icon name="phone" />
+            <span>Call {site.whatsappDisplay}</span>
+          </a>
+        </div>
+        <ul class="g-ticks">
+          <li><Icon name="check" size={18} /> Free 24h live preview</li>
+          <li><Icon name="check" size={18} /> Sub-second static speed</li>
+          <li><Icon name="check" size={18} /> Wise, Payoneer &amp; Bank Wire</li>
+          <li><Icon name="check" size={18} /> Direct founder access ({site.replySla})</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section g-section--alt" id="global-packages" aria-labelledby="g-pkg-title" data-currency-root data-wa={site.whatsapp}>
+    <div class="container">
+      <div class="g-head">
+        <div>
+          <p class="g-kicker">Transparent International Rates</p>
+          <h2 id="g-pkg-title" class="g-h2">Fixed scope. Milestone billing.</h2>
+          <p class="g-muted g-measure">
+            Choose your preferred billing currency. Every build includes a free 24-hour interactive preview first, followed by 50% on approval and 50% when your live domain goes online.
+          </p>
+        </div>
+        <div class="g-curr" role="group" aria-label="Choose currency">
+          <button type="button" class="g-curr__btn" data-curr="usd" aria-pressed="true" data-track="global-curr-usd">USD ($)</button>
+          <button type="button" class="g-curr__btn" data-curr="gbp" aria-pressed="false" data-track="global-curr-gbp">GBP (£)</button>
+          <button type="button" class="g-curr__btn" data-curr="aed" aria-pressed="false" data-track="global-curr-aed">AED</button>
+        </div>
+      </div>
+
+      <ul class="g-pkgs">
+        {packages.map((p) => (
+          <li class:list={['g-card', p.popular && 'g-card--pop']}>
+            {p.popular && <span class="badge g-pop-badge">Most popular</span>}
+            <h3 class="g-card__name">{p.name}</h3>
+            <p class="g-card__for g-muted">{p.forWho}</p>
+            <div class="g-card__price-wrap">
+              <span
+                class="g-price price"
+                data-usd={p.prices.usd}
+                data-gbp={p.prices.gbp}
+                data-aed={p.prices.aed}
+              >
+                {p.prices.usd}
+              </span>
+              <span class="small g-muted">One-time · {p.delivery} delivery</span>
+            </div>
+            <ul class="g-list">
+              {p.features.map((f) => (
+                <li><Icon name="check" size={18} /> <span>{f}</span></li>
+              ))}
+            </ul>
+            <div class="g-card__actions">
+              <a
+                href={waLink({
+                  message: `Hi Numan, I saw your Global Studio page. I want a free 24h preview for the ${p.name} package (${p.prices.usd}).`,
+                  position: 'global-pricing',
+                })}
+                class:list={['btn', 'btn--block', p.popular ? 'btn--wa' : 'g-btn-outline']}
+                target="_blank"
+                rel="noopener"
+                data-pkg-wa
+                data-msg={`Hi Numan, I saw your Global Studio page. I want a free 24h preview for the ${p.name} package ({PRICE}). (from Global pricing)`}
+                data-usd={p.prices.usd}
+                data-gbp={p.prices.gbp}
+                data-aed={p.prices.aed}
+                data-track={`wa-global-${p.id}`}
+              >
+                <Icon name="whatsapp" />
+                <span>Request {p.name} preview</span>
+                <span class="sr-only"> (opens WhatsApp)</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="g-retainer">
+        <div>
+          <p class="g-kicker">Optional Ongoing Support</p>
+          <h3 class="g-retainer__title">Monthly Care Retainer</h3>
+          <p class="g-muted">
+            Managed Cloudflare edge hosting, automated backups, uptime checks, and up to 4 content/price updates per month sent straight via WhatsApp or email.
+          </p>
+        </div>
+        <div class="g-retainer__right">
+          <span
+            class="g-price price"
+            data-usd="$49/mo"
+            data-gbp="£39/mo"
+            data-aed="AED 179/mo"
+          >
+            $49/mo
+          </span>
+          <a
+            href={waLink({
+              message: 'Hi Numan, I saw your Global Studio page. I want to add the Monthly Care Retainer ($49/mo).',
+              position: 'global-pricing',
+            })}
+            class="btn g-btn-outline"
+            target="_blank"
+            rel="noopener"
+            data-pkg-wa
+            data-msg="Hi Numan, I saw your Global Studio page. I want to add the Monthly Care Retainer ({PRICE}). (from Global pricing)"
+            data-usd="$49/mo"
+            data-gbp="£39/mo"
+            data-aed="AED 179/mo"
+            data-track="wa-global-retainer"
+          >
+            <Icon name="refresh" size={18} />
+            <span>Ask about retainer</span>
+            <span class="sr-only"> (opens WhatsApp)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section" aria-labelledby="g-showcase-title">
+    <div class="container">
+      <div class="g-head">
+        <div>
+          <p class="g-kicker">Flagship Interactive Showcase</p>
+          <h2 id="g-showcase-title" class="g-h2">Test the craft live in your browser</h2>
+          <p class="g-muted g-measure">
+            These are sample design concepts built by NumanX Studio (not client sites) to demonstrate interactive builders, mobile speed, and bespoke art direction.
+          </p>
+        </div>
+      </div>
+
+      <ul class="g-showcase">
+        {showcase.map((d) => (
+          <li class="g-sample">
+            <a href={d.href} target="_blank" rel="noopener" class="g-sample__media" tabindex="-1" aria-hidden="true">
+              <img
+                src={d.wideThumb}
+                srcset={wideSrcset(d.wideThumb)}
+                sizes="(min-width: 768px) 46vw, 92vw"
+                alt=""
+                width="800"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <div class="g-sample__body">
+              <div class="g-sample__meta">
+                <span class="g-sample__badge">Sample design</span>
+                <span class="small g-muted">{d.category} · {d.tier}</span>
+              </div>
+              <h3>{d.name}</h3>
+              <p class="g-muted">{d.summary}</p>
+              <div class="g-sample__actions">
+                <a href={d.href} target="_blank" rel="noopener" class="btn g-btn-outline btn--sm" data-track={`global-sample-${d.id}`}>
+                  <span>Open live sample</span>
+                  <Icon name="external" size={16} />
+                </a>
+                <a href={`/demo?type=${d.slug}`} class="g-sample__link small" data-track={`global-sample-demo-${d.id}`}>
+                  Request one like this
+                </a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="g-ivory" aria-labelledby="g-proof-title">
+    <div class="container g-ivory__grid">
+      <Image
+        src={photo}
+        format="webp"
+        quality={82}
+        widths={[480, 960]}
+        sizes="(min-width: 900px) 340px, 100vw"
+        alt="Muhammad Numan, founder of NumanX Studio"
+        width={480}
+        height={560}
+        loading="lazy"
+        decoding="async"
+        class="g-ivory__img"
+      />
+      <div class="g-ivory__content">
+        <p class="eyebrow">Direct Founder Accountability</p>
+        <h2 id="g-proof-title" class="g-h2 g-h2--dark">Shipped live products &amp; direct access</h2>
+        <p class="lede">
+          I’m Muhammad Numan, an IT student at the University of Balochistan and founder of NumanX Studio. When you hire NumanX, you talk directly to the engineer writing every line of code — never an account manager or outsourced queue.
+        </p>
+
+        <ul class="g-facts" aria-label="Direct contact and accountability">
+          <li>
+            <a href={waLink({ message: pageMessages.global, position: 'global' })} class="g-fact" target="_blank" rel="noopener" data-track="wa-global-about">
+              <Icon name="whatsapp" size={18} />
+              <div>
+                <strong>Direct WhatsApp</strong>
+                <span class="small muted">{site.whatsappDisplay}<span class="sr-only"> (opens WhatsApp)</span></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href={site.telHref} class="g-fact" data-track="call-global-about">
+              <Icon name="phone" size={18} />
+              <div>
+                <strong>Direct Phone</strong>
+                <span class="small muted">{site.whatsappDisplay}</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href={site.vcardHref} download class="g-fact" data-track="vcard-global-about">
+              <Icon name="user" size={18} />
+              <div>
+                <strong>Save Contact (.vcf)</strong>
+                <span class="small muted">Add to phone address book</span>
+              </div>
+            </a>
+          </li>
+          <li class="g-fact">
+            <Icon name="graduation" size={18} />
+            <div>
+              <strong>Engineer-Built</strong>
+              <span class="small muted">University of Balochistan IT</span>
+            </div>
+          </li>
+        </ul>
+
+        <h3 class="g-ivory__sub">Live shipped web products you can test right now</h3>
+        <ul class="bento g-proof-grid">
+          {site.proof.map((p, idx) => (
+            <li class:list={[idx === 1 && 'bento__wide']}>
+              {isPlaceholder(p.url) ? (
+                <span class="card g-proof-card"><strong>{p.name}</strong><span class="small muted">{p.what}</span></span>
+              ) : (
+                <a href={p.url} class="card g-proof-card" target="_blank" rel="noopener" data-track={`global-proof-${idx}`}>
+                  <div class="g-proof-card__head">
+                    <strong>{p.name} <Icon name="external" size={16} /></strong>
+                    <span class="badge badge--outline">Live product</span>
+                  </div>
+                  <span class="small muted">{p.what}</span>
+                  <span class="small gold">{p.url.replace('https://', '')}</span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section g-section--alt" aria-labelledby="g-terms-title">
+    <div class="container">
+      <div class="g-head">
+        <div>
+          <p class="g-kicker">Zero-Risk Global Terms</p>
+          <h2 id="g-terms-title" class="g-h2">Built for cross-border trust</h2>
+        </div>
+      </div>
+      <ol class="g-terms">
+        {terms.map((t) => (
+          <li class="g-term">
+            <span class="g-term__num">{t.num}</span>
+            <div class="g-term__title">
+              <Icon name={t.icon} size={20} />
+              <h3>{t.title}</h3>
+            </div>
+            <p class="g-muted">{t.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="g-section" aria-labelledby="g-final-title">
+    <div class="container">
+      <div class="board g-final">
+        <div>
+          <p class="eyebrow g-final__tag">Free 24-hour preview</p>
+          <h2 id="g-final-title" class="g-h2 g-h2--dark">Ready to see your brand on a sub-second website?</h2>
+          <p class="lede">
+            Send your business name and a link to your current site or Instagram. You’ll receive an interactive live preview within 24 hours — with zero upfront payment.
+          </p>
+        </div>
+        <div class="btn-row g-final__btns">
+          <a href="/demo" class="btn btn--primary" data-track="demo-global-final">
+            <span>Get your FREE preview</span>
+            <Icon name="arrow-right" />
+          </a>
+          <a
+            href={waLink({ message: pageMessages.global, position: 'global-final' })}
+            class="btn btn--wa"
+            target="_blank"
+            rel="noopener"
+            data-track="wa-global-final"
+          >
+            <Icon name="whatsapp" />
+            <span>Chat on WhatsApp</span>
+            <span class="sr-only"> (opens WhatsApp)</span>
+          </a>
+          <a href={site.telHref} class="btn btn--ghost" data-track="call-global-final">
+            <Icon name="phone" />
+            <span>Call {site.whatsappDisplay}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (()=>{const r=document.querySelector('[data-currency-root]');if(!r)return;const w=r.dataset.wa,bs=r.querySelectorAll('[data-curr]'),ps=r.querySelectorAll('[data-usd]'),ls=r.querySelectorAll('[data-pkg-wa]');bs.forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.curr;bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));ps.forEach(p=>{p.textContent=p.dataset[c]||''});ls.forEach(a=>{let m=(a.dataset.msg||'').replace('{PRICE}',a.dataset[c]||'');try{const s=sessionStorage.getItem('nx_src');if(s&&!m.includes('[Source:'))m+=' [Source: '+s+']'}catch{}a.href='https://wa.me/'+w+'?text='+encodeURIComponent(m)})}))})();
+  </script>
+</Base>
+
+<style>
+  :global(body.obsidian-page) {
+    --g-bg: #0f0c0a;
+    --g-panel: #1a1613;
+    --g-alt: #14100d;
+    --g-line: rgba(244, 238, 228, 0.16);
+    --g-ink: #f4eee4;
+    --g-muted: #b4a898;
+    --g-brass: #d4a359;
+    --g-serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    background: var(--g-bg);
+    color: var(--g-ink);
+  }
+  :global(body.obsidian-page) main :focus-visible {
+    outline: 3px solid #f4eee4;
+    outline-offset: 3px;
+  }
+  :global(body.obsidian-page) main .board :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #fff;
+  }
+
+  .g-h1, .g-h2 {
+    font-family: var(--g-serif);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .g-h1 {
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.85rem);
+    line-height: 1.04;
+    max-width: 19ch;
+    color: var(--g-ink);
+    margin-bottom: var(--nx-space-5);
+  }
+  .g-h2 {
+    font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+    line-height: 1.08;
+    color: var(--g-ink);
+    margin-bottom: var(--nx-space-3);
+  }
+  .g-h2--dark { color: #16120e; }
+  .g-brass-ul {
+    text-decoration: underline;
+    text-decoration-color: var(--g-brass);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.14em;
+  }
+  .g-kicker {
+    font-family: var(--nx-font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--g-brass);
+    margin-bottom: var(--nx-space-2);
+  }
+  .g-muted { color: var(--g-muted); }
+  .g-measure { max-width: 40rem; }
+
+  .g-hero {
+    padding-block: clamp(2.5rem, 1.5rem + 4.5vw, 5.5rem);
+    border-bottom: 1px solid var(--g-line);
+    background: var(--g-bg);
+  }
+  .g-hero__inner { max-width: 56rem; }
+  .g-eyebrow { margin-bottom: var(--nx-space-4); }
+  .g-lede {
+    font-size: var(--nx-step-1);
+    color: var(--g-muted);
+    max-width: 42rem;
+    margin-bottom: var(--nx-space-6);
+  }
+  .g-hero__btns { margin-bottom: var(--nx-space-5); }
+
+  .g-btn-yellow {
+    --_bg: var(--sign);
+    --_fg: #16120e;
+    --_bd: var(--sign);
+  }
+  .g-btn-yellow:hover { --_bg: var(--signD); --_bd: var(--signD); }
+  .g-btn-yellow:focus-visible,
+  .g-curr__btn[aria-pressed='true']:focus-visible {
+    outline: 3px solid #16120e !important;
+    box-shadow: 0 0 0 6px #fff;
+  }
+  .g-btn-outline {
+    --_bg: transparent;
+    --_fg: var(--g-ink);
+    --_bd: rgba(244, 238, 228, 0.45);
+  }
+  .g-btn-outline:hover {
+    --_bg: rgba(244, 238, 228, 0.08);
+    --_bd: var(--g-ink);
+  }
+
+  .g-ticks {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.4rem;
+    color: var(--g-muted);
+    font-size: var(--nx-step--1);
+    font-weight: 600;
+  }
+  .g-ticks li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .g-ticks :global(svg) { color: var(--g-brass); }
+
+  .g-section { padding-block: var(--nx-section-y); background: var(--g-bg); }
+  .g-section--alt { background: var(--g-alt); border-block: 1px solid var(--g-line); }
+
+  .g-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--nx-space-5);
+    margin-bottom: var(--nx-space-6);
+  }
+  .g-curr {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.35rem;
+    background: var(--g-panel);
+    border: 1px solid var(--g-line);
+    border-radius: var(--nx-radius-pill);
+  }
+  .g-curr__btn {
+    min-height: var(--nx-tap);
+    padding: 0 1.05rem;
+    border: 0;
+    border-radius: var(--nx-radius-pill);
+    background: transparent;
+    color: var(--g-ink);
+    font-family: var(--nx-font-display);
+    font-weight: 700;
+    font-size: var(--nx-step--1);
+    cursor: pointer;
+  }
+  .g-curr__btn:hover { background: rgba(244, 238, 228, 0.08); }
+  .g-curr__btn[aria-pressed='true'] {
+    background: var(--sign);
+    color: #16120e;
+  }
+
+  .g-pkgs {
+    list-style: none;
+    display: grid;
+    gap: var(--nx-space-4);
+    align-items: stretch;
+  }
+  @media (min-width: 900px) {
+    .g-pkgs { grid-template-columns: repeat(3, 1fr); }
+  }
+  .g-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.35rem, 1rem + 1vw, 2rem);
+    background: var(--g-panel);
+    border: 1.5px solid var(--g-line);
+    border-radius: var(--r-card);
+  }
+  .g-card--pop {
+    border-color: var(--g-brass);
+    box-shadow: 0 0 0 1px var(--g-brass);
+  }
+  .g-pop-badge {
+    position: absolute;
+    top: -0.85rem;
+    left: clamp(1.35rem, 1rem + 1vw, 2rem);
+  }
+  .g-card__name { font-size: var(--nx-step-2); color: var(--g-ink); margin-bottom: var(--nx-space-2); }
+  .g-card__for { font-size: var(--nx-step--1); min-height: 2.8em; margin-bottom: var(--nx-space-4); }
+  .g-card__price-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-block: var(--nx-space-4);
+    border-block: 1px solid var(--g-line);
+    margin-bottom: var(--nx-space-4);
+  }
+  .g-price {
+    font-family: var(--g-serif);
+    color: var(--g-ink);
+  }
+  .g-list {
+    list-style: none;
+    display: grid;
+    gap: var(--nx-space-2);
+    margin-bottom: var(--nx-space-5);
+  }
+  .g-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem;
+    align-items: start;
+    color: var(--g-ink);
+  }
+  .g-list :global(svg) { margin-top: 0.2em; color: var(--g-brass); }
+  .g-card__actions { margin-top: auto; }
+
+  .g-retainer {
+    margin-top: var(--nx-space-5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nx-space-5);
+    padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+    background: var(--g-panel);
+    border: 1.5px solid var(--g-line);
+    border-radius: var(--r-card);
+  }
+  .g-retainer > div:first-child { max-width: 40rem; }
+  .g-retainer__title { color: var(--g-ink); margin-bottom: var(--nx-space-2); }
+  .g-retainer > div:first-child p:last-child { margin: 0; }
+  .g-retainer__right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nx-space-4);
+  }
+
+  .g-showcase {
+    list-style: none;
+    display: grid;
+    gap: var(--nx-space-4);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) {
+    .g-showcase { grid-template-columns: repeat(2, 1fr); }
+  }
+  .g-sample {
+    display: flex;
+    flex-direction: column;
+    background: var(--g-panel);
+    border: 1.5px solid var(--g-line);
+    border-radius: var(--r-card);
+    overflow: hidden;
+  }
+  .g-sample__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--g-line);
+    background: var(--g-bg);
+  }
+  .g-sample__media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .g-sample__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nx-space-2);
+    flex: 1;
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  }
+  .g-sample__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nx-space-2);
+  }
+  .g-sample__badge {
+    display: inline-flex;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--nx-radius-pill);
+    border: 1px solid rgba(244, 238, 228, 0.35);
+    color: var(--g-ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .g-sample h3 { color: var(--g-ink); margin: 0; font-size: var(--nx-step-2); }
+  .g-sample__body > p { margin: 0 0 var(--nx-space-3); }
+  .g-sample__actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--nx-space-3);
+  }
+  .g-sample__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--nx-tap);
+    font-weight: 600;
+    color: var(--g-brass);
+  }
+
+  /* Warm ivory founder accountability band */
+  .g-ivory {
+    padding-block: var(--nx-section-y);
+    background: #faf7f1;
+    color: #16120e;
+  }
+  :global(body.obsidian-page) .g-ivory :focus-visible {
+    outline: 3px solid var(--nx-focus);
+  }
+  .g-ivory__grid {
+    display: grid;
+    gap: var(--nx-space-7);
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .g-ivory__grid { grid-template-columns: minmax(15rem, 0.75fr) 1.6fr; }
+  }
+  .g-ivory__img {
+    display: block;
+    width: 100%;
+    max-width: 21rem;
+    aspect-ratio: 6 / 7;
+    height: auto;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: var(--r-card);
+    border: 2px solid #e4ddd0;
+  }
+  .g-facts {
+    list-style: none;
+    display: grid;
+    gap: var(--nx-space-3);
+    margin-top: var(--nx-space-5);
+  }
+  @media (min-width: 540px) {
+    .g-facts { grid-template-columns: repeat(2, 1fr); }
+  }
+  .g-fact {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.65rem;
+    align-items: start;
+    min-height: var(--nx-tap);
+    padding: 0.85rem 1rem;
+    background: #fffdf9;
+    border: 1px solid #e4ddd0;
+    border-radius: var(--nx-radius-sm);
+    text-decoration: none;
+    color: #16120e;
+  }
+  a.g-fact:hover { border-color: #16120e; }
+  .g-fact :global(svg) { color: #16120e; margin-top: 0.15rem; }
+  .g-fact div { display: grid; gap: 0.1rem; }
+  .g-fact strong { font-size: var(--nx-step--1); line-height: 1.3; }
+  .g-ivory__sub { font-size: var(--nx-step-1); margin-top: var(--nx-space-6); color: #16120e; }
+  .g-proof-grid { list-style: none; }
+  .g-proof-card {
+    display: grid !important;
+    gap: 0.35rem;
+    height: 100%;
+    align-content: start;
+    background: #fffdf9;
+    border-color: #e4ddd0;
+  }
+  .g-proof-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .g-proof-card strong { display: inline-flex; align-items: center; gap: 0.35rem; color: #16120e; }
+
+  .g-terms {
+    list-style: none;
+    display: grid;
+    gap: var(--nx-space-4);
+  }
+  @media (min-width: 768px) {
+    .g-terms { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1100px) {
+    .g-terms { grid-template-columns: repeat(4, 1fr); }
+  }
+  .g-term {
+    padding: var(--nx-space-5);
+    background: var(--g-panel);
+    border: 1.5px solid var(--g-line);
+    border-radius: var(--r-card);
+  }
+  .g-term__num {
+    display: inline-block;
+    margin-bottom: var(--nx-space-3);
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--r-sm);
+    background: var(--sign);
+    color: #16120e;
+    font-family: var(--nx-font-display);
+    font-weight: 800;
+    font-size: var(--nx-step--1);
+  }
+  .g-term__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: var(--nx-space-2);
+    color: var(--g-ink);
+  }
+  .g-term__title :global(svg) { color: var(--g-brass); }
+  .g-term__title h3 { font-size: var(--nx-step-1); margin: 0; color: var(--g-ink); }
+  .g-term p { margin: 0; font-size: var(--nx-step--1); }
+
+  .g-final {
+    display: grid;
+    gap: var(--nx-space-5);
+    align-items: center;
+  }
+  .g-final__tag { background: var(--ink); color: var(--sign); }
+  .g-final p:last-child { margin-bottom: 0; }
+</style>

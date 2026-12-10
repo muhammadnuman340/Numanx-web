@@ -38,6 +38,37 @@ export function professionalService() {
   };
 }
 
+export function globalProfessionalService() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${site.url}/global#business`,
+    name: `${site.brand} — Global Studio`,
+    description:
+      'Ultra-fast static websites in USD, GBP, and AED for international brands. Free 24-hour live preview before payment, direct developer access, and Wise/Payoneer milestone billing.',
+    url: `${site.url}/global`,
+    telephone: `+${site.whatsapp}`,
+    image: `${site.url}/og/global.png`,
+    priceRange: '$299–$1,199+',
+    founder: { '@type': 'Person', name: site.person },
+    areaServed: [
+      { '@type': 'Country', name: 'United Arab Emirates' },
+      { '@type': 'Country', name: 'United Kingdom' },
+      { '@type': 'Country', name: 'United States' },
+      { '@type': 'Country', name: 'Saudi Arabia' },
+      'Worldwide',
+    ],
+    knowsLanguage: ['en', 'ur'],
+    sameAs: [site.social.facebook, site.social.instagram],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: `+${site.whatsapp}`,
+      contactType: 'sales',
+      availableLanguage: ['English', 'Urdu'],
+    },
+  };
+}
+
 export function faqPage(items: Faq[]) {
   return {
     '@context': 'https://schema.org',
