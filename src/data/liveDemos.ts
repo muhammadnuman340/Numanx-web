@@ -18,6 +18,7 @@ export interface LiveDemo {
   wideThumb: string; // widescreen 16:10 WebP preview for Samples cards (800x500)
   theme: { bg: string; fg: string; accent: string; muted: string; panel: string };
   highlights: string[];
+  heroFeatured?: boolean;
 }
 
 export const liveDemos: LiveDemo[] = [
@@ -39,6 +40,7 @@ export const liveDemos: LiveDemo[] = [
     wideThumb: '/demos/thumbs/angara-wide.webp',
     theme: { bg: '#0B0908', fg: '#F5EFE6', accent: '#D4A359', muted: '#A99C8E', panel: '#1A1513' },
     highlights: ['Live Fire Hero', 'Set Your Dastarkhwan', 'Chai & Sharbat', 'Reserve Table'],
+    heroFeatured: true,
   },
   {
     id: 'zafraan',
@@ -58,6 +60,7 @@ export const liveDemos: LiveDemo[] = [
     wideThumb: '/demos/thumbs/zafraan-wide.webp',
     theme: { bg: '#100C0A', fg: '#F6EFE6', accent: '#D8A852', muted: '#B2A391', panel: '#1C1511' },
     highlights: ['Break the Dum Seal', 'Silk-Route Menu Book', 'Majlis Booking', 'VIP Pass PNG'],
+    heroFeatured: true,
   },
   {
     id: 'safa',
@@ -77,6 +80,7 @@ export const liveDemos: LiveDemo[] = [
     wideThumb: '/demos/thumbs/safa-wide.webp',
     theme: { bg: '#F7F5F0', fg: '#151514', accent: '#7A5A00', muted: '#5C5C58', panel: '#ECE9E1' },
     highlights: ['CBCT Blueprint', 'Build Your Care Plan', 'Shade Comparison', 'Appointment Pass'],
+    heroFeatured: true,
   },
   {
     id: 'zarghoon-estates',
@@ -96,6 +100,7 @@ export const liveDemos: LiveDemo[] = [
     wideThumb: '/demos/thumbs/zarghoon-estates-wide.webp',
     theme: { bg: '#FAF8F4', fg: '#121417', accent: '#0E5A43', muted: '#585C63', panel: '#F2EFE8' },
     highlights: ['DHA & Jinnah Town', 'Buy / Rent Filter', 'Marla Calculator', 'Property Pass PNG'],
+    heroFeatured: true,
   },
   {
     id: 'sukoon-clinic',
@@ -115,5 +120,66 @@ export const liveDemos: LiveDemo[] = [
     wideThumb: '/demos/thumbs/sukoon-clinic-wide.webp',
     theme: { bg: '#FFFFFF', fg: '#111111', accent: '#1F6B3A', muted: '#5C5C5C', panel: '#F4F7F5' },
     highlights: ['Doctor Timings & Fee', 'Urdu + English', 'Google Maps Pin', 'WhatsApp Booking'],
+    heroFeatured: true,
+  },
+  {
+    id: 'iqra-school',
+    tab: 'Iqra School',
+    slug: 'schools',
+    name: 'Iqra Model School — Bilingual Admissions Portal',
+    headline: 'Playgroup to Matric',
+    kicker: 'Satellite Town · Quetta',
+    tagline: 'Class-wise fee structure, notices & 3-step admission form',
+    category: 'School',
+    tier: 'Business showcase',
+    ur: 'کوئٹہ کے اسکول کا آن لائن داخلہ اور فیس پورٹل',
+    summary:
+      'Bilingual Urdu + English school admissions portal with class-wise fee tabs, notices board, campus map and 3-step WhatsApp admission form.',
+    href: '/demos/iqra-school.html',
+    thumb: '/demos/thumbs/iqra-school-phone.webp',
+    wideThumb: '/demos/thumbs/iqra-school-wide.webp',
+    theme: { bg: '#F7FAFC', fg: '#102A43', accent: '#1D4F91', muted: '#486581', panel: '#EBF4FF' },
+    highlights: ['Admission Stepper', 'Fee Structure Tabs', 'Notices Board', 'Campus Map'],
+    heroFeatured: false,
+  },
+  {
+    id: 'zarghoon-bazaar',
+    tab: 'Quetta Bazaar',
+    slug: 'ecommerce',
+    name: 'Quetta Bazaar — Dry Fruit & Organic Store',
+    headline: 'Chiltan Pine Nuts & Honey',
+    kicker: 'Nationwide COD · Quetta',
+    tagline: 'Category filters, weight variants & WhatsApp COD cart',
+    category: 'E-Commerce',
+    tier: 'Signature showcase',
+    ur: 'ڈرائی فروٹ اور آرگینک اشیاء کا کیش آن ڈیلیوری اسٹور',
+    summary:
+      'Quetta dry fruit and organic storefront with category filters, weight/pack selector, live COD order bag and 1-tap WhatsApp checkout.',
+    href: '/demos/zarghoon-bazaar.html',
+    thumb: '/demos/thumbs/zarghoon-bazaar-phone.webp',
+    wideThumb: '/demos/thumbs/zarghoon-bazaar-wide.webp',
+    theme: { bg: '#FAF8F4', fg: '#16120E', accent: '#1E3A5F', muted: '#5C574F', panel: '#EFECE6' },
+    highlights: ['Category Filter', 'Weight Variants', 'Live COD Cart', 'WhatsApp Checkout'],
+    heroFeatured: false,
+  },
+  {
+    id: 'noor-salon',
+    tab: 'Noor Studio',
+    slug: 'salons',
+    name: 'Noor Bridal & Skin Studio',
+    headline: 'Bridal & Skin Aesthetics',
+    kicker: 'Jinnah Road · Quetta',
+    tagline: 'Before/after scrubber, clear rate list & slot booking',
+    category: 'Salon',
+    tier: 'Business showcase',
+    ur: 'برائیڈل میک اپ، ریٹ لسٹ اور واٹس ایپ بکنگ',
+    summary:
+      'Bridal and skin studio sample with interactive before/after look scrubber, filterable rate list, ladies-only timings and slot booking.',
+    href: '/demos/noor-salon.html',
+    thumb: '/demos/thumbs/noor-salon-phone.webp',
+    wideThumb: '/demos/thumbs/noor-salon-wide.webp',
+    theme: { bg: '#FFF8F7', fg: '#1E1417', accent: '#A8385F', muted: '#6D565E', panel: '#FCECEF' },
+    highlights: ['Before/After Scrubber', 'Clear Rate List', 'Bridal Packages', 'Slot Booking'],
+    heroFeatured: false,
   },
 ];

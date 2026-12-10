@@ -19,7 +19,8 @@ interface Props {
   liveDemos?: LiveDemo[];
 }
 const { h1, ur, lede, message, type, eyebrow = 'Websites for Quetta businesses', sample, sampleIcon, liveDemos } = Astro.props;
-const initialLive = liveDemos?.[0];
+const heroDemos = liveDemos && liveDemos.length > 1 ? liveDemos.filter((d) => d.heroFeatured !== false) : liveDemos;
+const initialLive = heroDemos?.[0];
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__inner">
@@ -63,9 +64,9 @@ const initialLive = liveDemos?.[0];
             </p>
           </div>
           <div class="hero__switcher">
-            {liveDemos!.length > 1 && (
+            {heroDemos!.length > 1 && (
               <div class="hero__tabs" role="tablist" aria-label="Try a live sample inside the phone">
-                {liveDemos!.map((d, i) => (
+                {heroDemos!.map((d, i) => (
                   <button
                     type="button"
                     role="tab"
