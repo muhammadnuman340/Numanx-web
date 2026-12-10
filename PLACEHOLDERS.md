@@ -1,14 +1,14 @@
 # Placeholders and launch values
 
-Only **1 placeholder** remains (`[CF_ANALYTICS_TOKEN]`, which you will supply when ready). All prices, timelines, proof links, live demos, and your portrait photo are now wired in.
+**0 placeholders remain.** Cloudflare Web Analytics (`cfAnalyticsToken` for `web.numanxstudio.com`), all prices, timelines, proof links, live demos, and your portrait photo are wired in.
 
 After editing any value below, run `npm run build` and check the pages.
 
-## Remaining placeholder to fill in
+## Analytics configuration
 
-| Token | Where to set it | What it is |
+| Token | Where it is set | Status |
 |---|---|---|
-| `[CF_ANALYTICS_TOKEN]` | `src/data/site.ts`, `cfAnalyticsToken` | Cloudflare dashboard, then Web Analytics, then Add a site: `web.numanxstudio.com`. Copy the token from the JS snippet. The beacon only loads once this is set. |
+| `cfAnalyticsToken` (`4f381bdbf1354d81a438b09fd84307d0`) | `src/data/site.ts` | Live for `web.numanxstudio.com` (Cloudflare Web Analytics). |
 
 Click events (`data-track` on every demo and WhatsApp button, package choices and form submits) need **Cloudflare Zaraz** turned on for the domain. Cloudflare Web Analytics on its own counts page views only. See the README.
 

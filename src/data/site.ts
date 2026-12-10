@@ -46,8 +46,8 @@ export const site = {
   referralReward: '1 month free care plan',
   paymentMethods: ['JazzCash', 'Easypaisa', 'Bank transfer'],
 
-  // Cloudflare Web Analytics token (Cloudflare dashboard → Web Analytics → add site)
-  cfAnalyticsToken: '[CF_ANALYTICS_TOKEN]',
+  // Cloudflare Web Analytics token (Cloudflare dashboard → Web Analytics → web.numanxstudio.com)
+  cfAnalyticsToken: '4f381bdbf1354d81a438b09fd84307d0',
 } as const;
 
 export const areas = [
