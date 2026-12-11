@@ -98,12 +98,19 @@ p{margin:0}
 
 /* Facilities */
 .fac-grid{display:grid;gap:18px}
-.fac-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid}
-.fac-media{aspect-ratio:4/3;background:#EBF4FF;overflow:hidden}
-.fac-media img{width:100%;height:100%;object-fit:cover}
+.fac-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.fac-media{position:relative;aspect-ratio:4/3;background:#EBF4FF;overflow:hidden}
+.fac-media img{width:100%;height:100%;object-fit:cover;display:block}
+.fac-tag{position:absolute;top:12px;left:12px;z-index:2;background:rgba(16,42,67,0.88);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;pointer-events:none}
 .fac-body{padding:16px 18px;display:grid;gap:6px}
 .fac-body h3{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700}
 .fac-body p{font-size:.9rem;color:var(--muted)}
+@media (prefers-reduced-motion: no-preference){
+  .fac-card{transition:box-shadow .2s ease,transform .2s ease}
+  .fac-card:hover{box-shadow:0 18px 36px -24px rgba(16,42,67,.28);transform:translateY(-2px)}
+  .fac-media img{transition:transform .35s ease}
+  .fac-card:hover .fac-media img{transform:scale(1.04)}
+}
 
 /* Sections */
 .section{padding:52px 0;border-bottom:1px solid var(--line)}
@@ -160,11 +167,16 @@ p{margin:0}
 .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}
 .sticky-bar .btn{min-height:46px;padding:0 10px;font-size:.86rem}
 
+@media (min-width:640px){
+  .fac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (min-width:760px){
   .hero-grid{grid-template-columns:1.15fr 0.85fr}
   .stats-row{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .fac-grid{grid-template-columns:1fr 1fr}
   .two-col{grid-template-columns:1fr 1fr;align-items:start}
+}
+@media (min-width:960px){
+  .fac-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (min-width:860px){
   .nav{display:flex}
@@ -186,6 +198,7 @@ p{margin:0}
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="#fees">Fee Structure</a>
+      <a href="#facilities">Campus Tour</a>
       <a href="#notices">Notices</a>
       <a href="#campus">Campus Map</a>
       <a href="#admission">Admissions</a>
@@ -282,28 +295,30 @@ p{margin:0}
     <div class="wrap">
       <span class="kicker">Learning Environment</span>
       <div class="sec-head">
-        <h2>Campus Facilities</h2>
-        <span class="ur" lang="ur" dir="rtl">سائنس لیب اور لائبریری</span>
+        <h2>Campus Facilities &amp; Learning Wings</h2>
+        <span class="ur" lang="ur" dir="rtl">کیمپس اور جدید سہولیات</span>
       </div>
       <div class="fac-grid">
         <article class="fac-card">
           <div class="fac-media">
+            <span class="fac-tag">Science Labs</span>
             <img
               src="img/iqra/science-lab.webp"
               width="800"
               height="600"
-              alt="Iqra Model School dedicated science and computer practical laboratory"
+              alt="Iqra Model School dedicated science and chemistry practical laboratory"
               loading="lazy"
               decoding="async"
             />
           </div>
           <div class="fac-body">
-            <h3>Science &amp; Computer Labs</h3>
-            <p>Supervised Physics, Chemistry, Biology and Computer practical sessions twice every week for Classes 6–10.</p>
+            <h3>Science &amp; Bio Labs</h3>
+            <p>Supervised Physics, Chemistry, and Biology practical sessions twice weekly for Classes 6–10.</p>
           </div>
         </article>
         <article class="fac-card">
           <div class="fac-media">
+            <span class="fac-tag">Library</span>
             <img
               src="img/iqra/library-wing.webp"
               width="800"
@@ -314,8 +329,76 @@ p{margin:0}
             />
           </div>
           <div class="fac-body">
-            <h3>Reading Library &amp; Study Wing</h3>
-            <p>Quiet reading room stocked with Urdu, English, science reference books and BISE Quetta past-paper guides.</p>
+            <h3>Reading Library Wing</h3>
+            <p>Quiet reading room stocked with Urdu, English, science reference books and BISE Quetta past papers.</p>
+          </div>
+        </article>
+        <article class="fac-card">
+          <div class="fac-media">
+            <span class="fac-tag">IT &amp; Coding</span>
+            <img
+              src="img/iqra/computer-lab.webp"
+              width="800"
+              height="600"
+              alt="Modern sunlit school computer lab with rows of desktop workstations"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="fac-body">
+            <h3>Computer &amp; IT Lab</h3>
+            <p>Dedicated workstation ratios for practical coding, typing fluency, and Matric Computer Science boards.</p>
+          </div>
+        </article>
+        <article class="fac-card">
+          <div class="fac-media">
+            <span class="fac-tag">Early Years</span>
+            <img
+              src="img/iqra/montessori-room.webp"
+              width="800"
+              height="600"
+              alt="Warm sunlit Montessori and Playgroup classroom with wooden learning shelves"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="fac-body">
+            <h3>Montessori &amp; Playgroup</h3>
+            <p>Tactile wooden learning materials, phonics stations, and gentle female Montessori educators.</p>
+          </div>
+        </article>
+        <article class="fac-card">
+          <div class="fac-media">
+            <span class="fac-tag">BISE Matric</span>
+            <img
+              src="img/iqra/classroom-wing.webp"
+              width="800"
+              height="600"
+              alt="Orderly sunlit senior high school classroom with neat rows of wooden desks"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="fac-body">
+            <h3>Separate Senior Classrooms</h3>
+            <p>Dedicated Girls and Boys academic wings with weekly board-pattern tests and capped class sizes.</p>
+          </div>
+        </article>
+        <article class="fac-card">
+          <div class="fac-media">
+            <span class="fac-tag">Athletics</span>
+            <img
+              src="img/iqra/sports-ground.webp"
+              width="800"
+              height="600"
+              alt="Sunlit Iqra Model School courtyard and outdoor sports ground in Quetta"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="fac-body">
+            <h3>Courtyard &amp; Sports Ground</h3>
+            <p>Walled outdoor morning assembly quadrangle and sports court with monitored entry and exit gates.</p>
           </div>
         </article>
       </div>

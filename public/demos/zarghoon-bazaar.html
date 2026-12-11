@@ -92,9 +92,17 @@ p{margin:0}
 
 .products{display:grid;gap:16px}
 .p-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
+.p-card:hover{border-color:#CBBFA8}
 .p-card[hidden]{display:none}
-.p-art{border-radius:12px;background:var(--panel);border:1px solid var(--line);overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
-.p-art svg,.p-art img{width:100%;height:100%;object-fit:cover}
+.p-art{position:relative;border-radius:12px;background:var(--panel);border:1px solid var(--line);overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
+.p-art svg,.p-art img{width:100%;height:100%;object-fit:cover;display:block}
+.p-badge{position:absolute;top:10px;left:10px;z-index:2;background:rgba(22,18,14,0.84);color:#FAF8F4;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;pointer-events:none}
+@media (prefers-reduced-motion: no-preference){
+  .p-card{transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease}
+  .p-card:hover{box-shadow:0 16px 32px -22px rgba(22,18,14,.28);transform:translateY(-2px)}
+  .p-art img{transition:transform .35s ease}
+  .p-card:hover .p-art img{transform:scale(1.04)}
+}
 .p-cat{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--brass)}
 .p-card h3{font-size:1.25rem}
 .p-desc{font-size:.9rem;color:var(--muted)}
@@ -222,14 +230,15 @@ p{margin:0}
       <div class="products" id="product-grid">
         <article class="p-card" data-cat="dry-fruits" data-id="chilgoza" data-name="Roasted Chiltan Pine Nuts (Chilgoza)">
           <div class="p-art">
-            <svg viewBox="0 0 320 200" aria-hidden="true">
-              <rect width="320" height="200" fill="#EFECE6"/>
-              <circle cx="160" cy="100" r="64" fill="#D4A359" fill-opacity="0.22"/>
-              <ellipse cx="135" cy="104" rx="22" ry="11" transform="rotate(-24 135 104)" fill="#8B5E34"/>
-              <ellipse cx="165" cy="92" rx="24" ry="12" transform="rotate(14 165 92)" fill="#734B26"/>
-              <ellipse cx="182" cy="116" rx="21" ry="10" transform="rotate(-12 182 116)" fill="#A47148"/>
-              <text x="160" y="176" text-anchor="middle" fill="#1E3A5F" font-family="Inter,sans-serif" font-weight="700" font-size="11">CHILTAN HARVEST</text>
-            </svg>
+            <span class="p-badge">Chiltan Grade-A</span>
+            <img
+              src="img/bazaar/chilgoza.webp"
+              width="800"
+              height="600"
+              alt="Roasted Chiltan pine nuts (chilgoza) overflowing from a brass and walnut bowl"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <span class="p-cat">Dry Fruits</span>
           <h3>Roasted Chiltan Pine Nuts</h3>
@@ -247,13 +256,15 @@ p{margin:0}
 
         <article class="p-card" data-cat="dry-fruits" data-id="almonds" data-name="Kaghazi Soft-Shell Almonds">
           <div class="p-art">
-            <svg viewBox="0 0 320 200" aria-hidden="true">
-              <rect width="320" height="200" fill="#EFECE6"/>
-              <circle cx="160" cy="100" r="64" fill="#1E3A5F" fill-opacity="0.1"/>
-              <path d="M126 112 C126 84 152 68 164 68 C176 68 192 88 188 114 C184 134 142 138 126 112Z" fill="#C68B59"/>
-              <path d="M148 92 Q162 104 154 122" stroke="#8C583A" stroke-width="2" fill="none"/>
-              <text x="160" y="176" text-anchor="middle" fill="#1E3A5F" font-family="Inter,sans-serif" font-weight="700" font-size="11">KAGHAZI BADAM</text>
-            </svg>
+            <span class="p-badge">Loralai Thin-Shell</span>
+            <img
+              src="img/bazaar/kaghazi-almonds.webp"
+              width="800"
+              height="600"
+              alt="Whole and hand-cracked thin-shell Kaghazi almonds in a ceramic bowl"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <span class="p-cat">Dry Fruits</span>
           <h3>Kaghazi Soft-Shell Almonds</h3>
@@ -271,6 +282,7 @@ p{margin:0}
 
         <article class="p-card" data-cat="honey" data-id="honey" data-name="Raw Chiltan Sidr & Wildflower Honey">
           <div class="p-art">
+            <span class="p-badge">Raw Unfiltered</span>
             <img
               src="img/bazaar/chiltan-honey.webp"
               width="800"
@@ -296,6 +308,7 @@ p{margin:0}
 
         <article class="p-card" data-cat="gifts" data-id="giftbox" data-name="Quetta Royal Dry Fruit Gift Box">
           <div class="p-art">
+            <span class="p-badge">4-Pack Gift</span>
             <img
               src="img/bazaar/gift-box.webp"
               width="800"
@@ -320,13 +333,15 @@ p{margin:0}
 
         <article class="p-card" data-cat="dry-fruits" data-id="apricots" data-name="Sun-Dried Hunza & Quetta Apricots">
           <div class="p-art">
-            <svg viewBox="0 0 320 200" aria-hidden="true">
-              <rect width="320" height="200" fill="#EFECE6"/>
-              <circle cx="136" cy="96" r="24" fill="#EA580C"/>
-              <circle cx="172" cy="88" r="26" fill="#C2410C"/>
-              <circle cx="158" cy="116" r="22" fill="#F97316"/>
-              <text x="160" y="176" text-anchor="middle" fill="#1E3A5F" font-family="Inter,sans-serif" font-weight="700" font-size="11">ORGANIC SUN-DRIED</text>
-            </svg>
+            <span class="p-badge">Sun-Dried Organic</span>
+            <img
+              src="img/bazaar/dried-apricots.webp"
+              width="800"
+              height="600"
+              alt="Plump organic sun-dried Quetta and Hunza golden apricots on a woven tray"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <span class="p-cat">Dry Fruits</span>
           <h3>Sun-Dried Apricots (Khubani)</h3>
@@ -343,13 +358,15 @@ p{margin:0}
 
         <article class="p-card" data-cat="crafts" data-id="carpet" data-name="Handwoven Balochi Cushion Pair">
           <div class="p-art">
-            <svg viewBox="0 0 320 200" aria-hidden="true">
-              <rect width="320" height="200" fill="#EFECE6"/>
-              <rect x="96" y="46" width="128" height="106" rx="12" fill="#8C1C2C" stroke="#16120E" stroke-width="2"/>
-              <polygon points="160,64 196,99 160,134 124,99" fill="#D4A359"/>
-              <polygon points="160,80 179,99 160,118 141,99" fill="#1E3A5F"/>
-              <text x="160" y="176" text-anchor="middle" fill="#1E3A5F" font-family="Inter,sans-serif" font-weight="700" font-size="11">ARTISAN WOOL WEAVE</text>
-            </svg>
+            <span class="p-badge">Artisan Wool</span>
+            <img
+              src="img/bazaar/balochi-cushions.webp"
+              width="800"
+              height="600"
+              alt="Handwoven Balochi embroidered geometric wool cushion pair on an ivory bench"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <span class="p-cat">Handicrafts</span>
           <h3>Handwoven Balochi Cushion Pair</h3>
