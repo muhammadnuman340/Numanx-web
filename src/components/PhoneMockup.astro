@@ -33,7 +33,7 @@ const {
   liveDemo,
 } = Astro.props;
 
-const thumb2x = (src: string) => src.replace(/\.webp$/, '@2x.webp');
+const thumb2x = (src: string) => src.replace(/\.webp(\?.*)?$/, '@2x.webp$1');
 
 const rowIcon = (s: string): IconName => {
   const t = s.toLowerCase();

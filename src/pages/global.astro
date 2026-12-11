@@ -9,7 +9,7 @@ import { pageMessages, waLink } from '../lib/whatsapp';
 import { globalProfessionalService, breadcrumbs } from '../lib/schema';
 
 const showcase = liveDemos.slice(0, 4);
-const wideSrcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp')} 1600w`;
+const wideSrcset = (src: string) => `${src} 800w, ${src.replace(/\.webp(\?.*)?$/, '@2x.webp$1')} 1600w`;
 
 const packages = [
   {

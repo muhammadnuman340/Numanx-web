@@ -19,8 +19,8 @@ const showLive = matchingLive.length > 0;
 // On the home page, show every clickable live interactive demo; on business pages
 // without live demos yet, show the designed mini-site phone card (menu screen).
 const mockupList = showLive ? [] : (only ?? []);
-const wideSrcset = (src: string) => `${src} 800w, ${src.replace(/\.webp$/, '@2x.webp')} 1600w`;
-const phoneSrcset = (src: string) => `${src} 375w, ${src.replace(/\.webp$/, '@2x.webp')} 750w`;
+const wideSrcset = (src: string) => `${src} 800w, ${src.replace(/\.webp(\?.*)?$/, '@2x.webp$1')} 1600w`;
+const phoneSrcset = (src: string) => `${src} 375w, ${src.replace(/\.webp(\?.*)?$/, '@2x.webp$1')} 750w`;
 const rail = showLive && matchingLive.length > 1;
 ---
 <section class="section" id="samples" aria-labelledby="samples-title">
