@@ -75,10 +75,12 @@ p{margin:0}
 .trust-pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .trust-pills li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.84rem;font-weight:600;color:var(--ink)}
 
-.hero-showcase{background:var(--slate);color:#FAF8F4;border-radius:20px;padding:20px;display:grid;gap:14px;border:1px solid var(--slate-d)}
-.hero-showcase-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--brass-bright);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-.hero-showcase h2{font-size:1.5rem;color:#fff}
-.hero-showcase p{font-size:.92rem;color:#DCE4EE}
+.hero-photo{position:relative;margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--slate);box-shadow:0 20px 44px -24px rgba(30,58,95,.32);aspect-ratio:16/9}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,14,0.06) 35%,rgba(22,18,14,0.78) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#FAF8F4}
+.hero-photo-tag{display:inline-block;width:fit-content;background:rgba(212,163,89,0.94);color:#16120E;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+.hero-photo-scrim strong{font-family:'Playfair Display',Georgia,serif;font-size:1.25rem;line-height:1.15;color:#fff}
+.hero-photo-scrim span{font-size:.84rem;color:#EFECE6}
 
 /* Filter + Products */
 .shop{padding:44px 0}
@@ -91,8 +93,8 @@ p{margin:0}
 .products{display:grid;gap:16px}
 .p-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
 .p-card[hidden]{display:none}
-.p-art{border-radius:12px;background:var(--panel);border:1px solid var(--line);overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center}
-.p-art svg{width:100%;height:100%}
+.p-art{border-radius:12px;background:var(--panel);border:1px solid var(--line);overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
+.p-art svg,.p-art img{width:100%;height:100%;object-fit:cover}
 .p-cat{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--brass)}
 .p-card h3{font-size:1.25rem}
 .p-desc{font-size:.9rem;color:var(--muted)}
@@ -181,11 +183,22 @@ p{margin:0}
         </ul>
       </div>
 
-      <aside class="hero-showcase">
-        <div class="hero-showcase-top"><span>Season Special</span><span>2–4 Days Nationwide</span></div>
-        <h2>Zero app fees. Direct WhatsApp COD.</h2>
-        <p>Select 250g, 500g, or 1kg packs below, add to your COD bag, choose your city, and confirm without entering card details.</p>
-      </aside>
+      <figure class="hero-photo">
+        <img
+          src="img/bazaar/bazaar-hero.webp"
+          srcset="img/bazaar/bazaar-hero-sm.webp 640w, img/bazaar/bazaar-hero.webp 1200w"
+          sizes="(min-width: 900px) 52vw, 94vw"
+          width="1200"
+          height="675"
+          alt="Quetta Bazaar curated dry fruits, Chiltan mountain honey, and royal gift boxes"
+          decoding="async"
+        />
+        <figcaption class="hero-photo-scrim">
+          <span class="hero-photo-tag">Season Harvest · 2–4 Days COD</span>
+          <strong>Zero app fees. Direct WhatsApp COD.</strong>
+          <span>Pick 250g, 500g or 1kg packs below — confirm without card details.</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -258,14 +271,14 @@ p{margin:0}
 
         <article class="p-card" data-cat="honey" data-id="honey" data-name="Raw Chiltan Sidr & Wildflower Honey">
           <div class="p-art">
-            <svg viewBox="0 0 320 200" aria-hidden="true">
-              <rect width="320" height="200" fill="#EFECE6"/>
-              <rect x="116" y="54" width="88" height="94" rx="16" fill="#D97706" fill-opacity="0.85" stroke="#78350F" stroke-width="3"/>
-              <rect x="124" y="40" width="72" height="16" rx="5" fill="#1E3A5F"/>
-              <rect x="128" y="86" width="64" height="36" rx="6" fill="#FAF8F4"/>
-              <text x="160" y="108" text-anchor="middle" fill="#16120E" font-family="Playfair Display,serif" font-weight="700" font-size="11">PURE SIDR</text>
-              <text x="160" y="176" text-anchor="middle" fill="#1E3A5F" font-family="Inter,sans-serif" font-weight="700" font-size="11">UNHEATED MOUNTAIN HONEY</text>
-            </svg>
+            <img
+              src="img/bazaar/chiltan-honey.webp"
+              width="800"
+              height="600"
+              alt="Raw Chiltan Sidr and mountain wildflower honey in glass jars"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <span class="p-cat">Chiltan Honey</span>
           <h3>Raw Chiltan Mountain Honey</h3>
@@ -283,13 +296,14 @@ p{margin:0}
 
         <article class="p-card" data-cat="gifts" data-id="giftbox" data-name="Quetta Royal Dry Fruit Gift Box">
           <div class="p-art">
-            <svg viewBox="0 0 320 200" aria-hidden="true">
-              <rect width="320" height="200" fill="#EFECE6"/>
-              <rect x="82" y="54" width="156" height="92" rx="10" fill="#1E3A5F"/>
-              <rect x="82" y="92" width="156" height="16" fill="#D4A359"/>
-              <rect x="152" y="54" width="16" height="92" fill="#D4A359"/>
-              <text x="160" y="176" text-anchor="middle" fill="#1E3A5F" font-family="Inter,sans-serif" font-weight="700" font-size="11">4-COMPARTMENT GIFT PACK</text>
-            </svg>
+            <img
+              src="img/bazaar/gift-box.webp"
+              width="800"
+              height="600"
+              alt="Quetta Heritage 4-compartment dry fruit gift box"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <span class="p-cat">Gift Boxes</span>
           <h3>Quetta Heritage Gift Box</h3>

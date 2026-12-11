@@ -91,9 +91,19 @@ p{margin:0}
 .stat-box b{display:block;font-size:1.05rem;color:var(--navy)}
 .stat-box span{font-size:.85rem;color:var(--muted)}
 
-.campus-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 18px 40px -24px rgba(16,42,67,.25)}
-.campus-svg{width:100%;height:auto;border-radius:12px;background:#EBF4FF}
+.campus-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 18px 40px -24px rgba(16,42,67,.25)}
+.campus-photo{border-radius:12px;overflow:hidden;background:#EBF4FF;aspect-ratio:16/9}
+.campus-photo img{width:100%;height:100%;object-fit:cover}
 .campus-cap{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:.86rem;color:var(--muted);font-weight:600}
+
+/* Facilities */
+.fac-grid{display:grid;gap:18px}
+.fac-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid}
+.fac-media{aspect-ratio:4/3;background:#EBF4FF;overflow:hidden}
+.fac-media img{width:100%;height:100%;object-fit:cover}
+.fac-body{padding:16px 18px;display:grid;gap:6px}
+.fac-body h3{font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:700}
+.fac-body p{font-size:.9rem;color:var(--muted)}
 
 /* Sections */
 .section{padding:52px 0;border-bottom:1px solid var(--line)}
@@ -130,7 +140,7 @@ p{margin:0}
 .addr-line{margin-top:12px;font-size:.95rem;color:var(--muted)}
 
 /* 3-Step Admission Form */
-.stepper-wrap{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:680px}
+.stepper-wrap{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:680px}
 .step-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
 .step-ind{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:.82rem;font-weight:700;color:var(--muted);text-align:center}
 .step-ind.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -153,6 +163,7 @@ p{margin:0}
 @media (min-width:760px){
   .hero-grid{grid-template-columns:1.15fr 0.85fr}
   .stats-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fac-grid{grid-template-columns:1fr 1fr}
   .two-col{grid-template-columns:1fr 1fr;align-items:start}
 }
 @media (min-width:860px){
@@ -205,24 +216,17 @@ p{margin:0}
       </div>
 
       <div class="campus-card">
-        <svg class="campus-svg" viewBox="0 0 420 290" role="img" aria-label="Illustration of Iqra Model School campus building in Satellite Town">
-          <rect width="420" height="290" fill="#EBF4FF"/>
-          <rect y="226" width="420" height="64" fill="#CBD5E1"/>
-          <rect x="44" y="96" width="332" height="130" rx="8" fill="#FFFFFF" stroke="#1D4F91" stroke-width="3"/>
-          <rect x="138" y="64" width="144" height="162" rx="6" fill="#F8FAFC" stroke="#1D4F91" stroke-width="3"/>
-          <polygon points="130,66 210,24 290,66" fill="#1D4F91"/>
-          <circle cx="210" cy="48" r="10" fill="#FEF3C7"/>
-          <rect x="188" y="168" width="44" height="58" rx="4" fill="#1D4F91"/>
-          <g fill="#BFDBFE" stroke="#1D4F91" stroke-width="2">
-            <rect x="64" y="118" width="28" height="30" rx="3"/><rect x="102" y="118" width="28" height="30" rx="3"/>
-            <rect x="64" y="162" width="28" height="30" rx="3"/><rect x="102" y="162" width="28" height="30" rx="3"/>
-            <rect x="290" y="118" width="28" height="30" rx="3"/><rect x="328" y="118" width="28" height="30" rx="3"/>
-            <rect x="290" y="162" width="28" height="30" rx="3"/><rect x="328" y="162" width="28" height="30" rx="3"/>
-            <rect x="156" y="88" width="26" height="32" rx="3"/><rect x="197" y="88" width="26" height="32" rx="3"/><rect x="238" y="88" width="26" height="32" rx="3"/>
-          </g>
-          <rect x="148" y="136" width="124" height="20" rx="4" fill="#1D4F91"/>
-          <text x="210" y="150" text-anchor="middle" fill="#FFFFFF" font-family="Inter,sans-serif" font-weight="700" font-size="10">IQRA MODEL SCHOOL</text>
-        </svg>
+        <div class="campus-photo">
+          <img
+            src="img/iqra/campus-hero.webp"
+            srcset="img/iqra/campus-hero-sm.webp 640w, img/iqra/campus-hero.webp 1200w"
+            sizes="(min-width: 900px) 52vw, 94vw"
+            width="1200"
+            height="675"
+            alt="Iqra Model School campus building in Satellite Town, Quetta"
+            decoding="async"
+          />
+        </div>
         <div class="campus-cap">
           <span>Block 3, Satellite Town, Quetta</span>
           <span>Computer &amp; Science Labs</span>
@@ -274,7 +278,51 @@ p{margin:0}
     </div>
   </section>
 
-  <section class="section" id="notices">
+  <section class="section" id="facilities">
+    <div class="wrap">
+      <span class="kicker">Learning Environment</span>
+      <div class="sec-head">
+        <h2>Campus Facilities</h2>
+        <span class="ur" lang="ur" dir="rtl">سائنس لیب اور لائبریری</span>
+      </div>
+      <div class="fac-grid">
+        <article class="fac-card">
+          <div class="fac-media">
+            <img
+              src="img/iqra/science-lab.webp"
+              width="800"
+              height="600"
+              alt="Iqra Model School dedicated science and computer practical laboratory"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="fac-body">
+            <h3>Science &amp; Computer Labs</h3>
+            <p>Supervised Physics, Chemistry, Biology and Computer practical sessions twice every week for Classes 6–10.</p>
+          </div>
+        </article>
+        <article class="fac-card">
+          <div class="fac-media">
+            <img
+              src="img/iqra/library-wing.webp"
+              width="800"
+              height="600"
+              alt="Quiet reading library and study wing at Iqra Model School"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="fac-body">
+            <h3>Reading Library &amp; Study Wing</h3>
+            <p>Quiet reading room stocked with Urdu, English, science reference books and BISE Quetta past-paper guides.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="notices">
     <div class="wrap two-col">
       <div>
         <span class="kicker">Notice Board</span>
@@ -324,7 +372,7 @@ p{margin:0}
     </div>
   </section>
 
-  <section class="section section-white" id="admission">
+  <section class="section" id="admission">
     <div class="wrap">
       <span class="kicker">60-Second Inquiry</span>
       <div class="sec-head">
