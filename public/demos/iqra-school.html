@@ -147,7 +147,11 @@ p{margin:0}
 .addr-line{margin-top:12px;font-size:.95rem;color:var(--muted)}
 
 /* 3-Step Admission Form */
-.stepper-wrap{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:680px}
+.admit-grid{display:grid;gap:24px;align-items:start}
+.stepper-wrap{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.admit-side .campus-card{display:grid;gap:12px}
+.admit-side h3{font-size:1.35rem}
+.admit-side p{font-size:.92rem;color:var(--muted)}
 .step-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
 .step-ind{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:.82rem;font-weight:700;color:var(--muted);text-align:center}
 .step-ind.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -179,6 +183,7 @@ p{margin:0}
   .fac-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (min-width:860px){
+  .admit-grid{grid-template-columns:1.15fr 0.85fr}
   .nav{display:flex}
   .sticky-bar{display:none}
   body{padding-bottom:0}
@@ -463,7 +468,8 @@ p{margin:0}
         <span class="ur" lang="ur" dir="rtl">آن لائن داخلہ فارم</span>
       </div>
 
-      <div class="stepper-wrap" data-stepper>
+      <div class="admit-grid">
+        <div class="stepper-wrap" data-stepper>
         <div class="step-bar" aria-label="Form progress">
           <div class="step-ind is-on" data-step-ind="1">1. Student</div>
           <div class="step-ind" data-step-ind="2">2. Wing &amp; Class</div>
@@ -527,6 +533,27 @@ p{margin:0}
         </form>
 
         <div class="submit-preview" id="form-result" hidden role="status" aria-live="polite"></div>
+      </div>
+
+        <aside class="admit-side">
+          <div class="campus-card">
+            <div class="campus-photo">
+              <img
+                src="img/iqra/campus-hero.webp"
+                width="1200"
+                height="675"
+                alt="Iqra Model School Satellite Town campus reception and admissions wing"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div>
+              <h3>Visit Our Admissions Desk</h3>
+              <p>Mon–Sat, 8:00 AM – 1:30 PM · Street 4, Block 3, Satellite Town, Quetta. Bring B-Form or birth certificate copy for Saturday assessments.</p>
+            </div>
+            <a href="https://wa.me/923000000000?text=Assalam-o-Alaikum%2C%20I%20would%20like%20to%20visit%20the%20Iqra%20Model%20School%20admissions%20office." target="_blank" rel="noopener" class="btn btn-wa">Message Admissions Desk <span class="sr-only">(opens WhatsApp)</span></a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>

@@ -114,6 +114,25 @@ p{margin:0}
 .add-btn{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--slate);color:#fff;font:700 .9rem/1 'Inter',sans-serif;cursor:pointer}
 .add-btn:hover{background:var(--slate-d)}
 
+/* Heritage & COD Packaging Band */
+.story-band{padding:44px 0;border-top:1px solid var(--line);background:var(--panel)}
+.story-grid{display:grid;gap:18px;margin-top:20px}
+.story-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.story-media{position:relative;aspect-ratio:4/3;background:var(--panel);overflow:hidden}
+.story-media img{width:100%;height:100%;object-fit:cover;display:block}
+.story-body{padding:18px;display:grid;gap:6px}
+.story-body h3{font-size:1.25rem}
+.story-body p{font-size:.92rem;color:var(--muted)}
+@media (prefers-reduced-motion: no-preference){
+  .story-card{transition:box-shadow .2s ease,transform .2s ease}
+  .story-card:hover{box-shadow:0 16px 32px -22px rgba(22,18,14,.28);transform:translateY(-2px)}
+  .story-media img{transition:transform .35s ease}
+  .story-card:hover .story-media img{transform:scale(1.04)}
+}
+@media (min-width:720px){
+  .story-grid{grid-template-columns:1fr 1fr}
+}
+
 /* COD Bag & Checkout Section */
 .checkout-band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:48px 0}
 .checkout-grid{display:grid;gap:24px;align-items:start}
@@ -378,6 +397,127 @@ p{margin:0}
           <div class="p-foot">
             <span class="p-price">3,600 PKR</span>
             <button type="button" class="add-btn" data-add>Add to Bag</button>
+          </div>
+        </article>
+
+        <article class="p-card" data-cat="dry-fruits" data-id="walnuts" data-name="Kaghazi Mountain Walnuts">
+          <div class="p-art">
+            <span class="p-badge">Mountain Harvest</span>
+            <img
+              src="img/bazaar/walnuts.webp"
+              width="800"
+              height="600"
+              alt="Whole and hand-cracked thin-shell Kaghazi mountain walnuts and golden walnut halves"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <span class="p-cat">Dry Fruits</span>
+          <h3>Kaghazi Mountain Walnuts</h3>
+          <p class="p-desc">Paper-shell winter walnuts packed with crisp pale kernels grown around Quetta &amp; Ziarat.</p>
+          <div class="variants" role="group" aria-label="Pack weight">
+            <button type="button" class="var-btn" data-weight="500g" data-price="1100" aria-pressed="true">500g</button>
+            <button type="button" class="var-btn" data-weight="1kg" data-price="2100" aria-pressed="false">1kg</button>
+          </div>
+          <div class="p-foot">
+            <span class="p-price">1,100 PKR</span>
+            <button type="button" class="add-btn" data-add>Add to Bag</button>
+          </div>
+        </article>
+
+        <article class="p-card" data-cat="gifts" data-id="saffron-kehwa" data-name="Quetta Saffron & Cardamom Kehwa Tin">
+          <div class="p-art">
+            <span class="p-badge">Saffron Grade-1</span>
+            <img
+              src="img/bazaar/saffron-kehwa.webp"
+              width="800"
+              height="600"
+              alt="Brass teapot with steamed Quetta saffron, green cardamom, and pistachio kehwa"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <span class="p-cat">Gift Boxes</span>
+          <h3>Saffron &amp; Cardamom Kehwa Tin</h3>
+          <p class="p-desc">Whole-leaf Pashawari green tea blended with saffron threads, crushed cardamom &amp; almond slivers.</p>
+          <div class="variants" role="group" aria-label="Tin weight">
+            <button type="button" class="var-btn" data-weight="250g Tin" data-price="1650" aria-pressed="true">250g Tin</button>
+            <button type="button" class="var-btn" data-weight="500g Tin" data-price="3100" aria-pressed="false">500g Tin</button>
+          </div>
+          <div class="p-foot">
+            <span class="p-price">1,650 PKR</span>
+            <button type="button" class="add-btn" data-add>Add to Bag</button>
+          </div>
+        </article>
+
+        <article class="p-card" data-cat="crafts" data-id="chai-gift" data-name="Kashmiri Pink Tea & Copper Tray Gift Set">
+          <div class="p-art">
+            <span class="p-badge">Gift Edition</span>
+            <img
+              src="img/bazaar/kashmiri-chai-set.webp"
+              width="800"
+              height="600"
+              alt="Hammered copper serving tray with spiced Kashmiri pink chai, pistachios, and whole tea leaves"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <span class="p-cat">Handicrafts</span>
+          <h3>Pink Chai &amp; Copper Tray Gift Set</h3>
+          <p class="p-desc">Presentation box pairing hammered copper mugs, Kashmiri chai blend, rose petals &amp; crushed pistachios.</p>
+          <div class="variants" role="group" aria-label="Gift option">
+            <button type="button" class="var-btn" data-weight="Standard Box" data-price="2900" aria-pressed="true">Standard Box</button>
+            <button type="button" class="var-btn" data-weight="Deluxe Set" data-price="4600" aria-pressed="false">Deluxe Set</button>
+          </div>
+          <div class="p-foot">
+            <span class="p-price">2,900 PKR</span>
+            <button type="button" class="add-btn" data-add>Add to Bag</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-band" id="packing">
+    <div class="wrap">
+      <div class="shop-head" style="margin-bottom:0">
+        <div>
+          <h2>Direct Harvest &amp; Heritage Packaging</h2>
+          <p class="lede" style="margin:4px 0 0">Open-parcel inspection before payment across Pakistan.</p>
+        </div>
+        <span class="ur" lang="ur" dir="rtl" style="font-size:1.15rem;color:var(--slate)">خالص معیار اور محفوظ کیش آن ڈیلیوری پیکنگ</span>
+      </div>
+      <div class="story-grid">
+        <article class="story-card">
+          <div class="story-media">
+            <img
+              src="img/bazaar/green-leaf-tea.webp"
+              width="800"
+              height="600"
+              alt="Small-batch loose green tea leaves and freshly steeped botanical cup in warm light"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="story-body">
+            <h3>Small-Batch Fresh Harvest</h3>
+            <p>Sealed directly at source in Quetta with zero artificial colour, syrup, or shelf preservatives.</p>
+          </div>
+        </article>
+        <article class="story-card">
+          <div class="story-media">
+            <img
+              src="img/bazaar/brass-craft.webp"
+              width="800"
+              height="600"
+              alt="Handcrafted hammered brass serving tray and traditional tea pot prepared for gifting"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="story-body">
+            <h3>Gift-Ready COD Packaging</h3>
+            <p>Cushioned gift trays and moisture-locked pouches with open-parcel verification via TCS &amp; Leopards.</p>
           </div>
         </article>
       </div>

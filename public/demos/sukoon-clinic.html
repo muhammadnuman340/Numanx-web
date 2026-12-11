@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 <!-- =====================================================================
      STEP 0: PREVIEW LOCK (for pitching). Set ON: false once the client pays.
@@ -258,6 +259,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 
 /* Testimonials (hidden by default) */
 .quotes{display:grid;gap:14px}
+
+/* Inside Clinic Photo Tour */
+.tour-grid{display:grid;gap:18px}
+.tour-card{background:#fff;border:1px solid var(--line);border-radius:var(--r,var(--radius));overflow:hidden;display:flex;flex-direction:column}
+.tour-media{aspect-ratio:4/3;background:var(--accent-soft);overflow:hidden}
+.tour-media img{width:100%;height:100%;object-fit:cover;display:block}
+.tour-body{padding:18px;display:grid;gap:6px}
+.tour-body h3{font-size:1.08rem}
+.tour-body p{color:var(--muted);font-size:.94rem}
+@media (min-width:760px){.tour-grid{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:no-preference){
+  .tour-media img{transition:transform .35s ease}
+  .tour-card:hover .tour-media img{transform:scale(1.04)}
+}
 .quotes figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .quotes blockquote{margin:0 0 10px}
 .quotes figcaption{color:var(--muted);font-size:.93rem}
@@ -435,8 +450,65 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   </div>
 </section>
 
+<!-- INSIDE CLINIC GALLERY -->
+<section class="section alt" id="clinic-tour">
+  <div class="wrap">
+    <div class="head"><h2>Inside Sukoon Family Clinic</h2><p class="ur" lang="ur" dir="rtl">کلینک کی سہولیات اور ماحول</p></div>
+    <div class="tour-grid">
+      <article class="tour-card">
+        <div class="tour-media">
+          <img
+            src="img/sukoon/clinic-consult.webp"
+            width="800"
+            height="600"
+            alt="Dr. Ayesha Noor at Sukoon Family Clinic consultation desk"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="tour-body">
+          <h3>Unhurried Doctor Consultations</h3>
+          <p>Dedicated 1-on-1 check-ups for adults, children, BP and diabetes follow-ups.</p>
+        </div>
+      </article>
+      <article class="tour-card">
+        <div class="tour-media">
+          <img
+            src="img/sukoon/clinic-sterile.webp"
+            width="800"
+            height="600"
+            alt="Clean sterilized diagnostics and lab sample preparation room at Sukoon Family Clinic"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="tour-body">
+          <h3>Sterilized Diagnostics &amp; Lab Prep</h3>
+          <p>Hygienic, sealed instruments and coordinated routine blood tests on site.</p>
+        </div>
+      </article>
+      <article class="tour-card">
+        <div class="tour-media">
+          <img
+            src="img/sukoon/clinic-lounge.webp"
+            width="800"
+            height="600"
+            alt="Calm air-conditioned family waiting lounge inside Sukoon Family Clinic"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="tour-body">
+          <h3>Calm Family Waiting Lounge</h3>
+          <p>Air-conditioned seating with minimal wait times when you book on WhatsApp.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- 4. TIMINGS AND FEE -->
-<section class="section alt" id="timings">
+<section class="section" id="timings">
   <div class="wrap">
     <div class="head"><h2>Timings and fee</h2><p class="ur" lang="ur" dir="rtl">اوقاتِ کار اور فیس</p></div>
     <div class="time-grid">
@@ -465,7 +537,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </section>
 
 <!-- 5. LOCATION -->
-<section class="section" id="location">
+<section class="section alt" id="location">
   <div class="wrap">
     <div class="head"><h2>Location</h2><p class="ur" lang="ur" dir="rtl">کلینک کا پتہ</p></div>
     <div class="loc">
@@ -507,7 +579,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 </section>
 
 <!-- 6. BOOKING FORM -->
-<section class="section alt" id="book">
+<section class="section" id="book">
   <div class="wrap">
     <div class="head"><h2>Book an appointment</h2><p class="ur" lang="ur" dir="rtl">اپوائنٹمنٹ بک کریں</p></div>
     <p class="lead" style="margin-bottom:22px">Fill this in and tap the button. WhatsApp opens with your message ready to send.</p>
