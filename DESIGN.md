@@ -124,7 +124,9 @@ Still true from v1:
 
 - Easing `cubic-bezier(.22, 1, .36, 1)`. Buttons take 160ms, the FAQ 280ms, and the hero highlight sweep 460ms.
 - Patterns in use:
-  - `.reveal`: CSS scroll-driven fade-up, 768px and wider.
+  - `.reveal`: CSS scroll-driven fade-up, 768px and wider, on section headings and cards. Cards in a row are staggered (2nd and 3rd of every 3 start a little later).
+  - Press feedback on tap: cards, hero tabs, FAQ icon, language toggle and menu button shrink slightly while pressed (phones included).
+  - FAQ answers fade up 6px when opened.
   - Path-draw line in How it works: CSS `view()` timeline.
   - `.float`: badge bob.
   - `.magnetic`: hero CTA (`src/scripts/motion.ts`, under 300 bytes).

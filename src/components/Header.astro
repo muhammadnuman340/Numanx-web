@@ -141,7 +141,10 @@ const links = [
   /* Decorative reading progress bar: pure CSS Scroll-Driven Animation, zero JS */
   .scroll-progress { display: none; }
   @media (prefers-reduced-motion: no-preference) {
-    .lang-toggle { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease), color var(--nx-dur) var(--nx-ease); }
+    .lang-toggle { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease), color var(--nx-dur) var(--nx-ease), scale var(--nx-dur) var(--nx-ease); }
+    .lang-toggle:active { scale: 0.95; }
+    .nav-menu__btn { transition: scale var(--nx-dur) var(--nx-ease); }
+    .nav-menu__btn:active { scale: 0.92; }
     @supports (animation-timeline: scroll()) {
       @keyframes nx-scroll-progress {
         from { transform: scaleX(0); }

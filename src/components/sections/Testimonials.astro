@@ -9,7 +9,7 @@ import { testimonials } from '../../data/testimonials';
       <SectionHeading id="testimonials-title" eyebrow="Clients" title="What clients say" ur="کلائنٹس کیا کہتے ہیں" />
       <ul class="grid grid--3 tm">
         {testimonials.map((t) => (
-          <li class="card">
+          <li class="card reveal">
             <blockquote>
               <p>“{t.quote}”</p>
               {t.quoteUr && <p lang="ur" dir="rtl" class="muted">{t.quoteUr}</p>}
