@@ -154,7 +154,8 @@ const initialLive = heroDemos?.[0];
   .hero__pop--1 { left: 0.5rem; bottom: 16%; }
   .hero__pop--2 { right: 0.5rem; top: 16%; }
   @media (min-width: 960px) { .hero__pop--1 { left: -1.75rem; } .hero__pop--2 { right: -1.75rem; } }
-  @media (max-width: 479px) { .hero__pop { display: none; } }
+  /* Below 960px the badges cover the phone frame edges, so show them only on wide screens. */
+  @media (max-width: 959px) { .hero__pop { display: none; } }
   .hero__switcher { display: grid; justify-items: center; gap: var(--nx-space-1); }
   .hero__tabs { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--nx-space-2); padding-bottom: 6px; }
   .hero__tab {

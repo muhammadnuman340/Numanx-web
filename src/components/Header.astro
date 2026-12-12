@@ -1,5 +1,6 @@
 ---
 import DemoButton from './DemoButton.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   type?: string;
@@ -40,6 +41,19 @@ const links = [
         <span class="lang-toggle__on">EN<span class="lang-toggle__plus" aria-hidden="true">+</span><span lang="ur" dir="rtl" data-keep-ur>اردو</span></span>
       </button>
       <DemoButton position="header" type={type} size="sm" label="Free demo" class="site-header__cta" />
+      <details class="nav-menu" data-nav-menu>
+        <summary class="nav-menu__btn" aria-label="Menu">
+          <span class="nav-menu__open"><Icon name="menu" size={22} /></span>
+          <span class="nav-menu__close"><Icon name="x" size={22} /></span>
+        </summary>
+        <nav aria-label="Main menu" class="nav-menu__panel">
+          <ul>
+            {links.map((l) => (
+              <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </details>
     </div>
   </div>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -92,6 +106,38 @@ const links = [
   :global(html:not([data-lang='en'])) .lang-toggle__add { display: none; }
   :global(html:not([data-lang='en'])) .lang-toggle__on { display: inline-flex; }
 
+  /* Phone and tablet menu (below 880px the inline nav is hidden). <details> works with no JS. */
+  .nav-menu { position: static; }
+  .nav-menu__btn {
+    display: grid; place-items: center;
+    width: var(--nx-tap); height: var(--nx-tap);
+    border-radius: var(--nx-radius-pill);
+    border: 1px solid #8a8a86;
+    background: var(--nx-panel); color: var(--nx-text);
+    cursor: pointer; list-style: none;
+  }
+  .nav-menu__btn::-webkit-details-marker { display: none; }
+  .nav-menu__btn:hover { border-color: var(--nx-text); }
+  .nav-menu__close { display: none; }
+  .nav-menu[open] .nav-menu__open { display: none; }
+  .nav-menu[open] .nav-menu__close { display: grid; }
+  .nav-menu__open, .nav-menu__close { place-items: center; }
+  .nav-menu__open { display: grid; }
+  .nav-menu__panel {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--nx-page, #fff);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgba(17, 17, 17, 0.08);
+  }
+  .nav-menu__panel ul { list-style: none; margin: 0; padding: var(--nx-space-2) var(--nx-space-4) var(--nx-space-4); }
+  .nav-menu__panel a {
+    display: flex; align-items: center; min-height: 48px; padding-inline: 0.25rem;
+    text-decoration: none; font-weight: 600; font-size: 1.05rem; color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-menu__panel li:last-child a { border-bottom: 0; }
+  .nav-menu__panel a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+
   /* Decorative reading progress bar: pure CSS Scroll-Driven Animation, zero JS */
   .scroll-progress { display: none; }
   @media (prefers-reduced-motion: no-preference) {
@@ -118,12 +164,18 @@ const links = [
   @media (max-width: 420px) {
     .logo__text span { display: none; }
     .site-header__cta { padding-inline: 0.75rem; }
+    .site-header__actions { gap: var(--nx-space-1); }
+  }
+  /* Room for the menu button on the narrowest phones: keep only the N mark. */
+  @media (max-width: 379px) {
+    .logo__text { display: none; }
   }
   @media (min-width: 880px) {
     .site-header__inner { gap: var(--nx-space-5); }
     .logo__mark { width: 2.1rem; height: 2.1rem; font-size: 1.15rem; }
     .logo__text { font-size: 1.1rem; }
     .site-nav { display: block; }
+    .nav-menu { display: none; }
     .site-header__actions { margin-left: 0; gap: var(--nx-space-3); }
   }
 
@@ -156,6 +208,11 @@ const links = [
     color: #f4eee4;
     border-color: rgba(244, 238, 228, 0.35);
   }
+  :global(body.obsidian-page) .nav-menu__btn {
+    background: #1a1613; color: #f4eee4; border-color: rgba(244, 238, 228, 0.35);
+  }
+  :global(body.obsidian-page) .nav-menu__panel { background: #0f0c0a; border-bottom-color: rgba(244, 238, 228, 0.14); }
+  :global(body.obsidian-page) .nav-menu__panel a { color: #f4eee4; border-bottom-color: rgba(244, 238, 228, 0.14); }
   :global(body.obsidian-page) .lang-toggle:hover {
     background: #25201c;
     border-color: #f4eee4;
@@ -177,3 +234,17 @@ const links = [
     outline-color: #f4eee4;
   }
 </style>
+
+<script>
+  // Close the phone menu after a link is tapped (same-page anchors keep <details> open otherwise),
+  // and on Escape, returning focus to the button.
+  document.querySelectorAll<HTMLDetailsElement>('[data-nav-menu]').forEach((menu) => {
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  });
+</script>

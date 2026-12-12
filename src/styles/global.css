@@ -67,10 +67,10 @@ h1 [lang='ur'], h2 [lang='ur'], h3 [lang='ur'],
 
 /* ---- Focus ---- */
 :focus { outline: none; }
+/* No border-radius here: the outline follows each element's own shape (pills stay round). */
 :focus-visible {
   outline: 3px solid var(--nx-focus);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 /* ---- Layout ---- */
@@ -267,6 +267,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   padding: 0.75rem 1.25rem; border-radius: var(--nx-radius-pill); font-weight: 700;
 }
 .skip-link:focus { top: 1rem; }
+/* Red ring on yellow is too faint (2.7:1): ink ring with a white halo, as on other yellow fills. */
+.skip-link:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 6px #fff; }
 .center { text-align: center; }
 .center .lede, .center .measure { margin-inline: auto; }
 .icon-dot {

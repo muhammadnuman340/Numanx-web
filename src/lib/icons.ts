@@ -21,6 +21,7 @@ import {
   Languages,
   ListChecks,
   MapPin,
+  Menu,
   Megaphone,
   MessageCircle,
   Minus,
@@ -72,6 +73,7 @@ export const icons = {
   languages: Languages,
   'menu-list': ListChecks,
   'map-pin': MapPin,
+  menu: Menu,
   megaphone: Megaphone,
   whatsapp: MessageCircle, // Lucide has no brand icons; a chat bubble stands in for WhatsApp
   minus: Minus,
