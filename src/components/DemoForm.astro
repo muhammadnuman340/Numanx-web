@@ -14,10 +14,11 @@ const { idPrefix = 'df', page, type } = Astro.props;
 const id = (n: string) => `${idPrefix}-${n}`;
 const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name })), { slug: 'other', label: 'Other' }];
 ---
-<form class="demo-form card" data-demo-form data-page={page} aria-describedby={id('note')}>
+<form class="demo-form card" data-demo-form data-page={page} aria-describedby={id('note')} novalidate>
   <div class="field">
     <label for={id('business')}>Business name <span lang="ur" dir="rtl" class="lbl-ur">کاروبار کا نام</span></label>
     <input id={id('business')} name="business" class="input" type="text" required autocomplete="organization" maxlength="80" placeholder="e.g. your shop or clinic name" />
+    <p class="field-error" id={id('business-err')} data-error-for="business" hidden>Please type your business name. <span lang="ur" dir="rtl" data-keep-ur>کاروبار کا نام لکھیں۔</span></p>
   </div>
 
   <div class="field">
@@ -28,6 +29,7 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
         <option value={o.label} data-slug={o.slug} selected={o.slug === type}>{o.label}</option>
       ))}
     </select>
+    <p class="field-error" id={id('type-err')} data-error-for="type" hidden>Please choose your business type. <span lang="ur" dir="rtl" data-keep-ur>کاروبار کی قسم چنیں۔</span></p>
   </div>
 
   <div class="field">
@@ -36,6 +38,7 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
       <option value="" disabled selected>Choose city or area</option>
       {areas.map((a) => <option value={a}>{a}</option>)}
     </select>
+    <p class="field-error" id={id('area-err')} data-error-for="area" hidden>Please choose your city or area. <span lang="ur" dir="rtl" data-keep-ur>شہر یا علاقہ چنیں۔</span></p>
   </div>
 
   <fieldset class="field">
@@ -44,20 +47,21 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
       <label class="choice"><input type="radio" name="logo" value="Yes" required /> Yes</label>
       <label class="choice"><input type="radio" name="logo" value="No" /> No</label>
     </div>
+    <p class="field-error" id={id('logo-err')} data-error-for="logo" hidden>Please choose Yes or No. <span lang="ur" dir="rtl" data-keep-ur>ہاں یا نہیں چنیں۔</span></p>
   </fieldset>
 
   <div class="field">
-    <label for={id('phone')}>Phone / WhatsApp (for callback) <span class="hint">(optional)</span></label>
+    <label for={id('phone')}>Phone / WhatsApp (for callback) <span class="hint">(optional)</span> <span lang="ur" dir="rtl" class="lbl-ur">فون / واٹس ایپ (اختیاری)</span></label>
     <input id={id('phone')} name="phone" class="input" type="tel" autocomplete="tel" maxlength="30" placeholder="e.g. +92 3xx xxxxxxx" />
   </div>
 
   <div class="field">
-    <label for={id('extra')}>Anything else? <span class="hint">(optional)</span></label>
+    <label for={id('extra')}>Anything else? <span class="hint">(optional)</span> <span lang="ur" dir="rtl" class="lbl-ur">کچھ اور؟ (اختیاری)</span></label>
     <textarea id={id('extra')} name="extra" class="textarea" maxlength="500" placeholder="e.g. I want my menu online and a WhatsApp order button."></textarea>
   </div>
 
   <button type="submit" class="btn btn--wa btn--block" data-track={`demo-submit-${page}`}>
-    <Icon name="send" /> Send on WhatsApp
+    <Icon name="send" /> Send on WhatsApp <span lang="ur" dir="rtl">واٹس ایپ پر بھیجیں</span>
   </button>
   <p class="small demo-form__trust">
     <Icon name="shield" size={16} />
@@ -83,6 +87,10 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
   }
   .demo-form__trust :global(svg) { color: var(--wa); flex-shrink: 0; }
   .demo-form__note { margin: -0.75rem 0 0; text-align: center; }
+  .field-error { margin: 0.35rem 0 0; color: var(--nx-danger); font-size: var(--nx-step--1); font-weight: 600; }
+  .field-error [lang='ur'] { margin-inline-start: 0.35rem; font-weight: 400; }
+  .demo-form :global([aria-invalid='true']) { border-color: var(--nx-danger); }
+  .demo-form fieldset[aria-invalid='true'] .choice { outline: 2px solid var(--nx-danger); outline-offset: 2px; }
 </style>
 
 <script>

@@ -19,11 +19,18 @@ const { message, type, hideDemo = false } = Astro.props;
     <Icon name="whatsapp" size={18} /> <span>WhatsApp</span><span class="sr-only"> (opens WhatsApp)</span>
   </a>
   {!hideDemo && (
-    <a href={type ? `/demo?type=${type}` : '/demo'} class="btn btn--primary sticky-bar__demo" data-track="demo-sticky">
+    <a href={type ? `/demo?type=${type}` : '/demo'} class="btn btn--primary sticky-bar__demo" data-track="demo-sticky" data-sticky-demo>
       <span>Free demo</span>
     </a>
   )}
 </div>
+
+<script>
+  // When this page has the demo form, jump to it instead of loading /demo,
+  // so answers already typed in it stay put.
+  const link = document.querySelector<HTMLAnchorElement>('[data-sticky-demo]');
+  if (link && document.querySelector('#demo [data-demo-form]')) link.href = '#demo';
+</script>
 
 <style>
   .sticky-bar {

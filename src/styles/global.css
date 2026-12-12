@@ -357,11 +357,16 @@ html[data-lang='en'] [lang='ur']:not([data-keep-ur]) { display: none !important;
   .btn.magnetic { transition: background-color var(--nx-dur) var(--nx-ease), transform var(--nx-dur) var(--nx-ease), translate 200ms var(--nx-ease); }
 }
 
-/* Defer off-screen Nastaliq Urdu shaping on mid-page sections (excludes #demo and footer so no overlap occurs) */
-#businesses, #samples, #how, #packages, #care, #about, #referral, #faq {
+/* Defer off-screen Nastaliq Urdu shaping on mid-page sections. Not on sections that menu or
+   in-page links jump to (#businesses, #samples, #how, #packages, #care, #faq): a guessed 700px
+   height there makes those jumps land in the wrong place. */
+#about, #referral {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
+
+/* Fewer one-word last lines in paragraphs */
+.lede, .muted, .card p { text-wrap: pretty; }
 
 /* ---- Numanx-design- zero-JS gems (page transitions, sweep, mask, bento, menu-board) ---- */
 @media (prefers-reduced-motion: no-preference) {

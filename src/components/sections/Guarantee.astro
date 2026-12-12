@@ -11,16 +11,19 @@ const steps = [
   {
     num: '01',
     title: 'PKR 0 upfront',
+    ur: 'پہلے کوئی ادائیگی نہیں',
     desc: 'I build your 24-hour preview first with zero advance payment and zero obligation.',
   },
   {
     num: '02',
     title: 'Free demo edits',
+    ur: 'ڈیمو میں مفت تبدیلیاں',
     desc: 'See your real business name on your phone and ask for changes before paying a single rupee.',
   },
   {
     num: '03',
     title: 'Walk away free',
+    ur: 'پسند نہ آئے تو کچھ نہیں',
     desc: 'Don’t love it? Pay nothing, no questions asked. When you go live, your domain is in your name.',
   },
 ];
@@ -41,6 +44,7 @@ const steps = [
           <li class="guarantee__step">
             <span class="guarantee__num">{s.num}</span>
             <h3>{s.title}</h3>
+            <p class="guarantee__step-ur" lang="ur" dir="rtl">{s.ur}</p>
             <p class="small muted">{s.desc}</p>
           </li>
         ))}
@@ -57,6 +61,7 @@ const steps = [
   .guarantee__head { display: grid; gap: var(--nx-space-4); align-items: start; }
   @media (min-width: 700px) { .guarantee__head { grid-template-columns: auto 1fr; align-items: center; } }
   .guarantee__icon { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--nx-yellow); color: var(--nx-on-yellow); }
+  .guarantee__step-ur { color: rgba(255, 255, 255, 0.82); margin: 0 0 var(--nx-space-1); line-height: var(--nx-urdu-leading); }
   .guarantee h2 { font-size: var(--nx-step-4); margin-bottom: var(--nx-space-2); color: #fff; }
   .guarantee__ur { font-size: var(--nx-step-1); margin: 0; color: #f5f5f2; }
   .guarantee__steps { list-style: none; display: grid; gap: var(--nx-space-4); }

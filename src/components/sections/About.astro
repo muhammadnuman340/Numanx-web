@@ -5,6 +5,7 @@ import photo from '../../assets/numan.jpg';
 import SectionHeading from '../SectionHeading.astro';
 import Icon from '../Icon.astro';
 import { site, isPlaceholder } from '../../data/site';
+import { liveDemos } from '../../data/liveDemos';
 import { waLink } from '../../lib/whatsapp';
 import type { IconName } from '../../lib/icons';
 
@@ -26,7 +27,7 @@ const accountability: { icon: IconName; label: string; value: string; href?: str
   {
     icon: 'user',
     label: 'Save contact card',
-    value: '1-tap phone vCard (.vcf) · 50/50 safe payment',
+    value: 'Save my number to your phone in 1 tap · 50/50 safe payment',
     href: site.vcardHref,
     download: true,
   },
@@ -129,10 +130,10 @@ const orderedProof = [...site.proof].sort((a, b) => Number(b.name.includes('Tool
         <li class="bento__wide">
           <a href="/#samples" class="card about__link">
             <div class="about__link-head">
-              <strong>5 Interactive Business Demos <Icon name="arrow-right" size={16} /></strong>
+              <strong>{liveDemos.length} Interactive Business Demos <Icon name="arrow-right" size={16} /></strong>
               <span class="badge badge--outline about__pill">Sample designs</span>
             </div>
-            <span class="small muted">ANGARA, ZAFRAAN, SAFA, Zarghoon Estates &amp; Sukoon Clinic — test menus, booking forms &amp; calculators live.</span>
+            <span class="small muted">Restaurants, clinics, a school, a shop, a salon and a property portal. Try menus, booking forms and calculators live.</span>
             <span class="small gold">Open samples above</span>
           </a>
         </li>

@@ -34,7 +34,7 @@ const rail = showLive && matchingLive.length > 1;
     />
 
     {showLive && (
-      <ul class:list={['live-samples', rail && 'live-samples--rail']} data-rail={rail ? '' : undefined}>
+      <ul class:list={['live-samples', rail && 'live-samples--rail']} id="live-samples-list" data-rail={rail ? '' : undefined} data-samples-list>
         {matchingLive.map((d, i) => (
           <li class="card live-sample reveal">
             <div class="live-sample__bar" aria-hidden="true">
@@ -61,7 +61,7 @@ const rail = showLive && matchingLive.length > 1;
             <div class="live-sample__body">
               <div class="live-sample__top">
                 <span class="badge badge--outline">Sample design</span>
-                <span class="small muted">{d.category} · {d.tier}</span>
+                <span class="small muted">{d.category} · {d.tier.replace(/showcase$/, 'package')}</span>
               </div>
               <h3>{d.name}</h3>
               <p class="live-sample__ur" lang="ur" dir="rtl">{d.ur}</p>
@@ -96,6 +96,14 @@ const rail = showLive && matchingLive.length > 1;
       </div>
     )}
 
+    {matchingLive.length > 4 && (
+      <p class="live-more" hidden data-samples-more-wrap>
+        <button type="button" class="btn btn--ghost" aria-controls="live-samples-list" aria-expanded="false" data-samples-more>
+          Show all {matchingLive.length} samples
+        </button>
+      </p>
+    )}
+
     {mockupList.length > 0 && (
       <ul class:list={['samples', mockupList.length === 1 && 'samples--one']}>
         {mockupList.map((b) => (
@@ -117,6 +125,23 @@ const rail = showLive && matchingLive.length > 1;
     import '../../scripts/samples-rail';
   </script>
 )}
+<script>
+  // On wider screens show the first 4 samples, with a button for the rest.
+  // The phone swipe row keeps all of them, and without JS all stay visible.
+  const list = document.querySelector<HTMLElement>('[data-samples-list]');
+  const wrap = document.querySelector<HTMLElement>('[data-samples-more-wrap]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-samples-more]');
+  if (list && wrap && btn) {
+    list.classList.add('live-samples--collapsed');
+    wrap.hidden = false;
+    btn.addEventListener('click', () => {
+      list.classList.remove('live-samples--collapsed');
+      btn.setAttribute('aria-expanded', 'true');
+      wrap.hidden = true;
+      list.querySelector<HTMLAnchorElement>('li:nth-child(5) .live-sample__actions a')?.focus();
+    });
+  }
+</script>
 
 <style>
   .live-samples { list-style: none; display: grid; gap: var(--nx-space-4); grid-template-columns: 1fr; }
@@ -124,6 +149,11 @@ const rail = showLive && matchingLive.length > 1;
     .live-samples { grid-template-columns: repeat(2, 1fr); }
     /* An odd last card sits centred on its own row instead of hugging the left */
     .live-sample:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--nx-space-4)) / 2); }
+  }
+  .live-more { display: none; }
+  @media (min-width: 768px) {
+    .live-samples--collapsed .live-sample:nth-child(n + 5) { display: none; }
+    .live-more:not([hidden]) { display: block; margin-top: var(--nx-space-5); text-align: center; }
   }
   .live-sample { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
   .live-sample:hover { border-color: var(--nx-text); }
@@ -173,9 +203,6 @@ const rail = showLive && matchingLive.length > 1;
     }
     .live-samples--rail .live-sample__frame { aspect-ratio: 4 / 5; }
     .live-samples--rail .live-sample__body { padding: var(--nx-space-4); }
-    .live-samples--rail .live-sample__body > p.muted {
-      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
-    }
     .live-rail:not([hidden]) {
       display: flex; align-items: center; justify-content: space-between; gap: var(--nx-space-4);
       margin-top: var(--nx-space-3);

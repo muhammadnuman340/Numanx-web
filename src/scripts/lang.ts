@@ -1,5 +1,5 @@
-// Bilingual display toggle: defaults to clean English-only (data-lang="en").
-// One tap enables bilingual English + Urdu and remembers the choice in localStorage.
+// Bilingual display toggle: defaults to English + Urdu, since most visitors read Urdu.
+// One tap switches to English only (data-lang="en") and remembers the choice in localStorage.
 
 import { track } from './track';
 

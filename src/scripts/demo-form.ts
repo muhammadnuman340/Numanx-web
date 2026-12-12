@@ -8,6 +8,69 @@ import { getSource, withSource } from './wa';
 import { track } from './track';
 
 const LAST_KEY = 'nx_last_demo_msg';
+const DRAFT_KEY = 'nx_demo_draft';
+const DRAFT_FIELDS = ['business', 'type', 'area', 'logo', 'phone', 'extra'];
+
+// Keep typed answers for this tab, so leaving #demo (or a reload) doesn't lose them.
+function saveDraft(form: HTMLFormElement) {
+  const data: Record<string, string> = {};
+  DRAFT_FIELDS.forEach((n) => { data[n] = value(form, n); });
+  try {
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+  } catch {
+    /* private mode: no draft */
+  }
+}
+
+function restoreDraft(form: HTMLFormElement) {
+  let data: Record<string, string> = {};
+  try {
+    data = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || '{}');
+  } catch {
+    return;
+  }
+  DRAFT_FIELDS.forEach((n) => {
+    const v = data[n];
+    if (!v) return;
+    const el = form.elements.namedItem(n);
+    if (el instanceof RadioNodeList) {
+      el.forEach((r) => { if ((r as HTMLInputElement).value === v) (r as HTMLInputElement).checked = true; });
+    } else if (el && 'value' in el && !(el as HTMLInputElement).value) {
+      (el as HTMLInputElement).value = v;
+    }
+  });
+}
+
+// Inline errors under each field (English + Urdu) instead of the browser's own tooltips.
+function fieldFor(form: HTMLFormElement, name: string): HTMLElement | null {
+  const el = form.elements.namedItem(name);
+  if (el instanceof RadioNodeList) return (el[0] as HTMLElement | undefined)?.closest('fieldset') ?? null;
+  return (el as HTMLElement | null) ?? null;
+}
+
+function showErrors(form: HTMLFormElement): boolean {
+  let first: HTMLElement | null = null;
+  for (const err of Array.from(form.querySelectorAll<HTMLElement>('[data-error-for]'))) {
+    const name = err.dataset.errorFor || '';
+    const target = fieldFor(form, name);
+    const ok = value(form, name) !== '';
+    err.hidden = ok;
+    if (!target) continue;
+    if (ok) {
+      target.removeAttribute('aria-invalid');
+      continue;
+    }
+    target.setAttribute('aria-invalid', 'true');
+    const ids = new Set((target.getAttribute('aria-describedby') || '').split(' ').filter(Boolean));
+    ids.add(err.id);
+    target.setAttribute('aria-describedby', [...ids].join(' '));
+    if (!first) first = target;
+  }
+  if (!first) return true;
+  const focusable: HTMLElement | null = first.matches('fieldset') ? first.querySelector<HTMLElement>('input') : first;
+  focusable?.focus();
+  return false;
+}
 
 function value(form: HTMLFormElement, name: string) {
   const el = form.elements.namedItem(name) as HTMLInputElement | RadioNodeList | null;
@@ -40,14 +103,31 @@ function init(form: HTMLFormElement) {
     if (match) select.value = match.value;
   }
 
+  restoreDraft(form);
+  form.addEventListener('input', () => saveDraft(form));
+  form.addEventListener('change', () => {
+    saveDraft(form);
+    // Clear an error as soon as its field is filled.
+    if (form.querySelector('[data-error-for]:not([hidden])')) {
+      form.querySelectorAll<HTMLElement>('[data-error-for]:not([hidden])').forEach((err) => {
+        const name = err.dataset.errorFor || '';
+        if (value(form, name) !== '') {
+          err.hidden = true;
+          fieldFor(form, name)?.removeAttribute('aria-invalid');
+        }
+      });
+    }
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    if (!showErrors(form)) return;
 
     const message = buildMessage(form);
     const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
     try {
       sessionStorage.setItem(LAST_KEY, message);
+      sessionStorage.removeItem(DRAFT_KEY);
     } catch {
       /* private mode: thank-you page falls back to a generic message */
     }

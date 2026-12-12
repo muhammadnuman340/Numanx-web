@@ -25,7 +25,8 @@ import { pageMessages } from '../lib/whatsapp';
 import { professionalService, faqPage } from '../lib/schema';
 
 const msg = pageMessages.home;
-const homeFaqs = faqs.slice(0, 8);
+// Home shows the key questions (marked short); the full list is on /pricing.
+const homeFaqs = faqs.filter((f) => f.short);
 ---
 <Base
   title="Website Design in Quetta | Web Developer Quetta | NumanX Studio"
@@ -57,21 +58,13 @@ const homeFaqs = faqs.slice(0, 8);
   <BusinessGrid />
   <Samples />
   <HowItWorks />
-  <About />
-
-  <CtaBand
-    n={2}
-    message={msg}
-    objection="Worried about price? The demo is free in 24 hours, and you only pay once you approve it."
-    title="See it first. Decide later."
-    ur="پہلے دیکھیں، پھر فیصلہ کریں۔"
-  />
   <Packages context="Home" />
   <Guarantee compact />
+  <About />
   <CarePlan context="Home" />
 
   <Testimonials />
   <Referral />
-  <Faq items={homeFaqs} moreHref="/pricing#faq" moreLabel="See all 10 questions & full pricing →" />
+  <Faq items={homeFaqs} moreHref="/pricing#faq" moreLabel={`See all ${faqs.length} questions & full pricing →`} />
   <FinalCta page="Home" message={msg} />
 </Base>

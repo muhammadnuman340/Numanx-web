@@ -19,8 +19,16 @@ interface Props {
   liveDemos?: LiveDemo[];
 }
 const { h1, ur, lede, message, type, eyebrow = 'Websites for Quetta businesses', sample, sampleIcon, liveDemos } = Astro.props;
-const heroDemos = liveDemos && liveDemos.length > 1 ? liveDemos.filter((d) => d.heroFeatured !== false) : liveDemos;
+const featured = liveDemos && liveDemos.length > 1 ? liveDemos.filter((d) => d.heroFeatured !== false) : liveDemos;
+// When the samples span several industries, show one tab per industry (up to 4), labelled
+// by industry so a visitor finds their own business. On a single-industry page, use brand names.
+const byIndustry = new Set(featured?.map((d) => d.category)).size > 1;
+const heroDemos = byIndustry
+  ? featured!.filter((d, i, all) => all.findIndex((x) => x.category === d.category) === i).slice(0, 4)
+  : featured;
+const tabLabel = (d: LiveDemo) => (byIndustry ? d.category : d.tab);
 const initialLive = heroDemos?.[0];
+const hasTabs = !!heroDemos && heroDemos.length > 1;
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero__inner">
@@ -51,7 +59,13 @@ const initialLive = heroDemos?.[0];
     >
       {initialLive ? (
         <>
-          <div class="hero__board">
+          <div
+            class="hero__board"
+            id={hasTabs ? 'hero-panel' : undefined}
+            role={hasTabs ? 'tabpanel' : undefined}
+            aria-labelledby={hasTabs ? `hero-tab-${initialLive.id}` : undefined}
+            data-hero-panel
+          >
             <PhoneMockup liveDemo={initialLive} />
             {/* Floating signboard badges: decoration only, true claims */}
             <p class="hero__pop hero__pop--1 float" aria-hidden="true">
@@ -64,12 +78,14 @@ const initialLive = heroDemos?.[0];
             </p>
           </div>
           <div class="hero__switcher">
-            {heroDemos!.length > 1 && (
-              <div class="hero__tabs" role="tablist" aria-label="Try a live sample inside the phone">
+            {hasTabs && (
+              <div class="hero__tabs" role="tablist" aria-label={byIndustry ? 'Pick your business to see a live sample in the phone' : 'Try a live sample inside the phone'}>
                 {heroDemos!.map((d, i) => (
                   <button
                     type="button"
                     role="tab"
+                    id={`hero-tab-${d.id}`}
+                    aria-controls="hero-panel"
                     class="hero__tab"
                     aria-selected={i === 0 ? 'true' : 'false'}
                     tabindex={i === 0 ? 0 : -1}
@@ -86,12 +102,13 @@ const initialLive = heroDemos?.[0];
                     data-fg={d.theme.fg}
                     data-track={`hero-demo-tab-${d.id}`}
                   >
-                    {d.tab}
+                    {tabLabel(d)}
                   </button>
                 ))}
                 <span class="hero__tab-bar" aria-hidden="true"></span>
               </div>
             )}
+            {hasTabs && <p class="sr-only" aria-live="polite" data-phone-status></p>}
             <div class="hero__demo-links small">
               <a href={initialLive.href} target="_blank" rel="noopener" data-phone-full>
                 Open full screen <Icon name="external" size={14} />

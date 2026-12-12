@@ -77,7 +77,8 @@ const icons: IconName[] = ['server', 'edit', 'backup', 'refresh'];
   .care__bundle-price { font-family: var(--nx-font-display); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .care__list { list-style: none; display: grid; gap: var(--nx-space-3); }
   @media (min-width: 600px) { .care__list { grid-template-columns: 1fr 1fr; } }
-  .care__list li { display: grid; gap: var(--nx-space-3); align-content: start; }
+  /* Icon beside the heading, not stacked above it (same as Solution) */
+  .care__list li { display: grid; grid-template-columns: auto 1fr; gap: var(--nx-space-3); align-items: start; align-content: start; }
   .care__list h3 { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-1); }
   .care__list p { margin: 0; font-size: var(--nx-step--1); }
 </style>
