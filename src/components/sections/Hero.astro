@@ -202,7 +202,8 @@ const hasTabs = !!heroDemos && heroDemos.length > 1;
   .hero__demo-links a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: var(--nx-tap); font-weight: 600; color: var(--nx-muted); }
   .hero__demo-links a:hover { color: var(--nx-text); }
   @media (prefers-reduced-motion: no-preference) {
-    .hero__tab { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease); }
+    .hero__tab { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease), scale var(--nx-dur) var(--nx-ease); }
+    .hero__tab:active { scale: 0.96; }
     .hero__tab-bar { transition: transform var(--nx-dur-md) var(--nx-ease), width var(--nx-dur-md) var(--nx-ease), opacity var(--nx-dur) var(--nx-ease); }
   }
   @media (max-width: 599px) { .hero__visual:not(.hero__visual--live) .hero__board { padding: 1rem; } }

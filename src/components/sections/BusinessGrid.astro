@@ -13,7 +13,7 @@ import { businesses } from '../../data/businesses';
     />
     <ul class="grid grid--4 biz" id="biz-list" data-biz-list>
       {businesses.map((b) => (
-        <li>
+        <li class="reveal">
           <a href={`/${b.slug}`} class="card biz__card">
             <span class="icon-dot"><Icon name={b.icon} /></span>
             <span class="biz__name">{b.name}</span>

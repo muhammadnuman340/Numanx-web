@@ -9,7 +9,7 @@ interface Props {
 }
 const { eyebrow, title, ur, lede, center = false, id } = Astro.props;
 ---
-<header class:list={['sh', center && 'center']}>
+<header class:list={['sh', 'reveal', center && 'center']}>
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
   <h2 id={id} set:html={title} />
   {ur && <p class="sh__ur" lang="ur" dir="rtl">{ur}</p>}
