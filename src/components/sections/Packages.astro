@@ -2,7 +2,7 @@
 // Package cards + 2-tap "Which package fits me?" selector. Used on /, business pages and /pricing.
 import SectionHeading from '../SectionHeading.astro';
 import Icon from '../Icon.astro';
-import { packages, billingLabel, formatPrice } from '../../data/packages';
+import { packages, addOns, billingLabel, formatPrice } from '../../data/packages';
 import { waLink } from '../../lib/whatsapp';
 
 interface Props {
@@ -13,6 +13,8 @@ interface Props {
 const { context, type, heading = true } = Astro.props;
 const msg = (name: string) =>
   `Hi Numan, I saw your ${context} page. I'm interested in the ${name} package${type ? ` for my business` : ''}.`;
+
+const domain = addOns.find((a) => a.id === 'domain');
 
 const choices = [
   { id: 'starter', label: 'Simple 1-page site' },
@@ -50,9 +52,11 @@ const choices = [
       </div>
     </div>
 
+    <p class="sr-only" aria-live="polite" data-pkg-status></p>
+
     <ul class="pk">
       {packages.map((p) => (
-        <li class:list={['card', 'pk__card', 'reveal', p.popular && 'card--top pk__card--pop']} data-pkg-card={p.id}>
+        <li class:list={['card', 'pk__card', 'reveal', p.popular && 'card--top pk__card--pop']} data-pkg-card={p.id} data-pkg-name={p.name}>
           {p.popular && <span class="badge pk__badge">Most popular</span>}
           <h3 class="pk__name">{p.name} <span lang="ur" dir="rtl" class="pk__ur">{p.nameUr}</span></h3>
           <p class="pk__for muted">{p.forWho}</p>
@@ -81,7 +85,7 @@ const choices = [
       ))}
     </ul>
     <p class="pk__notes small muted">
-      <strong>One-time</strong> means you pay once for the website (50% after demo approval, 50% when live). Hosting and edits are in the <a href="#care">monthly care plan</a>. Domain renewal is yearly. <a href="/pricing">Full pricing and add-ons</a>.
+      <strong>One-time</strong> means you pay once for the website (50% after demo approval, 50% when live). Hosting and edits are in the <a href="#care">monthly care plan</a>. {domain ? <>Your domain name is <strong>{formatPrice(domain.price)} PKR a year</strong>, registered in your name.</> : 'Domain renewal is yearly.'} <a href="/pricing">Full pricing and add-ons</a>.
     </p>
   </div>
 </section>
@@ -90,11 +94,26 @@ const choices = [
   document.querySelectorAll<HTMLElement>('[data-pkg-section]').forEach((section) => {
     const btns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-pkg-pick]'));
     const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-pkg-card]'));
+    const status = section.querySelector<HTMLElement>('[data-pkg-status]');
     btns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.pkgPick;
         btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        cards.forEach((c) => c.classList.toggle('pk__card--picked', c.dataset.pkgCard === id));
+        let picked: HTMLElement | undefined;
+        cards.forEach((c) => {
+          const on = c.dataset.pkgCard === id;
+          // One highlighted card at a time: the "Most popular" outline moves to the picked card.
+          c.classList.toggle('pk__card--picked', on);
+          c.classList.toggle('card--top', on);
+          if (on) picked = c;
+        });
+        if (!picked) return;
+        if (status) status.textContent = `Showing the ${picked.dataset.pkgName} package.`;
+        // Cards stack in one column below 900px, so bring the picked one into view.
+        if (!matchMedia('(min-width: 900px)').matches) {
+          const smooth = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+          picked.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'nearest' });
+        }
       });
     });
   });

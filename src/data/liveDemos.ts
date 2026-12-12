@@ -69,7 +69,7 @@ export const liveDemos: LiveDemo[] = [
     name: 'SAFA — Dental & Aesthetics Studio',
     headline: 'Precision Restorative Dentistry',
     kicker: 'Quetta · Dental Studio',
-    tagline: 'CBCT blueprint, care-plan builder & appointment pass',
+    tagline: '3D dental scan view, care-plan builder & appointment pass',
     category: 'Dental clinic',
     tier: 'Signature showcase',
     ur: 'ڈینٹل کلینک کا جدید انٹرایکٹو ڈیمو',
@@ -79,7 +79,7 @@ export const liveDemos: LiveDemo[] = [
     thumb: '/demos/thumbs/safa-phone.webp',
     wideThumb: '/demos/thumbs/safa-wide.webp',
     theme: { bg: '#F7F5F0', fg: '#151514', accent: '#7A5A00', muted: '#5C5C58', panel: '#ECE9E1' },
-    highlights: ['CBCT Blueprint', 'Build Your Care Plan', 'Shade Comparison', 'Appointment Pass'],
+    highlights: ['3D Dental Scan View', 'Build Your Care Plan', 'Shade Comparison', 'Appointment Pass'],
     heroFeatured: true,
   },
   {

@@ -67,10 +67,10 @@ h1 [lang='ur'], h2 [lang='ur'], h3 [lang='ur'],
 
 /* ---- Focus ---- */
 :focus { outline: none; }
+/* No border-radius here: the outline follows each element's own shape (pills stay round). */
 :focus-visible {
   outline: 3px solid var(--nx-focus);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 /* ---- Layout ---- */
@@ -267,6 +267,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   padding: 0.75rem 1.25rem; border-radius: var(--nx-radius-pill); font-weight: 700;
 }
 .skip-link:focus { top: 1rem; }
+/* Red ring on yellow is too faint (2.7:1): ink ring with a white halo, as on other yellow fills. */
+.skip-link:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 6px #fff; }
 .center { text-align: center; }
 .center .lede, .center .measure { margin-inline: auto; }
 .icon-dot {
@@ -355,11 +357,16 @@ html[data-lang='en'] [lang='ur']:not([data-keep-ur]) { display: none !important;
   .btn.magnetic { transition: background-color var(--nx-dur) var(--nx-ease), transform var(--nx-dur) var(--nx-ease), translate 200ms var(--nx-ease); }
 }
 
-/* Defer off-screen Nastaliq Urdu shaping on mid-page sections (excludes #demo and footer so no overlap occurs) */
-#businesses, #samples, #how, #packages, #care, #about, #referral, #faq {
+/* Defer off-screen Nastaliq Urdu shaping on mid-page sections. Not on sections that menu or
+   in-page links jump to (#businesses, #samples, #how, #packages, #care, #faq): a guessed 700px
+   height there makes those jumps land in the wrong place. */
+#about, #referral {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
+
+/* Fewer one-word last lines in paragraphs */
+.lede, .muted, .card p { text-wrap: pretty; }
 
 /* ---- Numanx-design- zero-JS gems (page transitions, sweep, mask, bento, menu-board) ---- */
 @media (prefers-reduced-motion: no-preference) {

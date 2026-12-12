@@ -17,6 +17,8 @@ function init(root: HTMLElement) {
   const wantLink = root.querySelector<HTMLAnchorElement>('[data-phone-want]');
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-demo-tab]'));
   const tabBar = root.querySelector<HTMLElement>('.hero__tab-bar');
+  const panel = root.querySelector<HTMLElement>('[data-hero-panel]');
+  const status = root.querySelector<HTMLElement>('[data-phone-status]');
 
   if (!screen || !facade || !stage || !viewport) return;
 
@@ -115,7 +117,8 @@ function init(root: HTMLElement) {
   syncBar(active);
 
   let timer: number | undefined;
-  const selectTab = (tab: HTMLButtonElement) => {
+  let mountTimer: number | undefined;
+  const selectTab = (tab: HTMLButtonElement, fromKey = false) => {
     if (tab === active) {
       if (!running) mountLive();
       return;
@@ -127,9 +130,18 @@ function init(root: HTMLElement) {
       b.tabIndex = on ? 0 : -1;
     });
     syncBar(tab);
+    if (tab.id) panel?.setAttribute('aria-labelledby', tab.id);
+    if (status) {
+      const label = tab.textContent?.trim() || '';
+      const brand = tab.dataset.tab || '';
+      status.textContent = label && label !== brand ? `Showing ${brand}, a ${label.toLowerCase()} sample.` : `Showing ${brand}.`;
+    }
     if (running) {
       applyFacade();
-      mountLive();
+      window.clearTimeout(mountTimer);
+      // Arrow keys can pass several tabs quickly; only load the sample the visitor stops on.
+      if (fromKey) mountTimer = window.setTimeout(mountLive, 400);
+      else mountLive();
       return;
     }
     if (reduced()) {
@@ -155,7 +167,7 @@ function init(root: HTMLElement) {
       if (nextIdx >= 0) {
         e.preventDefault();
         const target = tabs[nextIdx];
-        selectTab(target);
+        selectTab(target, true);
         target.focus();
       }
     });

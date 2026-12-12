@@ -23,27 +23,36 @@ const { message } = Astro.props;
 </a>
 
 <script>
+  // Hidden while the hero, the demo form or the footer is on screen, so it never covers
+  // their buttons and links.
   const btn = document.querySelector<HTMLElement>('[data-float-wa]');
   if (btn) {
-    const hero = document.querySelector<HTMLElement>('.hero');
-    let heroVisible = false;
+    const blockers = ['.hero', '#demo', '.site-footer']
+      .map((sel) => document.querySelector<HTMLElement>(sel))
+      .filter((el): el is HTMLElement => el !== null);
+    const visible = new Set<Element>();
+    const hasHero = Boolean(document.querySelector('.hero'));
     const sync = () => {
-      const show = hero ? !heroVisible : window.scrollY > 420;
+      const show = visible.size === 0 && (hasHero || window.scrollY > 420);
       btn.classList.toggle('is-on', show);
     };
-    if (hero && 'IntersectionObserver' in window) {
+    if (blockers.length && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
-          heroVisible = entries[0]?.isIntersecting ?? false;
+          entries.forEach((e) => {
+            if (e.isIntersecting) visible.add(e.target);
+            else visible.delete(e.target);
+          });
           sync();
         },
         { threshold: 0.05 },
       );
-      io.observe(hero);
+      blockers.forEach((el) => io.observe(el));
+      if (!hasHero) window.addEventListener('scroll', sync, { passive: true });
     } else {
       window.addEventListener('scroll', sync, { passive: true });
-      sync();
     }
+    sync();
   }
 </script>
 

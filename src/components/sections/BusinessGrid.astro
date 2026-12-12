@@ -11,7 +11,7 @@ import { businesses } from '../../data/businesses';
       title="Pick your business. See what your website would do."
       ur="اپنا کاروبار چنیں، اور دیکھیں آپ کی ویب سائٹ کیا کرے گی۔"
     />
-    <ul class="grid grid--4 biz">
+    <ul class="grid grid--4 biz" id="biz-list" data-biz-list>
       {businesses.map((b) => (
         <li>
           <a href={`/${b.slug}`} class="card biz__card">
@@ -24,12 +24,40 @@ import { businesses } from '../../data/businesses';
         </li>
       ))}
     </ul>
+    {businesses.length > 4 && (
+      <p class="biz__more" hidden data-biz-more-wrap>
+        <button type="button" class="btn btn--ghost" aria-controls="biz-list" aria-expanded="false" data-biz-more>
+          Show all {businesses.length} businesses
+          <span lang="ur" dir="rtl">تمام {businesses.length} کاروبار دیکھیں</span>
+        </button>
+      </p>
+    )}
   </div>
 </section>
+
+<script>
+  // Show the first 4 businesses, with a button for the rest. Without JS, all stay visible.
+  const list = document.querySelector<HTMLElement>('[data-biz-list]');
+  const wrap = document.querySelector<HTMLElement>('[data-biz-more-wrap]');
+  const btn = document.querySelector<HTMLButtonElement>('[data-biz-more]');
+  if (list && wrap && btn) {
+    list.classList.add('biz--collapsed');
+    wrap.hidden = false;
+    btn.addEventListener('click', () => {
+      list.classList.remove('biz--collapsed');
+      btn.setAttribute('aria-expanded', 'true');
+      wrap.hidden = true;
+      list.querySelector<HTMLAnchorElement>('li:nth-child(5) a')?.focus();
+    });
+  }
+</script>
 
 <style>
   .biz { list-style: none; }
   .biz li { display: flex; }
+  .biz--collapsed li:nth-child(n + 5) { display: none; }
+  .biz__more { margin-top: var(--nx-space-5); text-align: center; }
+  .biz__more .btn { gap: 0.5rem; }
   .biz__card { display: flex !important; flex-direction: column; gap: var(--nx-space-1); width: 100%; }
   .biz__card .icon-dot { margin-bottom: var(--nx-space-3); }
   .biz__name { font-family: var(--nx-font-display); font-weight: 800; font-size: var(--nx-step-1); letter-spacing: -0.01em; }

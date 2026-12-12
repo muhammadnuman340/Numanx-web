@@ -21,11 +21,11 @@ const steps = [
   <section class="section ty">
     <div class="container ty__inner">
       <span class="ty__icon"><Icon name="check" size={36} /></span>
-      <h1>Got it. You’ll get your demo in {site.demoHours} hours.</h1>
-      <p class="ty__ur" lang="ur" dir="rtl">شکریہ! آپ کا ڈیمو 24 گھنٹے میں آپ کو واٹس ایپ پر مل جائے گا۔</p>
+      <h1 id="ty-title">Got it. You’ll get your demo in {site.demoHours} hours.</h1>
+      <p class="ty__ur" id="ty-title-ur" lang="ur" dir="rtl">شکریہ! آپ کا ڈیمو 24 گھنٹے میں آپ کو واٹس ایپ پر مل جائے گا۔</p>
 
       <div class="ty__check card card--panel" id="ty-check">
-        <p><strong>Did WhatsApp open and did you press send?</strong> If not, tap the button below. Your answers are already typed.</p>
+        <p id="ty-check-text"><strong>Did WhatsApp open and did you press send?</strong> If not, tap the button below. Your answers are already typed.</p>
         <div class="btn-row">
           <a
             href={waLink({ message: msg, position: 'thank-you' })}
@@ -86,7 +86,18 @@ const steps = [
       /* clipboard permission denied */
     }
   });
+  // ?blocked=1: the browser stopped the WhatsApp tab, so nothing was sent yet.
+  // Don't claim success; make sending the one next step.
   if (new URLSearchParams(location.search).get('blocked')) {
+    const title = document.getElementById('ty-title');
+    const titleUr = document.getElementById('ty-title-ur');
+    const checkText = document.getElementById('ty-check-text');
+    if (title) title.textContent = 'Almost done. Tap the green button to send your details on WhatsApp.';
+    if (titleUr) titleUr.textContent = 'تقریباً ہو گیا۔ اپنی تفصیلات بھیجنے کے لیے نیچے واٹس ایپ کا بٹن دبائیں۔';
+    if (checkText) {
+      checkText.innerHTML = '<strong>WhatsApp did not open, so your details are not sent yet.</strong> Tap the button below. Your answers are already typed.';
+    }
+    document.title = 'Almost done: send your details on WhatsApp | NumanX Studio';
     document.getElementById('ty-check')?.classList.add('ty__check--alert');
   }
 </script>
