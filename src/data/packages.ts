@@ -11,7 +11,7 @@ export interface Package {
   billing: Billing;
   delivery: string;
   forWho: string;
-  popular?: boolean;
+  popular?: boolean; // highlighted and labelled "Recommended" (no clients yet, so never "Most popular")
   features: string[];
   cta: string;
 }

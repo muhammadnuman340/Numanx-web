@@ -155,6 +155,11 @@ const waMsg = 'Hi Numan, I used your Counter QR Poster tool. I want a free demo 
     gap: 0.5rem;
   }
   .qr-fill-btn { min-height: 44px; padding: 0.35rem 0.85rem; }
+  /* Every label and field in the poster form is at least 44px tall, so each is easy to tap. */
+  .qr-controls .field > label,
+  .qr-controls .qr-url-head > label,
+  .qr-controls legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4rem; min-height: var(--nx-tap); }
+  .qr-controls .input { min-height: max(var(--nx-tap), 52px); }
   .qr-status { margin: 0; color: var(--nx-danger); font-weight: 600; min-height: 1.2em; }
 
   .qr-preview-col { display: grid; gap: var(--nx-space-4); justify-items: stretch; }
@@ -238,7 +243,7 @@ const waMsg = 'Hi Numan, I used your Counter QR Poster tool. I want a free demo 
     border-radius: 10px;
     background: var(--ink);
     color: var(--sign);
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     font-weight: 700;
   }
 

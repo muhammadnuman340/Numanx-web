@@ -94,14 +94,14 @@ const links = [
     border: 1px solid #8a8a86;
     background: var(--nx-panel);
     color: var(--nx-text);
-    font-size: 0.8rem; font-weight: 600; line-height: 1;
+    font-size: 0.8125rem; font-weight: 600; line-height: 1;
     cursor: pointer; white-space: nowrap;
   }
   .lang-toggle:hover { border-color: var(--nx-text); background: var(--nx-page); }
   .lang-toggle__add { display: inline-flex; align-items: center; gap: 0.25rem; }
   .lang-toggle__on { display: none; align-items: center; gap: 0.2rem; }
   .lang-toggle__plus { opacity: 0.7; font-weight: 400; }
-  .lang-toggle [lang='ur'] { font-size: 1.05em; line-height: 2; }
+  .lang-toggle [lang='ur'] { font-size: 15px; line-height: 2; }
   :global(html:not([data-lang='en'])) .lang-toggle { background: var(--nx-text); color: var(--nx-page); border-color: var(--nx-text); }
   :global(html:not([data-lang='en'])) .lang-toggle__add { display: none; }
   :global(html:not([data-lang='en'])) .lang-toggle__on { display: inline-flex; }
@@ -164,14 +164,14 @@ const links = [
     }
   }
 
+  /* Phones: the bottom bar always carries "Free demo", so the header copy goes first.
+     Hiding it keeps the menu button inside the screen without shrinking the logo. */
+  @media (max-width: 479px) {
+    .site-header__actions :global(.site-header__cta) { display: none; }
+  }
   @media (max-width: 420px) {
     .logo__text span { display: none; }
-    .site-header__cta { padding-inline: 0.75rem; }
     .site-header__actions { gap: var(--nx-space-1); }
-  }
-  /* Room for the menu button on the narrowest phones: keep only the N mark. */
-  @media (max-width: 379px) {
-    .logo__text { display: none; }
   }
   @media (min-width: 880px) {
     .site-header__inner { gap: var(--nx-space-5); }

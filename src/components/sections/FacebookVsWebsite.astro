@@ -22,21 +22,23 @@ const rows = [
       lede="Facebook is good for chatting with people who already follow you. A website is how new customers find you on Google."
     />
     <div class="fbw reveal" role="region" aria-labelledby="fb-title" tabindex="0">
-      <table>
+      {/* Explicit table roles: on phones the rows are restyled as stacked cards (display: block),
+          which would otherwise drop table semantics in some browsers. */}
+      <table role="table">
         <caption class="sr-only">Facebook page compared with your own website</caption>
-        <thead>
-          <tr>
-            <th scope="col"><span class="sr-only">Question</span></th>
-            <th scope="col">Facebook page only</th>
-            <th scope="col" class="fbw__win">Your own website</th>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader"><span class="sr-only">Question</span></th>
+            <th scope="col" role="columnheader">Facebook page only</th>
+            <th scope="col" role="columnheader" class="fbw__win">Your own website</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map((r) => (
-            <tr>
-              <th scope="row">{r.q}</th>
-              <td><span class="fbw__cell"><Icon name="minus" size={18} /> {r.fb}</span></td>
-              <td class="fbw__win"><span class="fbw__cell"><Icon name="check" size={18} /> {r.web}</span></td>
+            <tr role="row">
+              <th scope="row" role="rowheader">{r.q}</th>
+              <td role="cell" data-label="Facebook page only"><span class="fbw__cell"><Icon name="minus" size={18} /> {r.fb}</span></td>
+              <td role="cell" class="fbw__win" data-label="Your own website"><span class="fbw__cell"><Icon name="check" size={18} /> {r.web}</span></td>
             </tr>
           ))}
         </tbody>
@@ -58,4 +60,37 @@ const rows = [
   .fbw__cell { display: inline-flex; gap: 0.5rem; align-items: flex-start; }
   .fbw__cell :global(svg) { margin-top: 0.2em; }
   .fbw td.fbw__win :global(svg) { color: var(--nx-success); }
+
+  /* Phones: each row becomes a stacked card (question, Facebook, then your website),
+     so the winning column is never off-screen and nothing scrolls sideways. */
+  @media (max-width: 639px) {
+    .fbw { overflow: visible; }
+    .fbw table, .fbw tbody, .fbw tr, .fbw th, .fbw td { display: block; width: auto; }
+    .fbw table { min-width: 0; }
+    .fbw thead {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+    }
+    .fbw tbody tr { padding: var(--nx-space-4); border-bottom: 2px solid var(--line); }
+    .fbw tbody tr:last-child { border-bottom: 0; }
+    .fbw tbody th, .fbw td { padding: 0; border-bottom: 0; }
+    .fbw tbody th { width: auto; font-size: var(--nx-step-0); margin-bottom: var(--nx-space-3); }
+    .fbw td::before {
+      content: attr(data-label);
+      display: block; margin-bottom: 0.2rem;
+      font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--nx-muted);
+    }
+    .fbw td + td { margin-top: var(--nx-space-3); }
+    .fbw td.fbw__win {
+      padding: var(--nx-space-3);
+      border: 2px solid var(--ink);
+      border-radius: var(--nx-radius-sm);
+      font-size: var(--nx-step-0); font-weight: 700;
+    }
+    .fbw td.fbw__win::before {
+      display: inline-block; padding: 0.1rem 0.45rem; border-radius: var(--r-sm);
+      background: var(--nx-yellow); color: var(--nx-on-yellow); margin-bottom: 0.4rem;
+    }
+  }
 </style>

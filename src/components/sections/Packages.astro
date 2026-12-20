@@ -57,7 +57,7 @@ const choices = [
     <ul class="pk">
       {packages.map((p) => (
         <li class:list={['card', 'pk__card', 'reveal', p.popular && 'card--top pk__card--pop']} data-pkg-card={p.id} data-pkg-name={p.name}>
-          {p.popular && <span class="badge pk__badge">Most popular</span>}
+          {p.popular && <span class="badge pk__badge">Recommended <span lang="ur" dir="rtl">تجویز کردہ</span></span>}
           <h3 class="pk__name">{p.name} <span lang="ur" dir="rtl" class="pk__ur">{p.nameUr}</span></h3>
           <p class="pk__for muted">{p.forWho}</p>
           <p class="pk__price">
@@ -102,7 +102,7 @@ const choices = [
         let picked: HTMLElement | undefined;
         cards.forEach((c) => {
           const on = c.dataset.pkgCard === id;
-          // One highlighted card at a time: the "Most popular" outline moves to the picked card.
+          // One highlighted card at a time: the "Recommended" outline moves to the picked card.
           c.classList.toggle('pk__card--picked', on);
           c.classList.toggle('card--top', on);
           if (on) picked = c;
@@ -143,8 +143,9 @@ const choices = [
     .pk__card--picked { translate: 0 -4px; }
   }
   .pk__badge { position: absolute; top: -0.85rem; left: clamp(1.25rem, 1rem + 1vw, 2rem); }
+  .pk__badge [lang='ur'] { font-family: var(--nx-font-urdu); font-weight: 400; font-size: 15px; line-height: 2; }
   .pk__name { font-size: var(--nx-step-2); margin-bottom: var(--nx-space-1); display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
-  .pk__ur { font-size: 0.78em; color: var(--nx-muted); line-height: var(--nx-urdu-leading); }
+  .pk__ur { font-size: max(15px, 0.78em); color: var(--nx-muted); line-height: var(--nx-urdu-leading); }
   .pk__for { font-size: var(--nx-step--1); min-height: 2.6em; }
   .pk__price { display: flex; flex-direction: column; gap: 0.15rem; padding-block: var(--nx-space-4); border-block: var(--nx-border); margin-bottom: var(--nx-space-4); }
   .pk__amount { line-height: 1.1; }
