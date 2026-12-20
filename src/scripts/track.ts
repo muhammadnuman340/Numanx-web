@@ -24,7 +24,7 @@ document.addEventListener(
   'click',
   (e) => {
     const el = (e.target as Element | null)?.closest<HTMLElement>('[data-track]');
-    if (el) track(el.dataset.track!, { label: el.textContent?.trim().slice(0, 60) });
+    if (el) track(el.dataset.track!, { label: el.textContent?.trim().slice(0, 60), ...(el.dataset.demo ? { demo: el.dataset.demo } : {}) });
   },
   { passive: true },
 );

@@ -21,6 +21,7 @@ const pages = [
   { file: 'ecommerce', kicker: 'E-Commerce & COD websites', title: ['Your store online,', 'COD orders on WhatsApp.'] },
   { file: 'hotels', kicker: 'Hotel & travel websites', title: ['Direct bookings,', 'zero app commission.'] },
   { file: 'contractors', kicker: 'Contractor & solar websites', title: ['Completed jobs up front.', 'Quote requests fast.'] },
+  { file: 'work', kicker: 'Sample websites · NumanX Studio', title: ['See what each', 'package buys.'], cta: 'Open the samples' },
   { file: 'qr', kicker: 'Free counter tool · NumanX Studio', title: ['Printable Counter', 'QR Code Poster.'], cta: 'Create & print your QR poster' },
   { file: 'global', kicker: 'International Web Studio · USD / GBP / AED', title: ['Bespoke, fast sites', 'for global brands.'], cta: 'Free 24-hour live preview', domain: 'web.numanxstudio.com/global', dark: true },
 ];
