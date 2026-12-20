@@ -14,8 +14,15 @@
 //     (text inside aria-hidden="true" decoration, like the drawn phone screens, is skipped)
 //   - at 1280x800, the hero's main button is fully on the first screen
 //   - every wa.me link's message names the page it was sent from
-// It also prints each page's height on a phone and its total transfer size,
-// and saves full-page screenshots into qa/ (git-ignored).
+// Every page runs in English + Urdu (default) at all three sizes, and in English only and
+// Urdu only on the 390px phone and the laptop (Urdu only is skipped where a page turns it off).
+// Before the browser runs, it also checks the built HTML:
+//   - every page has its own <title> and meta description (no two pages share one)
+//   - every JSON-LD block parses and has @context and @type; a Service has a provider and
+//     offers priced in PKR; FAQPage and BreadcrumbList are complete
+// It also prints each page's height on a phone in each language mode and its transfer size,
+// lists the English left visible in Urdu-only mode (qa/urdu-fallback.txt), and saves
+// full-page screenshots into qa/ (git-ignored).
 //
 // Playwright is a dev dependency only. It is never shipped to visitors.
 // Browser: Playwright's own Chromium (npx playwright install chromium). If that is missing,
@@ -24,7 +31,7 @@
 
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -41,6 +48,14 @@ const VIEWPORTS = [
   { name: 'desktop-1280', width: 1280, height: 800, mobile: false },
 ];
 const REPORT_VIEWPORT = 'phone-390'; // page height and transfer size are reported for this one
+const MODES = ['bi', 'en', 'ur']; // English + Urdu, English only, Urdu only (src/scripts/lang.ts)
+const EXTRA_MODE_VIEWPORTS = new Set(['phone-390', 'desktop-1280']); // en and ur run on these
+// Pages that turn Urdu-only mode off (Base.astro urduOnly={false}).
+const NO_URDU_ONLY = new Set(['/global']);
+// Phone height goals (390px, English + Urdu), from the upgrade plan. Reported, not failed:
+// a page over its goal is listed so the next trim has a target.
+const HEIGHT_GOALS = { '/': 11000, business: 10000 };
+const BUSINESS_ROUTES = new Set(['/restaurants', '/clinics', '/schools', '/shops', '/real-estate', '/salons', '/pharmacies', '/academies', '/ecommerce', '/hotels', '/contractors']);
 
 const MIN_TAP = 44;
 const MIN_TEXT = 13;
@@ -59,6 +74,7 @@ const PAGE_NAMES = {
   '/pricing': ['Pricing page'],
   '/global': ['Global Studio page'],
   '/qr': ['QR Poster'],
+  '/work': ['Samples page'],
   '/restaurants': ['Restaurants page'],
   '/clinics': ['Clinics page', 'Clinics & labs page'],
   '/schools': ['Schools page'],
@@ -73,9 +89,7 @@ const PAGE_NAMES = {
 };
 // Known messages that do not name the page yet. Each one is listed in the output every run,
 // so it is not forgotten. Remove a line once its message names the page.
-const KNOWN_UNNAMED = [
-  { route: '/', includes: 'I want to refer a business to you', note: 'referral link (about referrals)' },
-];
+const KNOWN_UNNAMED = [];
 
 // ---------------------------------------------------------------- build
 
@@ -167,6 +181,60 @@ const routes = readdirSync(DIST)
   .filter((f) => f.endsWith('.html'))
   .map((f) => (f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, '')))
   .sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b)));
+
+// ---------------------------------------------------------------- static HTML checks
+
+const failures = [];
+const staticFail = (route, kind, items) => {
+  for (const item of items) failures.push(`${route}: ${kind}: ${item}`);
+};
+const seenTitles = new Map();
+const seenDescriptions = new Map();
+for (const route of routes) {
+  const html = readFileSync(resolveFile(route === '/' ? '/index.html' : route), 'utf8');
+  const noindex = /<meta name="robots" content="noindex/.test(html) || route === '/404';
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1]?.trim();
+  const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1]?.trim();
+  if (!title) staticFail(route, 'SEO', ['no <title>']);
+  if (!desc) staticFail(route, 'SEO', ['no meta description']);
+  if (!noindex) {
+    if (title && seenTitles.has(title)) staticFail(route, 'SEO', [`same <title> as ${seenTitles.get(title)}`]);
+    if (desc && seenDescriptions.has(desc)) staticFail(route, 'SEO', [`same description as ${seenDescriptions.get(desc)}`]);
+    if (title) seenTitles.set(title, route);
+    if (desc) seenDescriptions.set(desc, route);
+  }
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let data;
+    try {
+      data = JSON.parse(m[1]);
+    } catch (e) {
+      staticFail(route, 'structured data', [`JSON-LD does not parse: ${e.message}`]);
+      continue;
+    }
+    const problems = [];
+    if (data['@context'] !== 'https://schema.org') problems.push('missing @context https://schema.org');
+    if (!data['@type']) problems.push('missing @type');
+    if (data['@type'] === 'Service') {
+      if (!data.provider) problems.push('Service has no provider');
+      if (!data.name || !data.areaServed) problems.push('Service needs a name and areaServed');
+      if (!Array.isArray(data.offers) || !data.offers.length) problems.push('Service has no offers');
+      for (const o of data.offers || []) {
+        const priced = (o.price && o.priceCurrency === 'PKR') || (o.priceSpecification?.priceCurrency === 'PKR' && o.priceSpecification?.minPrice);
+        if (!priced || Number.isNaN(Number(o.price ?? o.priceSpecification?.minPrice))) problems.push(`offer "${o.name}" is not priced in PKR`);
+      }
+    }
+    if (data['@type'] === 'FAQPage') {
+      if (!data.mainEntity?.length) problems.push('FAQPage has no questions');
+      for (const q of data.mainEntity || []) if (!q.name || !q.acceptedAnswer?.text) problems.push(`FAQ item is missing its question or answer`);
+    }
+    if (data['@type'] === 'BreadcrumbList') {
+      (data.itemListElement || []).forEach((it, i) => {
+        if (it.position !== i + 1 || !it.name || !it.item) problems.push(`breadcrumb ${i + 1} is incomplete`);
+      });
+    }
+    staticFail(route, `structured data (${data['@type']})`, problems);
+  }
+}
 
 // ---------------------------------------------------------------- browser
 
@@ -297,20 +365,44 @@ function inspectPage({ minTap, minText, minUrdu, heroSelectors, checkHero }) {
   return out;
 }
 
+// Visible English text in Urdu-only mode: strings that have no Urdu twin yet.
+// Names, prices, numbers, units, domains and single short words (brand names) are skipped.
+function englishLeftInUrdu() {
+  const out = new Set();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const t = n.textContent.replace(/\s+/g, ' ').trim();
+    if (!t || !/[A-Za-z]{3}/.test(t)) continue;
+    const el = n.parentElement;
+    if (!el || el.closest('script, style, noscript, template, [lang="ur"], [aria-hidden="true"], .sr-only, select, option')) continue;
+    if (!el.checkVisibility || !el.checkVisibility({ checkVisibilityCSS: true })) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 1 || r.height <= 1) continue;
+    if (t.split(' ').length < 2) continue; // a single word: a name or a unit
+    if (/^[\d\s,.+–\-·:()%PKRpkr]+$/.test(t)) continue;
+    if (/^(\+?92|www\.|https?:|[a-z0-9-]+\.(com|pk))/i.test(t)) continue;
+    out.add(t.slice(0, 90));
+  }
+  return [...out];
+}
+
 // ---------------------------------------------------------------- run
 
 mkdirSync(OUT, { recursive: true });
 const browser = await launchBrowser();
-const failures = [];
 const notes = [];
+const urduFallback = new Map(); // route -> English strings still visible in Urdu-only mode
 const report = [];
 const fail = (route, vp, kind, items) => {
   for (const item of items) failures.push(`${route} @ ${vp}: ${kind}: ${item}`);
 };
 
 for (const route of routes) {
-  const row = { route, height: null, bytes: null, initialBytes: null };
-  for (const vp of VIEWPORTS) {
+  const row = { route, height: null, bytes: null, initialBytes: null, heights: {} };
+  for (const vp of VIEWPORTS) for (const mode of MODES) {
+    if (mode !== 'bi' && !EXTRA_MODE_VIEWPORTS.has(vp.name)) continue;
+    if (mode === 'ur' && NO_URDU_ONLY.has(route)) continue;
+    const at = mode === 'bi' ? vp.name : `${vp.name} ${mode === 'en' ? 'English only' : 'Urdu only'}`;
     const context = await browser.newContext({
       viewport: { width: vp.width, height: vp.height },
       isMobile: vp.mobile,
@@ -318,6 +410,9 @@ for (const route of routes) {
       deviceScaleFactor: vp.mobile ? 2 : 1,
       reducedMotion: 'reduce',
     });
+    await context.addInitScript((m) => {
+      try { localStorage.setItem('nx_lang', m); } catch { /* storage off */ }
+    }, mode);
     const page = await context.newPage();
     const jsErrors = [];
     const external = new Set();
@@ -378,42 +473,48 @@ for (const route of routes) {
       minTap: MIN_TAP, minText: MIN_TEXT, minUrdu: MIN_URDU, heroSelectors: HERO_BUTTONS, checkHero: false,
     });
 
-    fail(route, vp.name, 'overflow', [...new Set([...firstScreen.overflow, ...res.overflow])]);
-    fail(route, vp.name, 'JavaScript error', [...new Set(jsErrors)]);
-    fail(route, vp.name, 'broken image', [...new Set(res.images)]);
-    fail(route, vp.name, 'failed request', [...new Set(badResponses)]);
-    fail(route, vp.name, 'request to another domain', [...external]);
-    fail(route, vp.name, 'tap target under 44px', [...new Set(res.taps)]);
-    fail(route, vp.name, 'text too small', [...new Set(res.text)]);
+    fail(route, at, 'overflow', [...new Set([...firstScreen.overflow, ...res.overflow])]);
+    fail(route, at, 'JavaScript error', [...new Set(jsErrors)]);
+    fail(route, at, 'broken image', [...new Set(res.images)]);
+    fail(route, at, 'failed request', [...new Set(badResponses)]);
+    fail(route, at, 'request to another domain', [...external]);
+    fail(route, at, 'tap target under 44px', [...new Set(res.taps)]);
+    fail(route, at, 'text too small', [...new Set(res.text)]);
     if (!vp.mobile && firstScreen.hero && !firstScreen.hero.ok) {
-      fail(route, vp.name, 'hero button below the first screen', [`ends at ${firstScreen.hero.bottom}px, screen is ${firstScreen.hero.screen}px`]);
+      fail(route, at, 'hero button below the first screen', [`ends at ${firstScreen.hero.bottom}px, screen is ${firstScreen.hero.screen}px`]);
     }
     if (!vp.mobile && firstScreen.hero) row.hero = firstScreen.hero.bottom;
 
     // WhatsApp messages must name the page.
     const names = PAGE_NAMES[route];
     if (!names) {
-      fail(route, vp.name, 'WhatsApp check', ['no page name listed for this route in PAGE_NAMES (scripts/qa.mjs)']);
+      fail(route, at, 'WhatsApp check', ['no page name listed for this route in PAGE_NAMES (scripts/qa.mjs)']);
     } else {
       for (const text of new Set(res.wa)) {
         const named = names.some((n) => text.toLowerCase().includes(n.toLowerCase()));
         if (named) continue;
         const known = KNOWN_UNNAMED.find((k) => k.route === route && text.includes(k.includes));
         if (known) {
-          if (vp.name === REPORT_VIEWPORT) notes.push(`${route}: known unnamed WhatsApp message, ${known.note}: "${text}"`);
+          if (vp.name === REPORT_VIEWPORT && mode === 'bi') notes.push(`${route}: known unnamed WhatsApp message, ${known.note}: "${text}"`);
           continue;
         }
-        fail(route, vp.name, 'WhatsApp message missing the page name', [`"${text}"`]);
+        fail(route, at, 'WhatsApp message missing the page name', [`"${text}"`]);
       }
     }
 
     if (vp.name === REPORT_VIEWPORT) {
-      row.height = res.height;
-      row.bytes = bytes;
-      row.initialBytes = initialBytes;
+      row.heights[mode] = res.height;
+      if (mode === 'bi') {
+        row.height = res.height;
+        row.bytes = bytes;
+        row.initialBytes = initialBytes;
+      }
+      if (mode === 'ur') urduFallback.set(route, await page.evaluate(englishLeftInUrdu));
     }
-    const shot = `${route === '/' ? 'home' : route.slice(1)}-${vp.width}x${vp.height}.png`;
-    await page.screenshot({ path: join(OUT, shot), fullPage: true });
+    if (mode === 'bi' || (mode === 'ur' && vp.name === REPORT_VIEWPORT)) {
+      const shot = `${route === '/' ? 'home' : route.slice(1)}-${vp.width}x${vp.height}${mode === 'ur' ? '-urdu' : ''}.png`;
+      await page.screenshot({ path: join(OUT, shot), fullPage: true });
+    }
     await context.close();
   }
   report.push(row);
@@ -425,12 +526,26 @@ server.close();
 // ---------------------------------------------------------------- report
 
 const kb = (n) => (n == null ? '-' : `${(n / 1024).toFixed(0)} KB`);
-console.log('\nPage                 Phone height (390px)   Transfer, first load   Transfer, after scroll   Hero button end (1280x800)');
+console.log('\nPage              Phone height (390px): both / English / Urdu    First load   After scroll   Hero button end (1280x800)');
+const px = (n) => (n == null ? '-' : `${n}`);
 for (const r of report) {
+  const h = `${px(r.heights.bi)} / ${px(r.heights.en)} / ${px(r.heights.ur)}`;
   console.log(
-    `${r.route.padEnd(20)} ${String(r.height ?? '-').padStart(8)}px ${kb(r.initialBytes).padStart(22)} ${kb(r.bytes).padStart(24)} ${r.hero != null ? `${r.hero}px`.padStart(20) : '-'.padStart(20)}`,
+    `${r.route.padEnd(17)} ${h.padStart(28)} px ${kb(r.initialBytes).padStart(16)} ${kb(r.bytes).padStart(14)} ${r.hero != null ? `${r.hero}px`.padStart(20) : '-'.padStart(20)}`,
   );
 }
+for (const r of report) {
+  const goal = r.route === '/' ? HEIGHT_GOALS['/'] : BUSINESS_ROUTES.has(r.route) ? HEIGHT_GOALS.business : null;
+  if (goal && r.heights.bi > goal) notes.push(`${r.route} is ${r.heights.bi}px on a 390px phone (English + Urdu); the goal is under ${goal}px`);
+}
+const fallbackLines = [];
+let fallbackTotal = 0;
+for (const [route, list] of urduFallback) {
+  fallbackTotal += list.length;
+  fallbackLines.push(`${route} (${list.length})`, ...list.map((t) => `  ${t}`), '');
+}
+writeFileSync(join(OUT, 'urdu-fallback.txt'), `English still visible in Urdu-only mode, by page.\nAdd Urdu for these strings to remove them from the list.\n\n${fallbackLines.join('\n')}`);
+console.log(`Urdu-only mode: ${fallbackTotal} English strings have no Urdu yet, listed in qa/urdu-fallback.txt.`);
 console.log('(Transfer sizes are gzip-compressed, as served by the local QA server.)');
 console.log(`Screenshots saved in ${OUT}`);
 if (notes.length) {
@@ -442,4 +557,4 @@ if (failures.length) {
   for (const f of failures) console.log(`  - ${f}`);
   process.exit(1);
 }
-console.log(`\nQA passed: ${routes.length} pages x ${VIEWPORTS.length} screen sizes.`);
+console.log(`\nQA passed: ${routes.length} pages x ${VIEWPORTS.length} screen sizes, in all three language modes.`);
