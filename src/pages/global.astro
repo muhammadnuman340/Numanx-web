@@ -157,7 +157,7 @@ const terms = [
       <ul class="g-pkgs">
         {packages.map((p) => (
           <li class:list={['g-card', p.popular && 'g-card--pop']}>
-            {p.popular && <span class="badge g-pop-badge">Most popular</span>}
+            {p.popular && <span class="badge g-pop-badge">Recommended</span>}
             <h3 class="g-card__name">{p.name}</h3>
             <p class="g-card__for g-muted">{p.forWho}</p>
             <div class="g-card__price-wrap">
@@ -487,7 +487,7 @@ const terms = [
   }
   .g-kicker {
     font-family: var(--nx-font-display);
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -707,7 +707,7 @@ const terms = [
     border-radius: var(--nx-radius-pill);
     border: 1px solid rgba(244, 238, 228, 0.35);
     color: var(--g-ink);
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     font-weight: 600;
   }
   .g-sample h3 { color: var(--g-ink); margin: 0; font-size: var(--nx-step-2); }

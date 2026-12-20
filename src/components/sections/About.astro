@@ -154,7 +154,7 @@ const orderedProof = [...site.proof].sort((a, b) => Number(b.name.includes('Tool
     display: block; width: 100%; aspect-ratio: 6 / 7; height: auto;
     object-fit: cover; object-position: center 20%;
   }
-  .about__ur { font-size: 1.05em; }
+  .about__ur { font-size: max(15px, 1.05em); }
   .about__facts {
     list-style: none;
     display: grid;
@@ -184,5 +184,5 @@ const orderedProof = [...site.proof].sort((a, b) => Number(b.name.includes('Tool
   .about__link { display: grid !important; gap: 0.35rem; height: 100%; align-content: start; }
   .about__link-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
   .about__link strong { display: inline-flex; align-items: center; gap: 0.35rem; }
-  .about__pill { padding: 0.15rem 0.55rem; font-size: 0.72rem; line-height: 1.35; }
+  .about__pill { padding: 0.15rem 0.55rem; font-size: 0.8125rem; line-height: 1.35; }
 </style>

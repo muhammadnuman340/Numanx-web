@@ -227,7 +227,7 @@ const rowIcon = (s: string): IconName => {
     color: #fff; text-align: center; justify-items: center;
   }
   .pl__badge {
-    font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
     padding: 4px 11px; border-radius: 99px;
     background: rgba(15, 12, 10, 0.62); border: 1px solid rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.92);
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -239,14 +239,14 @@ const rowIcon = (s: string): IconName => {
   }
   .pl__run:hover { --_bg: var(--signD); --_bd: var(--signD); }
   .pl__run:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 6px #fff; }
-  .pl__hint { font-size: 12px; color: rgba(255, 255, 255, 0.82); }
+  .pl__hint { font-size: 13px; color: rgba(255, 255, 255, 0.82); }
 
   .pl__stage { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--p-bg); }
   .pl__stage[hidden], .pl__facade[hidden] { display: none; }
   .pl__livebar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 7px 12px;
-    background: #111; color: #fff; font-size: 11px; font-weight: 700;
+    padding: 0 0 0 12px;
+    background: #111; color: #fff; font-size: 13px; font-weight: 700;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     flex-shrink: 0;
   }
@@ -254,7 +254,7 @@ const rowIcon = (s: string): IconName => {
   .pl__status i { width: 7px; height: 7px; border-radius: 50%; background: var(--sign); display: inline-block; }
   .pl__stop {
     background: transparent; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff;
-    border-radius: 99px; min-height: 26px; padding: 3px 12px; font-size: 11px; font-weight: 600; cursor: pointer;
+    border-radius: 99px; min-height: 44px; padding: 0 14px; font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .pl__stop:hover { background: var(--sign); color: var(--signInk); border-color: var(--sign); }
   .pl__viewport { position: relative; flex: 1; overflow: hidden; background: var(--p-bg); }

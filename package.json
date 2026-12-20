@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "demo-css": "node scripts/build-demo-css.mjs",
-    "demo-images": "node scripts/demo-images.mjs"
+    "demo-images": "node scripts/demo-images.mjs",
+    "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/qrcode": "^1.5.6",
+    "playwright": "^1.66.1",
     "typescript": "^6.0.3"
   }
 }

@@ -41,7 +41,9 @@ export const site = {
   ],
 
   // Promises. Keep these honest — only what you can always deliver.
-  deliveryDays: '4–8',
+  // Fastest delivery, in days: Starter takes 4–5 (Business 7–8, Signature 10–14, see packages.ts).
+  // Always say "from" with this number, never a range, so no package is promised faster than it is.
+  deliveryDays: '4',
   demoHours: '24',
   referralReward: '1 month free care plan',
   paymentMethods: ['JazzCash', 'Easypaisa', 'Bank transfer'],

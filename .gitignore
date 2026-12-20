@@ -5,3 +5,6 @@ dist/
 .env.*
 .DS_Store
 *.log
+
+# QA screenshots (npm run qa)
+qa/

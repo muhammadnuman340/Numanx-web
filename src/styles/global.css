@@ -56,7 +56,8 @@ h4 { font-size: var(--nx-step-1); font-weight: 700; }
 [lang='ur'] {
   font-family: var(--nx-font-urdu);
   line-height: var(--nx-urdu-leading);
-  font-size: calc(1em * var(--nx-urdu-scale));
+  /* Urdu is never smaller than 15px, however small the Latin around it. */
+  font-size: max(15px, calc(1em * var(--nx-urdu-scale)));
   letter-spacing: 0;
   font-weight: 400;
   word-spacing: 0.05em;
@@ -183,7 +184,7 @@ h1 [lang='ur'], h2 [lang='ur'], h3 [lang='ur'],
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--nx-space-3); align-items: center; }
 
 /* Urdu sub-label inside buttons */
-.btn [lang='ur'] { font-size: 0.95em; line-height: 2; font-weight: 400; }
+.btn [lang='ur'] { font-size: max(15px, 0.95em); line-height: 2; font-weight: 400; }
 
 /* ---- Cards ---- */
 .card {
@@ -244,9 +245,10 @@ a.card:hover { border-color: var(--ink); }
 .input:user-invalid, .select:user-invalid { border-color: var(--nx-danger); }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .choice-row { display: flex; gap: var(--nx-space-3); flex-wrap: wrap; }
+/* The whole label is the tap target for a radio or checkbox: at least 44px tall and wide. */
 .choice {
   display: inline-flex; align-items: center; gap: 0.6rem;
-  min-height: var(--nx-tap);
+  min-height: var(--nx-tap); min-width: var(--nx-tap);
   padding: 0.5rem 1.1rem;
   border: 1.5px solid #8a8a86;
   border-radius: var(--nx-radius-pill);
@@ -254,7 +256,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   font-weight: 500;
 }
 .choice:has(input:checked) { background: var(--sign); border-color: var(--ink); color: var(--signInk); }
-.choice input { width: 1.1rem; height: 1.1rem; accent-color: var(--nx-text); margin: 0; }
+.choice input { width: 1.1rem; height: 1.1rem; flex-shrink: 0; accent-color: var(--nx-text); margin: 0; cursor: pointer; }
 .choice:has(input:focus-visible) { outline: 3px solid var(--nx-focus); outline-offset: 3px; }
 .choice:has(input:checked):has(input:focus-visible) { outline-color: var(--ink); box-shadow: 0 0 0 6px #fff; }
 
@@ -302,7 +304,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 .pill {
   display: inline-block;
-  font: 700 0.75rem/1.4 var(--nx-font-body);
+  font: 700 0.8125rem/1.4 var(--nx-font-body);
   padding: 0.25rem 0.65rem; border-radius: 999px;
   background: var(--line); color: var(--muted);
 }
