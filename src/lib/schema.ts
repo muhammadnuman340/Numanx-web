@@ -93,3 +93,28 @@ export function breadcrumbs(trail: { name: string; path: string }[]) {
     })),
   };
 }
+
+/** One Service per business page: what is sold, where, by whom, and the three package prices. */
+export function tradeService(b: { slug: string; name: string; seo: { description: string } }, pkgs: { name: string; price: string }[]) {
+  const amount = (p: string) => Number(p.replace(/[^\d]/g, ''));
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${site.url}/${b.slug}#service`,
+    name: `${b.name} website design in ${site.city}`,
+    serviceType: 'Website design',
+    description: b.seo.description,
+    url: `${site.url}/${b.slug}`,
+    provider: { '@id': `${site.url}/#business` },
+    areaServed: { '@type': 'City', name: site.city },
+    offers: pkgs.map((p) => ({
+      '@type': 'Offer',
+      name: `${p.name} package`,
+      priceCurrency: 'PKR',
+      // "45,000+" is a starting price, so it is a minimum, not a fixed price.
+      ...(p.price.trim().endsWith('+')
+        ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: amount(p.price), priceCurrency: 'PKR' } }
+        : { price: amount(p.price) }),
+    })),
+  };
+}
