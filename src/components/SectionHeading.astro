@@ -4,16 +4,22 @@ interface Props {
   title: string;
   ur?: string;
   lede?: string;
+  ledeUr?: string; // replaces the lede in Urdu-only mode
   center?: boolean;
   id?: string;
 }
-const { eyebrow, title, ur, lede, center = false, id } = Astro.props;
+const { eyebrow, title, ur, lede, ledeUr, center = false, id } = Astro.props;
 ---
 <header class:list={['sh', 'reveal', center && 'center']}>
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <h2 id={id} set:html={title} />
-  {ur && <p class="sh__ur" lang="ur" dir="rtl">{ur}</p>}
-  {lede && <p class="lede">{lede}</p>}
+  {ur ? (
+    <h2 id={id}><span data-en set:html={title} /><span lang="ur" dir="rtl" data-ur-only>{ur}</span></h2>
+  ) : (
+    <h2 id={id} set:html={title} />
+  )}
+  {ur && <p class="sh__ur" lang="ur" dir="rtl" data-bi-only>{ur}</p>}
+  {lede && <p class="lede" data-en={ledeUr ? '' : undefined}>{lede}</p>}
+  {ledeUr && <p class="lede" lang="ur" dir="rtl" data-ur-only>{ledeUr}</p>}
 </header>
 
 <style>

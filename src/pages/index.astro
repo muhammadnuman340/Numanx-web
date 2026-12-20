@@ -4,29 +4,20 @@ import Hero from '../components/sections/Hero.astro';
 import TrustStrip from '../components/sections/TrustStrip.astro';
 import ClientLogos from '../components/sections/ClientLogos.astro';
 import Problem from '../components/sections/Problem.astro';
-import Solution from '../components/sections/Solution.astro';
-import FacebookVsWebsite from '../components/sections/FacebookVsWebsite.astro';
-import BusinessGrid from '../components/sections/BusinessGrid.astro';
-import Samples from '../components/sections/Samples.astro';
 import HowItWorks from '../components/sections/HowItWorks.astro';
 import Packages from '../components/sections/Packages.astro';
-import CarePlan from '../components/sections/CarePlan.astro';
 import About from '../components/sections/About.astro';
-import Guarantee from '../components/sections/Guarantee.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
-import Referral from '../components/sections/Referral.astro';
 import Faq from '../components/sections/Faq.astro';
 import FinalCta from '../components/sections/FinalCta.astro';
-import CtaBand from '../components/CtaBand.astro';
 import { faqs } from '../data/faq';
 import { site } from '../data/site';
-import { liveDemos } from '../data/liveDemos';
 import { pageMessages } from '../lib/whatsapp';
 import { professionalService, faqPage } from '../lib/schema';
 
 const msg = pageMessages.home;
-// Home shows the key questions (marked short); the full list is on /pricing.
-const homeFaqs = faqs.filter((f) => f.short);
+// Home shows the five key questions (marked short); the full list is on /pricing.
+const homeFaqs = faqs.filter((f) => f.short).slice(0, 5);
 ---
 <Base
   title="Website Design in Quetta | Web Developer Quetta | NumanX Studio"
@@ -35,36 +26,21 @@ const homeFaqs = faqs.filter((f) => f.short);
   waMessage={msg}
 >
   <Hero
-    h1={`Your Quetta business, <span class="mark">online</span> from ${site.deliveryDays} days`}
+    h1={`Your Quetta business, <span class="mark">online</span> in as little as ${site.deliveryDays} days`}
     ur="کوئٹہ کا آپ کا کاروبار، چند دنوں میں آن لائن۔ پہلے مفت ڈیمو دیکھیں۔"
-    lede="A simple website that brings you customers from Google and sends their orders and bookings straight to your WhatsApp. Try a live demo inside the phone."
+    lede="Pick your business and a package to see a real sample. I’ll make yours as a free demo, and you pay only if you like it."
+    ledeUr="اپنا کاروبار اور پیکج چنیں اور اصل نمونہ دیکھیں۔ میں آپ کا مفت ڈیمو بناؤں گا، پسند آئے تو ادائیگی کریں۔"
     message={msg}
-    liveDemos={liveDemos}
+    page="website"
   />
   <TrustStrip />
   <ClientLogos />
 
-  <Problem />
-  <Solution />
-  <FacebookVsWebsite />
-  <CtaBand
-    n={1}
-    message={msg}
-    objection="Keep your Facebook page. Your website sends people to it, and brings in the ones Facebook misses."
-    title="Want to see your business on its own website?"
-    ur="اپنا کاروبار اپنی ویب سائٹ پر دیکھنا چاہتے ہیں؟"
-  />
-
-  <BusinessGrid />
-  <Samples />
-  <HowItWorks />
-  <Packages context="Home" />
-  <Guarantee compact />
+  <Problem withFacebook />
+  <Packages context="Home" finder={false} samples={2} compact />
+  <HowItWorks zeroRisk />
   <About />
-  <CarePlan context="Home" />
-
   <Testimonials />
-  <Referral />
   <Faq items={homeFaqs} moreHref="/pricing#faq" moreLabel={`See all ${faqs.length} questions & full pricing →`} />
   <FinalCta page="Home" message={msg} />
 </Base>

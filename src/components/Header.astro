@@ -4,15 +4,16 @@ import Icon from './Icon.astro';
 
 interface Props {
   type?: string;
+  urduOnly?: boolean;
 }
-const { type } = Astro.props;
+const { type, urduOnly = true } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '');
 const links = [
-  { href: '/#businesses', label: 'Businesses' },
-  { href: '/#how', label: 'How it works' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/global', label: 'Global' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/work', label: 'Samples', ur: 'نمونے' },
+  { href: '/#how', label: 'How it works', ur: 'طریقہ کار' },
+  { href: '/pricing', label: 'Pricing', ur: 'قیمتیں' },
+  { href: '/global', label: 'Global', ur: 'بیرون ملک' },
+  { href: '/#faq', label: 'FAQ', ur: 'سوالات' },
 ];
 ---
 <header class="site-header">
@@ -24,23 +25,32 @@ const links = [
     <nav aria-label="Main" class="site-nav">
       <ul>
         {links.map((l) => (
-          <li><a href={l.href} class="sweep" aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
+          <li><a href={l.href} class="sweep" aria-current={path === l.href ? 'page' : undefined}><span data-en>{l.label}</span><span lang="ur" dir="rtl" data-ur-only>{l.ur}</span></a></li>
         ))}
       </ul>
     </nav>
     <div class="site-header__actions">
-      <button
-        type="button"
-        class="lang-toggle"
-        data-lang-toggle
-        aria-pressed="true"
-        aria-label="Urdu translations on. Switch to English only"
-        title="Switch to English only"
-      >
-        <span class="lang-toggle__add">+ <span lang="ur" dir="rtl" data-keep-ur>اردو</span></span>
-        <span class="lang-toggle__on">EN<span class="lang-toggle__plus" aria-hidden="true">+</span><span lang="ur" dir="rtl" data-keep-ur>اردو</span></span>
-      </button>
-      <DemoButton position="header" type={type} size="sm" label="Free demo" class="site-header__cta" />
+      <details class="lang-menu" data-lang-menu>
+        <summary class="lang-toggle" aria-label="Language: English and Urdu. Change language" data-lang-summary>
+          <span class="lang-toggle__label lang-toggle__label--bi">EN<span class="lang-toggle__plus" aria-hidden="true">+</span><span lang="ur" dir="rtl" data-keep-ur>اردو</span></span>
+          <span class="lang-toggle__label lang-toggle__label--en">EN</span>
+          <span class="lang-toggle__label lang-toggle__label--ur"><span lang="ur" dir="rtl" data-keep-ur>اردو</span></span>
+        </summary>
+        <div class="lang-menu__panel" role="group" aria-label="Language">
+          <button type="button" class="lang-menu__opt" data-lang-set="bi" aria-pressed="true" data-track="lang-bi">
+            English + <span lang="ur" dir="rtl" data-keep-ur>اردو</span>
+          </button>
+          {urduOnly && (
+            <button type="button" class="lang-menu__opt" data-lang-set="ur" aria-pressed="false" data-track="lang-ur">
+              <span lang="ur" dir="rtl" data-keep-ur>صرف اردو</span>
+            </button>
+          )}
+          <button type="button" class="lang-menu__opt" data-lang-set="en" aria-pressed="false" data-track="lang-en">
+            English only
+          </button>
+        </div>
+      </details>
+      <DemoButton position="header" type={type} size="sm" label="Free demo" labelUr="مفت ڈیمو" class="site-header__cta" />
       <details class="nav-menu" data-nav-menu>
         <summary class="nav-menu__btn" aria-label="Menu">
           <span class="nav-menu__open"><Icon name="menu" size={22} /></span>
@@ -49,7 +59,7 @@ const links = [
         <nav aria-label="Main menu" class="nav-menu__panel">
           <ul>
             {links.map((l) => (
-              <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
+              <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}><span data-en>{l.label}</span><span lang="ur" dir="rtl" data-ur-only>{l.ur}</span></a></li>
             ))}
           </ul>
         </nav>
@@ -87,27 +97,45 @@ const links = [
     .logo { view-transition-name: nx-brand; }
   }
   .site-header__actions { margin-left: auto; display: inline-flex; align-items: center; gap: var(--nx-space-2); flex-shrink: 0; }
+  .lang-menu { position: relative; }
   .lang-toggle {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: var(--nx-tap); padding: 0 0.7rem;
+    min-height: var(--nx-tap); min-width: var(--nx-tap); padding: 0 0.7rem;
     border-radius: var(--nx-radius-pill);
-    border: 1px solid #8a8a86;
-    background: var(--nx-panel);
-    color: var(--nx-text);
+    border: 1px solid var(--nx-text);
+    background: var(--nx-text);
+    color: var(--nx-page);
     font-size: 0.8125rem; font-weight: 600; line-height: 1;
-    cursor: pointer; white-space: nowrap;
+    cursor: pointer; white-space: nowrap; list-style: none;
   }
-  .lang-toggle:hover { border-color: var(--nx-text); background: var(--nx-page); }
-  .lang-toggle__add { display: inline-flex; align-items: center; gap: 0.25rem; }
-  .lang-toggle__on { display: none; align-items: center; gap: 0.2rem; }
+  .lang-toggle::-webkit-details-marker { display: none; }
+  .lang-toggle__label { display: none; align-items: center; gap: 0.2rem; }
   .lang-toggle__plus { opacity: 0.7; font-weight: 400; }
-  .lang-toggle [lang='ur'] { font-size: 15px; line-height: 2; }
-  :global(html:not([data-lang='en'])) .lang-toggle { background: var(--nx-text); color: var(--nx-page); border-color: var(--nx-text); }
-  :global(html:not([data-lang='en'])) .lang-toggle__add { display: none; }
-  :global(html:not([data-lang='en'])) .lang-toggle__on { display: inline-flex; }
+  .lang-toggle [lang='ur'], .lang-menu__opt [lang='ur'] { font-size: 15px; line-height: 2; }
+  :global(html:not([data-lang])) .lang-toggle__label--bi,
+  :global(html[data-lang='en']) .lang-toggle__label--en,
+  :global(html[data-lang='ur']) .lang-toggle__label--ur { display: inline-flex; }
+  :global(html[data-lang='en']) .lang-toggle { background: var(--nx-panel); color: var(--nx-text); border-color: #8a8a86; }
+  .lang-menu__panel {
+    /* Physical right edge in both directions: the toggle sits at the right of the header in
+       English and at the left in Urdu, and right:0 keeps the panel on screen in both. */
+    position: absolute; top: calc(100% + 8px); right: 0; z-index: 50;
+    display: grid; gap: 0.25rem; min-width: 12rem; padding: 0.4rem;
+    background: var(--bg); border: 2px solid var(--ink); border-radius: 14px;
+    box-shadow: var(--shadow-float);
+  }
+  .lang-menu:not([open]) .lang-menu__panel { display: none; }
+  .lang-menu__opt {
+    display: flex; align-items: center; gap: 0.35rem; min-height: var(--nx-tap); padding: 0 0.85rem;
+    border: 0; border-radius: 10px; background: transparent; color: var(--ink);
+    font: 600 0.9375rem/1.2 var(--nx-font-body); text-align: start; cursor: pointer;
+  }
+  .lang-menu__opt:hover { background: var(--soft); }
+  .lang-menu__opt[aria-pressed='true'] { background: var(--sign); color: var(--signInk); }
 
   /* Phone and tablet menu (below 880px the inline nav is hidden). <details> works with no JS. */
   .nav-menu { position: static; }
+  .nav-menu:not([open]) .nav-menu__panel { display: none; }
   .nav-menu__btn {
     display: grid; place-items: center;
     width: var(--nx-tap); height: var(--nx-tap);

@@ -22,6 +22,7 @@ interface Props {
   hideStickyDemo?: boolean;
   bodyClass?: string;
   themeColor?: string;
+  urduOnly?: boolean; // false on pages with almost no Urdu (e.g. /global): Urdu-only mode falls back to both
 }
 const {
   title,
@@ -34,6 +35,7 @@ const {
   hideStickyDemo = false,
   bodyClass,
   themeColor = '#ffc414',
+  urduOnly = true,
 } = Astro.props;
 
 const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
@@ -42,7 +44,7 @@ const ogUrl = `${site.url}${ogImage}`;
 const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
 ---
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-urdu-only={urduOnly ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -77,14 +79,18 @@ const showAnalytics = !isPlaceholder(site.cfAnalyticsToken);
 
     <script is:inline>
       document.documentElement.classList.add('nx-js');
-      try { if (localStorage.getItem('nx_lang') === 'en') document.documentElement.dataset.lang = 'en'; } catch {}
+      try {
+        var m = localStorage.getItem('nx_lang'), h = document.documentElement;
+        if (m === 'ur' && h.hasAttribute('data-urdu-only')) { h.dataset.lang = 'ur'; h.dir = 'rtl'; }
+        else if (m === 'en') h.dataset.lang = 'en';
+      } catch {}
     </script>
 
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body class={bodyClass}>
     <a href="#main" class="skip-link">Skip to content</a>
-    <Header type={type} />
+    <Header type={type} urduOnly={urduOnly} />
     <main id="main">
       <slot />
     </main>

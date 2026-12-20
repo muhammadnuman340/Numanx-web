@@ -7,11 +7,21 @@ interface Props {
   type?: string; // business slug, pre-selects the form
   showUrdu?: boolean;
   label?: string;
+  labelUr?: string; // shown in Urdu-only mode
   size?: 'sm' | 'md';
   block?: boolean;
   class?: string;
 }
-const { position, type, showUrdu = false, label = 'Get your FREE demo website', size = 'md', block = false, class: className } = Astro.props;
+const {
+  position,
+  type,
+  showUrdu = false,
+  label = 'Get your FREE demo website',
+  labelUr = 'مفت ڈیمو ویب سائٹ حاصل کریں',
+  size = 'md',
+  block = false,
+  class: className,
+} = Astro.props;
 const href = type ? `/demo?type=${type}` : '/demo';
 ---
 <a
@@ -20,8 +30,8 @@ const href = type ? `/demo?type=${type}` : '/demo';
   data-track={`demo-${position}`}
 >
   <span class="demo-btn__text">
-    <span>{label}</span>
-    {showUrdu && <span lang="ur" dir="rtl">مفت ڈیمو ویب سائٹ حاصل کریں</span>}
+    <span data-en data-demo-label>{label}</span>
+    {showUrdu ? <span lang="ur" dir="rtl">{labelUr}</span> : <span lang="ur" dir="rtl" data-ur-only>{labelUr}</span>}
   </span>
   <Icon name="arrow-right" />
 </a>

@@ -25,6 +25,7 @@ import {
   Megaphone,
   MessageCircle,
   Minus,
+  Plus,
   Phone,
   Pill,
   RefreshCw,
@@ -77,6 +78,7 @@ export const icons = {
   megaphone: Megaphone,
   whatsapp: MessageCircle, // Lucide has no brand icons; a chat bubble stands in for WhatsApp
   minus: Minus,
+  plus: Plus,
   phone: Phone,
   pill: Pill,
   refresh: RefreshCw,

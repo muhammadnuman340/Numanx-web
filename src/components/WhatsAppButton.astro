@@ -9,12 +9,13 @@ interface Props {
   message: string;
   position: string; // hero, sticky, float, cta-2, package-business ...
   label?: string;
+  labelUr?: string; // shown in Urdu-only mode
   variant?: 'wa' | 'ghost' | 'secondary' | 'primary' | 'dark';
   size?: 'sm' | 'md';
   block?: boolean;
   class?: string;
 }
-const { message, position, label = 'Chat on WhatsApp', variant = 'wa', size = 'md', block = false, class: className } = Astro.props;
+const { message, position, label = 'Chat on WhatsApp', labelUr = 'واٹس ایپ پر بات کریں', variant = 'wa', size = 'md', block = false, class: className } = Astro.props;
 const href = waLink({ message, position });
 const cls = variant === 'ghost' ? 'btn--ghost' : 'btn--wa';
 ---
@@ -26,6 +27,7 @@ const cls = variant === 'ghost' ? 'btn--ghost' : 'btn--wa';
   data-track={`wa-${position}`}
 >
   <Icon name="whatsapp" />
-  <span>{label}</span>
+  <span data-en data-wa-label>{label}</span>
+  <span lang="ur" dir="rtl" data-ur-only>{labelUr}</span>
   <span class="sr-only">(opens WhatsApp)</span>
 </a>
