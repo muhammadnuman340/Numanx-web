@@ -5,7 +5,7 @@ import photo from '../../assets/numan.jpg';
 import SectionHeading from '../SectionHeading.astro';
 import Icon from '../Icon.astro';
 import { site, isPlaceholder } from '../../data/site';
-import { liveDemos } from '../../data/liveDemos';
+import { demos } from '../../data/demos';
 import { waLink } from '../../lib/whatsapp';
 import type { IconName } from '../../lib/icons';
 
@@ -128,13 +128,13 @@ const orderedProof = [...site.proof].sort((a, b) => Number(b.name.includes('Tool
           );
         })}
         <li class="bento__wide">
-          <a href="/#samples" class="card about__link">
+          <a href="/work" class="card about__link" data-track="about-samples">
             <div class="about__link-head">
-              <strong>{liveDemos.length} Interactive Business Demos <Icon name="arrow-right" size={16} /></strong>
+              <strong>{demos.length} sample websites <Icon name="arrow-right" size={16} /></strong>
               <span class="badge badge--outline about__pill">Sample designs</span>
             </div>
-            <span class="small muted">Restaurants, clinics, a school, a shop, a salon and a property portal. Try menus, booking forms and calculators live.</span>
-            <span class="small gold">Open samples above</span>
+            <span class="small muted">Restaurants, clinics, schools, shops, salons, hotels and more, sorted by package. Try menus, booking forms and calculators live.</span>
+            <span class="small gold">web.numanxstudio.com/work</span>
           </a>
         </li>
       </ul>
@@ -185,4 +185,19 @@ const orderedProof = [...site.proof].sort((a, b) => Number(b.name.includes('Tool
   .about__link-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
   .about__link strong { display: inline-flex; align-items: center; gap: 0.35rem; }
   .about__pill { padding: 0.15rem 0.55rem; font-size: 0.8125rem; line-height: 1.35; }
+
+  /* Phones: a small portrait, two-up facts with labels only, and the proof as a short link list.
+     The phone number and details are in the bottom bar and the footer already. */
+  @media (max-width: 599px) {
+    .about { gap: var(--nx-space-4); }
+    .about__media { max-width: 7.5rem; border-radius: 50%; }
+    .about__img { aspect-ratio: 1; object-position: center 18%; }
+    .about__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nx-space-2); }
+    .about__fact { padding: 0.6rem 0.75rem; }
+    .about__fact .small { display: none; }
+    .about__h { margin-top: var(--nx-space-5); }
+    .about__proof { display: grid !important; grid-template-columns: 1fr !important; gap: var(--nx-space-2) !important; }
+    .about__proof .about__link { padding: 0.75rem 1rem; }
+    .about__proof .about__link > .small { display: none; }
+  }
 </style>

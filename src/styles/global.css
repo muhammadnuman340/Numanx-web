@@ -332,8 +332,21 @@ h1, h2, h3, p, li, td, th, label { overflow-wrap: break-word; }
 p[lang='ur'], div[lang='ur'], li > span[lang='ur'], .bi__ur { width: fit-content; max-width: 100%; }
 .center p[lang='ur'] { margin-inline: auto; }
 
-/* Bilingual toggle: when the visitor chooses English-only, hide Urdu lines cleanly */
+/* Language modes (src/scripts/lang.ts). No attribute = English + Urdu.
+   English only: Urdu lines are hidden.
+   Urdu only: English that has an Urdu twin ([data-en]) is hidden, Urdu-only labels appear,
+   and the page is mirrored (dir="rtl" on <html>). English with no twin stays as a fallback. */
 html[data-lang='en'] [lang='ur']:not([data-keep-ur]) { display: none !important; }
+html:not([data-lang='ur']) [data-ur-only] { display: none !important; }
+html[data-lang='ur'] [data-en],
+html[data-lang='ur'] [data-bi-only] { display: none !important; }
+/* Mixed text in Urdu mode: each paragraph takes the direction of its own first letter,
+   so an English fallback line still reads left to right. */
+html[data-lang='ur'] :is(p, li, h1, h2, h3, h4, td, th, label, legend, summary, figcaption, dt, dd, a, button) { unicode-bidi: plaintext; }
+/* Prices and phone numbers always read left to right (45,000+ never becomes +45,000). */
+html[data-lang='ur'] :is(.price, .pk__amount, .sw__tier-price, .dcard__pkg, .work-chip__price, .work-group__price, .lad__price) { direction: ltr; unicode-bidi: isolate; }
+html[data-lang='ur'] :is(.bi__ur, .dcard__ur, .sh__ur, .muted[lang='ur']) { color: var(--ink); }
+html[data-lang='ur'] [data-ur-only][lang='ur'] { font-family: var(--nx-font-urdu); line-height: var(--nx-urdu-leading); font-weight: 400; letter-spacing: 0; }
 
 /* Editorial scroll-driven entry reveal (desktop/tablet below-the-fold; avoids 26 view-timelines on slow mobile CPUs) */
 @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {

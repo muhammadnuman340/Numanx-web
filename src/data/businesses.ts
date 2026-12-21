@@ -21,11 +21,20 @@ export interface Business {
   h1: string;
   h1Ur: string;
   intro: string;
+  introUr: string;
   pain: { title: string; text: string; ur: string };
   features: Feature[];
   /** accent: the sample site's own brand colour in the mock phone (display only, white text sits on it). */
   sample: { label: string; tagline: string; sections: string[]; cta: string; accent: string };
   waMessage: string;
+  faqs: TradeFaq[]; // 3 to 5 questions only this kind of business asks, in English and Urdu
+}
+
+export interface TradeFaq {
+  q: string;
+  qUr: string;
+  a: string;
+  aUr: string;
 }
 
 export const businesses: Business[] = [
@@ -64,6 +73,12 @@ export const businesses: Business[] = [
       accent: '#a93a1c',
     },
     waMessage: 'Hi Numan, I saw your Restaurants page. I want a free demo for my restaurant.',
+    introUr: "بھوکے گاہک آرڈر سے پہلے گوگل پر ڈھونڈتے ہیں۔ انہیں اپنا مینو، قیمتیں اور ایک بٹن دکھائیں جو آرڈر سیدھا آپ کے واٹس ایپ پر بھیجے۔",
+    faqs: [
+      { q: "Can customers order food from the website?", qUr: "کیا گاہک ویب سائٹ سے کھانا آرڈر کر سکتے ہیں؟", a: "Yes. They pick dishes and the order arrives on your WhatsApp with the total. You confirm it and deliver the way you do now. No app and no commission.", aUr: "جی ہاں۔ گاہک کھانا چنتے ہیں اور آرڈر کل رقم کے ساتھ آپ کے واٹس ایپ پر آ جاتا ہے۔ آپ تصدیق کریں اور پہلے کی طرح ڈیلیور کریں۔ نہ کوئی ایپ، نہ کمیشن۔" },
+      { q: "Can I change menu prices later?", qUr: "کیا بعد میں مینو کی قیمتیں بدل سکتا ہوں؟", a: "Yes. Send the new prices on WhatsApp and I update the site. The care plan includes up to 2 small edits a month.", aUr: "جی ہاں۔ نئی قیمتیں واٹس ایپ پر بھیجیں، میں ویب سائٹ اپڈیٹ کر دوں گا۔ ماہانہ پلان میں ہر مہینے 2 چھوٹی تبدیلیاں شامل ہیں۔" },
+      { q: "Can people book a table?", qUr: "کیا لوگ ٹیبل بک کر سکتے ہیں؟", a: "Yes, on Business and Signature. A booking form sends the date, time and number of guests to your WhatsApp, and you confirm it yourself.", aUr: "جی ہاں، بزنس اور سگنیچر پیکج میں۔ بکنگ فارم تاریخ، وقت اور مہمانوں کی تعداد آپ کے واٹس ایپ پر بھیجتا ہے، اور تصدیق آپ خود کرتے ہیں۔" },
+    ],
   },
   {
     slug: 'clinics',
@@ -100,6 +115,12 @@ export const businesses: Business[] = [
       accent: '#0b6b80',
     },
     waMessage: 'Hi Numan, I saw your Clinics page. I want a free demo for my clinic.',
+    introUr: "مریض تین چیزیں چاہتے ہیں: آپ کے اوقات، آپ کی جگہ، اور وقت لینے کا آسان طریقہ۔ تینوں ایک صفحے پر دیں۔",
+    faqs: [
+      { q: "Can patients book appointments online?", qUr: "کیا مریض آن لائن اپائنٹمنٹ لے سکتے ہیں؟", a: "Yes. They choose a doctor or service and a time, and the request comes to your WhatsApp. You confirm it, so the schedule stays in your hands.", aUr: "جی ہاں۔ مریض ڈاکٹر یا سروس اور وقت چنتے ہیں، اور درخواست آپ کے واٹس ایپ پر آتی ہے۔ تصدیق آپ کرتے ہیں، اس لیے شیڈول آپ کے ہاتھ میں رہتا ہے۔" },
+      { q: "Can the site show each doctor's timings and fee?", qUr: "کیا ویب سائٹ پر ہر ڈاکٹر کے اوقات اور فیس دکھ سکتی ہے؟", a: "Yes. Each doctor's days, hours and fee are listed, and I update them when they change.", aUr: "جی ہاں۔ ہر ڈاکٹر کے دن، اوقات اور فیس لکھی ہوتی ہے، اور بدلنے پر میں اپڈیٹ کر دیتا ہوں۔" },
+      { q: "Can a lab list its tests and prices?", qUr: "کیا لیبارٹری اپنے ٹیسٹ اور قیمتیں دکھا سکتی ہے؟", a: "Yes. Tests can be listed with the price, fasting rule and report time, like the Meridian Diagnostics sample.", aUr: "جی ہاں۔ ٹیسٹ قیمت، خالی پیٹ کی شرط اور رپورٹ کے وقت کے ساتھ لکھے جا سکتے ہیں، جیسے Meridian Diagnostics کے نمونے میں۔" },
+    ],
   },
   {
     slug: 'schools',
@@ -136,6 +157,12 @@ export const businesses: Business[] = [
       accent: '#1d4f91',
     },
     waMessage: 'Hi Numan, I saw your Schools page. I want a free demo for my school.',
+    introUr: "والدین اسکول جانے سے پہلے فون پر اسکولوں کا موازنہ کرتے ہیں۔ انہیں اپنا کیمپس، اساتذہ اور داخلے کا آسان فارم دکھائیں۔",
+    faqs: [
+      { q: "Can parents apply for admission online?", qUr: "کیا والدین آن لائن داخلے کی درخواست دے سکتے ہیں؟", a: "Yes. The admission form sends the child's name, class and the parent's number to your WhatsApp. Your office follows up as usual.", aUr: "جی ہاں۔ داخلہ فارم بچے کا نام، کلاس اور والدین کا نمبر آپ کے واٹس ایپ پر بھیجتا ہے۔ آپ کا دفتر پہلے کی طرح رابطہ کرتا ہے۔" },
+      { q: "Can the website show our fee structure?", qUr: "کیا ویب سائٹ پر فیس کا ڈھانچہ دکھ سکتا ہے؟", a: "Yes. Fees can be listed by class, and a Business site can include a fee calculator like The Crescent School sample.", aUr: "جی ہاں۔ کلاس کے حساب سے فیس لکھی جا سکتی ہے، اور بزنس ویب سائٹ میں The Crescent School کے نمونے جیسا فیس کیلکولیٹر بھی ہو سکتا ہے۔" },
+      { q: "Can we post notices and holidays?", qUr: "کیا ہم نوٹس اور چھٹیوں کا اعلان لگا سکتے ہیں؟", a: "Yes. Send them to me on WhatsApp and I add them. The care plan includes up to 2 small edits a month.", aUr: "جی ہاں۔ واٹس ایپ پر بھیجیں، میں لگا دوں گا۔ ماہانہ پلان میں ہر مہینے 2 چھوٹی تبدیلیاں شامل ہیں۔" },
+    ],
   },
   {
     slug: 'shops',
@@ -172,6 +199,12 @@ export const businesses: Business[] = [
       accent: '#8a5414',
     },
     waMessage: 'Hi Numan, I saw your Shops page. I want a free demo for my shop.',
+    introUr: "اپنی چیزیں تصویروں اور قیمتوں کے ساتھ دکھائیں۔ کوئٹہ، کراچی یا دبئی کے گاہک ایک ٹیپ میں واٹس ایپ پر آرڈر کر سکتے ہیں۔",
+    faqs: [
+      { q: "Can customers order from my shop online?", qUr: "کیا گاہک میری دکان سے آن لائن آرڈر کر سکتے ہیں؟", a: "Yes. They pick items and the order comes to your WhatsApp. You confirm the price and the delivery.", aUr: "جی ہاں۔ گاہک چیزیں چنتے ہیں اور آرڈر آپ کے واٹس ایپ پر آتا ہے۔ قیمت اور ڈیلیوری کی تصدیق آپ کرتے ہیں۔" },
+      { q: "Can I show today's prices?", qUr: "کیا میں آج کے ریٹ دکھا سکتا ہوں؟", a: "Yes. A price board like the Signal Mobiles or Khyber Meva samples. Send changes on WhatsApp and I update them.", aUr: "جی ہاں۔ Signal Mobiles یا Khyber Meva کے نمونوں جیسا ریٹ بورڈ۔ تبدیلیاں واٹس ایپ پر بھیجیں، میں اپڈیٹ کر دوں گا۔" },
+      { q: "Do I need a payment gateway?", qUr: "کیا مجھے پیمنٹ گیٹ وے چاہیے؟", a: "No. Orders come to WhatsApp, and you take payment the way you already do: cash on delivery, JazzCash, Easypaisa or bank transfer.", aUr: "نہیں۔ آرڈر واٹس ایپ پر آتے ہیں، اور ادائیگی آپ پہلے کی طرح لیتے ہیں: کیش آن ڈیلیوری، جاز کیش، ایزی پیسہ یا بینک ٹرانسفر۔" },
+    ],
   },
   {
     slug: 'real-estate',
@@ -208,6 +241,12 @@ export const businesses: Business[] = [
       accent: '#2f4a5f',
     },
     waMessage: 'Hi Numan, I saw your Real Estate page. I want a free demo for my property business.',
+    introUr: "جو پلاٹ، مکان اور دکانیں آپ بیچ رہے ہیں، سب ایک صفحے پر رکھیں، تصویر، قیمت اور علاقے کے ساتھ، اور ہر لسٹنگ پر آپ کا واٹس ایپ۔",
+    faqs: [
+      { q: "Can I list plots and houses?", qUr: "کیا میں پلاٹ اور مکان لسٹ کر سکتا ہوں؟", a: "Yes. Each listing gets photos, size, price and location, with a WhatsApp button that names the listing.", aUr: "جی ہاں۔ ہر لسٹنگ میں تصاویر، سائز، قیمت اور جگہ ہوتی ہے، اور واٹس ایپ بٹن جو اسی لسٹنگ کا نام بھیجتا ہے۔" },
+      { q: "Can buyers compare two listings?", qUr: "کیا خریدار دو لسٹنگز کا موازنہ کر سکتے ہیں؟", a: "On a Signature site, yes. Buyers can put two listings side by side on one sheet, like the Keystone Property Advisors sample.", aUr: "سگنیچر ویب سائٹ میں جی ہاں۔ خریدار دو لسٹنگز ایک شیٹ پر ساتھ ساتھ دیکھ سکتے ہیں، جیسے Keystone Property Advisors کے نمونے میں۔" },
+      { q: "Who adds new listings?", qUr: "نئی لسٹنگز کون لگائے گا؟", a: "I do. Send the photos and details on WhatsApp. The care plan includes up to 2 small edits a month, and I tell you the price of anything bigger first.", aUr: "میں لگاؤں گا۔ تصاویر اور تفصیل واٹس ایپ پر بھیجیں۔ ماہانہ پلان میں ہر مہینے 2 چھوٹی تبدیلیاں شامل ہیں، اور بڑے کام کی قیمت پہلے بتاؤں گا۔" },
+    ],
   },
   {
     slug: 'salons',
@@ -244,6 +283,12 @@ export const businesses: Business[] = [
       accent: '#a8385f',
     },
     waMessage: 'Hi Numan, I saw your Salons page. I want a free demo for my salon.',
+    introUr: "نئے گاہک بکنگ سے پہلے آپ کا کام اور قیمتیں دیکھنا چاہتے ہیں۔ دونوں دکھائیں، اور ایک ٹیپ میں بکنگ کرنے دیں۔",
+    faqs: [
+      { q: "Can clients book online?", qUr: "کیا گاہک آن لائن بکنگ کر سکتے ہیں؟", a: "Yes. They choose a service and a time, and the booking request comes to your WhatsApp for you to confirm.", aUr: "جی ہاں۔ گاہک سروس اور وقت چنتے ہیں، اور بکنگ کی درخواست آپ کے واٹس ایپ پر آتی ہے، تصدیق آپ کرتے ہیں۔" },
+      { q: "Can I show bridal packages with prices?", qUr: "کیا میں برائیڈل پیکج قیمتوں کے ساتھ دکھا سکتی ہوں؟", a: "Yes. Like the Rose & Mehndi sample, a bride can enter her wedding date and see each visit with its price.", aUr: "جی ہاں۔ Rose & Mehndi کے نمونے کی طرح دلہن شادی کی تاریخ ڈال کر ہر وزٹ اور اس کی قیمت دیکھ سکتی ہے۔" },
+      { q: "Will it suit a ladies-only salon?", qUr: "کیا یہ صرف خواتین کے سیلون کے لیے ٹھیک ہے؟", a: "Yes. The site can say ladies only, mention female staff and use photos without faces. You decide what is shown.", aUr: "جی ہاں۔ ویب سائٹ پر صرف خواتین اور خاتون عملہ لکھا جا سکتا ہے، اور تصاویر بغیر چہرے کے۔ کیا دکھانا ہے، یہ آپ طے کرتی ہیں۔" },
+    ],
   },
   {
     slug: 'pharmacies',
@@ -280,6 +325,12 @@ export const businesses: Business[] = [
       accent: '#17703f',
     },
     waMessage: 'Hi Numan, I saw your Pharmacies page. I want a free demo for my pharmacy.',
+    introUr: "جب کسی کو دوا چاہیے تو وہ قریب کی کھلی فارمیسی ڈھونڈتا ہے۔ یقینی بنائیں کہ وہ آپ کی ہو، اوقات اور واٹس ایپ آرڈر بٹن کے ساتھ۔",
+    faqs: [
+      { q: "Can customers order medicines online?", qUr: "کیا گاہک آن لائن دوائیں منگوا سکتے ہیں؟", a: "They make a list and send it to your WhatsApp. Your pharmacist checks it and confirms the price before delivery, like the CarePlus Pharmacy sample.", aUr: "گاہک لسٹ بنا کر آپ کے واٹس ایپ پر بھیجتے ہیں۔ آپ کا فارماسسٹ چیک کر کے ڈیلیوری سے پہلے قیمت کی تصدیق کرتا ہے، جیسے CarePlus Pharmacy کے نمونے میں۔" },
+      { q: "What about prescriptions?", qUr: "نسخے کا کیا ہوگا؟", a: "A website link cannot attach a photo to a WhatsApp message, so the site asks customers to send the prescription photo in the WhatsApp chat.", aUr: "ویب سائٹ کا لنک واٹس ایپ میسج کے ساتھ تصویر نہیں لگا سکتا، اس لیے ویب سائٹ گاہک کو کہتی ہے کہ نسخے کی تصویر واٹس ایپ چیٹ میں بھیجیں۔" },
+      { q: "Can I show 24-hour timings and delivery areas?", qUr: "کیا میں 24 گھنٹے کے اوقات اور ڈیلیوری ایریا دکھا سکتا ہوں؟", a: "Yes. Your timings, delivery areas and number are listed clearly, with a call button and a WhatsApp button.", aUr: "جی ہاں۔ آپ کے اوقات، ڈیلیوری ایریا اور نمبر صاف لکھے ہوتے ہیں، کال اور واٹس ایپ بٹن کے ساتھ۔" },
+    ],
   },
   {
     slug: 'academies',
@@ -316,6 +367,12 @@ export const businesses: Business[] = [
       accent: '#0d6b63',
     },
     waMessage: 'Hi Numan, I saw your Academies page. I want a free demo for my academy.',
+    introUr: "طلبہ اور والدین مضمون اور علاقے سے ڈھونڈتے ہیں۔ اپنے کورس، بیچ کے اوقات اور فیس دکھائیں، اور فون سے رجسٹریشن ہونے دیں۔",
+    faqs: [
+      { q: "Can students see the timetable?", qUr: "کیا طلبہ ٹائم ٹیبل دیکھ سکتے ہیں؟", a: "Yes. A weekly timetable that filters by class and subject, like the Brightpath Academy sample.", aUr: "جی ہاں۔ کلاس اور مضمون کے حساب سے ہفتہ وار ٹائم ٹیبل، جیسے Brightpath Academy کے نمونے میں۔" },
+      { q: "Can students register online?", qUr: "کیا طلبہ آن لائن رجسٹر ہو سکتے ہیں؟", a: "Yes. The registration or free-class request comes to your WhatsApp with the student's class and subject.", aUr: "جی ہاں۔ رجسٹریشن یا مفت کلاس کی درخواست طالب علم کی کلاس اور مضمون کے ساتھ آپ کے واٹس ایپ پر آتی ہے۔" },
+      { q: "Can I post new batches and timings?", qUr: "کیا میں نئے بیچ اور اوقات لگا سکتا ہوں؟", a: "Yes. Send them on WhatsApp and I add them. The care plan includes up to 2 small edits a month.", aUr: "جی ہاں۔ واٹس ایپ پر بھیجیں، میں لگا دوں گا۔ ماہانہ پلان میں ہر مہینے 2 چھوٹی تبدیلیاں شامل ہیں۔" },
+    ],
   },
   {
     slug: 'ecommerce',
@@ -352,6 +409,12 @@ export const businesses: Business[] = [
       accent: '#1e3a5f',
     },
     waMessage: 'Hi Numan, I saw your E-Commerce & COD page. I want a free demo for my online store.',
+    introUr: "مہنگے ماہانہ بلوں اور انسٹاگرام کے الجھے میسجز سے بچیں۔ اپنی چیزیں صاف دکھائیں اور مکمل کیش آن ڈیلیوری آرڈر سیدھے واٹس ایپ پر لیں۔",
+    faqs: [
+      { q: "Does it work with cash on delivery?", qUr: "کیا یہ کیش آن ڈیلیوری کے ساتھ چلتا ہے؟", a: "Yes. The order comes to your WhatsApp with the items, the city and the address, and you confirm before sending. The Khyber Meva and Oudh & Amber samples both take cash on delivery.", aUr: "جی ہاں۔ آرڈر چیزوں، شہر اور پتے کے ساتھ آپ کے واٹس ایپ پر آتا ہے، اور بھیجنے سے پہلے آپ تصدیق کرتے ہیں۔ Khyber Meva اور Oudh & Amber کے نمونے دونوں کیش آن ڈیلیوری لیتے ہیں۔" },
+      { q: "Do I need a payment gateway?", qUr: "کیا مجھے پیمنٹ گیٹ وے چاہیے؟", a: "No. You take payment the way you already do: cash on delivery, JazzCash, Easypaisa or bank transfer.", aUr: "نہیں۔ ادائیگی آپ پہلے کی طرح لیتے ہیں: کیش آن ڈیلیوری، جاز کیش، ایزی پیسہ یا بینک ٹرانسفر۔" },
+      { q: "Can I add products myself?", qUr: "کیا میں خود پروڈکٹس لگا سکتا ہوں؟", a: "With the admin panel on a Signature site, yes. Otherwise send them to me on WhatsApp and I add them.", aUr: "سگنیچر ویب سائٹ کے ایڈمن پینل سے جی ہاں۔ ورنہ واٹس ایپ پر بھیجیں، میں لگا دوں گا۔" },
+    ],
   },
   {
     slug: 'hotels',
@@ -388,6 +451,12 @@ export const businesses: Business[] = [
       accent: '#6b4423',
     },
     waMessage: 'Hi Numan, I saw your Hotels & Travel page. I want a free demo for my hotel or travel business.',
+    introUr: "شہر سے باہر کے مہمان کمرہ یا ٹور بک کرنے سے پہلے گوگل دیکھتے ہیں۔ اصل کمروں کی تصاویر، واضح ریٹ اور واٹس ایپ پر سیدھی بکنگ دکھائیں۔",
+    faqs: [
+      { q: "Can guests see the price for their dates?", qUr: "کیا مہمان اپنی تاریخوں کی قیمت دیکھ سکتے ہیں؟", a: "Yes. Like the Kundal Pines sample, guests pick dates and a room and see the price for each night.", aUr: "جی ہاں۔ Kundal Pines کے نمونے کی طرح مہمان تاریخیں اور کمرہ چن کر ہر رات کی قیمت دیکھتے ہیں۔" },
+      { q: "Do I pay commission on bookings?", qUr: "کیا بکنگ پر کمیشن دینا ہوگا؟", a: "No. Booking requests come straight to your WhatsApp, so there is no booking-site commission.", aUr: "نہیں۔ بکنگ کی درخواستیں سیدھی آپ کے واٹس ایپ پر آتی ہیں، اس لیے کسی بکنگ سائٹ کا کمیشن نہیں۔" },
+      { q: "Can I show different prices by season?", qUr: "کیا میں موسم کے حساب سے الگ قیمتیں دکھا سکتا ہوں؟", a: "Yes. Prices can change by month or season, and I update them when you send new rates.", aUr: "جی ہاں۔ قیمتیں مہینے یا موسم کے حساب سے بدل سکتی ہیں، اور نئے ریٹ بھیجنے پر میں اپڈیٹ کر دیتا ہوں۔" },
+    ],
   },
   {
     slug: 'contractors',
@@ -424,6 +493,12 @@ export const businesses: Business[] = [
       accent: '#165b33',
     },
     waMessage: 'Hi Numan, I saw your Contractors & Solar page. I want a free demo for my service business.',
+    introUr: "سولر یا مرمت کا ایک کام ہی ویب سائٹ کی قیمت کئی گنا پوری کر دیتا ہے۔ مکمل کیے ہوئے کام، سروس ایریا اور تیز کوٹیشن فارم دکھائیں۔",
+    faqs: [
+      { q: "Can customers ask for a quote?", qUr: "کیا گاہک کوٹیشن مانگ سکتے ہیں؟", a: "Yes. They pick the job, see a starting price and send a request with a time slot to your WhatsApp, like the FixPro Home Services sample.", aUr: "جی ہاں۔ گاہک کام چنتے ہیں، شروع کی قیمت دیکھتے ہیں اور وقت کے ساتھ درخواست آپ کے واٹس ایپ پر بھیجتے ہیں، جیسے FixPro Home Services کے نمونے میں۔" },
+      { q: "Can I show my past work?", qUr: "کیا میں اپنا پچھلا کام دکھا سکتا ہوں؟", a: "Yes. Photos of your real jobs, with the area and the type of work. Only your own photos, never stock pictures passed off as yours.", aUr: "جی ہاں۔ آپ کے اصل کاموں کی تصاویر، علاقے اور کام کی قسم کے ساتھ۔ صرف آپ کی اپنی تصاویر۔" },
+      { q: "Can a solar company show savings?", qUr: "کیا سولر کمپنی بچت دکھا سکتی ہے؟", a: "Yes. Like the SunCraft Solar sample, a customer enters their monthly bill and sees a rough system size and saving, clearly marked as an estimate.", aUr: "جی ہاں۔ SunCraft Solar کے نمونے کی طرح گاہک ماہانہ بل ڈال کر سسٹم کا اندازاً سائز اور بچت دیکھتا ہے، صاف لکھا ہوتا ہے کہ یہ اندازہ ہے۔" },
+    ],
   },
 ];
 

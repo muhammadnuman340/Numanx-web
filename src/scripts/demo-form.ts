@@ -86,6 +86,8 @@ function buildMessage(form: HTMLFormElement) {
     `City / Area: ${value(form, 'area')}`,
     `Have a logo: ${value(form, 'logo') || 'Not sure'}`,
   ];
+  const tier = chosenTier();
+  if (tier) lines.push(`Package I'm looking at: ${tier}`);
   const phone = value(form, 'phone');
   if (phone) lines.push(`Callback number: ${phone}`);
   const extra = value(form, 'extra');
@@ -94,9 +96,25 @@ function buildMessage(form: HTMLFormElement) {
   return withSource(lines.join('\n'), getSource());
 }
 
+function stored(key: string): string | null {
+  try {
+    return sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+// The package picked in the hero switcher (?tier= or remembered for the visit), if any.
+const TIERS: Record<string, string> = { starter: 'Starter', business: 'Business', signature: 'Signature' };
+function chosenTier(): string | null {
+  const t = new URLSearchParams(location.search).get('tier') || stored('nx_tier');
+  return t && TIERS[t] ? TIERS[t] : null;
+}
+
 function init(form: HTMLFormElement) {
-  // Pre-select the business type when arriving from a business page: /demo?type=restaurants
-  const type = new URLSearchParams(location.search).get('type');
+  // Pre-select the business type: from the link (/demo?type=restaurants), or the type picked
+  // in the hero switcher earlier in this visit.
+  const type = new URLSearchParams(location.search).get('type') || stored('nx_type');
   const select = form.querySelector<HTMLSelectElement>('select[name="type"]');
   if (type && select) {
     const match = Array.from(select.options).find((o) => o.dataset.slug === type);

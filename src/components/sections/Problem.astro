@@ -1,7 +1,13 @@
 ---
 import SectionHeading from '../SectionHeading.astro';
 import Icon from '../Icon.astro';
+import FacebookVsWebsite from './FacebookVsWebsite.astro';
 import type { IconName } from '../../lib/icons';
+
+interface Props {
+  withFacebook?: boolean; // home page: the Facebook comparison sits inside this section
+}
+const { withFacebook = false } = Astro.props;
 
 const pains: { icon: IconName; title: string; text: string; ur: string }[] = [
   {
@@ -32,19 +38,20 @@ const pains: { icon: IconName; title: string; text: string; ur: string }[] = [
       title="Customers search Google and find your <span class='mark'>competitor</span>."
       ur="گاہک گوگل پر ڈھونڈتے ہیں، اور آپ کے مقابل کو پا لیتے ہیں۔"
     />
-    <ol class="grid grid--3 pains">
+    <ol class:list={['grid', 'grid--3', 'pains', withFacebook && 'pains--compact']}>
       {pains.map((p, i) => (
         <li class="card pain reveal">
           <div class="pain__top">
             <span class="icon-dot"><Icon name={p.icon} /></span>
             <span class="pain__n" aria-hidden="true">0{i + 1}</span>
           </div>
-          <h3>{p.title}</h3>
-          <p class="muted">{p.text}</p>
+          <h3 data-en>{p.title}</h3>
+          <p class="muted" data-en>{p.text}</p>
           <p class="pain__ur" lang="ur" dir="rtl">{p.ur}</p>
         </li>
       ))}
     </ol>
+    {withFacebook && <FacebookVsWebsite embedded />}
   </div>
 </section>
 
@@ -55,4 +62,15 @@ const pains: { icon: IconName; title: string; text: string; ur: string }[] = [
   .pain__n { font-family: var(--nx-font-display); font-weight: 900; font-size: var(--nx-step-3); color: #767672; line-height: 1; }
   .pain h3 { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-2); }
   .pain__ur { margin: auto 0 0; padding-top: var(--nx-space-3); border-top: var(--nx-border); }
+  :global(html[data-lang='ur']) .pain__ur { border-top: 0; padding-top: 0; font-size: var(--nx-step-1); }
+  @media (max-width: 767px) {
+    .pain { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--nx-space-4); align-items: start; padding: var(--nx-space-4); }
+    .pain > * { grid-column: 2; }
+    .pain__top { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+    .pain__n { display: none; }
+    .pain h3 { margin-top: 0.15rem; }
+    .pain__ur { padding-top: var(--nx-space-2); }
+    /* Home: on phones the title and the Urdu line carry each point. */
+    .pains--compact .pain .muted { display: none; }
+  }
 </style>

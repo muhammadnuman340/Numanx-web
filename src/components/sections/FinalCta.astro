@@ -16,16 +16,18 @@ const { page, message, type, title = 'Get your FREE demo website' } = Astro.prop
   <div class="container"><div class="board final__inner">
     <div>
       <p class="eyebrow final__tag">Free, no obligation</p>
-      <h2 id="final-title">{title}</h2>
-      <p class="final__ur" lang="ur" dir="rtl">مفت ڈیمو ویب سائٹ حاصل کریں</p>
-      <p class="lede">Answer four quick questions (plus two optional notes). You get a demo of your own website on WhatsApp within {site.demoHours} hours.</p>
+      <h2 id="final-title"><span data-en>{title}</span><span lang="ur" dir="rtl" data-ur-only>مفت ڈیمو ویب سائٹ حاصل کریں</span></h2>
+      <p class="final__ur" lang="ur" dir="rtl" data-bi-only>مفت ڈیمو ویب سائٹ حاصل کریں</p>
+      <p class="lede"><span data-en>Answer four quick questions (plus two optional notes). You get a demo of your own website on WhatsApp within {site.demoHours} hours.</span><span lang="ur" dir="rtl" data-ur-only>چار آسان سوالوں کے جواب دیں۔ {site.demoHours} گھنٹے میں آپ کی اپنی ویب سائٹ کا ڈیمو واٹس ایپ پر آ جائے گا۔</span></p>
       <ul class="final__list">
         <li><Icon name="check" size={18} /> No payment now</li>
         <li><Icon name="check" size={18} /> Pay only if you approve the demo</li>
         <li><Icon name="check" size={18} /> Talk to me directly, in Urdu or English</li>
       </ul>
-      <p class="small final__alt">Prefer to just talk?</p>
-      <WhatsAppButton message={message} position="final" />
+      <div class="final__talk">
+        <p class="small final__alt"><span data-en>Prefer to just talk?</span><span lang="ur" dir="rtl" data-ur-only>بات کرنا چاہتے ہیں؟</span></p>
+        <WhatsAppButton message={message} position="final" />
+      </div>
     </div>
     <DemoForm page={page} type={type} idPrefix="final" />
   </div></div>
@@ -43,4 +45,11 @@ const { page, message, type, title = 'Get your FREE demo website' } = Astro.prop
   .final__list { list-style: none; display: grid; gap: var(--nx-space-2); margin-bottom: var(--nx-space-6); }
   .final__list li { display: flex; gap: 0.6rem; align-items: center; font-weight: 500; }
   .final__list :global(svg) { color: var(--ink); }
+  /* Phones: the bottom bar already has WhatsApp and every promise is said above, so go
+     straight from the heading to the form. */
+  @media (max-width: 599px) {
+    .final__inner { gap: var(--nx-space-5); }
+    .final__list, .final__talk { display: none; }
+    .final .lede { margin-bottom: 0; }
+  }
 </style>

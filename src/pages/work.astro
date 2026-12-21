@@ -1,0 +1,197 @@
+---
+// /work: every sample site, grouped by package. Filters by package and business type.
+// Without JavaScript: the page is grouped by package, the package chips jump to their group,
+// and the business chips open that business page's samples.
+import Base from '../layouts/Base.astro';
+import DemoCard from '../components/DemoCard.astro';
+import DemoButton from '../components/DemoButton.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { demos, tiers } from '../data/demos';
+import { packages, formatPrice } from '../data/packages';
+import { businesses } from '../data/businesses';
+import { pageMessages } from '../lib/whatsapp';
+import { professionalService, breadcrumbs } from '../lib/schema';
+
+const msg = pageMessages.work;
+const PAGE = 'Samples page';
+const pkg = (id: string) => packages.find((p) => p.id === id)!;
+// Only business types that have at least one sample get a chip.
+const types = businesses.filter((b) => demos.some((d) => d.slugs.includes(b.slug)));
+---
+<Base
+  title="Sample Websites by Package | Starter, Business, Signature | NumanX Studio"
+  description={`${demos.length} sample websites for restaurants, clinics, schools, shops, salons and more, sorted by package and price in PKR. Pick one you like and get a free demo with your own name.`}
+  ogImage="/og/work.png"
+  schema={[professionalService(), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Samples', path: '/work' }])]}
+  waMessage={msg}
+>
+  <nav aria-label="Breadcrumb" class="container crumbs">
+    <ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Samples</li>
+    </ol>
+  </nav>
+
+  <section class="section work-hero" aria-labelledby="work-title">
+    <div class="container">
+      <p class="eyebrow">Samples</p>
+      <h1 id="work-title">See what each package buys</h1>
+      <p class="work-hero__ur" lang="ur" dir="rtl">ہر پیکج میں کیا ملتا ہے، نمونے کی ویب سائٹس میں دیکھیں۔</p>
+      <p class="lede">
+        {demos.length} sample websites, sorted by package. They are samples, not client sites. Pick one you like and I’ll make
+        you a free demo with your own name, prices and photos.
+      </p>
+
+      <div class="work-filters" data-work-filters>
+        <div class="work-filters__row" role="group" aria-label="Filter by package">
+          <a href="/work" class="work-chip" aria-pressed="true" data-filter-tier="" data-track="work-filter-tier-all">All packages</a>
+          {tiers.map((t) => (
+            <a href={`/work?tier=${t.id}#${t.id}`} class="work-chip" aria-pressed="false" data-filter-tier={t.id} data-track={`work-filter-tier-${t.id}`}>
+              {t.name} <span class="work-chip__price">{formatPrice(pkg(t.id).price)}</span>
+            </a>
+          ))}
+        </div>
+        <div class="work-filters__row" role="group" aria-label="Filter by business">
+          <a href="/work" class="work-chip work-chip--type" aria-pressed="true" data-filter-type="" data-track="work-filter-type-all">All businesses</a>
+          {types.map((b) => (
+            <a href={`/${b.slug}#ladder`} class="work-chip work-chip--type" aria-pressed="false" data-filter-type={b.slug} data-track={`work-filter-type-${b.slug}`}>
+              {b.name}
+            </a>
+          ))}
+        </div>
+        <p class="work-filters__status small muted" aria-live="polite" data-work-status></p>
+      </div>
+    </div>
+  </section>
+
+  {tiers.map((t, i) => {
+    const list = demos.filter((d) => d.tier === t.id);
+    const p = pkg(t.id);
+    return (
+      <section class:list={['section', 'work-group', i % 2 === 1 && 'section--panel']} id={t.id} aria-labelledby={`${t.id}-title`} data-work-group={t.id}>
+        <div class="container">
+          <header class="work-group__head">
+            <h2 id={`${t.id}-title`}>
+              {t.name} <span class="work-group__price">{formatPrice(p.price)} PKR</span>
+            </h2>
+            <p class="work-group__ur" lang="ur" dir="rtl">{t.nameUr} پیکج</p>
+            <p class="muted">{p.forWho} {p.delivery}. <a href="/pricing#packages">What’s included</a></p>
+          </header>
+          <ul class="work-grid">
+            {list.map((d, j) => <DemoCard d={d} page={PAGE} position="sample-work" eager={i === 0 && j < 2} />)}
+          </ul>
+          <div class="work-empty" hidden data-work-empty>
+            <p><strong>No {t.name} sample for this business yet.</strong> Your free demo can be the first one.</p>
+            <DemoButton position={`work-empty-${t.id}`} size="sm" />
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <CtaBand
+    n={1}
+    message={msg}
+    title="Like one? Get a free demo with your own name."
+    ur="کوئی پسند آیا؟ اپنے نام کے ساتھ مفت ڈیمو لیں۔"
+    objection="Every sample here can be made for your business. You pay only if you like your demo."
+  />
+</Base>
+
+<script>
+  import { track } from '../scripts/track';
+
+  const root = document.querySelector<HTMLElement>('[data-work-filters]');
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-work-group]'));
+  const status = document.querySelector<HTMLElement>('[data-work-status]');
+  const tierChips = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-filter-tier]'));
+  const typeChips = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-filter-type]'));
+
+  const params = new URLSearchParams(location.search);
+  const state = { tier: params.get('tier') ?? '', type: params.get('type') ?? '' };
+  if (!tierChips.some((c) => c.dataset.filterTier === state.tier)) state.tier = '';
+  if (!typeChips.some((c) => c.dataset.filterType === state.type)) state.type = '';
+
+  function apply(announce: boolean) {
+    let shown = 0;
+    groups.forEach((g) => {
+      const groupOn = !state.tier || g.dataset.workGroup === state.tier;
+      let inGroup = 0;
+      g.querySelectorAll<HTMLElement>('[data-demo-card]').forEach((card) => {
+        const on = groupOn && (!state.type || (card.dataset.types ?? '').split(' ').includes(state.type));
+        card.hidden = !on;
+        if (on) inGroup++;
+      });
+      g.hidden = !groupOn;
+      const empty = g.querySelector<HTMLElement>('[data-work-empty]');
+      if (empty) empty.hidden = !(groupOn && inGroup === 0);
+      shown += inGroup;
+    });
+    tierChips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filterTier === state.tier)));
+    typeChips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filterType === state.type)));
+    const url = new URL(location.href);
+    url.hash = '';
+    state.tier ? url.searchParams.set('tier', state.tier) : url.searchParams.delete('tier');
+    state.type ? url.searchParams.set('type', state.type) : url.searchParams.delete('type');
+    history.replaceState(null, '', url);
+    if (status) status.textContent = `Showing ${shown} sample${shown === 1 ? '' : 's'}.`;
+    if (announce) track('work-filter', { tier: state.tier || 'all', type: state.type || 'all', shown });
+  }
+
+  if (root) {
+    tierChips.forEach((c) => c.addEventListener('click', (e) => {
+      e.preventDefault();
+      state.tier = c.dataset.filterTier ?? '';
+      apply(true);
+    }));
+    typeChips.forEach((c) => c.addEventListener('click', (e) => {
+      e.preventDefault();
+      state.type = c.dataset.filterType ?? '';
+      apply(true);
+    }));
+    tierChips.concat(typeChips).forEach((c) => {
+      c.setAttribute('role', 'button');
+      c.addEventListener('keydown', (e) => {
+        if (e.key === ' ') { e.preventDefault(); c.click(); }
+      });
+    });
+    apply(false);
+  }
+</script>
+
+<style>
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: var(--nx-space-4); font-size: var(--nx-step--1); color: var(--nx-muted); }
+  .crumbs li + li::before { content: '/'; margin-right: 0.5rem; color: var(--nx-line); }
+  .crumbs a { display: inline-flex; align-items: center; justify-content: center; min-width: var(--nx-tap); min-height: var(--nx-tap); color: var(--nx-muted); }
+  .crumbs li { display: inline-flex; align-items: center; }
+  .work-hero { padding-block: var(--nx-space-5) var(--nx-space-6); }
+  .work-hero h1 { font-size: var(--nx-step-4); max-width: 18ch; margin-bottom: var(--nx-space-2); }
+  .work-hero__ur { font-size: var(--nx-step-1); margin-bottom: var(--nx-space-3); }
+  .work-hero .lede { max-width: 46rem; }
+  .work-filters { display: grid; gap: var(--nx-space-3); margin-top: var(--nx-space-5); }
+  .work-filters__row { display: flex; flex-wrap: wrap; gap: var(--nx-space-2); }
+  .work-chip {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    min-height: var(--nx-tap); padding: 0 1rem;
+    border: 1.5px solid #8a8a86; border-radius: var(--nx-radius-pill);
+    background: var(--bg); color: var(--ink); text-decoration: none;
+    font-weight: 700; font-size: 0.9375rem;
+  }
+  .work-chip:hover { border-color: var(--ink); }
+  .work-chip[aria-pressed='true'] { background: var(--sign); border-color: var(--ink); color: var(--signInk); }
+  .work-chip--type { font-weight: 600; }
+  .work-chip__price { font-family: var(--nx-font-display); font-weight: 800; }
+  .work-filters__status { margin: 0; min-height: 1.5em; }
+  .work-group { padding-block: var(--nx-space-7); }
+  .work-group[hidden] { display: none; }
+  .work-group__head { margin-bottom: var(--nx-space-5); }
+  .work-group__head h2 { font-size: var(--nx-step-3); margin-bottom: 0.25rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .work-group__price { font-size: 0.6em; background: var(--sign); color: var(--signInk); padding: 0.1em 0.45em; border-radius: var(--r-sm); }
+  .work-group__ur { margin: 0 0 0.25rem; }
+  .work-group__head .muted { margin: 0; }
+  .work-grid { list-style: none; display: grid; gap: var(--nx-space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); }
+  .work-grid :global([data-demo-card][hidden]) { display: none; }
+  .work-empty { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nx-space-3); padding: var(--nx-space-5); border: 2px dashed #8a8a86; border-radius: var(--r-card); }
+  .work-empty[hidden] { display: none; }
+  .work-empty p { margin: 0; }
+</style>

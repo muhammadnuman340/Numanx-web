@@ -22,13 +22,13 @@ const { items, moreHref, moreLabel = 'See all questions →' } = Astro.props;
         <details class="faq__item reveal">
           <summary>
             <span class="faq__q">
-              <span>{f.q}</span>
+              <span data-en>{f.q}</span>
               <span lang="ur" dir="rtl" class="faq__qur">{f.qUr}</span>
             </span>
             <span class="faq__icon"><Icon name="arrow-right" size={18} /></span>
           </summary>
           <div class="faq__a">
-            <p>{f.a}</p>
+            <p data-en>{f.a}</p>
             <p lang="ur" dir="rtl">{f.aUr}</p>
           </div>
         </details>

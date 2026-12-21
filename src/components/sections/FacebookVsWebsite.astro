@@ -1,51 +1,70 @@
 ---
 // Handles the "I already have Facebook" objection. Fair, not a takedown of Facebook.
+// embedded: render inside another section (the home page's problem section) with an h3.
 import SectionHeading from '../SectionHeading.astro';
 import Icon from '../Icon.astro';
 
+interface Props {
+  embedded?: boolean;
+}
+const { embedded = false } = Astro.props;
+
 const rows = [
-  { q: 'Shows up on Google when people search “near me”', fb: 'Rarely', web: 'Yes, built for it' },
-  { q: 'Your posts stay easy to find', fb: 'Buried in a few days', web: 'Always in the same place' },
-  { q: 'Who owns it', fb: 'Facebook does', web: 'You do (your own domain)' },
-  { q: 'Customers need an account to see everything', fb: 'Often asks them to log in', web: 'No login, opens for anyone' },
-  { q: 'Menu, prices and timings in one clean place', fb: 'Scattered across posts', web: 'Yes' },
-  { q: 'Looks serious to new customers', fb: 'Everyone has a page', web: 'Sets you apart' },
+  { q: 'Shows up on Google when people search “near me”', qUr: 'لوگ قریب کی دکان ڈھونڈیں تو گوگل پر نظر آئے', fb: 'Rarely', fbUr: 'کبھی کبھار', web: 'Yes, built for it', webUr: 'ہاں، اسی کے لیے بنی ہے' },
+  { q: 'Who owns it', qUr: 'مالک کون ہے', fb: 'Facebook does', fbUr: 'فیس بک', web: 'You do (your own domain)', webUr: 'آپ (اپنا ڈومین)' },
+  { q: 'Customers need an account to see everything', qUr: 'سب دیکھنے کے لیے اکاؤنٹ چاہیے', fb: 'Often asks them to log in', fbUr: 'اکثر لاگ اِن مانگتا ہے', web: 'No login, opens for anyone', webUr: 'لاگ اِن کے بغیر، سب کے لیے' },
+  { q: 'Menu, prices and timings in one clean place', qUr: 'مینو، قیمتیں اور اوقات ایک جگہ', fb: 'Scattered across posts', fbUr: 'پوسٹس میں بکھرے ہوئے', web: 'Yes, on one page', webUr: 'ہاں، ایک صفحے پر' },
 ];
+const FB = ['Facebook page only', 'صرف فیس بک پیج'];
+const WEB = ['Your own website', 'آپ کی اپنی ویب سائٹ'];
+// Phone cards label each answer; short words fit on one line.
+const FB_SHORT = ['Facebook', 'فیس بک'];
+const WEB_SHORT = ['Your website', 'آپ کی ویب سائٹ'];
+const Wrap = embedded ? 'div' : 'section';
 ---
-<section class="section" aria-labelledby="fb-title">
-  <div class="container">
-    <SectionHeading
-      id="fb-title"
-      eyebrow="“I already have Facebook”"
-      title="Keep your Facebook page. Add a website that works for you."
-      ur="فیس بک پیج رکھیں۔ ساتھ میں اپنی ویب سائٹ بنائیں جو آپ کی اپنی ہو۔"
-      lede="Facebook is good for chatting with people who already follow you. A website is how new customers find you on Google."
-    />
+<Wrap class:list={[!embedded && 'section', embedded && 'fbw-embedded']} aria-labelledby="fb-title">
+  <div class:list={[!embedded && 'container']}>
+    {embedded ? (
+      <header class="fbw-head reveal">
+        <p class="eyebrow"><span data-en>“I already have Facebook”</span><span lang="ur" dir="rtl" data-ur-only>”میرا فیس بک پیج ہے“</span></p>
+        <h3 id="fb-title" class="fbw-head__h"><span data-en>Keep your Facebook page. Add a website that works for you.</span><span lang="ur" dir="rtl" data-ur-only>فیس بک پیج رکھیں۔ ساتھ میں اپنی ویب سائٹ بنائیں جو آپ کی اپنی ہو۔</span></h3>
+        <p class="muted" data-en>Facebook is good for chatting with people who already follow you. A website is how new customers find you on Google.</p>
+        <p class="muted" lang="ur" dir="rtl" data-ur-only>فیس بک ان لوگوں سے بات کے لیے اچھا ہے جو آپ کو پہلے سے جانتے ہیں۔ نئے گاہک آپ کو گوگل پر ویب سائٹ سے ڈھونڈتے ہیں۔</p>
+      </header>
+    ) : (
+      <SectionHeading
+        id="fb-title"
+        eyebrow="“I already have Facebook”"
+        title="Keep your Facebook page. Add a website that works for you."
+        ur="فیس بک پیج رکھیں۔ ساتھ میں اپنی ویب سائٹ بنائیں جو آپ کی اپنی ہو۔"
+        lede="Facebook is good for chatting with people who already follow you. A website is how new customers find you on Google."
+      />
+    )}
     <div class="fbw reveal" role="region" aria-labelledby="fb-title" tabindex="0">
-      {/* Explicit table roles: on phones the rows are restyled as stacked cards (display: block),
+      {/* Explicit table roles: on phones the rows are restyled as cards (display: grid),
           which would otherwise drop table semantics in some browsers. */}
       <table role="table">
         <caption class="sr-only">Facebook page compared with your own website</caption>
         <thead role="rowgroup">
           <tr role="row">
             <th scope="col" role="columnheader"><span class="sr-only">Question</span></th>
-            <th scope="col" role="columnheader">Facebook page only</th>
-            <th scope="col" role="columnheader" class="fbw__win">Your own website</th>
+            <th scope="col" role="columnheader"><span data-en>{FB[0]}</span><span lang="ur" dir="rtl" data-ur-only>{FB[1]}</span></th>
+            <th scope="col" role="columnheader" class="fbw__win"><span data-en>{WEB[0]}</span><span lang="ur" dir="rtl" data-ur-only>{WEB[1]}</span></th>
           </tr>
         </thead>
         <tbody role="rowgroup">
           {rows.map((r) => (
             <tr role="row">
-              <th scope="row" role="rowheader">{r.q}</th>
-              <td role="cell" data-label="Facebook page only"><span class="fbw__cell"><Icon name="minus" size={18} /> {r.fb}</span></td>
-              <td role="cell" class="fbw__win" data-label="Your own website"><span class="fbw__cell"><Icon name="check" size={18} /> {r.web}</span></td>
+              <th scope="row" role="rowheader"><span data-en>{r.q}</span><span lang="ur" dir="rtl" data-ur-only>{r.qUr}</span></th>
+              <td role="cell" data-label={FB_SHORT[0]} data-label-ur={FB_SHORT[1]}><span class="fbw__cell"><Icon name="minus" size={18} /> <span><span data-en>{r.fb}</span><span lang="ur" dir="rtl" data-ur-only>{r.fbUr}</span></span></span></td>
+              <td role="cell" class="fbw__win" data-label={WEB_SHORT[0]} data-label-ur={WEB_SHORT[1]}><span class="fbw__cell"><Icon name="check" size={18} /> <span><span data-en>{r.web}</span><span lang="ur" dir="rtl" data-ur-only>{r.webUr}</span></span></span></td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
   </div>
-</section>
+</Wrap>
 
 <style>
   .fbw { overflow-x: auto; border: 2px solid var(--ink); border-radius: var(--r-card); box-shadow: var(--shadow-sign); background: var(--surface); }
@@ -61,36 +80,39 @@ const rows = [
   .fbw__cell :global(svg) { margin-top: 0.2em; }
   .fbw td.fbw__win :global(svg) { color: var(--nx-success); }
 
-  /* Phones: each row becomes a stacked card (question, Facebook, then your website),
-     so the winning column is never off-screen and nothing scrolls sideways. */
+  .fbw-embedded { margin-top: var(--nx-space-7); }
+  .fbw-head { max-width: 46rem; margin-bottom: var(--nx-space-5); }
+  .fbw-head__h { font-size: var(--nx-step-3); line-height: 1.1; margin: 0 0 var(--nx-space-2); }
+  .fbw-head .muted { margin: 0; }
+
+  /* Phones: each row becomes a small card: the question, then Facebook and your website side
+     by side, so the winning column is never off-screen and nothing scrolls sideways. */
   @media (max-width: 639px) {
     .fbw { overflow: visible; }
-    .fbw table, .fbw tbody, .fbw tr, .fbw th, .fbw td { display: block; width: auto; }
+    .fbw table, .fbw tbody, .fbw th, .fbw td { display: block; width: auto; }
     .fbw table { min-width: 0; }
     .fbw thead {
       position: absolute; width: 1px; height: 1px; overflow: hidden;
       clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
     }
-    .fbw tbody tr { padding: var(--nx-space-4); border-bottom: 2px solid var(--line); }
+    .fbw tbody tr {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--nx-space-2) var(--nx-space-3);
+      padding: var(--nx-space-4); border-bottom: 2px solid var(--line);
+    }
     .fbw tbody tr:last-child { border-bottom: 0; }
     .fbw tbody th, .fbw td { padding: 0; border-bottom: 0; }
-    .fbw tbody th { width: auto; font-size: var(--nx-step-0); margin-bottom: var(--nx-space-3); }
+    .fbw tbody th { padding: 0; }
+    .fbw tbody th { grid-column: 1 / -1; width: auto; font-size: var(--nx-step-0); }
+    .fbw td { font-size: 0.9375rem; padding-block: var(--nx-space-2); }
     .fbw td::before {
       content: attr(data-label);
-      display: block; margin-bottom: 0.2rem;
-      font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      display: block; width: fit-content; margin-bottom: 0.25rem;
+      font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
       color: var(--nx-muted);
     }
-    .fbw td + td { margin-top: var(--nx-space-3); }
-    .fbw td.fbw__win {
-      padding: var(--nx-space-3);
-      border: 2px solid var(--ink);
-      border-radius: var(--nx-radius-sm);
-      font-size: var(--nx-step-0); font-weight: 700;
-    }
-    .fbw td.fbw__win::before {
-      display: inline-block; padding: 0.1rem 0.45rem; border-radius: var(--r-sm);
-      background: var(--nx-yellow); color: var(--nx-on-yellow); margin-bottom: 0.4rem;
-    }
+    :global(html[data-lang='ur']) .fbw td::before { content: attr(data-label-ur); font-family: var(--nx-font-urdu); text-transform: none; letter-spacing: 0; font-size: 15px; line-height: 2; }
+    .fbw td.fbw__win { padding: var(--nx-space-2) var(--nx-space-3); border: 2px solid var(--ink); border-radius: var(--nx-radius-sm); font-weight: 700; }
+    .fbw td.fbw__win::before { padding: 0.05rem 0.4rem; border-radius: var(--r-sm); background: var(--nx-yellow); color: var(--nx-on-yellow); }
+    .fbw__cell { gap: 0.35rem; }
   }
 </style>

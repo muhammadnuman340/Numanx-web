@@ -4,11 +4,11 @@ import photo from '../assets/numan.jpg';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { site, isPlaceholder } from '../data/site';
-import { liveDemos } from '../data/liveDemos';
+import { demos } from '../data/demos';
 import { pageMessages, waLink } from '../lib/whatsapp';
 import { globalProfessionalService, breadcrumbs } from '../lib/schema';
 
-const showcase = liveDemos.slice(0, 4);
+const showcase = ['angara', 'zafraan', 'safa', 't3-restaurant'].map((id) => demos.find((d) => d.id === id)!);
 const wideSrcset = (src: string) => `${src} 800w, ${src.replace(/\.webp(\?.*)?$/, '@2x.webp$1')} 1600w`;
 
 const packages = [
@@ -43,7 +43,7 @@ const packages = [
     id: 'signature',
     name: 'Signature Flagship',
     delivery: '10–14 days',
-    forWho: 'ANGARA, ZAFRAAN, SAFA & Zarghoon grade interactive brand experiences.',
+    forWho: 'Signature-grade interactive brand experiences, like ANGARA, SAFA and Ember & Salt.',
     prices: { usd: '$1,199+', gbp: '£949+', aed: 'AED 4,399+' },
     features: [
       'Bespoke editorial art direction & scroll choreography',
@@ -82,6 +82,7 @@ const terms = [
 ];
 ---
 <Base
+  urduOnly={false}
   bodyClass="obsidian-page"
   themeColor="#0f0c0a"
   ogImage="/og/global.png"
@@ -259,8 +260,8 @@ const terms = [
           <li class="g-sample">
             <a href={d.href} target="_blank" rel="noopener" class="g-sample__media" tabindex="-1" aria-hidden="true">
               <img
-                src={d.wideThumb}
-                srcset={wideSrcset(d.wideThumb)}
+                src={d.wide}
+                srcset={d.flagship ? wideSrcset(d.wide) : undefined}
                 sizes="(min-width: 768px) 46vw, 92vw"
                 alt=""
                 width="800"
@@ -272,16 +273,16 @@ const terms = [
             <div class="g-sample__body">
               <div class="g-sample__meta">
                 <span class="g-sample__badge">Sample design</span>
-                <span class="small g-muted">{d.category} · {d.tier}</span>
+                <span class="small g-muted">{d.kind} · Signature showcase</span>
               </div>
               <h3>{d.name}</h3>
-              <p class="g-muted">{d.summary}</p>
+              <p class="g-muted">{d.what}</p>
               <div class="g-sample__actions">
                 <a href={d.href} target="_blank" rel="noopener" class="btn g-btn-outline btn--sm" data-track={`global-sample-${d.id}`}>
                   <span>Open live sample</span>
                   <Icon name="external" size={16} />
                 </a>
-                <a href={`/demo?type=${d.slug}`} class="g-sample__link small" data-track={`global-sample-demo-${d.id}`}>
+                <a href={`/demo?type=${d.slugs[0]}`} class="g-sample__link small" data-track={`global-sample-demo-${d.id}`}>
                   Request one like this
                 </a>
               </div>

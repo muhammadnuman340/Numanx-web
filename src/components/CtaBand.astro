@@ -10,6 +10,7 @@ interface Props {
   title?: string;
   ur?: string;
   objection?: string; // short answer to a worry, shown above the buttons
+  objectionUr?: string;
 }
 const {
   n,
@@ -18,13 +19,14 @@ const {
   title = 'See your website before you pay a single rupee.',
   ur = 'پہلے اپنی ویب سائٹ دیکھیں، پھر فیصلہ کریں۔',
   objection,
+  objectionUr,
 } = Astro.props;
 ---
 <aside class="cta-band" aria-label="Get a free demo">
   <div class="container"><div class="board cta-band__inner reveal">
     <div class="cta-band__copy">
-      {objection && <p class="cta-band__obj">{objection}</p>}
-      <p class="cta-band__title">{title}</p>
+      {objection && <p class="cta-band__obj"><span data-en={objectionUr ? '' : undefined}>{objection}</span>{objectionUr && <span lang="ur" dir="rtl" data-ur-only>{objectionUr}</span>}</p>}
+      <p class="cta-band__title" data-en>{title}</p>
       <p class="cta-band__ur" lang="ur" dir="rtl">{ur}</p>
     </div>
     <div class="btn-row cta-band__btns">
@@ -43,4 +45,5 @@ const {
   .cta-band__obj { display: inline-block; font-size: var(--nx-step--1); font-weight: 700; background: var(--ink); color: var(--sign); padding: 0.2rem 0.6rem; border-radius: var(--r-sm); margin-bottom: var(--nx-space-3); }
   .cta-band__title { font-family: var(--nx-font-display); font-weight: 900; font-size: var(--nx-step-3); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: var(--nx-space-1); }
   .cta-band__ur { margin: 0; }
+  :global(html[data-lang='ur']) .cta-band__ur { font-size: var(--nx-step-2); color: var(--signInk); }
 </style>

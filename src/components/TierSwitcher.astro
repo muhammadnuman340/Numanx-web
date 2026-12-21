@@ -1,0 +1,233 @@
+---
+// "See your business at every price": pick a business type and a package, and the phone shows
+// a real sample of that type at that price. Lives in the hero of the home page and of every
+// business page (where the type is fixed).
+//
+// Without JavaScript the phone shows the default sample, the business chips link to their
+// pages and the package chips link to that group on /work.
+import Icon from './Icon.astro';
+import { demos, tiers, isExternal, type Tier } from '../data/demos';
+import { businesses } from '../data/businesses';
+import { packages, formatPrice } from '../data/packages';
+import { site } from '../data/site';
+
+interface Props {
+  fixedType?: string; // business pages: the type is fixed, only the package changes
+  page: string; // "website" or "Restaurants page": goes into the WhatsApp message
+}
+const { fixedType, page } = Astro.props;
+
+// Short chip labels. The first six show on the home page; the rest sit behind "More".
+const chipLabels: Record<string, [string, string]> = {
+  restaurants: ['Restaurant', 'ریسٹورنٹ'],
+  clinics: ['Clinic', 'کلینک'],
+  schools: ['School', 'اسکول'],
+  shops: ['Shop', 'دکان'],
+  salons: ['Salon', 'سیلون'],
+  hotels: ['Hotel', 'ہوٹل'],
+  'real-estate': ['Property', 'پراپرٹی'],
+  pharmacies: ['Pharmacy', 'فارمیسی'],
+  academies: ['Academy', 'اکیڈمی'],
+  ecommerce: ['Online store', 'آن لائن اسٹور'],
+  contractors: ['Repairs & solar', 'مرمت اور سولر'],
+};
+const order = ['restaurants', 'clinics', 'schools', 'shops', 'salons', 'hotels', 'real-estate', 'pharmacies', 'academies', 'ecommerce', 'contractors'];
+const PRIMARY = 6;
+
+const type0 = fixedType ?? 'restaurants';
+// Start on the package that has a sample for this type: Business first, then Starter, then Signature.
+const firstTier: Tier =
+  (['business', 'starter', 'signature'] as Tier[]).find((t) => demos.some((d) => d.tier === t && d.slugs.includes(type0))) ??
+  'business';
+const first = demos.find((d) => d.tier === firstTier && d.slugs.includes(type0))!;
+const firstCount = demos.filter((d) => d.tier === firstTier && d.slugs.includes(type0)).length;
+
+const data = {
+  page,
+  fixed: !!fixedType,
+  whatsapp: site.whatsapp,
+  types: Object.fromEntries(businesses.map((b) => [b.slug, { noun: b.noun, label: chipLabels[b.slug]?.[0] ?? b.name }])),
+  tiers: Object.fromEntries(tiers.map((t) => [t.id, { name: t.name, nameUr: t.nameUr }])),
+  demos: demos.map((d) => ({
+    id: d.id, tier: d.tier, slugs: d.slugs, name: d.name, kind: d.kind, place: d.place,
+    href: d.href, phone: d.phone, ext: isExternal(d),
+  })),
+};
+const price = (id: string) => formatPrice(packages.find((p) => p.id === id)!.price);
+---
+<div class="sw" data-switcher data-type={type0} data-tier={firstTier}>
+  <div class="sw__controls">
+    {!fixedType && (
+      <div class="sw__group">
+        <p class="sw__label" id="sw-type-label"><span data-en>Your business</span><span lang="ur" dir="rtl" data-ur-only>آپ کا کاروبار</span></p>
+        <div class="sw__chips" role="group" aria-labelledby="sw-type-label">
+          {order.map((slug, i) => (
+            <a
+              href={`/${slug}`}
+              class:list={['sw__chip', i >= PRIMARY && 'sw__chip--more']}
+              data-sw-type={slug}
+              aria-pressed={slug === type0 ? 'true' : 'false'}
+              data-track={`hero-type-${slug}`}
+            >
+              <span data-en>{chipLabels[slug][0]}</span><span lang="ur" dir="rtl" data-ur-only>{chipLabels[slug][1]}</span>
+            </a>
+          ))}
+          <button type="button" class="sw__chip sw__chip--toggle" data-sw-more aria-expanded="false" hidden>
+            <span data-en>More</span><span lang="ur" dir="rtl" data-ur-only>مزید</span> <Icon name="plus" size={16} />
+          </button>
+        </div>
+      </div>
+    )}
+    <div class="sw__group">
+      <p class="sw__label" id="sw-tier-label"><span data-en>Package (PKR)</span><span lang="ur" dir="rtl" data-ur-only>پیکج (روپے)</span></p>
+      <div class="sw__tiers" role="group" aria-labelledby="sw-tier-label">
+        {tiers.map((t) => (
+          <a
+            href={`/work?tier=${t.id}#${t.id}`}
+            class="sw__tier"
+            data-sw-tier={t.id}
+            aria-pressed={t.id === firstTier ? 'true' : 'false'}
+            data-track={`hero-tier-${t.id}`}
+          >
+            <span class="sw__tier-name"><span data-en>{t.name}</span><span lang="ur" dir="rtl" data-ur-only>{t.nameUr}</span></span>
+            <span class="sw__tier-price">{price(t.id)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="sw__board">
+    <figure class="sw__phone">
+      <div class="sw__screen">
+        <img
+          src={first.phone}
+          alt={`Sample: ${first.name}, a ${tiers.find((t) => t.id === first.tier)!.name} package website for a ${first.kind.toLowerCase()}`}
+          width="375"
+          height="812"
+          fetchpriority="high"
+          decoding="async"
+          data-sw-img
+        />
+        <div class="sw__none" hidden data-sw-none>
+          <p class="sw__none-title" data-sw-none-title></p>
+          <p class="sw__none-text"><span data-en>Your free demo can be the first one.</span><span lang="ur" dir="rtl" data-ur-only>آپ کا مفت ڈیمو پہلا نمونہ بن سکتا ہے۔</span></p>
+          <a href="/demo" class="btn btn--primary btn--sm" data-sw-none-link data-track="hero-switcher-empty-demo"><span data-en>Get a free demo</span><span lang="ur" dir="rtl" data-ur-only>مفت ڈیمو لیں</span></a>
+        </div>
+      </div>
+    </figure>
+    <p class="sw__pop sw__pop--1 float" aria-hidden="true">
+      <i class="sw__pop-i sw__pop-i--wa"><Icon name="whatsapp" size={18} /></i>
+      <span><b>WhatsApp button</b><span>On every screen</span></span>
+    </p>
+    <p class="sw__pop sw__pop--2 float float--late" aria-hidden="true">
+      <i class="sw__pop-i"><Icon name="clock" size={18} /></i>
+      <span><b>Demo in {site.demoHours}h</b><span>Before you pay</span></span>
+    </p>
+  </div>
+
+  <div class="sw__info">
+    <p class="sw__caption" aria-live="polite" data-sw-caption>
+      <span class="badge badge--outline">Sample</span>
+      <span data-sw-caption-text><b>{first.name}</b> · {first.kind}, {first.place}</span>
+    </p>
+    <p class="sw__links">
+      <a href={first.href} target="_blank" rel="noopener" data-sw-open data-track="hero-switcher-open">
+        <span data-en>Open live sample</span><span lang="ur" dir="rtl" data-ur-only>نمونہ کھولیں</span> <Icon name="external" size={14} /><span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      <button type="button" class="sw__next" hidden={firstCount < 2} data-sw-next data-track="hero-switcher-next">
+        <span data-en>Show another</span><span lang="ur" dir="rtl" data-ur-only>دوسرا دکھائیں</span> <span data-sw-count>(1 of {firstCount})</span>
+      </button>
+      <a href={`/work?tier=${firstTier}&type=${type0}`} data-sw-all data-track="hero-switcher-all">
+        <span data-en>All samples</span><span lang="ur" dir="rtl" data-ur-only>تمام نمونے</span>
+      </a>
+    </p>
+  </div>
+
+  <script type="application/json" data-sw-data set:html={JSON.stringify(data)} />
+</div>
+
+<script>
+  import '../scripts/switcher';
+</script>
+
+<style>
+  .sw { display: grid; gap: var(--nx-space-4); width: 100%; min-width: 0; }
+  .sw__controls { display: grid; gap: var(--nx-space-3); }
+  .sw__group { display: grid; gap: 0.35rem; }
+  .sw__label { margin: 0; font: 700 0.8125rem/1.3 var(--nx-font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .sw__label [lang='ur'] { text-transform: none; }
+  .sw__chips, .sw__tiers { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .sw__chip {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    min-height: var(--nx-tap); padding: 0 0.9rem;
+    border: 1.5px solid #8a8a86; border-radius: var(--nx-radius-pill);
+    background: var(--bg); color: var(--ink); text-decoration: none;
+    font: 700 0.9375rem/1 var(--nx-font-body); cursor: pointer;
+  }
+  .sw__chip:hover { border-color: var(--ink); }
+  .sw__chip[aria-pressed='true'] { background: var(--sign); border-color: var(--ink); color: var(--signInk); }
+  .sw__chip--toggle { border-style: dashed; }
+  :global(.nx-js) .sw[data-collapsed] .sw__chip--more:not([aria-pressed='true']) { display: none; }
+  .sw__tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sw__tier {
+    display: grid; justify-items: center; gap: 0.1rem; padding: 0.45rem 0.35rem;
+    min-height: 3.25rem; border: 2px solid var(--ink); border-radius: 12px;
+    background: var(--bg); color: var(--ink); text-decoration: none; text-align: center;
+  }
+  .sw__tier-name { font: 700 0.875rem/1.2 var(--nx-font-body); }
+  .sw__tier-price { font: 900 1.05rem/1.1 var(--nx-font-display); font-variant-numeric: tabular-nums; }
+  .sw__tier[aria-pressed='true'] { background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--sign); }
+  .sw__tier:hover { background: var(--soft); }
+  .sw__tier[aria-pressed='true']:hover { background: var(--ink); }
+
+  .sw__board {
+    position: relative; isolation: isolate; display: grid; justify-items: center;
+    padding: clamp(1rem, 0.75rem + 2vw, 1.75rem);
+  }
+  .sw__board::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-board); background: var(--sign); }
+  .sw__phone {
+    margin: 0; width: min(68vw, 16.5rem); padding: 9px; border-radius: 38px; background: #111;
+    box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.45), inset 0 0 0 1.5px #3a3a3a;
+  }
+  @media (min-width: 960px) { .sw__phone { width: 15.5rem; } }
+  .sw__screen { position: relative; aspect-ratio: 375 / 650; border-radius: 30px; overflow: hidden; background: #fff; }
+  .sw__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .sw__none {
+    position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 0.6rem;
+    padding: 1.25rem; text-align: center; background: var(--soft);
+  }
+  .sw__none[hidden] { display: none; }
+  .sw__none-title { margin: 0; font: 800 1.05rem/1.3 var(--nx-font-display); color: var(--ink); }
+  .sw__none-text { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+  .sw__pop {
+    position: absolute; z-index: 5; margin: 0; display: flex; align-items: center; gap: 0.6rem;
+    background: #fff; color: var(--ink); border-radius: 14px; padding: 0.55rem 0.85rem 0.55rem 0.55rem;
+    box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    font-size: 0.8125rem; line-height: 1.3; white-space: nowrap; width: 11.75rem; box-sizing: border-box; pointer-events: none;
+  }
+  .sw__pop b { display: block; font: 700 0.85rem var(--nx-font-display); }
+  .sw__pop span span { color: var(--muted); font-size: 0.8125rem; }
+  .sw__pop-i { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 10px; background: #fff4cc; color: var(--ink); flex: none; }
+  .sw__pop-i--wa { background: var(--wa); color: #fff; }
+  .sw__pop--1 { inset-inline-start: -1.25rem; bottom: 14%; }
+  .sw__pop--2 { inset-inline-end: -1.25rem; top: 14%; }
+  @media (max-width: 1099px) { .sw__pop { display: none; } }
+
+  .sw__info { display: grid; gap: 0.15rem; justify-items: center; text-align: center; }
+  .sw__caption { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem; font-size: 0.9375rem; color: var(--muted); }
+  .sw__caption b { color: var(--ink); }
+  .sw__links { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 0.75rem; }
+  .sw__links a, .sw__next {
+    display: inline-flex; align-items: center; gap: 0.3rem; min-height: var(--nx-tap);
+    font: 600 0.9375rem/1.2 var(--nx-font-body); color: var(--ink);
+  }
+  .sw__next { border: 0; background: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+  .sw__next[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sw__chip, .sw__tier { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease), color var(--nx-dur) var(--nx-ease), scale var(--nx-dur) var(--nx-ease); }
+    .sw__chip:active, .sw__tier:active { scale: 0.97; }
+    .sw__screen img { transition: opacity var(--nx-dur-md) var(--nx-ease); }
+    .sw__screen img.is-loading { opacity: 0.35; }
+  }
+</style>

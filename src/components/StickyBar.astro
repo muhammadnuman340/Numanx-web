@@ -13,14 +13,14 @@ const { message, type, hideDemo = false } = Astro.props;
 ---
 <div class="sticky-bar action-bar" role="region" aria-label="Quick contact">
   <a href={site.telHref} class="btn btn--secondary sticky-bar__call" data-track="call-sticky">
-    <Icon name="phone" size={18} /> <span>Call</span>
+    <Icon name="phone" size={18} /> <span data-en>Call</span><span lang="ur" dir="rtl" data-ur-only>کال</span>
   </a>
   <a href={waLink({ message, position: 'sticky' })} class="btn btn--wa sticky-bar__wa" target="_blank" rel="noopener" data-track="wa-sticky">
-    <Icon name="whatsapp" size={18} /> <span>WhatsApp</span><span class="sr-only"> (opens WhatsApp)</span>
+    <Icon name="whatsapp" size={18} /> <span data-en>WhatsApp</span><span lang="ur" dir="rtl" data-ur-only>واٹس ایپ</span><span class="sr-only"> (opens WhatsApp)</span>
   </a>
   {!hideDemo && (
     <a href={type ? `/demo?type=${type}` : '/demo'} class="btn btn--primary sticky-bar__demo" data-track="demo-sticky" data-sticky-demo>
-      <span>Free demo</span>
+      <span data-en>Free demo</span><span lang="ur" dir="rtl" data-ur-only>مفت ڈیمو</span>
     </a>
   )}
 </div>

@@ -1,0 +1,112 @@
+---
+// "What each package gets a <trade>": Starter, Business and Signature side by side, each with
+// this trade's own sample, price, days and three things that sample really does.
+// When a package has no sample for this trade, it says so. It never borrows another trade's.
+import SectionHeading from '../SectionHeading.astro';
+import DemoButton from '../DemoButton.astro';
+import Icon from '../Icon.astro';
+import { demosFor, tiers, isExternal } from '../../data/demos';
+import { packages, carePlan, formatPrice } from '../../data/packages';
+import { waLink, demoMessage } from '../../lib/whatsapp';
+import type { Business } from '../../data/businesses';
+
+interface Props {
+  b: Business;
+}
+const { b } = Astro.props;
+const page = `${b.name} page`;
+const cols = tiers.map((t) => {
+  const list = demosFor(b.slug, t.id);
+  return { t, p: packages.find((p) => p.id === t.id)!, d: list[0], more: list.length - 1 };
+});
+---
+<section class="section section--panel" id="ladder" aria-labelledby="ladder-title">
+  <div class="container">
+    <SectionHeading
+      id="ladder-title"
+      eyebrow="Packages"
+      title={`What each package gets a ${b.noun}`}
+      ur={`ہر پیکج میں آپ کے ${b.nameUr} کو کیا ملتا ہے`}
+      lede="Real samples at each price. One-time payment, and only after you approve your free demo."
+      ledeUr="ہر قیمت پر اصل نمونے۔ ایک بار کی ادائیگی، اور وہ بھی مفت ڈیمو پسند آنے کے بعد۔"
+    />
+    <ol class="lad">
+      {cols.map(({ t, p, d, more }) => (
+        <li class:list={['card', 'lad__col', p.popular && 'card--top lad__col--pop']}>
+          {p.popular && <span class="badge lad__badge">Recommended <span lang="ur" dir="rtl">تجویز کردہ</span></span>}
+          <header class="lad__head">
+            <h3 class="lad__name"><span data-en>{t.name}</span><span lang="ur" dir="rtl" data-ur-only>{t.nameUr}</span></h3>
+            <p class="lad__price"><span class="price">{formatPrice(p.price)}</span> <span class="lad__unit">PKR · {p.delivery}</span></p>
+          </header>
+          {d ? (
+            <div class="lad__sample">
+              <a href={d.href} target="_blank" rel="noopener" class="lad__shot" tabindex="-1" aria-hidden="true">
+                <img src={d.wide} alt="" width="800" height="500" loading="lazy" decoding="async" />
+              </a>
+              <p class="lad__who"><span class="badge badge--outline">Sample</span> <b>{d.name}</b> <span class="lad__kind muted">{d.kind}, {d.place}</span></p>
+              <ul class="lad__feats">
+                {d.features.map((f) => <li><Icon name="check" size={18} /> <span>{f}</span></li>)}
+              </ul>
+              <div class="lad__actions">
+                <a href={waLink({ message: demoMessage(d, page), position: `ladder-${t.id}` })} class:list={['btn', 'btn--block', 'btn--sm', p.popular ? 'btn--wa' : 'btn--ghost']} target="_blank" rel="noopener" data-track="sample-want" data-demo={d.id}>
+                  <Icon name="whatsapp" size={18} /> <span data-en>Want one like this?</span><span lang="ur" dir="rtl" data-ur-only>ایسی ویب سائٹ چاہیے؟</span><span class="sr-only"> (opens WhatsApp)</span>
+                </a>
+                <p class="lad__links small">
+                  <a href={d.href} target="_blank" rel="noopener" data-track={`ladder-open-${d.id}`}>
+                    <span data-en>Open sample</span><span lang="ur" dir="rtl" data-ur-only>نمونہ کھولیں</span> <Icon name="external" size={14} /><span class="sr-only"> {d.name} (opens in a new tab{isExternal(d) ? ', on demos.numanxstudio.com' : ''})</span>
+                  </a>
+                  {more > 0 && (
+                    <a href={`/work?tier=${t.id}&type=${b.slug}`} data-track={`ladder-more-${t.id}`}>
+                      <span data-en>+{more} more</span><span lang="ur" dir="rtl" data-ur-only>{more} مزید</span>
+                    </a>
+                  )}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div class="lad__none">
+              <p><strong><span data-en>No {t.name} sample for a {b.noun} yet.</span><span lang="ur" dir="rtl" data-ur-only>ابھی اس کا نمونہ نہیں۔</span></strong></p>
+              <p class="muted"><span data-en>Your free demo can be the first one, built for your {b.noun} at this price.</span><span lang="ur" dir="rtl" data-ur-only>آپ کا مفت ڈیمو اس قیمت پر پہلا نمونہ بن سکتا ہے۔</span></p>
+              <DemoButton position={`ladder-empty-${t.id}`} type={b.slug} size="sm" block label="Get a free demo" labelUr="مفت ڈیمو لیں" />
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+    <p class="lad__note small muted">
+      <span data-en>Every package: made for phones, a WhatsApp button, your domain in your name. Hosting and edits are in the optional care plan, {formatPrice(carePlan.price)} PKR a month.</span>
+      <span lang="ur" dir="rtl" data-ur-only>ہر پیکج: موبائل کے لیے بنی، واٹس ایپ بٹن، اور ڈومین آپ کے نام۔ ہوسٹنگ اور تبدیلیاں اختیاری ماہانہ پلان میں، {formatPrice(carePlan.price)} روپے مہینہ۔</span>
+      <a href="/pricing#packages" data-track="ladder-pricing">Full package details</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .lad { list-style: none; display: grid; gap: var(--nx-space-5); align-items: stretch; }
+  @media (min-width: 900px) { .lad { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--nx-space-4); } }
+  .lad__col { position: relative; display: flex; flex-direction: column; gap: var(--nx-space-3); background: var(--surface); }
+  .lad__badge { position: absolute; top: -0.85rem; inset-inline-start: clamp(1.25rem, 1rem + 1vw, 2rem); }
+  .lad__badge [lang='ur'] { font-family: var(--nx-font-urdu); font-weight: 400; font-size: 15px; line-height: 2; }
+  .lad__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 0.75rem; padding-bottom: var(--nx-space-3); border-bottom: var(--nx-border); }
+  .lad__name { font-size: var(--nx-step-2); margin: 0; }
+  .lad__price { margin: 0; display: flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap; }
+  .lad__price .price { font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); }
+  .lad__unit { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+  .lad__sample { display: flex; flex-direction: column; gap: var(--nx-space-3); flex: 1; }
+  .lad__shot { display: block; aspect-ratio: 16 / 10; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--soft); }
+  .lad__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .lad__shot:hover { border-color: var(--ink); }
+  .lad__who { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-size: 0.9375rem; }
+  .lad__kind { flex-basis: 100%; font-size: 0.875rem; }
+  .lad__col--pop .lad__head { padding-top: 0.75rem; }
+  .lad__feats { list-style: none; display: grid; gap: 0.4rem; margin: 0; }
+  .lad__feats li { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem; align-items: start; font-size: 0.9375rem; }
+  .lad__feats :global(svg) { margin-top: 0.15em; color: var(--nx-success); }
+  .lad__actions { margin-top: auto; display: grid; gap: 0.25rem; }
+  .lad__links { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1rem; }
+  .lad__links a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: var(--nx-tap); font-weight: 600; }
+  .lad__none { display: grid; gap: var(--nx-space-2); align-content: start; flex: 1; padding: var(--nx-space-4); border: 2px dashed #8a8a86; border-radius: 12px; }
+  .lad__none p { margin: 0; }
+  .lad__none :global(.btn) { margin-top: auto; }
+  .lad__note { margin-top: var(--nx-space-5); max-width: 52rem; }
+</style>

@@ -11,8 +11,11 @@ export interface Package {
   billing: Billing;
   delivery: string;
   forWho: string;
+  forWhoUr: string;
   popular?: boolean; // highlighted and labelled "Recommended" (no clients yet, so never "Most popular")
   features: string[];
+  featuresUr: string[]; // same order as features
+  ctaUr: string;
   cta: string;
 }
 
@@ -25,6 +28,7 @@ export const packages: Package[] = [
     billing: 'one-time',
     delivery: '4–5 days',
     forWho: 'For a small shop or service that needs to be found.',
+    forWhoUr: 'چھوٹی دکان یا سروس کے لیے جسے گاہک ڈھونڈ سکیں۔',
     features: [
       'One-page website, made for phones',
       'WhatsApp button on every screen',
@@ -32,7 +36,15 @@ export const packages: Package[] = [
       'Your timings, services and contact details',
       'Fast loading, even on slow internet',
     ],
+    featuresUr: [
+      'ایک صفحے کی ویب سائٹ، موبائل کے لیے بنی',
+      'ہر اسکرین پر واٹس ایپ بٹن',
+      'گوگل میپ پر لوکیشن',
+      'آپ کے اوقات، سروسز اور رابطے کی تفصیل',
+      'کمزور انٹرنیٹ پر بھی تیز',
+    ],
     cta: 'Start with Starter',
+    ctaUr: 'اسٹارٹر سے شروع کریں',
   },
   {
     id: 'business',
@@ -42,6 +54,7 @@ export const packages: Package[] = [
     billing: 'one-time',
     delivery: '7–8 days',
     forWho: 'For businesses that want more customers from Google.',
+    forWhoUr: 'ان کاروباروں کے لیے جو گوگل سے زیادہ گاہک چاہتے ہیں۔',
     popular: true,
     features: [
       'Up to 5 pages',
@@ -51,7 +64,16 @@ export const packages: Package[] = [
       'Menu, services, gallery or product list',
       'Everything in Starter',
     ],
+    featuresUr: [
+      '5 صفحات تک',
+      'اردو اور انگریزی',
+      'گوگل بزنس پروفائل کی سیٹ اپ',
+      'رابطہ یا بکنگ فارم جو واٹس ایپ پر آئے',
+      'مینو، سروسز، گیلری یا پروڈکٹ لسٹ',
+      'اسٹارٹر کی ہر چیز',
+    ],
     cta: 'Choose Business',
+    ctaUr: 'بزنس پیکج چنیں',
   },
   {
     id: 'signature',
@@ -61,6 +83,7 @@ export const packages: Package[] = [
     billing: 'one-time',
     delivery: '10–14 days',
     forWho: 'Like our ANGARA, ZAFRAAN & SAFA demos: bespoke interactive brand sites.',
+    forWhoUr: 'ANGARA اور SAFA جیسی خاص، انٹرایکٹو برانڈ ویب سائٹس۔',
     features: [
       'Custom art direction & bespoke animations',
       'Interactive menu, order or care-plan builder & digital passes',
@@ -68,7 +91,15 @@ export const packages: Package[] = [
       'Built around your brand from scratch',
       'Everything in Business',
     ],
+    featuresUr: [
+      'آپ کے برانڈ کا الگ ڈیزائن اور اینیمیشن',
+      'انٹرایکٹو مینو، آرڈر یا پلان بنانے کا ٹول اور ڈیجیٹل پاس',
+      'بکنگ سسٹم یا مواد بدلنے کا ایڈمن پینل',
+      'شروع سے آپ کے برانڈ کے مطابق',
+      'بزنس کی ہر چیز',
+    ],
     cta: 'Ask about Signature',
+    ctaUr: 'سگنیچر کے بارے میں پوچھیں',
   },
 ];
 
