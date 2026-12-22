@@ -71,6 +71,7 @@ const PAGE_NAMES = {
   '/404': ['your website'],
   '/demo': ['demo form'],
   '/thank-you': ['demo form'],
+  '/wcmp-privacy': ['WCMP privacy page'],
   '/pricing': ['Pricing page'],
   '/global': ['Global Studio page'],
   '/qr': ['QR Poster'],

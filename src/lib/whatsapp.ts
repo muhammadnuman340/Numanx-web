@@ -48,6 +48,7 @@ export const pageMessages = {
   referral: 'Hi Numan, I saw your Pricing page. I want to refer a business to you.',
   work: 'Hi Numan, I saw your Samples page. I want a free demo for my business.',
   global: 'Hi Numan, I saw your Global Studio page. I would like a free 24-hour website preview.',
+  wcmpPrivacy: 'Hi Numan, I was on your WCMP privacy page. I have a question about the app.',
   notFound: 'Hi Numan, I was on your website. I want a free demo for my business.',
 };
 

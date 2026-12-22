@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { pageMessages } from '../lib/whatsapp';
+
+// Keep in step with docs/play-store/PRIVACY_POLICY.md in the wcmp repo (camera-only version 1).
+const sections = [
+  { title: 'App activity', text: 'With Accessibility access, WCMP sees which app is on screen so it can lock the apps you choose. It logs when protected apps are opened and whether unlocking worked. It does not read text or passwords.' },
+  { title: 'Installed apps', text: 'WCMP lists the apps you can launch so that you can choose which to protect.' },
+  { title: 'Camera', text: 'If you allow it, WCMP takes a front camera photo when unlocking a protected app fails or is cancelled, or when you ask it to.' },
+  { title: 'Storage', text: 'Photos are encrypted with a key held by Android Keystore. The activity log is kept in the app’s private storage. Nothing is included in Android backups.' },
+  { title: 'Deleting data', text: 'You can delete evidence in the Evidence screen. Uninstalling WCMP deletes everything.' },
+  { title: 'Permissions', text: 'Every permission is optional and can be removed in Android settings.' },
+  { title: 'Using WCMP fairly', text: 'Use WCMP only on a phone that you own. Laws on taking photos of other people differ by country.' },
+];
+---
+<Base
+  title="WCMP privacy policy | NumanX Studio"
+  description="How the WCMP (Who Checked My Phone) Android app handles data: everything stays on your phone."
+  noindex
+  waMessage={pageMessages.wcmpPrivacy}
+  hideStickyDemo
+  urduOnly={false}
+>
+  <section class="section">
+    <div class="container measure">
+      <h1>WCMP privacy policy</h1>
+      <p class="small muted">Who Checked My Phone (com.numan.wcmp). Last updated: 22 December 2026.</p>
+      <p class="lede">WCMP is made by NumanX Studio. It keeps your data on your phone. It has no account, ads or analytics, and we never receive your data.</p>
+      {sections.map((s) => (
+        <>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+        </>
+      ))}
+      <h2>Contact</h2>
+      <p><a href="mailto:numanxstudio@gmail.com">numanxstudio@gmail.com</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 { font-size: var(--nx-step-4); margin-bottom: var(--nx-space-2); }
+  h2 { font-size: var(--nx-step-2); margin-top: var(--nx-space-5); }
+</style>
