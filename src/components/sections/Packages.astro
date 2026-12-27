@@ -184,6 +184,17 @@ const choices = [
   @media (min-width: 900px) { .pk { grid-template-columns: repeat(3, 1fr); } }
   .pk__card { position: relative; display: flex; flex-direction: column; }
   .pk__card--picked { border-color: var(--ink); box-shadow: var(--shadow-sign); }
+  /* Three cards in a row: each card shares the row's tracks (subgrid), so the feature lists
+     take the same height and "Samples at this price" and the buttons line up across all
+     three cards. Rows: name, for-who, price, features, samples, buttons. Browsers without
+     subgrid keep the flex column above. */
+  @media (min-width: 900px) {
+    @supports (grid-template-rows: subgrid) {
+      .pk { grid-template-rows: repeat(6, auto); row-gap: 0; }
+      .pk__card { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; }
+      .pk__ctas { align-self: end; }
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .pk-finder__btn { transition: background-color var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease); }
     .pk__card { transition: border-color var(--nx-dur) var(--nx-ease), translate var(--nx-dur) var(--nx-ease); }

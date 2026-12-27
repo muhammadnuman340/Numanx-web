@@ -108,26 +108,23 @@ const orderedProof = [...site.proof].sort((a, b) => Number(b.name.includes('Tool
 
       <h3 class="about__h">Things I’ve built that you can try right now</h3>
       <ul class="about__proof bento">
-        {orderedProof.map((p) => {
-          const isWide = p.name.includes('ToolsHub');
-          return (
-            <li class:list={[isWide && 'bento__wide']}>
-              {isPlaceholder(p.url) ? (
-                <span class="card about__link"><strong>{p.name}</strong><span class="small muted">{p.what} <span class="ph">{p.url}</span></span></span>
-              ) : (
-                <a href={p.url} class="card about__link" target="_blank" rel="noopener">
-                  <div class="about__link-head">
-                    <strong>{p.name} <Icon name="external" size={16} /></strong>
-                    <span class="badge badge--outline about__pill">Live product</span>
-                  </div>
-                  <span class="small muted">{p.what}</span>
-                  <span class="small gold">{p.url.replace('https://', '')}</span>
-                </a>
-              )}
-            </li>
-          );
-        })}
-        <li class="bento__wide">
+        {orderedProof.map((p) => (
+          <li>
+            {isPlaceholder(p.url) ? (
+              <span class="card about__link"><strong>{p.name}</strong><span class="small muted">{p.what} <span class="ph">{p.url}</span></span></span>
+            ) : (
+              <a href={p.url} class="card about__link" target="_blank" rel="noopener">
+                <div class="about__link-head">
+                  <strong>{p.name} <Icon name="external" size={16} /></strong>
+                  <span class="badge badge--outline about__pill">Live product</span>
+                </div>
+                <span class="small muted">{p.what}</span>
+                <span class="small gold">{p.url.replace('https://', '')}</span>
+              </a>
+            )}
+          </li>
+        ))}
+        <li>
           <a href="/work" class="card about__link" data-track="about-samples">
             <div class="about__link-head">
               <strong>{demos.length} sample websites <Icon name="arrow-right" size={16} /></strong>
@@ -181,10 +178,21 @@ const orderedProof = [...site.proof].sort((a, b) => Number(b.name.includes('Tool
   .about__fact strong { font-size: var(--nx-step--1); line-height: 1.3; }
   .about__h { font-size: var(--nx-step-1); margin-top: var(--nx-space-6); }
   .about__proof { list-style: none; }
-  .about__link { display: grid !important; gap: 0.35rem; height: 100%; align-content: start; }
-  .about__link-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-  .about__link strong { display: inline-flex; align-items: center; gap: 0.35rem; }
-  .about__pill { padding: 0.15rem 0.55rem; font-size: 0.8125rem; line-height: 1.35; }
+  /* Four equal cards in a 2 x 2 grid (the shared 3-column bento made two cells too narrow
+     for a product name, its pill and its address). */
+  @media (min-width: 768px) {
+    .about__proof.bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .about__link {
+    display: grid !important; gap: 0.35rem; height: 100%; align-content: start;
+    padding: clamp(1.1rem, 0.9rem + 0.6vw, 1.5rem);
+  }
+  /* Name and pill share one row whenever the card has room (always at 1440px); the name
+     never breaks, so on a narrower card the whole pill moves under it instead. */
+  .about__link-head { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem 0.5rem; flex-wrap: wrap; }
+  .about__link strong { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+  .about__pill { flex: none; white-space: nowrap; padding: 0.15rem 0.55rem; font-size: 0.8125rem; line-height: 1.35; }
+  .about__link .gold { overflow-wrap: anywhere; }
 
   /* Phones: a small portrait, two-up facts with labels only, and the proof as a short link list.
      The phone number and details are in the bottom bar and the footer already. */

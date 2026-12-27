@@ -48,8 +48,17 @@ const { items, moreHref, moreLabel = 'See all questions →' } = Astro.props;
     min-height: var(--nx-tap); padding-block: var(--nx-space-4);
   }
   summary::-webkit-details-marker { display: none; }
-  .faq__q { display: grid; gap: 0.15rem; font-family: var(--nx-font-display); font-weight: 700; font-size: var(--nx-step-1); letter-spacing: -0.01em; }
-  .faq__qur { font-family: var(--nx-font-urdu); font-weight: 400; font-size: 1.05em; color: var(--nx-muted); line-height: var(--nx-urdu-leading); }
+  /* 1272px+: the floating WhatsApp button (bottom right, about 15rem wide with its 1.5rem
+     offset) can sit over the toggle arrows. Keep each row clear of it: pad the right side by
+     whatever part of that 16.5rem the page's right margin doesn't already cover. Physical
+     right, because the button stays on the right in Urdu-only mode too. */
+  @media (min-width: 1272px) {
+    summary { padding-right: max(0px, calc(16.5rem - max((100vw - var(--nx-max)) / 2, var(--nx-gutter)))); }
+  }
+  .faq__q { display: grid; gap: calc(0.15rem + var(--nx-bi-gap)); font-family: var(--nx-font-display); font-weight: 700; font-size: var(--nx-step-1); letter-spacing: -0.01em; }
+  /* justify-self: start keeps the Urdu line under the start of the English question (left in
+     English + Urdu, right in Urdu only), never floating in the middle under a long question. */
+  .faq__qur { justify-self: start; font-family: var(--nx-font-urdu); font-weight: 400; font-size: 1.05em; color: var(--nx-muted); line-height: var(--nx-urdu-leading); }
   .faq__icon { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 2px solid var(--ink); background: var(--bg); }
   .faq__item::details-content {
     interpolate-size: allow-keywords;

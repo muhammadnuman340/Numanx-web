@@ -11,10 +11,19 @@ interface Props {
   title?: string;
 }
 const { page, message, type, title = 'Get your FREE demo website' } = Astro.props;
+
+// "What happens next", desktop only: fills the left column beside the tall form.
+// Same steps as How it works, in short.
+const next = [
+  { en: 'Send this form on WhatsApp', ur: 'یہ فارم واٹس ایپ پر بھیجیں' },
+  { en: `Free demo in ${site.demoHours} hours`, ur: `${site.demoHours} گھنٹے میں مفت ڈیمو` },
+  { en: 'Approve and pay', ur: 'پسند آئے تو ادائیگی' },
+  { en: `Live from ${site.deliveryDays} days`, ur: `${site.deliveryDays} دن سے لائیو` },
+];
 ---
 <section class="section final" id="demo" aria-labelledby="final-title">
   <div class="container"><div class="board final__inner">
-    <div>
+    <div class="final__copy">
       <p class="eyebrow final__tag">Free, no obligation</p>
       <h2 id="final-title"><span data-en>{title}</span><span lang="ur" dir="rtl" data-ur-only>مفت ڈیمو ویب سائٹ حاصل کریں</span></h2>
       <p class="final__ur" lang="ur" dir="rtl" data-bi-only>مفت ڈیمو ویب سائٹ حاصل کریں</p>
@@ -24,6 +33,14 @@ const { page, message, type, title = 'Get your FREE demo website' } = Astro.prop
         <li><Icon name="check" size={18} /> Pay only if you approve the demo</li>
         <li><Icon name="check" size={18} /> Talk to me directly, in Urdu or English</li>
       </ul>
+      <div class="final__next">
+        <p class="final__next-h"><span data-en>What happens next</span><span lang="ur" dir="rtl">آگے کیا ہوگا</span></p>
+        <ol class="final__steps">
+          {next.map((n, i) => (
+            <li><span class="final__n" aria-hidden="true">{i + 1}</span><span><span data-en>{n.en}</span><span lang="ur" dir="rtl">{n.ur}</span></span></li>
+          ))}
+        </ol>
+      </div>
       <div class="final__talk">
         <p class="small final__alt"><span data-en>Prefer to just talk?</span><span lang="ur" dir="rtl" data-ur-only>بات کرنا چاہتے ہیں؟</span></p>
         <WhatsAppButton message={message} position="final" />
@@ -40,6 +57,29 @@ const { page, message, type, title = 'Get your FREE demo website' } = Astro.prop
   .final__tag { background: var(--ink); color: var(--sign); }
   .final__alt { font-weight: 600; margin-bottom: var(--nx-space-2); }
   @media (min-width: 960px) { .final__inner { grid-template-columns: 1fr 1fr; } }
+  /* What happens next: desktop only (phones go straight to the form). */
+  .final__next { display: none; }
+  .final__next-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; margin-bottom: var(--nx-space-3); font: 800 var(--nx-step-0)/1.3 var(--nx-font-display); }
+  .final__next-h [lang='ur'] { font-size: 15px; line-height: 2; }
+  .final__steps { list-style: none; display: grid; gap: var(--nx-space-3); margin: 0; }
+  .final__steps li { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
+  .final__steps li > span:last-child { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; }
+  .final__steps [lang='ur'] { font-size: 15px; line-height: 2; }
+  .final__n {
+    display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%;
+    background: var(--ink); color: var(--sign); font: 900 0.95rem/1 var(--nx-font-display);
+  }
+  @media (min-width: 960px) {
+    .final__next { display: block; margin-bottom: var(--nx-space-6); }
+    /* The form is taller than the copy: the copy stays in view beside it while you fill it in. */
+    .final__copy { position: sticky; top: calc(64px + var(--nx-space-6)); }
+  }
+  /* Wide desktop: business type and city sit side by side, so the form is shorter. */
+  @media (min-width: 1200px) {
+    .final__inner :global(.demo-form) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .final__inner :global(.demo-form > *) { grid-column: 1 / -1; }
+    .final__inner :global(.demo-form > .field--pair) { grid-column: auto; align-content: end; }
+  }
   .final h2 { margin-bottom: var(--nx-space-2); }
   .final__ur { font-size: var(--nx-step-2); }
   .final__list { list-style: none; display: grid; gap: var(--nx-space-2); margin-bottom: var(--nx-space-6); }

@@ -21,7 +21,7 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
     <p class="field-error" id={id('business-err')} data-error-for="business" hidden>Please type your business name. <span lang="ur" dir="rtl" data-keep-ur>کاروبار کا نام لکھیں۔</span></p>
   </div>
 
-  <div class="field">
+  <div class="field field--pair">
     <label for={id('type')}>Business type <span lang="ur" dir="rtl" class="lbl-ur">کاروبار کی قسم</span></label>
     <select id={id('type')} name="type" class="select" required>
       <option value="" disabled selected={!type}>Choose one</option>
@@ -32,7 +32,7 @@ const typeOptions = [...businesses.map((b) => ({ slug: b.slug, label: b.name }))
     <p class="field-error" id={id('type-err')} data-error-for="type" hidden>Please choose your business type. <span lang="ur" dir="rtl" data-keep-ur>کاروبار کی قسم چنیں۔</span></p>
   </div>
 
-  <div class="field">
+  <div class="field field--pair">
     <label for={id('area')}>City / Area <span lang="ur" dir="rtl" class="lbl-ur">شہر / علاقہ</span></label>
     <select id={id('area')} name="area" class="select" required>
       <option value="" disabled selected>Choose city or area</option>

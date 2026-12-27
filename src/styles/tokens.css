@@ -73,6 +73,7 @@
 
   --nx-urdu-scale: 1.12;     /* Urdu runs ~12% larger than the Latin next to it */
   --nx-urdu-leading: 2.1;    /* Nastaliq needs tall lines: never below 2.0 */
+  --nx-bi-gap: 0.45rem;      /* extra space (~7px) between a bold English heading and its Nastaliq line */
 
   --nx-leading-tight: 1.05;
   --nx-leading-snug: 1.25;
