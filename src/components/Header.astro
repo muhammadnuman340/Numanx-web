@@ -71,10 +71,10 @@ const links = [
 
 <style>
   .site-header {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: saturate(1.4) blur(12px);
-    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    /* Fully opaque and above every section, so scrolled headings, Urdu lines and buttons
+       never show through behind the nav links. Below the skip link (100) only. */
+    position: sticky; top: 0; z-index: 90;
+    background: #ffffff;
     border-bottom: 1px solid var(--line);
   }
   .site-header__inner { display: flex; align-items: center; gap: var(--nx-space-2); min-height: 64px; }
@@ -212,7 +212,7 @@ const links = [
 
   /* Obsidian page header contrast overrides (for /global) */
   :global(body.obsidian-page) .site-header {
-    background: rgba(15, 12, 10, 0.9);
+    background: #0f0c0a;
     border-bottom-color: rgba(244, 238, 228, 0.14);
     color: #f4eee4;
   }

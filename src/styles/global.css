@@ -65,6 +65,9 @@ h4 { font-size: var(--nx-step-1); font-weight: 700; }
 }
 h1 [lang='ur'], h2 [lang='ur'], h3 [lang='ur'],
 [lang='ur'] h1, [lang='ur'] h2, [lang='ur'] h3 { line-height: 2; letter-spacing: 0; }
+/* A Nastaliq line straight under a bold English heading: Nastaliq's tall ascenders crowd the
+   heading, so give it ~7px more room (on top of the heading's own bottom margin). */
+:is(h1, h2, h3, h4) + :is(p, div)[lang='ur'] { margin-top: var(--nx-bi-gap); }
 
 /* ---- Focus ---- */
 :focus { outline: none; }
